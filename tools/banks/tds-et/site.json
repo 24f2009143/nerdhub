@@ -1,0 +1,115 @@
+{
+  "out": "tds/et/js/data",
+  "manifest": {
+    "slug": "tds",
+    "subject": "Tools in Data Science",
+    "short": "TDS",
+    "dataVersion": 1,
+    "defaultExam": "et",
+    "hubUrl": "../../",
+    "fullCourse": false,
+    "officialKeys": true,
+    "coming": [
+      "proof",
+      "cheat"
+    ]
+  },
+  "exams": {
+    "et": {
+      "label": "End term",
+      "status": "ready",
+      "weeks": [],
+      "examDate": "2027-01-10"
+    }
+  },
+  "topics": [
+    {
+      "bankTitle": "Topic 1: Development tools",
+      "id": "td-dev",
+      "name": "Development tools",
+      "short": "Dev tools",
+      "why": "Git, the shell and the environment are where every TDS project starts.",
+      "sections": []
+    },
+    {
+      "bankTitle": "Topic 2: Deployment",
+      "id": "td-deploy",
+      "name": "Deployment",
+      "short": "Deployment",
+      "why": "Getting your work to run for other people: containers, servers, caching and security.",
+      "sections": []
+    },
+    {
+      "bankTitle": "Topic 3: Large language models",
+      "id": "td-llm",
+      "name": "Large language models",
+      "short": "LLMs",
+      "why": "Writing prompts, grounding answers in your own documents, and knowing what a model cannot do.",
+      "sections": []
+    },
+    {
+      "bankTitle": "Topic 4: Data sourcing",
+      "id": "td-source",
+      "name": "Data sourcing",
+      "short": "Sourcing",
+      "why": "Getting data out of web pages, APIs and files without breaking the rules.",
+      "sections": []
+    },
+    {
+      "bankTitle": "Topic 5: Data preparation",
+      "id": "td-prep",
+      "name": "Data preparation",
+      "short": "Preparation",
+      "why": "Cleaning, encoding, anonymising and parsing data before you can trust it.",
+      "sections": []
+    },
+    {
+      "bankTitle": "Topic 6: Data analysis",
+      "id": "td-analysis",
+      "name": "Data analysis",
+      "short": "Analysis",
+      "why": "Correlations, spreadsheets, pandas and models: turning rows into findings.",
+      "sections": []
+    },
+    {
+      "bankTitle": "Topic 7: Maps and networks",
+      "id": "td-geo",
+      "name": "Maps and networks",
+      "short": "Maps, networks",
+      "why": "Distances between places, spatial libraries and how things connect.",
+      "sections": []
+    },
+    {
+      "bankTitle": "Topic 8: Visualisation and stories",
+      "id": "td-visual",
+      "name": "Visualisation and stories",
+      "short": "Visuals",
+      "why": "Choosing the chart and telling the reader what it means.",
+      "sections": []
+    }
+  ],
+  "syllabus": {
+    "source": "https://study.iitm.ac.in/ds/course_pages/BSSE2002.html",
+    "checked": "2026-12-26",
+    "weeks": [
+      "Development tools",
+      "Deployment tools",
+      "Large language models and embeddings",
+      "Retrieval-augmented generation",
+      "Agents and tool calling",
+      "Agent workflows and sub-agents",
+      "Web security",
+      "Agent security and evaluation",
+      "Project work",
+      "Project work, continued",
+      "Remote online exam",
+      "Revision for the End Term"
+    ]
+  },
+  "notation": {
+    "code": "text in code style is typed exactly as shown",
+    "<name>": "a part you replace with your own value",
+    "$ command": "a command typed in a terminal"
+  },
+  "outOfScope": []
+}
