@@ -1,6 +1,7 @@
 "use strict";
 /* The frame of every plain page under a study/ folder: its head (title, description, address, sharing card, breadcrumb data), breadcrumb and
  * foot. The body comes from tools/build-study.js (the older subjects) and tools/lib/exam-study.js (the exams of the bank pipeline). */
+const { imageTags } = require("./share-meta");
 const HOST = "https://nerdhub.tech";
 const esc = s => String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const plain = s => String(s == null ? "" : s).replace(/<[^>]+>/g, " ").replace(/\$\$?|\*\*|`|==|\\[a-z]+/g, "").replace(/\[ADDED\]\s*/g, "").replace(/\s+/g, " ").trim();
@@ -25,7 +26,7 @@ function frame(o) {
 <meta name="description" content="${esc(o.description)}">
 <link rel="canonical" href="${url}">
 <meta property="og:type" content="article"><meta property="og:title" content="${esc(o.title)}"><meta property="og:description" content="${esc(o.description)}"><meta property="og:url" content="${url}">
-<meta property="og:image" content="https://nerdhub.tech/assets/og/nerdhub.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+${imageTags()}
 <link rel="stylesheet" href="${katex}katex.min.css">
 <link rel="stylesheet" href="${root}assets/css/tokens.css">
 <link rel="stylesheet" href="${root}study.css">

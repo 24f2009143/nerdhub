@@ -8,7 +8,7 @@
  *   tier           "A" questions, keys and pattern counts; "B" adds verified solutions and a cheat sheet; "C" adds lessons
  *   status         "planned" until its page exists: the folder is routed, but nothing links to it
  *   reservedPaper  the paper kept unseen for the mock. Left out, it is the newest one by date
- *   questions      how many past questions; needed with "progress", which shows them on the hub
+ *   questions      how many past questions: shared links show it (lib/share-meta.js), and the hub with "progress". The gate holds it to the data
  *   ownPage        its index.html is written by hand, not by entries.js; its study pages are generated like any other's
  *   topicPages     one plain page to read for each topic, at <route>/study/<topic>/ (lib/exam-study.js)
  *   files          source file names, when they are not <subject>-<exam>.md, .keys.json and solutions.json */

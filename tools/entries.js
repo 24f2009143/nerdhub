@@ -108,7 +108,7 @@ function run(write) {
   const index = search.build(publicTree, true);
   if (new Set(index.map(r => r[4])).size !== index.length) throw Error("Duplicate search route");
   for (const [file, text] of search.files(index)) outputs.set(file, text);
-  for (const [file, text] of generate(catalog, read)) outputs.set(file, text);
+  for (const [file, text] of generate(catalog, file => outputs.get(file) ?? read(file))) outputs.set(file, text);
   outputs.set("index.html", hub(outputs.get("index.html"), destinations, oppes));
   const current = file => (fs.existsSync(path.join(root, file)) ? read(file) : null);
   const paths = sitemapPaths(catalog, study.files.keys());

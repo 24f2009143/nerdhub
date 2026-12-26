@@ -8,7 +8,7 @@ const FILE = /\.(?:png|jpe?g|webp|gif|avif|bmp|tiff?|ico)$/i, TEXT = /\.(?:js|mj
 /* what would put one on the page: a tag, a Markdown picture, a file address or a picture packed into the text */
 const SHOWN = /<(?:img|picture)\b|!\[[^\]\n]*\]\([^)\n]*\)|data:image\/(?!svg)|[\w\/-]\.(?:png|jpe?g|webp|gif)\b/i;
 /* the card a shared link shows is site meta, not content */
-const META = /<meta property="og:image" content="[^"]*">/g;
+const META = /<meta (?:property="og:image"|name="twitter:image") content="[^"]*">/g;
 
 /** every string in a JSON value; the names of its fields are not shown to anyone */
 const strings = v => (typeof v === "string" ? [v] : v && typeof v === "object" ? Object.values(v).flatMap(strings) : []);

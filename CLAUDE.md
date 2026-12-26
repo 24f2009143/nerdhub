@@ -65,6 +65,7 @@ which fills the `catalog:` blocks in `dashboard.js`, `pwa.js`, `sw.js`, `index.h
 - Subject: `id`, `short`, `title`, `level` (`foundation`, `programming`, `data-science`, `degree`), `exams` (`q1`, `q2`, `et`).
 - `accent` (optional, default `sapphire`): the subject's own colour, seen only on its front-page plate and `Open` button and on the logo tile, one of `ACCENTS` in `tools/lib/catalog.js`. A hand-written page carries it as `data-accent` on `<html>`.
 - Exam: `tier` is required. `route` defaults to `<subject>/<exam>`. `"status": "planned"` declares it with no page and no links.
+- `questions` is the number of past questions. Titles and descriptions of shared links take it from here (`tools/lib/share-meta.js`), and the gate's `question counts` row fails when the data says otherwise: set it, then `node tools/entries.js write`. The card picture carries no number.
 - `"topicPages": true` gives a v1 exam one plain page for each topic at `<route>/study/<topic>/`; its Upsolve problems get a page each at `study/upsolve/`. A new lesson block type needs a still form in `tools/lib/static-lesson.js`.
 - The reserved paper is the newest by date. `"reservedPaper": "<paper label>"` names another one (engine exams only; an older site names it in its own `backtest.js`).
 - Progress sync needs nothing per exam: `shared/exam-sync.js` keeps each exam page's progress in `progress/{uid}/exams/<subject>-<exam>`, and the rules accept any such name.
