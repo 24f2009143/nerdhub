@@ -79,4 +79,18 @@ function syncManifest(dir) {
   return old !== want;
 }
 
-module.exports = { buildManifest, manifestState, syncManifest, REPO, locatePacks, packsDir, isPrivate, STUBS, PACK_PARTS, walk };
+/** walk() returns site paths. Keep the original path for reporting and for legacy global names. */
+function privateBuildFiles(files, read) {
+  return files.filter(file => {
+    if (/(^|\/)pyqs-overlay\//.test(file)) return true;
+    const rel = file.replace(/^(?:.*?\/)?js\/data\//, "");
+    if (!isPrivate(rel)) return false;
+    if (!Object.hasOwn(STUBS, rel)) return true;
+    let stub = STUBS[rel];
+    if (file === "pdsa/js/data/backtest.js") stub = stub.replace("APP.backtest", "PDSA.backtest");
+    if (/^(mlf|mlt)\/js\/data\/backtest\.js$/.test(file)) stub = stub.replace("APP.backtest", "window.BACKTEST");
+    return read(file) !== stub;
+  });
+}
+
+module.exports = { privateBuildFiles, buildManifest, manifestState, syncManifest, REPO, locatePacks, packsDir, isPrivate, STUBS, PACK_PARTS, walk };
