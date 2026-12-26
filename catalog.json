@@ -134,6 +134,14 @@
       "level": "foundation",
       "accent": "aquamarine",
       "exams": { "et": { "tier": "A", "questions": 258 } }
+    },
+    {
+      "id": "tds",
+      "short": "TDS",
+      "title": "Tools in Data Science",
+      "level": "data-science",
+      "accent": "jade",
+      "exams": { "et": { "tier": "A", "questions": 478 } }
     }
   ]
 }

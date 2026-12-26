@@ -1,0 +1,10 @@
+[
+["Topic","Development tools","Git, the shell and the environment are where every TDS project starts.","#topic/td-dev"],
+["Topic","Deployment","Getting your work to run for other people: containers, servers, caching and security.","#topic/td-deploy"],
+["Topic","Large language models","Writing prompts, grounding answers in your own documents, and knowing what a model cannot do.","#topic/td-llm"],
+["Topic","Data sourcing","Getting data out of web pages, APIs and files without breaking the rules.","#topic/td-source"],
+["Topic","Data preparation","Cleaning, encoding, anonymising and parsing data before you can trust it.","#topic/td-prep"],
+["Topic","Data analysis","Correlations, spreadsheets, pandas and models: turning rows into findings.","#topic/td-analysis"],
+["Topic","Maps and networks","Distances between places, spatial libraries and how things connect.","#topic/td-geo"],
+["Topic","Visualisation and stories","Choosing the chart and telling the reader what it means.","#topic/td-visual"]
+]
