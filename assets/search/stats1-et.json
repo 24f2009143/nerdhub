@@ -12,7 +12,7 @@
 ["Lesson","Recover data from a stem-and-leaf plot","Charts and Frequency Tables Split each number into a stem and a last digit. The plot keeps every value and already sorts them.","#topic/s1-graphs/lesson/stem"],
 ["Topic","Association and Correlation","Contingency tables, scatter plots, covariance and correlation.","#topic/s1-association"],
 ["Lesson","Compute covariance from deviations","Association and Correlation Multiply each pair's deviations from the two means. A positive total means they tend to move the same way.","#topic/s1-association/lesson/covariance"],
-["Lesson","Measure linear association with correlation","Association and Correlation With two nonzero standard deviations, divide the covariance by both. The units cancel and the result lies between −1 and 1. If either variable is constant, correlation is undefined.","#topic/s1-association/lesson/correlation"],
+["Lesson","Measure linear association with correlation","Association and Correlation With two nonzero standard deviations, divide the covariance by both. The units cancel and the result lies between −1 and 1. If either variable is constant, correlation is not defined.","#topic/s1-association/lesson/correlation"],
 ["Topic","Counting, Permutations and Combinations","Decide whether order matters before counting anything.","#topic/s1-counting"],
 ["Lesson","Add cases and multiply stages","Counting, Permutations and Combinations Stages done one after another multiply. Separate cases that cannot both happen add.","#topic/s1-counting/lesson/principles"],
 ["Lesson","Permutations and repeated items","Counting, Permutations and Combinations A permutation is an ordered arrangement. ABC and CBA are different.","#topic/s1-counting/lesson/permutations"],
