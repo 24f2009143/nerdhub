@@ -63,3 +63,13 @@ test("a long, unclosed or repetitive program stays quick", () => {
     assert.ok(ms < 1000, lang + " " + piece + " took " + Math.round(ms) + " ms");
   }
 });
+
+test("inline code: a longer run of backticks holds a backtick; a run left open stays as typed", () => {
+  const { inline } = require("../engine/v1/core/render.js");
+  const chip = s => '<code class="nh-icode">' + s + "</code>";
+  assert.equal(inline("`` files=`ls` `` ⏎ `echo $f`"), chip("files=`ls`") + " ⏎ " + chip("echo $f"));
+  assert.equal(inline("`` ` ``"), chip("`"));
+  assert.equal(inline("` a ` and `b`"), chip(" a ") + " and " + chip("b"));
+  assert.equal(inline("`a` then ` alone"), chip("a") + " then ` alone");
+  assert.equal(inline("an `` empty pair"), "an `` empty pair");
+});

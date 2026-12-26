@@ -206,6 +206,16 @@ test('unbalanced $ in a stem or an option fails; an escaped \\$ is fine', () => 
   assert.deepEqual(build(fixture()).issues, []); // the fixture's \$5 is escaped
 });
 
+test('a $ inside code is not maths; one outside code still counts', () => {
+  const { dollarsBalanced } = require('../lib/text');
+  for (const ok of ['`$ git status`', 'run `echo $?` first', '`` a=`wc -l <$f` `` then $x$', 'the script\n```bash\necho $HOME\n```\nprints', '$`a$b`$']) {
+    assert.equal(dollarsBalanced(ok), true, ok);
+  }
+  for (const bad of ['`$a` costs $5', 'a ` left open $5', '`one\n\n$5 `', '```\n$ never closed']) {
+    assert.equal(dollarsBalanced(bad), false, bad);
+  }
+});
+
 test('a duplicate question id fails (only parents may repeat)', () => {
   const f = fixture();
   f.bankText = f.bankText.replace('ID: 1002', 'ID: 1001');

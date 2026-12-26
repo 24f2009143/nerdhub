@@ -87,12 +87,25 @@
     });
     return html;
   }
+  /* [text, code, text, ..., text]. A run of backticks is closed by the next run of the same length, so ``a ` inside`` keeps its backtick;
+   * a run left open stays as typed. A longer run drops the one space that pads each end. */
+  function codeSpans(src) {
+    const bits = src.split(/(`+)/), out = [""];
+    for (let i = 0; i < bits.length; i++) {
+      const end = i % 2 ? bits.indexOf(bits[i], i + 1) : -1;
+      if (end < 0) { out[out.length - 1] += bits[i]; continue; }
+      let span = bits.slice(i + 1, end).join("");
+      if (bits[i].length > 1 && /^ [\s\S]* $/.test(span) && span.trim()) span = span.slice(1, -1);
+      out.push(span, "");
+      i = end;
+    }
+    return out;
+  }
   /** one line of lesson text @param {*} s @param {{seen?: object, gloss?: object}} [ctx] @returns {string} */
   function inline(s, ctx) {
     const kept = [];
     const keep = html => { kept.push(html); return OPEN + (kept.length - 1) + CLOSE; };
-    const src = String(s == null ? "" : s).replace(/\\\$/g, DOLLAR), parts = src.split("`");
-    if (parts.length % 2 === 0) parts[parts.length - 2] += "`" + parts.pop();   /* an unbalanced backtick stays as typed */
+    const parts = codeSpans(String(s == null ? "" : s).replace(/\\\$/g, DOLLAR));
     const dollar = new RegExp(DOLLAR, "g");
     const text = parts.map((part, i) => {
       if (i % 2 === 1) return keep('<code class="nh-icode">' + esc(part).replace(dollar, "\\$") + "</code>");

@@ -2,9 +2,15 @@
 
 const letterOf = (index) => String.fromCharCode(65 + index);
 
-// `\$` is a literal dollar. Display math uses `$$` pairs, inline math uses single `$` pairs; both must come in pairs.
+// Code is never typeset as maths: a fenced block, or a run of backticks closed by the next run of the same length (so
+// ``a ` inside`` works). A run left open hides nothing, and a span does not cross a blank line.
+const CODE_BLOCK = /^[ \t]*```[ \t]*[\w+-]*[ \t]*$[\s\S]*?^[ \t]*```[ \t]*$/gm;
+const CODE_SPAN = /(?<!`)(`+)(?!`)(?:(?!\n[ \t]*\n)[\s\S])*?(?<!`)\1(?!`)/g;
+
+// Outside code, `\$` is a literal dollar. Display math uses `$$` pairs, inline math uses single `$` pairs; both must come in pairs.
 function dollarsBalanced(text) {
-  const t = text.replace(/\\\$/g, '');
+  // a space stands in for the code, so the dollars on its two sides do not run together into `$$`
+  const t = text.replace(CODE_BLOCK, ' ').replace(CODE_SPAN, ' ').replace(/\\\$/g, '');
   const display = (t.match(/\$\$/g) || []).length;
   const inline = (t.replace(/\$\$/g, '').match(/\$/g) || []).length;
   return display % 2 === 0 && inline % 2 === 0;
