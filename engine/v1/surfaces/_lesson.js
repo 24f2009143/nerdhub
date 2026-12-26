@@ -194,6 +194,27 @@
     const score = q => (q.sol ? 1000 : 0) + (q.parent ? 0 : 100) + (q.figureNote ? 0 : 50) + (+q.marks || 0);
     return row.qs.filter(usable).map((q, i) => ({ q, i })).sort((a, b) => score(b.q) - score(a.q) || a.i - b.i).map(x => x.q)[0] || null;
   }
+  /** Use the same study-only list as goalOf. A recurring concept is evidence for another try,
+   * not a forecast. Keep the second question on its own page so it cannot give away the first. */
+  function anotherPaper(app, t, s, goal, pyqs, answers) {
+    if (!goal || !goal.concept || !goal.paper || !goal.date) return "";
+    const row = surf("overview").unlocked(t, pyqs).rows.find(r => r.sec.id === s.id);
+    if (!row) return "";
+    const byDay = new Set([goal.date]);
+    const candidates = row.qs.filter(q => q.concept === goal.concept && q.uid && q.uid !== goal.uid &&
+      q.paper && q.paper !== goal.paper && q.date && q.date !== goal.date && Q.grade(q, "").verdict !== "unscored");
+    if (!candidates.length) return "";
+    candidates.forEach(q => byDay.add(q.date));
+    // Prefer a fresh attempt, then a previous miss. Break ties in favour of a worked solution.
+    const rank = q => {
+      const past = answers && answers[q.uid];
+      return (past ? past.ok ? 4 : 2 : 0) + (q.sol ? 0 : 1);
+    };
+    const next = candidates.sort((a, b) => rank(a) - rank(b))[0];
+    return '<p class="nh-small nh-bridge nh-no-print">This idea appears on ' + byDay.size +
+      ' exam dates. <a href="' + esc(app.href("pyq", { id: next.uid })) + '">Try ' + esc(next.paper) +
+      (next.qno ? ' · Q' + esc(String(next.qno)) : '') + '</a></p>';
+  }
   const goalStart = () => '<section class="nh-goal" data-goal="start" aria-labelledby="nh-goal-start"><h3 id="nh-goal-start">By the end of this lesson, you can solve this</h3>'
     + '<p class="nh-small nh-muted">A real past question. Pick an answer now if you like: nothing is marked until you meet it again at the end.</p>'
     + '<article class="nh-q" data-goalq="start"></article></section>';
@@ -252,5 +273,5 @@
       onDone: res => { line.textContent = said(earlier(), res); } });
   }
 
-  return { rail, closedIn, plain, words, order, orderOf, file, coreOf, flowOf, flowHtml, stepAt, mountFlow, goalOf, goalStart, goalEnd, said, mountRail, mountGoal };
+  return { rail, closedIn, plain, words, order, orderOf, file, coreOf, flowOf, flowHtml, stepAt, mountFlow, goalOf, anotherPaper, goalStart, goalEnd, said, mountRail, mountGoal };
 });

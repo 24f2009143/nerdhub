@@ -78,10 +78,11 @@
     const app = ctx.app, secs = t.sections || [], i = secs.findIndex(s => s.id === secId), s = secs[i];
     if (!s) return header(ctx, m, t, "lessons") + U.notice("There is no lesson called " + esc(secId) + " in this topic.", "alert") + '<p><a class="nh-btn" href="' + esc(app.href("topic", { id: m.id })) + '">All lessons</a></p>';
     const bctx = app.blockCtx(m.id), pyqs = studyQuestions(app, m.id, ctx.exam), found = L().goalOf(t, s, ordered(pyqs)), goal = found ? U.prep(found, m.id) : null;
+    const related = L().anotherPaper(app, t, s, goal, pyqs, ctx.state.ans);
     const checks = [].concat(s.diagnostic ? [s.diagnostic] : [], s.quiz || []).map(q => U.prep(q, m.id));
     const list = L().rail({ app, topicId: m.id, secs, current: i, state: ctx.state, readKey: S.readKey, pyqs: pyqs.length }), steps = L().flowOf(app, m.id, s);
     const wrap = body => header(ctx, m, t, "lessons", true) + '<div class="nh-lwrap"' + (steps ? " data-flow" : "") + ' data-closed="' + L().closedIn(ctx.state) + '">' + list + '<div class="nh-lbody">' + body + "</div></div>";
-    if (steps) return { html: wrap(inSteps(ctx, m, t, { s, i, secs, steps, checks, goal, bctx, pyqs })), checks, bctx, section: s, goal, flow: true, next: i < secs.length - 1 ? lessonHref(app, m.id, secs[i + 1].id) : app.href("topic.pyqs", { id: m.id }) };
+    if (steps) return { html: wrap(inSteps(ctx, m, t, { s, i, secs, steps, checks, goal, bctx, pyqs, related })), checks, bctx, section: s, goal, flow: true, next: i < secs.length - 1 ? lessonHref(app, m.id, secs[i + 1].id) : app.href("topic.pyqs", { id: m.id }) };
     let h = '<p class="nh-micro nh-lesson-no">Lesson ' + (i + 1) + " of " + secs.length + '</p><h2 class="nh-first">' + inline(s.title) + "</h2>" + L().plain(s, bctx);
     if (goal) h += L().goalStart();
     h += '<div class="nh-lesson-tools"><button type="button" class="nh-btn nh-btn-sm" data-tool="quick" aria-pressed="' + !!app.quick() + '">Quick read</button><span class="nh-small nh-muted">Essentials only: deeper dives and extras fold away.</span></div>';
@@ -96,7 +97,7 @@
     if (s.deep && s.deep.length) h += '<details class="nh-fold nh-deep"><summary>Go deeper</summary>' + B().list(s.deep, bctx) + "</details>";
     if (s.remember && s.remember.length) h += '<aside class="nh-co nh-co-remember"><div class="nh-co-title">Remember</div><ul>' + s.remember.map(x => "<li>" + inline(x, bctx) + "</li>").join("") + "</ul></aside>";
     if (checks.length) h += "<h3>Check yourself</h3>" + checks.map((_, k) => U.slot(k)).join("");
-    if (goal) h += L().goalEnd();
+    if (goal) h += L().goalEnd() + related;
     h += '<div class="nh-sentinel" data-end="1"></div><nav class="nh-lesson-nav" aria-label="Previous and next lesson">'
       + (i > 0 ? '<a class="nh-btn" href="' + esc(lessonHref(app, m.id, secs[i - 1].id)) + '">Previous: ' + esc(R.plain(secs[i - 1].title)) + "</a>" : "<span></span>")
       + nextLink(app, m, secs, i) + "</nav>";
@@ -118,7 +119,7 @@
       title: f.title,
       html: (s.plain && (says < 0 ? k === 0 : f.plain) ? '<p class="nh-lead">' + inline(s.plain, bctx) + "</p>" : "") + B().list(f.blocks, bctx) + (f.check ? slotOf(f.check) : "")
         + (f.remember && (s.remember || []).length ? '<div class="nh-flow-keep"><h4>Keep ' + (s.remember.length === 1 ? "this" : "these") + "</h4><ul>" + s.remember.map(r => "<li>" + inline(r, bctx) + "</li>").join("") + "</ul></div>" : "")
-        + (f.goal ? '<section data-goal="end"><p class="nh-small nh-muted">A real past question. One try, like in the exam.</p><article class="nh-q" data-goalq="end"></article><p class="nh-goal-said" role="status"></p></section>' : "")
+        + (f.goal ? '<section data-goal="end"><p class="nh-small nh-muted">A real past question. One try, like in the exam.</p><article class="nh-q" data-goalq="end"></article><p class="nh-goal-said" role="status"></p></section>' + x.related : "")
     }));
     const extras = B().list(x.steps.rest, bctx) + (s.deep && s.deep.length ? B().list(s.deep, bctx) : "");
     const more = '<p class="nh-flow-links">' + [link(app.href("topic", { id: m.id }), "All " + secs.length + " lessons"), U.teacherFile(app.manifest, m.id) ? link(app.href("topic.teacher", { id: m.id }), "Teacher mode") : "", link(app.href("topic.pyqs", { id: m.id }), "Past questions"), link(app.href("topic.revise", { id: m.id }), "Revise"), link(app.href("classroom", { token: m.id }), "Share a class")].filter(Boolean).join("") + "</p>"
