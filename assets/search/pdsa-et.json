@@ -42,6 +42,6 @@
 ["Lesson","Rabin-Karp and tries","String matching and tries Compare numbers instead of strings: hash each window, and check letters only when the hashes agree.","#topic/pd-strings/lesson/st-rk"],
 ["Topic","Flows, linear programming and NP","Augmenting paths, matchings, corner points and what a reduction proves.","#topic/pd-flows"],
 ["Lesson","Maximum flow and matching","Flows, linear programming and NP Push flow along a path with spare capacity until none is left. The best flow equals the cheapest cut.","#topic/pd-flows/lesson/fl-flow"],
-["Lesson","Linear programming","Flows, linear programming and NP Maximise a linear goal inside a region bounded by straight lines. A best point is always at a corner.","#topic/pd-flows/lesson/fl-lp"],
+["Lesson","Linear programming","Flows, linear programming and NP A linear goal over a nonempty, closed and bounded feasible polygon reaches its best value at a corner. A whole edge may tie.","#topic/pd-flows/lesson/fl-lp"],
 ["Lesson","P, NP and reductions","Flows, linear programming and NP P is what can be solved fast. NP is what can be checked fast. A reduction shows one problem is at least as hard as another.","#topic/pd-flows/lesson/fl-np"]
 ]
