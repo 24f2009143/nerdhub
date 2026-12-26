@@ -139,6 +139,17 @@ function siteChecks() {
     study: problems(of(/^reserved:/), stats.reserved + " reserved ids kept off study pages")
   };
 }
+/** the count a shared link and the hub show is the one in catalog.json: it has to be what the page loads */
+function questionCounts() {
+  const { load } = require("./build-search.js"), tree = openTree(ROOT, packs), bad = [];
+  let total = 0;
+  for (const e of catalog.ready) {
+    const n = load(e.dir, tree, false).rows.reduce((sum, r) => sum + r.qs.length, 0);
+    total += n;
+    if (e.questions !== n) bad.push(e.id + ": catalog.json says " + (e.questions || "no") + " questions, the page loads " + n + ': set "questions": ' + n + " and run node tools/entries.js write");
+  }
+  return problems(bad, catalog.ready.length + " exams, " + total + " questions as catalog.json says");
+}
 function tiers() {
   const { checkTier } = require("./lib/tiers.js"), tree = openTree(ROOT, packs), bad = [], gaps = [], seen = [];
   for (const e of catalog.exams) {
@@ -228,6 +239,7 @@ row("lint", async () => {
   return { ...r, detail: r.ok ? "no errors" : "failed" };
 });
 row("catalog and entries", async () => { const r = await sh(["tools/entries.js", "check"], { env }); return { ...r, detail: r.ok ? catalog.ready.length + " exams, generated files current" : "run node tools/entries.js write" }; });
+row("question counts", () => (packs ? questionCounts() : skip(PRIVATE)));
 row("banks check", async () => { const r = await sh(["tools/banks/cli.js", "check"], { env }); return !packs && r.ok ? skip(PRIVATE) : { ...r, detail: r.ok ? catalog.exams.length + " banks" : "failed" }; });
 row("figures", () => { const r = require("./lib/svg-lint.js").checkFigures(packs); return problems(r.errors, r.checked + " follow the SVG rules, " + r.legacy + " older ones unchanged"); });
 /* against what is published, not the last commit: several commits may wait for one push */

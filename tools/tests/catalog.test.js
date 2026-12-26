@@ -65,7 +65,7 @@ test("a mistake in catalog.json is named", () => {
     [c => { mlf(c).exams.et.route = "mlf/q1"; }, /mlf-et: another exam has the route mlf\/q1/],
     [c => { mlf(c).exams.et.route = "pdsa/et"; }, /mlf-et: bad route/],
     [c => { mlf(c).exams.et.tierr = "A"; }, /mlf-et: unknown field tierr/],
-    [c => { mlf(c).exams.et.progress = true; }, /needs the number of questions/],
+    [c => { const e = mlf(c).exams.et; e.progress = true; delete e.questions; }, /needs the number of questions/],
     [c => { mlf(c).exams.q2.reservedPaper = "13 Sep 2026"; }, /only for a v1 exam/]
   ]) assert.throws(() => parse(change), message);
 });
