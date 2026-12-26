@@ -2369,3 +2369,5 @@ html .nh-parts li { background: var(--nh-part); }
 .nh-bridge { margin: 22px 0 0; color: var(--nh-ink-2); }
 .nh-bridge a { display: inline-block; padding: 6px 0; font-weight: 650; }
 @media (max-width: 720px) { .nh-app[data-qnav="on"] .nh-up-go { display: none; } }   /* the bar has it */
+/* the other paper is offered once this one has been tried, so the last step still fits a phone */
+[data-goal="end"]:has(.nh-goal-said:empty) + .nh-bridge { display: none; }
