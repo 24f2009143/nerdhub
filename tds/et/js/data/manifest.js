@@ -283,5 +283,18 @@ APP.manifest = {
    ],
    "packs": {}
   }
- ]
+ ],
+ "teacher": {
+  "file": "js/data/teacher.js",
+  "topics": [
+   "td-dev",
+   "td-deploy",
+   "td-llm",
+   "td-source",
+   "td-prep",
+   "td-analysis",
+   "td-geo",
+   "td-visual"
+  ]
+ }
 };
