@@ -1248,7 +1248,8 @@
                   "why": "PCA subtracts the mean first."
                 }
               ]
-            }
+            },
+            {"t": "yourMove", "title": "Recover a missing variance", "prompt": "A centred three-feature dataset has total variance 30. The first two principal variances are 17 and 8. Using the same averaging convention, what fraction of total variance is lost by keeping two components?", "choices": ["5", "1/6", "5/6"], "key": 1, "why": ["Five is the variance lost in the original squared units. Divide it by the total to get a fraction.", "The principal variances sum to the trace. The omitted direction carries 30 − 17 − 8 = 5. Its share is 5/30, or one sixth.", "That is the share retained. Add the retained and lost fractions to check that they total one."]}
           ],
           "quiz": [
             {
@@ -1549,6 +1550,7 @@
                 11
               ]
             },
+            {"title": "Recover a missing variance", "core": [16]},
             {
               "title": "The rules for a direction",
               "core": [
@@ -4668,7 +4670,8 @@
                   "why": "Each point can have its own centre. So the objective alone favours more clusters and cannot choose $K$."
                 }
               ]
-            }
+            },
+            {"t": "yourMove", "title": "When does the cost change?", "prompt": "A cluster contains 2, 5 and 8. Its centre moves from 4 to the mean while membership stays fixed. How much does the sum of squared distances fall?", "choices": ["18", "1", "3"], "key": 2, "why": ["The new centre is 5 and the new cost is 9 + 0 + 9 = 18. The question asks for the drop.", "One is the centre’s displacement. Every member contributes to the change in cost.", "At 4 the cost is 4 + 1 + 16 = 21. At 5 it is 9 + 0 + 9 = 18. The drop of 3 also equals the cluster size times the squared movement."]}
           ],
           "quiz": [
             {
@@ -4936,6 +4939,7 @@
               "title": "Your turn: the objective",
               "check": "clu-rou-j"
             },
+            {"title": "When does the cost change?", "core": [15]},
             {
               "title": "Where marks are lost",
               "core": [
@@ -13470,7 +13474,8 @@
               "kind": "extra",
               "title": "Why it is only counting",
               "text": "Posterior is prior times likelihood, up to a constant:\n\n$$p^{a-1}(1-p)^{b-1}\\times p^s(1-p)^{n-s}=p^{a+s-1}(1-p)^{b+n-s-1}$$\n\nThe same base, so the powers add. That is again a Beta curve, with $a+s$ and $b+n-s$. No integral is needed."
-            }
+            },
+            {"t": "yourMove", "title": "Mean or most likely value?", "prompt": "A Beta(3,5) prior meets four successes and two failures in independent Bernoulli trials. What is the posterior mode?", "choices": ["1/2", "2/3", "7/12"], "key": 0, "why": ["Add four to the first shape and two to the second, giving Beta(7,7). Both exceed one. The mode is (7 − 1)/(14 − 2) = 1/2, at the centre of this symmetric curve.", "Four out of six is the maximum likelihood estimate. The prior still contributes to the posterior.", "Twelve is the denominator for the mode. Subtract one from the first shape in the numerator as well."]}
           ],
           "quiz": [
             {
@@ -13753,6 +13758,7 @@
               "title": "Your turn: the peak",
               "check": "est-bel-q2"
             },
+            {"title": "Mean or most likely value?", "core": [17]},
             {
               "title": "What a flat prior does",
               "core": [
@@ -17712,7 +17718,8 @@
                   "why": "$\\lambda=\\sigma^2/\\tau^2$: noisier labels are trusted less."
                 }
               ]
-            }
+            },
+            {"t": "yourMove", "title": "What happens to the penalty?", "prompt": "Keep the Gaussian noise variance fixed. Double the standard deviation of a zero-mean Gaussian prior on the coefficient. What happens to the ridge penalty coefficient in the MAP objective?", "choices": ["It halves", "It falls to a quarter", "It doubles"], "key": 1, "why": ["The coefficient depends on the reciprocal of the prior variance. The quantity doubled here is a standard deviation.", "The negative log prior contributes w² divided by twice the prior variance, up to a constant. Doubling the standard deviation quadruples that variance, so the pull toward zero falls fourfold.", "A wider prior tolerates larger weights. A larger penalty would pull the weights closer to zero."]}
           ],
           "quiz": [
             {
@@ -17986,6 +17993,7 @@
                 8
               ]
             },
+            {"title": "What happens to the penalty?", "core": [16]},
             {
               "title": "Divide, or subtract",
               "core": [
@@ -21590,7 +21598,8 @@
                   "why": "A feature you did not see is left out of the product in every class."
                 }
               ]
-            }
+            },
+            {"t": "yourMove", "title": "A rare class with stronger evidence", "prompt": "Class A has prior 0.1 and class B has prior 0.9. An observation is six times as likely under A as under B. What is its posterior probability of A?", "choices": ["0.6", "6/7", "0.4"], "key": 2, "why": ["Multiplying 0.1 by 6 gives one relative score. Include the score for B in the denominator.", "This uses equal priors. The evidence must first overcome the initial odds of 1 to 9.", "The prior odds are 1 to 9. Multiplying by the likelihood ratio makes them 6 to 9. Convert odds to probability by taking 6 out of 15."]}
           ],
           "quiz": [
             {
@@ -21880,6 +21889,7 @@
                 10
               ]
             },
+            {"title": "A rare class with stronger evidence", "core": [15]},
             {
               "title": "Where marks are lost",
               "core": [
@@ -26010,7 +26020,8 @@
               "kind": "extra",
               "title": "Taking the signed score apart",
               "text": "| Piece | Its job | At the extremes |\n| --- | --- | --- |\n| $f(x)$ | the raw score of the classifier | the sign is the guess, the size is the confidence |\n| $y=\\pm1$ | flips the sign for the negative class, so a right answer always has $m>0$ | $m=0$: on the boundary |\n| $m=y\\,f(x)$ | positive: right side. Large: far from the boundary | large and negative: confidently wrong |\n| $\\max(0,\\cdot)$ | switches the charge off below a cut | the loss is exactly 0 beyond it |\n| $1-m$ in hinge | asks for margin 1, not just right | $m=1$: loss 0, $m=0$: loss 1 |\n| $\\ln(1+e^{-m})$ | smooth: big for negative $m$, tiny but never 0 for positive | $m=0$: $\\ln2\\approx0.69$ |\n| $(1-m)^2$ | zero only at $m=1$ and rises on both sides | $m=0$: 1, $m=3$: 4 |"
-            }
+            },
+            {"t": "yourMove", "title": "A correct sign can still cost", "prompt": "A label is −1 and the raw classifier score is −0.35. What is the hinge loss?", "choices": ["0.65", "0", "1.35"], "key": 0, "why": ["Multiply the label by the score to get a positive margin of 0.35. Subtract from 1 and clip at zero. The prediction is correct but falls 0.65 short of the target margin.", "Zero-one loss vanishes here. Hinge loss keeps charging until the signed score reaches one.", "This subtracts the raw score. For the negative class, first reverse its sign to measure the margin."]}
           ],
           "quiz": [
             {
@@ -26289,6 +26300,7 @@
                 11
               ]
             },
+            {"title": "A correct sign can still cost", "core": [19]},
             {
               "title": "Where marks are lost",
               "core": [
@@ -29574,7 +29586,8 @@
                   "why": "The score is $1.2$. A longer $w$ removes the shortfall, but costs more in $\\tfrac12\\|w\\|^2$."
                 }
               ]
-            }
+            },
+            {"t": "yourMove", "title": "Read the point from its slack", "prompt": "In a soft-margin SVM a point has minimum feasible slack 1.4. Where does it sit?", "choices": ["Correct side, inside the margin", "Wrong side of the decision boundary", "Exactly on the decision boundary"], "key": 1, "why": ["A correct prediction strictly inside the margin has signed score between 0 and 1. Its minimum slack is less than 1.", "Positive minimum slack equals 1 minus the signed score. Solving gives −0.4, so the score and label have opposite signs.", "The boundary gives a signed score of zero and needs exactly one unit of slack."]}
           ],
           "quiz": [
             {
@@ -29851,6 +29864,7 @@
                 10
               ]
             },
+            {"title": "Read the point from its slack", "core": [16]},
             {
               "title": "A fine is not a mistake",
               "core": [
@@ -32272,7 +32286,8 @@
               "kind": "extra",
               "title": "Why a logarithm?",
               "text": "A yes/no question that splits the possibilities in half is worth one bit. With 8 equally likely cards you need 3 questions, and $\\log_2 8=3$. Something with probability $p$ is worth $\\log_2(1/p)$ questions: rare things need more.\n\nEntropy is the average number of questions. For shares $\\tfrac14$ and $\\tfrac34$ it is $\\tfrac14\\log_2 4+\\tfrac34\\log_2\\tfrac43=0.5+0.311=0.811$."
-            }
+            },
+            {"t": "yourMove", "title": "A small pure leaf", "prompt": "A node has entropy 1 bit. A split sends 2 of 10 rows to a pure child and 8 to a child with entropy about 0.954 bits. What is the information gain to two decimals?", "choices": ["0.52 bits", "0.76 bits", "0.24 bits"], "key": 2, "why": ["That treats the two children as equally large. Weight them by the chance a training row goes there.", "This is the remaining uncertainty. Subtract it from the original bit.", "The weighted entropy is 0.2 × 0 + 0.8 × 0.954 = 0.7632. Subtract from 1 to get 0.2368, which rounds to 0.24."]}
           ],
           "quiz": [
             {
@@ -32549,6 +32564,7 @@
               "title": "Your turn: from counts",
               "check": "tk-ent-count"
             },
+            {"title": "A small pure leaf", "core": [18]},
             {
               "title": "Same parent? Compare leftovers",
               "core": [
@@ -36388,7 +36404,8 @@
               "kind": "extra",
               "title": "From zero: what correlation measures",
               "text": "Write down each tree's error at many points. **Correlation** asks: when one tree is too high, is the other too high as well?\n\nIf tree A errs by +3, −2, +4 and tree B by the same, they move in step: **ρ = 1**, and their average has the same errors.\n\nIf B errs by −3, +2, −4, they move oppositely: **ρ = −1**, and the average error is 0.\n\nTrees grown from one data set usually sit between 0 and 1: partly in step."
-            }
+            },
+            {"t": "yourMove", "title": "Why more trees stop helping", "prompt": "Each tree prediction has variance 20. Every distinct pair has correlation 0.3. As the number of trees grows without bound, what variance remains in their average?", "choices": ["6", "0", "14"], "key": 0, "why": ["For m trees, divide the sum of m variances and m(m − 1) covariances by m². Each covariance is 0.3 × 20 = 6. The result is 6 + 14/m, so 6 survives.", "Only the part unique to each tree averages away. Shared fluctuations persist.", "This is the part that gets divided by the number of trees. Feature subsampling aims to reduce the shared part."]}
           ],
           "quiz": [
             {
@@ -36640,6 +36657,7 @@
               "title": "Your turn: which change?",
               "check": "en-for-t"
             },
+            {"title": "Why more trees stop helping", "core": [17]},
             {
               "title": "Votes or probabilities?",
               "core": [
