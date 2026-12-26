@@ -5,6 +5,7 @@
  *   <!-- catalog:NAME --> ... <!-- end catalog:NAME -->   pages
  *
  * tools/entries.js writes them and fails its check when one is out of date. */
+const { imageTags, headTags, examShare, homeShare } = require("./share-meta");
 const js = JSON.stringify;
 
 function fill(source, name, body, file) {
@@ -28,7 +29,16 @@ function blocks(c) {
   const alt = c.subjectIds.join("|");
   const quoted = live.map(s => "'" + s.id + "'").join(", ");
   const progress = c.ready.filter(e => e.progress).sort((a, b) => Number(b.legacy) - Number(a.legacy) || 0);
+  const head = tags => "\n" + tags + "\n";
+  /* the pages with their own HTML take their sharing tags here; entries.js writes the other exams whole */
+  const oppe = headTags({ title: "PDSA OPPE practice in Python, free", path: "oppe/",
+    description: "PDSA OPPE practice for IIT Madras BS: original Python problems, coding drills, visual dry runs and timed mocks. Free. Unofficial." });
+  const shares = c.ready.filter(e => e.legacy || e.pilot).map(e => [e.dir + "/index.html", "share", head(examShare(e))]);
   return [
+    ["index.html", "share", head(homeShare(c))],
+    ...shares,
+    ["oppe/index.html", "share", head(oppe)],
+    ["guide/index.html", "card", head(imageTags())],
     ["dashboard.js", "subjects", lines(c.subjects.flatMap(s => progress.filter(e => e.subject === s.id)).map(e => object(e.legacy
       ? { slug: e.dir, name: e.short, total: e.questions }
       : { slug: e.dir, store: e.subject, exam: e.exam, name: e.short + " " + e.label, total: e.questions })))],
