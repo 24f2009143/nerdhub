@@ -20,3 +20,13 @@ test("public build checks page-relative data paths and only exact standalone stu
   const read = f => stubs[f] ?? (f.endsWith("pyqs/counts.js") ? STUBS["counts.js"] : "extra");
   assert.deepEqual(privateBuildFiles(files, read), bad);
 });
+
+test("public build rejects the key ledger, sealed forecasts and pyqs folders anywhere", () => {
+  const bad = [
+    "key-ledger/entries.json", "a/key-ledger/entries.json",
+    "course/endterm/forecast.json", "forecast.json",
+    "course/et/pyqs/example.js", "course/et/data/pyqs/example.js", "course/pyqs/counts.js"
+  ];
+  const fine = ["key-ledger/index.html", "course/endterm/forecast.sha256", "course/entries.json", "course/et/study/pyqs-guide/index.html"];
+  assert.deepEqual(privateBuildFiles([...bad, ...fine], () => STUBS["counts.js"]), bad);
+});

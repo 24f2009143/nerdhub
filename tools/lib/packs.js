@@ -82,7 +82,8 @@ function syncManifest(dir) {
 /** walk() returns site paths. Keep the original path for reporting and for legacy global names. */
 function privateBuildFiles(files, read) {
   return files.filter(file => {
-    if (/(^|\/)pyqs-overlay\//.test(file)) return true;
+    if (/(^|\/)(pyqs|pyqs-overlay)\//.test(file)) return true;
+    if (/(^|\/)(key-ledger\/entries|forecast)\.json$/.test(file)) return true;
     const rel = file.replace(/^(?:.*?\/)?js\/data\//, "");
     if (!isPrivate(rel)) return false;
     if (!Object.hasOwn(STUBS, rel)) return true;
