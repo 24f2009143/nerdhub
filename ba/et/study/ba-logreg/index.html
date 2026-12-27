@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en" data-level="data-science" data-accent="jade">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Logistic regression, ROC and classification notes · BA End term (IITM BS)</title>
+<meta name="description" content="Logistic regression, ROC and classification for the IIT Madras BS Business Analytics end term: 3 worked lessons, formulas and the usual mistakes. Precision…">
+<link rel="canonical" href="https://nerdhub.tech/ba/et/study/ba-logreg/">
+<meta property="og:type" content="article"><meta property="og:title" content="Logistic regression, ROC and classification notes · BA End term (IITM BS)"><meta property="og:description" content="Logistic regression, ROC and classification for the IIT Madras BS Business Analytics end term: 3 worked lessons, formulas and the usual mistakes. Precision…"><meta property="og:url" content="https://nerdhub.tech/ba/et/study/ba-logreg/">
+<meta property="og:image" content="https://nerdhub.tech/assets/og/nerdhub-v2.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="nerdhub: IITM BS End Term. Past papers, solved. 100% free.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://nerdhub.tech/assets/og/nerdhub-v2.png">
+<link rel="stylesheet" href="../../../../mlt/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../../../study.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Logistic regression, ROC and classification","description":"Logistic regression, ROC and classification for the IIT Madras BS Business Analytics end term: 3 worked lessons, formulas and the usual mistakes. Precision…","url":"https://nerdhub.tech/ba/et/study/ba-logreg/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Lesson notes","about":"Business Analytics","educationalLevel":"Undergraduate"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"nerdhub","item":"https://nerdhub.tech/"},{"@type":"ListItem","position":2,"name":"BA End term notes","item":"https://nerdhub.tech/ba/et/study/"},{"@type":"ListItem","position":3,"name":"Logistic & ROC","item":"https://nerdhub.tech/ba/et/study/ba-logreg/"}]}]}</script>
+</head>
+<body>
+<header><nav aria-label="Breadcrumb"><a href="/">nerdhub</a> / <a href="/ba/et/study/">BA End term notes</a> / Logistic &amp; ROC</nav><h1>Logistic regression, ROC and classification</h1></header>
+<main>
+<p>Precision starts from predicted positives. Recall starts from actual positives.</p>
+<p><a class="btn" href="../../#topic/ba-logreg/lesson/ba-logreg-1">Start lesson 1 in the app →</a><a class="btn" href="../../#topic/ba-logreg/pyqs">Past questions</a></p>
+<p class="meta">3 lessons. In the app each one goes a step at a time, with pictures that move and questions that mark themselves.</p>
+<h2>Contents</h2><ol><li><a href="#l1">Choose the right denominator</a></li><li><a href="#l2">Convert odds to probability</a></li><li><a href="#l3">Trace a threshold</a></li><li><a href="#mistakes">The usual mistakes</a></li></ol>
+<section id="l1"><h2>1. Choose the right denominator</h2>
+
+<h3>Predict</h3><div class="q"><p class="qline">Predict first · Choose the right denominator</p><p>A filter flags 15 messages, of which 12 are spam. What is precision?</p><ol type="A"><li>80%</li><li>75%</li></ol><details class="fold"><summary>Answer</summary><div><p><b>80%</b></p><p>Divide the 12 correct alerts by all 15 alerts.</p></div></details></div>
+<h3>Check the reasoning</h3><p><em>Precision starts from predicted positives. Recall starts from actual positives.</em></p><div class="ex"><h4>Worked example</h4><p><b>Problem.</b> A filter flags 15 messages, of which 12 are spam. What is precision?</p><ol><li>Precision starts from predicted positives. Recall starts from actual positives.</li><li>Divide the 12 correct alerts by all 15 alerts.</li><li>80%.</li></ol></div>
+<div class="co def"><b class="bt">Definition</b><p>Subtract the twelve detected messages from sixteen.</p></div>
+<h3>Change one condition</h3><div class="q"><p class="qline">Check yourself</p><p>There were 16 spam messages in total. What is recall?</p><ol type="A"><li>80%</li><li>75%</li></ol><p class="meta">One answer is right.</p><ul><li><b>Hint.</b> Precision starts from predicted positives. Recall starts from actual positives.</li></ul><details class="fold"><summary>Worked answer</summary><div><p><b>B.</b> 75%</p><p><b>Idea.</b> Precision starts from predicted positives. Recall starts from actual positives.</p><ol><li>The denominator changes to 16 actual spam messages.</li><li>75%.</li></ol><div class="co warn"><b class="bt">The usual mistake</b><p>Divide the 12 correct alerts by all 15 alerts.</p></div><p><b>If you got something else.</b></p><ul><li><b>A.</b> The denominator changes to 16 actual spam messages.</li></ul></div></details></div><div class="co def"><b class="bt">Remember</b><ul><li>Precision starts from predicted positives. Recall starts from actual positives.</li><li>Divide the 12 correct alerts by all 15 alerts.</li></ul></div>
+<h3>Try a past question</h3><p>Now a real one: <a href="../../#topic/ba-logreg/pyqs">solve past questions on this topic</a>.</p>
+
+
+
+
+<p><a class="check" href="../../#topic/ba-logreg/lesson/ba-logreg-1">Do this lesson in the app →</a></p></section>
+<section id="l2"><h2>2. Convert odds to probability</h2>
+
+<h3>Predict</h3><div class="q"><p class="qline">Predict first · Convert odds to probability</p><p>A model gives odds of 3 to 1. What is the event probability?</p><ol type="A"><li>0.33</li><li>0.75</li></ol><details class="fold"><summary>Answer</summary><div><p><b>0.75</b></p><p>Three event cases share four total cases.</p></div></details></div>
+<h3>Check the reasoning</h3><p><em>Odds are p / (1 − p). To reverse the conversion divide odds by one plus odds.</em></p><div class="ex"><h4>Worked example</h4><p><b>Problem.</b> A model gives odds of 3 to 1. What is the event probability?</p><ol><li>Odds are p / (1 − p). To reverse the conversion divide odds by one plus odds.</li><li>Three event cases share four total cases.</li><li>0.75.</li></ol></div>
+<div class="co def"><b class="bt">Definition</b><p>Exponentiate the coefficient to get a multiplier.</p></div>
+<h3>Change one condition</h3><div class="q"><p class="qline">Check yourself</p><p>What is the probability at a logit of zero?</p><ol type="A"><li>0.5</li><li>0</li></ol><p class="meta">One answer is right.</p><ul><li><b>Hint.</b> Odds are p / (1 − p). To reverse the conversion divide odds by one plus odds.</li></ul><details class="fold"><summary>Worked answer</summary><div><p><b>A.</b> 0.5</p><p><b>Idea.</b> Odds are p / (1 − p). To reverse the conversion divide odds by one plus odds.</p><ol><li>Exponentiating zero gives even odds.</li><li>0.5.</li></ol><div class="co warn"><b class="bt">The usual mistake</b><p>Three event cases share four total cases.</p></div><p><b>If you got something else.</b></p><ul><li><b>B.</b> Exponentiating zero gives even odds.</li></ul></div></details></div><div class="co def"><b class="bt">Remember</b><ul><li>Odds are p / (1 − p). To reverse the conversion divide odds by one plus odds.</li><li>Three event cases share four total cases.</li></ul></div>
+<h3>Try a past question</h3><p>Now a real one: <a href="../../#topic/ba-logreg/pyqs">solve past questions on this topic</a>.</p>
+
+
+
+
+<p><a class="check" href="../../#topic/ba-logreg/lesson/ba-logreg-2">Do this lesson in the app →</a></p></section>
+<section id="l3"><h2>3. Trace a threshold</h2>
+
+<h3>Predict</h3><div class="q"><p class="qline">Predict first · Trace a threshold</p><p>A detector flags 6 of 30 negatives. What is the horizontal ROC coordinate?</p><ol type="A"><li>0.2</li><li>0.8</li></ol><details class="fold"><summary>Answer</summary><div><p><b>0.2</b></p><p>The horizontal axis counts false alarms among actual negatives.</p></div></details></div>
+<h3>Check the reasoning</h3><p><em>An ROC curve plots the true positive rate against the false positive rate as the threshold changes.</em></p><div class="ex"><h4>Worked example</h4><p><b>Problem.</b> A detector flags 6 of 30 negatives. What is the horizontal ROC coordinate?</p><ol><li>An ROC curve plots the true positive rate against the false positive rate as the threshold changes.</li><li>The horizontal axis counts false alarms among actual negatives.</li><li>0.2.</li></ol></div>
+<div class="co def"><b class="bt">Definition</b><p>Both positive and negative cases are all flagged.</p></div>
+<h3>Change one condition</h3><div class="q"><p class="qline">Check yourself</p><p>What is specificity?</p><ol type="A"><li>0.2</li><li>0.8</li></ol><p class="meta">One answer is right.</p><ul><li><b>Hint.</b> An ROC curve plots the true positive rate against the false positive rate as the threshold changes.</li></ul><details class="fold"><summary>Worked answer</summary><div><p><b>B.</b> 0.8</p><p><b>Idea.</b> An ROC curve plots the true positive rate against the false positive rate as the threshold changes.</p><ol><li>The other 24 negatives were correctly rejected.</li><li>0.8.</li></ol><div class="co warn"><b class="bt">The usual mistake</b><p>The horizontal axis counts false alarms among actual negatives.</p></div><p><b>If you got something else.</b></p><ul><li><b>A.</b> The other 24 negatives were correctly rejected.</li></ul></div></details></div><div class="co def"><b class="bt">Remember</b><ul><li>An ROC curve plots the true positive rate against the false positive rate as the threshold changes.</li><li>The horizontal axis counts false alarms among actual negatives.</li></ul></div>
+<h3>Try a past question</h3><p>Now a real one: <a href="../../#topic/ba-logreg/pyqs">solve past questions on this topic</a>.</p>
+
+
+
+
+<p><a class="check" href="../../#topic/ba-logreg/lesson/ba-logreg-3">Do this lesson in the app →</a></p></section>
+<section id="mistakes"><h2>The usual mistakes</h2><ul><li>For the negative class, exchange the positive and negative labels.</li><li>An odds multiplier is not an additive change in probability.</li><li>A true negative lies outside both the target row and target column.</li><li>Vertical steps have zero width.</li></ul></section>
+<h2>Other BA End term topics</h2><ul><li><a href="../ba-dashboards/">Data summaries, charts and dashboards</a></li><li><a href="../ba-eda/">Descriptive statistics, distributions and probability</a></li><li><a href="../ba-assoc/">Categorical data, chi-square and association</a></li><li><a href="../ba-hypothesis/">Hypothesis testing and confidence intervals</a></li><li><a href="../ba-reg-basics/">Simple linear regression, correlation and pricing</a></li><li><a href="../ba-reg-diag/">Multiple regression, ANOVA and diagnostics</a></li><li><a href="../ba-timeseries/">Time series modeling and forecasting</a></li><li><a href="../ba-dea/">Data Envelopment Analysis (DEA) and efficiency</a></li><li><a href="../ba-lp/">Linear programming, solver and optimization</a></li><li><a href="../ba-conjoint/">Conjoint analysis and customer preference</a></li></ul>
+</main>
+<footer><p>IITM BS · End term · unofficial, not affiliated with IIT Madras.</p><p><a href="mailto:support@nerdhub.tech?subject=nerdhub%20feedback%3A%20ba%2Fet%2Fstudy%2Fba-logreg%2F">Report a mistake or ask for something</a> · <a href="/privacy.html">Privacy</a></p></footer>
+<script defer src="../../../../mlt/vendor/katex/katex.min.js"></script>
+<script defer src="../../../../mlt/vendor/katex/auto-render.min.js"></script>
+<script>addEventListener("DOMContentLoaded",function(){window.renderMathInElement&&renderMathInElement(document.body,{delimiters:[{left:"$$",right:"$$",display:true},{left:"$",right:"$",display:false}],ignoredClasses:["dollar"],throwOnError:false})})</script>
+<script defer src="/shared/analytics.js"></script>
+<script defer src="/shared/founding-pass.js"></script>
+</body>
+</html>

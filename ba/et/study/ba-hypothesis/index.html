@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en" data-level="data-science" data-accent="jade">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hypothesis testing and confidence intervals notes · BA End term (IITM BS)</title>
+<meta name="description" content="Hypothesis testing and confidence intervals for the IIT Madras BS Business Analytics end term: 2 worked lessons, formulas and the usual mistakes. Reject when…">
+<link rel="canonical" href="https://nerdhub.tech/ba/et/study/ba-hypothesis/">
+<meta property="og:type" content="article"><meta property="og:title" content="Hypothesis testing and confidence intervals notes · BA End term (IITM BS)"><meta property="og:description" content="Hypothesis testing and confidence intervals for the IIT Madras BS Business Analytics end term: 2 worked lessons, formulas and the usual mistakes. Reject when…"><meta property="og:url" content="https://nerdhub.tech/ba/et/study/ba-hypothesis/">
+<meta property="og:image" content="https://nerdhub.tech/assets/og/nerdhub-v2.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="nerdhub: IITM BS End Term. Past papers, solved. 100% free.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://nerdhub.tech/assets/og/nerdhub-v2.png">
+<link rel="stylesheet" href="../../../../mlt/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../../../study.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Hypothesis testing and confidence intervals","description":"Hypothesis testing and confidence intervals for the IIT Madras BS Business Analytics end term: 2 worked lessons, formulas and the usual mistakes. Reject when…","url":"https://nerdhub.tech/ba/et/study/ba-hypothesis/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Lesson notes","about":"Business Analytics","educationalLevel":"Undergraduate"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"nerdhub","item":"https://nerdhub.tech/"},{"@type":"ListItem","position":2,"name":"BA End term notes","item":"https://nerdhub.tech/ba/et/study/"},{"@type":"ListItem","position":3,"name":"Hypothesis testing","item":"https://nerdhub.tech/ba/et/study/ba-hypothesis/"}]}]}</script>
+</head>
+<body>
+<header><nav aria-label="Breadcrumb"><a href="/">nerdhub</a> / <a href="/ba/et/study/">BA End term notes</a> / Hypothesis testing</nav><h1>Hypothesis testing and confidence intervals</h1></header>
+<main>
+<p>Reject when the p-value is at most the chosen significance level.</p>
+<p><a class="btn" href="../../#topic/ba-hypothesis/lesson/ba-hypothesis-1">Start lesson 1 in the app →</a><a class="btn" href="../../#topic/ba-hypothesis/pyqs">Past questions</a></p>
+<p class="meta">2 lessons. In the app each one goes a step at a time, with pictures that move and questions that mark themselves.</p>
+<h2>Contents</h2><ol><li><a href="#l1">Set the rejection threshold</a></li><li><a href="#l2">Standardise a difference</a></li><li><a href="#mistakes">The usual mistakes</a></li></ol>
+<section id="l1"><h2>1. Set the rejection threshold</h2>
+
+<h3>Predict</h3><div class="q"><p class="qline">Predict first · Set the rejection threshold</p><p>A test gives p = 0.032 at a 5% level. What is the decision?</p><ol type="A"><li>Reject</li><li>Retain</li></ol><details class="fold"><summary>Answer</summary><div><p><b>Reject</b></p><p>The observed tail probability falls below 0.05.</p></div></details></div>
+<h3>Check the reasoning</h3><p><em>Reject when the p-value is at most the chosen significance level.</em></p><div class="ex"><h4>Worked example</h4><p><b>Problem.</b> A test gives p = 0.032 at a 5% level. What is the decision?</p><ol><li>Reject when the p-value is at most the chosen significance level.</li><li>The observed tail probability falls below 0.05.</li><li>Reject.</li></ol></div>
+<div class="co def"><b class="bt">Definition</b><p>Type I means rejecting a true null.</p></div>
+<h3>Change one condition</h3><div class="q"><p class="qline">Check yourself</p><p>At a 1% level, what changes?</p><ol type="A"><li>Still reject</li><li>Fail to reject</li></ol><p class="meta">One answer is right.</p><ul><li><b>Hint.</b> Reject when the p-value is at most the chosen significance level.</li></ul><details class="fold"><summary>Worked answer</summary><div><p><b>B.</b> Fail to reject</p><p><b>Idea.</b> Reject when the p-value is at most the chosen significance level.</p><ol><li>The stricter threshold is now below the observed p-value.</li><li>Fail to reject.</li></ol><div class="co warn"><b class="bt">The usual mistake</b><p>The observed tail probability falls below 0.05.</p></div><p><b>If you got something else.</b></p><ul><li><b>A.</b> The stricter threshold is now below the observed p-value.</li></ul></div></details></div><div class="co def"><b class="bt">Remember</b><ul><li>Reject when the p-value is at most the chosen significance level.</li><li>The observed tail probability falls below 0.05.</li></ul></div>
+<h3>Try a past question</h3><p>Now a real one: <a href="../../#topic/ba-hypothesis/pyqs">solve past questions on this topic</a>.</p>
+
+
+
+
+<p><a class="check" href="../../#topic/ba-hypothesis/lesson/ba-hypothesis-1">Do this lesson in the app →</a></p></section>
+<section id="l2"><h2>2. Standardise a difference</h2>
+
+<h3>Predict</h3><div class="q"><p class="qline">Predict first · Standardise a difference</p><p>A sample of 36 files has mean size 14 and standard deviation 6. Test against 12. What is the t statistic?</p><ol type="A"><li>1/3</li><li>2</li></ol><details class="fold"><summary>Answer</summary><div><p><b>2</b></p><p>The standard error is 6/6 = 1. The gap is two such units.</p></div></details></div>
+<h3>Check the reasoning</h3><p><em>Measure the distance from the null in standard errors. For a mean, divide the sample deviation by the square root of the sample size to obtain the standard error.</em></p><div class="ex"><h4>Worked example</h4><p><b>Problem.</b> A sample of 36 files has mean size 14 and standard deviation 6. Test against 12. What is the t statistic?</p><ol><li>Measure the distance from the null in standard errors. For a mean, divide the sample deviation by the square root of the sample size to obtain the standard error.</li><li>The standard error is 6/6 = 1. The gap is two such units.</li><li>2.</li></ol></div>
+<div class="co def"><b class="bt">Definition</b><p>Estimating the mean consumes one degree of freedom.</p></div>
+<h3>Change one condition</h3><div class="q"><p class="qline">Check yourself</p><p>If the sample size quadruples with the same spread, what is the standard error?</p><ol type="A"><li>0.5</li><li>0.25</li></ol><p class="meta">One answer is right.</p><ul><li><b>Hint.</b> Measure the distance from the null in standard errors. For a mean, divide the sample deviation by the square root of the sample size to obtain the standard error.</li></ul><details class="fold"><summary>Worked answer</summary><div><p><b>A.</b> 0.5</p><p><b>Idea.</b> Measure the distance from the null in standard errors. For a mean, divide the sample deviation by the square root of the sample size to obtain the standard error.</p><ol><li>The square root of the size doubles.</li><li>0.5.</li></ol><div class="co warn"><b class="bt">The usual mistake</b><p>The standard error is 6/6 = 1. The gap is two such units.</p></div><p><b>If you got something else.</b></p><ul><li><b>B.</b> The square root of the size doubles.</li></ul></div></details></div><div class="co def"><b class="bt">Remember</b><ul><li>Measure the distance from the null in standard errors. For a mean, divide the sample deviation by the square root of the sample size to obtain the standard error.</li><li>The standard error is 6/6 = 1. The gap is two such units.</li></ul></div>
+<h3>Try a past question</h3><p>Now a real one: <a href="../../#topic/ba-hypothesis/pyqs">solve past questions on this topic</a>.</p>
+
+
+
+
+<p><a class="check" href="../../#topic/ba-hypothesis/lesson/ba-hypothesis-2">Do this lesson in the app →</a></p></section>
+<section id="mistakes"><h2>The usual mistakes</h2><ul><li>Failing to reject independence does not prove it.</li><li>A change in scale can hide a difference in totals.</li><li>An observed cell is not its expected count.</li><li>Use counts rather than proportions.</li><li>Do not replace expected counts by observed counts.</li><li>Fixed parameters consume no fitted degrees of freedom.</li><li>Round only the final answer.</li><li>Approximate chi-square inference is unreliable with sparse bins.</li></ul></section>
+<h2>Other BA End term topics</h2><ul><li><a href="../ba-dashboards/">Data summaries, charts and dashboards</a></li><li><a href="../ba-eda/">Descriptive statistics, distributions and probability</a></li><li><a href="../ba-assoc/">Categorical data, chi-square and association</a></li><li><a href="../ba-reg-basics/">Simple linear regression, correlation and pricing</a></li><li><a href="../ba-reg-diag/">Multiple regression, ANOVA and diagnostics</a></li><li><a href="../ba-logreg/">Logistic regression, ROC and classification</a></li><li><a href="../ba-timeseries/">Time series modeling and forecasting</a></li><li><a href="../ba-dea/">Data Envelopment Analysis (DEA) and efficiency</a></li><li><a href="../ba-lp/">Linear programming, solver and optimization</a></li><li><a href="../ba-conjoint/">Conjoint analysis and customer preference</a></li></ul>
+</main>
+<footer><p>IITM BS · End term · unofficial, not affiliated with IIT Madras.</p><p><a href="mailto:support@nerdhub.tech?subject=nerdhub%20feedback%3A%20ba%2Fet%2Fstudy%2Fba-hypothesis%2F">Report a mistake or ask for something</a> · <a href="/privacy.html">Privacy</a></p></footer>
+<script defer src="../../../../mlt/vendor/katex/katex.min.js"></script>
+<script defer src="../../../../mlt/vendor/katex/auto-render.min.js"></script>
+<script>addEventListener("DOMContentLoaded",function(){window.renderMathInElement&&renderMathInElement(document.body,{delimiters:[{left:"$$",right:"$$",display:true},{left:"$",right:"$",display:false}],ignoredClasses:["dollar"],throwOnError:false})})</script>
+<script defer src="/shared/analytics.js"></script>
+<script defer src="/shared/founding-pass.js"></script>
+</body>
+</html>

@@ -18,7 +18,7 @@ const one = (html, re) => { const m = [...html.matchAll(re)]; assert.equal(m.len
 test("every exam has a study guide, a hand-written index.html or not, and an exam with topicPages has a page for each topic", () => {
   for (const e of catalog.exams) assert.ok(open.has(e.dir + "/study/index.html"), e.dir);
   assert.deepEqual(withTopics.map(e => e.id), ["pdsa-et", "mlt-q1", "mlt-et", "mad1-et", "mlf-q1", "mlf-et", "java-et", "math2-et", "stats1-et",
-    "math1-et", "stats2-et", "ct-et", "dbms-et", "python-et", "tds-et", "sc-et", "bdm-et", "english1-et", "english2-et"]);
+    "math1-et", "stats2-et", "ct-et", "dbms-et", "python-et", "tds-et", "sc-et", "ba-et", "bdm-et", "english1-et", "english2-et"]);
   for (const e of withTopics) for (const { m, t } of load(e.dir, openTree(root), true).rows) {
     const html = open.get(e.dir + "/study/" + topicSlug(m.id) + "/index.html");
     assert.ok(html, m.id);

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en" data-level="data-science" data-accent="jade">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Categorical data, chi-square and association notes · BA End term (IITM BS)</title>
+<meta name="description" content="Categorical data, chi-square and association for the IIT Madras BS Business Analytics end term: 2 worked lessons, formulas and the usual mistakes. For each…">
+<link rel="canonical" href="https://nerdhub.tech/ba/et/study/ba-assoc/">
+<meta property="og:type" content="article"><meta property="og:title" content="Categorical data, chi-square and association notes · BA End term (IITM BS)"><meta property="og:description" content="Categorical data, chi-square and association for the IIT Madras BS Business Analytics end term: 2 worked lessons, formulas and the usual mistakes. For each…"><meta property="og:url" content="https://nerdhub.tech/ba/et/study/ba-assoc/">
+<meta property="og:image" content="https://nerdhub.tech/assets/og/nerdhub-v2.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="nerdhub: IITM BS End Term. Past papers, solved. 100% free.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://nerdhub.tech/assets/og/nerdhub-v2.png">
+<link rel="stylesheet" href="../../../../mlt/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../../../study.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Categorical data, chi-square and association","description":"Categorical data, chi-square and association for the IIT Madras BS Business Analytics end term: 2 worked lessons, formulas and the usual mistakes. For each…","url":"https://nerdhub.tech/ba/et/study/ba-assoc/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Lesson notes","about":"Business Analytics","educationalLevel":"Undergraduate"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"nerdhub","item":"https://nerdhub.tech/"},{"@type":"ListItem","position":2,"name":"BA End term notes","item":"https://nerdhub.tech/ba/et/study/"},{"@type":"ListItem","position":3,"name":"Chi-square & assoc.","item":"https://nerdhub.tech/ba/et/study/ba-assoc/"}]}]}</script>
+</head>
+<body>
+<header><nav aria-label="Breadcrumb"><a href="/">nerdhub</a> / <a href="/ba/et/study/">BA End term notes</a> / Chi-square &amp; assoc.</nav><h1>Categorical data, chi-square and association</h1></header>
+<main>
+<p>For each bin compute (observed − expected)² / expected, then sum the contributions.</p>
+<p><a class="btn" href="../../#topic/ba-assoc/lesson/ba-assoc-1">Start lesson 1 in the app →</a><a class="btn" href="../../#topic/ba-assoc/pyqs">Past questions</a></p>
+<p class="meta">2 lessons. In the app each one goes a step at a time, with pictures that move and questions that mark themselves.</p>
+<h2>Contents</h2><ol><li><a href="#l1">Check a proposed split</a></li><li><a href="#l2">Rebuild a missing cell</a></li><li><a href="#mistakes">The usual mistakes</a></li></ol>
+<section id="l1"><h2>1. Check a proposed split</h2>
+
+<h3>Predict</h3><div class="q"><p class="qline">Predict first · Check a proposed split</p><p>A fair spinner lands left 14 times and right 6 times. In 20 spins, what does the left bin contribute?</p><ol type="A"><li>1.6</li><li>16</li></ol><details class="fold"><summary>Answer</summary><div><p><b>1.6</b></p><p>The deviation is 4. Divide its square by the expected count of 10.</p></div></details></div>
+<h3>Check the reasoning</h3><p><em>For each bin compute (observed − expected)² / expected, then sum the contributions.</em></p><div class="ex"><h4>Worked example</h4><p><b>Problem.</b> A fair spinner lands left 14 times and right 6 times. In 20 spins, what does the left bin contribute?</p><ol><li>For each bin compute (observed − expected)² / expected, then sum the contributions.</li><li>The deviation is 4. Divide its square by the expected count of 10.</li><li>1.6.</li></ol></div>
+<div class="co def"><b class="bt">Definition</b><p>The total fixes the second count once the first is known.</p></div>
+<h3>Change one condition</h3><div class="q"><p class="qline">Check yourself</p><p>What is the total statistic?</p><ol type="A"><li>0</li><li>3.2</li></ol><p class="meta">One answer is right.</p><ul><li><b>Hint.</b> For each bin compute (observed − expected)² / expected, then sum the contributions.</li></ul><details class="fold"><summary>Worked answer</summary><div><p><b>B.</b> 3.2</p><p><b>Idea.</b> For each bin compute (observed − expected)² / expected, then sum the contributions.</p><ol><li>Squaring makes both contributions positive.</li><li>3.2.</li></ol><div class="co warn"><b class="bt">The usual mistake</b><p>The deviation is 4. Divide its square by the expected count of 10.</p></div><p><b>If you got something else.</b></p><ul><li><b>A.</b> Squaring makes both contributions positive.</li></ul></div></details></div><div class="co def"><b class="bt">Remember</b><ul><li>For each bin compute (observed − expected)² / expected, then sum the contributions.</li><li>The deviation is 4. Divide its square by the expected count of 10.</li></ul></div>
+<h3>Try a past question</h3><p>Now a real one: <a href="../../#topic/ba-assoc/pyqs">solve past questions on this topic</a>.</p>
+
+
+
+
+<p><a class="check" href="../../#topic/ba-assoc/lesson/ba-assoc-1">Do this lesson in the app →</a></p></section>
+<section id="l2"><h2>2. Rebuild a missing cell</h2>
+
+<h3>Predict</h3><div class="q"><p class="qline">Predict first · Rebuild a missing cell</p><p>Of 80 readers, 32 read at night and 25 own tablets. How many night readers should own tablets under independence?</p><ol type="A"><li>25</li><li>10</li></ol><details class="fold"><summary>Answer</summary><div><p><b>10</b></p><p>Apply the overall tablet share of 25/80 to 32 night readers.</p></div></details></div>
+<h3>Check the reasoning</h3><p><em>Under independence, expected count equals row total times column total divided by the grand total.</em></p><div class="ex"><h4>Worked example</h4><p><b>Problem.</b> Of 80 readers, 32 read at night and 25 own tablets. How many night readers should own tablets under independence?</p><ol><li>Under independence, expected count equals row total times column total divided by the grand total.</li><li>Apply the overall tablet share of 25/80 to 32 night readers.</li><li>10.</li></ol></div>
+<div class="co def"><b class="bt">Definition</b><p>The margins leave only one cell free.</p></div>
+<h3>Change one condition</h3><div class="q"><p class="qline">Check yourself</p><p>How many tablet owners would read during the day?</p><ol type="A"><li>15</li><li>22</li></ol><p class="meta">One answer is right.</p><ul><li><b>Hint.</b> Under independence, expected count equals row total times column total divided by the grand total.</li></ul><details class="fold"><summary>Worked answer</summary><div><p><b>A.</b> 15</p><p><b>Idea.</b> Under independence, expected count equals row total times column total divided by the grand total.</p><ol><li>Subtract ten night readers from all 25 owners.</li><li>15.</li></ol><div class="co warn"><b class="bt">The usual mistake</b><p>Apply the overall tablet share of 25/80 to 32 night readers.</p></div><p><b>If you got something else.</b></p><ul><li><b>B.</b> Subtract ten night readers from all 25 owners.</li></ul></div></details></div><div class="co def"><b class="bt">Remember</b><ul><li>Under independence, expected count equals row total times column total divided by the grand total.</li><li>Apply the overall tablet share of 25/80 to 32 night readers.</li></ul></div>
+<h3>Try a past question</h3><p>Now a real one: <a href="../../#topic/ba-assoc/pyqs">solve past questions on this topic</a>.</p>
+
+
+
+
+<p><a class="check" href="../../#topic/ba-assoc/lesson/ba-assoc-2">Do this lesson in the app →</a></p></section>
+<section id="mistakes"><h2>The usual mistakes</h2><ul><li>A change in scale can hide a difference in totals.</li><li>Round only the final answer.</li><li>Do not replace expected counts by observed counts.</li><li>Fixed parameters consume no fitted degrees of freedom.</li><li>Failing to reject independence does not prove it.</li><li>An observed cell is not its expected count.</li><li>Use counts rather than proportions.</li><li>Approximate chi-square inference is unreliable with sparse bins.</li></ul></section>
+<h2>Other BA End term topics</h2><ul><li><a href="../ba-dashboards/">Data summaries, charts and dashboards</a></li><li><a href="../ba-eda/">Descriptive statistics, distributions and probability</a></li><li><a href="../ba-hypothesis/">Hypothesis testing and confidence intervals</a></li><li><a href="../ba-reg-basics/">Simple linear regression, correlation and pricing</a></li><li><a href="../ba-reg-diag/">Multiple regression, ANOVA and diagnostics</a></li><li><a href="../ba-logreg/">Logistic regression, ROC and classification</a></li><li><a href="../ba-timeseries/">Time series modeling and forecasting</a></li><li><a href="../ba-dea/">Data Envelopment Analysis (DEA) and efficiency</a></li><li><a href="../ba-lp/">Linear programming, solver and optimization</a></li><li><a href="../ba-conjoint/">Conjoint analysis and customer preference</a></li></ul>
+</main>
+<footer><p>IITM BS · End term · unofficial, not affiliated with IIT Madras.</p><p><a href="mailto:support@nerdhub.tech?subject=nerdhub%20feedback%3A%20ba%2Fet%2Fstudy%2Fba-assoc%2F">Report a mistake or ask for something</a> · <a href="/privacy.html">Privacy</a></p></footer>
+<script defer src="../../../../mlt/vendor/katex/katex.min.js"></script>
+<script defer src="../../../../mlt/vendor/katex/auto-render.min.js"></script>
+<script>addEventListener("DOMContentLoaded",function(){window.renderMathInElement&&renderMathInElement(document.body,{delimiters:[{left:"$$",right:"$$",display:true},{left:"$",right:"$",display:false}],ignoredClasses:["dollar"],throwOnError:false})})</script>
+<script defer src="/shared/analytics.js"></script>
+<script defer src="/shared/founding-pass.js"></script>
+</body>
+</html>

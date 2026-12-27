@@ -21,6 +21,14 @@
 @media (min-width: 640px) { .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (min-width: 1000px) { .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .card { display: flex; flex-direction: column; min-width: 0; padding: 6px 6px 0; border-radius: 14px; background: var(--nh-card); box-shadow: var(--nh-shadow); }
+.world--ba { align-self: start; container-type: inline-size; }
+.world--ba .card__actions { column-gap: 4px; }
+@container (max-width: 300px) {
+  .world--ba > .card__actions, .world--ba > .card__facts { margin-inline: 6px; letter-spacing: -0.02em; }
+  .world--ba .card__facts { font-size: 0.73rem; }
+  .world--ba .card__actions a { font-size: 0.75rem; }
+  .world--ba .card__actions .card__go { padding-inline: 7px; }
+}
 .card:hover { box-shadow: var(--nh-lift); }
 .card > :not(.card__plate) { margin-inline: 12px; }
 .card__plate { display: block; height: 196px; padding: 7px; border-radius: 9px; background: var(--nh-well); box-shadow: var(--nh-cut); }
