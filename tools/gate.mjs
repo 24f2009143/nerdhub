@@ -2,6 +2,7 @@
 /* The one command that says whether this repository is good to ship:
  *
  *     npm run gate              everything that needs no browser, in under a minute
+ *     npm run gate -- --release the same before a release: the packs must be here and packs.lock.json must be what is pushed
  *
  * Checks run side by side, each with a time limit, and end in a PASS/FAIL table; the exit code is 1 if any failed. With the private packs
  * (NERDHUB_PACKS_DIR, or ../nerdhub-packs) it checks the full site and leaves the build in dist/. Without them, as in CI, the rows that
@@ -19,7 +20,8 @@ process.chdir(ROOT);
 const { packsDir, privateBuildFiles, walk } = require("./lib/packs.js");
 const catalog = require("./lib/catalog.js");
 const { openTree } = require("./lib/tree.js");
-if (process.argv.length > 2) { console.error("usage: npm run gate   (it takes no options)"); process.exit(2); }
+const args = process.argv.slice(2), release = args[0] === "--release";
+if (args.length > (release ? 1 : 0)) { console.error("usage: npm run gate [-- --release]"); process.exit(2); }
 
 const packs = packsDir(), started = Date.now();
 const LOGS = fs.mkdtempSync(path.join(os.tmpdir(), "nh-gate-"));
@@ -251,7 +253,14 @@ row("tests: private", () => (packs ? all([tests(walk(path.join(packs, "private-t
 row("tests: engine", () => (packs ? engine() : skip(PRIVATE)));
 row("tests: older subjects", () => (packs ? subjects() : skip(PRIVATE)));
 row("java examples", () => (packs ? javaExamples() : skip(PRIVATE)));
-row("packs pin", async () => { if (!packs) return skip(PRIVATE); const s = (await import("./packs-lock.mjs")).lockState(packs); return { ok: true, detail: s.say, notes: s.ok ? [] : ["packs pin: " + s.say] }; });
+/* while working, a pin that is behind is only noted; a release fails on it */
+row("packs pin", async () => {
+  if (!packs) return release ? { ok: false, detail: "a release needs the packs", out: "" } : skip(PRIVATE);
+  const pin = await import("./packs-lock.mjs"), local = pin.lockState(packs);
+  if (!release) return { ok: true, detail: local.say, notes: local.ok ? [] : ["packs pin: " + local.say] };
+  const s = local.ok ? pin.releaseState(pin.packsRemote(packs)) : local;
+  return { ok: s.ok, detail: s.say, out: s.say };
+});
 row("docs", () => { const r = require("./lib/docs-check.js").checkDocs(ROOT); return problems(r.errors, r.checked + " paths named in the docs exist"); });
 row("solutions recomputed", () => (packs ? unproved() : skip(PRIVATE)));
 row("tiers", () => (packs ? tiers() : skip(PRIVATE)));
