@@ -5,6 +5,7 @@
  *   <exam>/study/upsolve/<name>/   one original Upsolve problem, with its hint and worked solution under a fold
  *   <exam>/study/forecast/         a sealed forecast of the next paper, where the packs hold one (tools/lib/forecast.js)
  * The public half has no past question. The newest paper is reserved for the timed paper and is on no page. */
+const { paperTime } = require("../../engine/v1/core/select.js");
 const vm = require("node:vm");
 const { esc, plain, clip, frame } = require("./study-html");
 const L = require("./static-lesson");
@@ -29,7 +30,7 @@ function problemsOf(e, manifest, tree) {
 function byPaper(qs) {
   const papers = new Map();
   for (const q of qs) papers.set(q.paper, [...(papers.get(q.paper) || []), q]);
-  return [...papers].sort((a, b) => Date.parse(b[0]) - Date.parse(a[0]) || 0);
+  return [...papers].sort((a, b) => paperTime(b[0]) - paperTime(a[0]) || 0);
 }
 const marksOf = qs => Math.round(qs.reduce((n, q) => n + (+q.marks || 0), 0) * 100) / 100;
 

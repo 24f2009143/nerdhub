@@ -82,6 +82,9 @@ test("papers sort newest first and read several date shapes", () => {
   assert.ok(S.paperTime("2026-09-13") > S.paperTime("2026-09"));
   assert.equal(S.paperTime("2025 Aug 03"), Date.UTC(2025, 7, 3));
   assert.equal(S.paperTime("13 Sep 2026"), Date.UTC(2026, 8, 13));
+  for (const sitting of ["AN", "FN", "QPB1"]) {
+    assert.equal(S.paperTime("demo-2026-09-13-" + sitting + "-abcdef"), Date.UTC(2026, 8, 13));
+  }
   assert.ok(Number.isNaN(S.paperTime("whenever")));
   const list = S.papersOf([{ paper: "Zed", date: "x", marks: 1 }, { paper: "Old", date: "2022-08", marks: 2 }, { paper: "New", date: "2025 Aug 03", marks: 2 }, { paper: "New", date: "2025 Aug 03", marks: 3 }, { paper: "Abc" }]);
   assert.deepEqual(list.map(p => [p.paper, p.n, p.marks]), [["New", 2, 5], ["Old", 1, 2], ["Abc", 1, 0], ["Zed", 1, 1]]);
