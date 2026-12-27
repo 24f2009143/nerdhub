@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en" data-level="programming" data-accent="aquamarine">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vue core notes · MAD 2 End term (IITM BS)</title>
+<meta name="description" content="Vue core for the IIT Madras BS Modern Application Development II end term: 3 worked lessons, formulas and the usual mistakes. Follow data to the screen:…">
+<link rel="canonical" href="https://nerdhub.tech/mad2/et/study/md2-vue-core/">
+<meta property="og:type" content="article"><meta property="og:title" content="Vue core notes · MAD 2 End term (IITM BS)"><meta property="og:description" content="Vue core for the IIT Madras BS Modern Application Development II end term: 3 worked lessons, formulas and the usual mistakes. Follow data to the screen:…"><meta property="og:url" content="https://nerdhub.tech/mad2/et/study/md2-vue-core/">
+<meta property="og:image" content="https://nerdhub.tech/assets/og/nerdhub-v2.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="nerdhub: IITM BS End Term. Past papers, solved. 100% free.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://nerdhub.tech/assets/og/nerdhub-v2.png">
+<link rel="stylesheet" href="../../../../mlt/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../../../study.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"VueJS instances, reactivity, directives and lifecycle","description":"Vue core for the IIT Madras BS Modern Application Development II end term: 3 worked lessons, formulas and the usual mistakes. Follow data to the screen:…","url":"https://nerdhub.tech/mad2/et/study/md2-vue-core/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Lesson notes","about":"Modern Application Development II","educationalLevel":"Undergraduate"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"nerdhub","item":"https://nerdhub.tech/"},{"@type":"ListItem","position":2,"name":"MAD 2 End term notes","item":"https://nerdhub.tech/mad2/et/study/"},{"@type":"ListItem","position":3,"name":"Vue core","item":"https://nerdhub.tech/mad2/et/study/md2-vue-core/"}]}]}</script>
+</head>
+<body>
+<header><nav aria-label="Breadcrumb"><a href="/">nerdhub</a> / <a href="/mad2/et/study/">MAD 2 End term notes</a> / Vue core</nav><h1>VueJS instances, reactivity, directives and lifecycle</h1></header>
+<main>
+<p>Follow data to the screen: directives, computed values, watchers and the hooks of a component’s life.</p>
+<p><a class="btn" href="../../#topic/md2-vue-core/lesson/md2-vue-core-1">Start lesson 1 in the app →</a><a class="btn" href="../../#topic/md2-vue-core/pyqs">Past questions</a></p>
+<p class="meta">3 lessons. In the app each one goes a step at a time, with pictures that move and questions that mark themselves.</p>
+<h2>Contents</h2><ol><li><a href="#l1">Directives</a></li><li><a href="#l2">computed and watch</a></li><li><a href="#l3">Lifecycle hooks</a></li><li><a href="#mistakes">The usual mistakes</a></li></ol>
+<section id="l1"><h2>1. Directives</h2>
+<p><em>v-if adds or removes; v-show only hides; v-model binds both ways.</em></p>
+
+<p><code>v-for</code> repeats an element and wants a <code>:key</code>. <code>:class=&quot;{on: flag}&quot;</code> adds the class while <code>flag</code> is truthy. In an array, plain names are always added.</p>
+<div class="q"><p class="qline">Predict first · Directives</p><p>With <code>v-show=&quot;false&quot;</code> is the element in the DOM?</p><ol type="A"><li>no</li><li>yes, hidden</li><li>only its text</li></ol><details class="fold"><summary>Answer</summary><div><p><b>yes, hidden</b></p><p>It gets <code>display: none</code>.</p></div></details></div>
+<div class="co def"><b class="bt">Definition</b><p>Mixing up <code>v-if</code> and <code>v-show</code>.</p></div>
+
+<div class="co def"><b class="bt">Remember</b><ul><li><code>v-model</code> is a value binding plus an input event.</li><li><code>{{ }}</code> shows text; <code>v-html</code> parses HTML.</li></ul></div>
+<p>Now a real one: <a href="../../#topic/md2-vue-core/pyqs">solve past questions on this topic</a>.</p>
+<p><a class="check" href="../../#topic/md2-vue-core/lesson/md2-vue-core-1">Do this lesson in the app →</a></p></section>
+<section id="l2"><h2>2. computed and watch</h2>
+<p><em>A computed value is cached until something it read changes.</em></p>
+
+<p>Use <code>computed</code> to derive a value and <code>watch</code> to do something when a value changes. A method runs on every call. Several changes in one tick give one re-render.</p>
+<div class="q"><p class="qline">Predict first · computed and watch</p><p>A computed reads <code>a</code> only. You change <code>b</code>. Does it run again?</p><ol type="A"><li>yes</li><li>no</li><li>on next click</li></ol><details class="fold"><summary>Answer</summary><div><p><b>no</b></p><p>It depends only on what it read.</p></div></details></div>
+<div class="co def"><b class="bt">Definition</b><p>Using a watcher to return a value.</p></div>
+
+<div class="co def"><b class="bt">Remember</b><ul><li>computed: a value. watch: a side effect.</li><li>A watcher runs on change, not at start unless <code>immediate</code>.</li></ul></div>
+<p>Now a real one: <a href="../../#topic/md2-vue-core/pyqs">solve past questions on this topic</a>.</p>
+<p><a class="check" href="../../#topic/md2-vue-core/lesson/md2-vue-core-2">Do this lesson in the app →</a></p></section>
+<section id="l3"><h2>3. Lifecycle hooks</h2>
+<p><em>created has data but no page element; mounted has both.</em></p>
+
+<p>Order: <code>beforeCreate</code>, <code>created</code>, <code>beforeMount</code>, <code>mounted</code>, then <code>beforeUpdate</code> and <code>updated</code> on changes, then <code>beforeDestroy</code> and <code>destroyed</code>.</p>
+<div class="q"><p class="qline">Predict first · Lifecycle hooks</p><p>Where can <code>this.$el</code> first show rendered text?</p><ol type="A"><li>created</li><li>beforeMount</li><li>mounted</li></ol><details class="fold"><summary>Answer</summary><div><p><b>mounted</b></p><p>Before that the template is not rendered.</p></div></details></div>
+<div class="co def"><b class="bt">Definition</b><p>Reading data in <code>beforeCreate</code>.</p></div>
+
+<div class="co def"><b class="bt">Remember</b><ul><li><code>beforeCreate</code>: no data.</li><li>DOM work goes in <code>mounted</code>.</li></ul></div>
+<p>Now a real one: <a href="../../#topic/md2-vue-core/pyqs">solve past questions on this topic</a>.</p>
+<p><a class="check" href="../../#topic/md2-vue-core/lesson/md2-vue-core-3">Do this lesson in the app →</a></p></section>
+<section id="mistakes"><h2>The usual mistakes</h2><ul><li>Reading the labels as the amounts added.</li><li>Forgetting that the class depends on the computed value.</li><li>Assuming a refresh clears <code>localStorage</code>.</li><li>Computing a ratio where the template only prints a slash.</li><li>Writing class names as string values.</li><li>Printing the original order.</li><li>Printing both ids.</li><li>Reading the names instead of their positions.</li><li>Carrying over the answer of a similar paper.</li><li>Treating <code>change</code> like <code>input</code>.</li><li>Keeping <code>extra</code> on for both clicks.</li><li>Mixing up the order asked for.</li><li>Keeping <code>extra</code> on for later clicks.</li><li>Forgetting the empty strings at the ends of a split.</li><li>Swapping the key and the value in a class object.</li><li>Thinking the page is frozen after mounting.</li><li>Expecting string concatenation from <code>**</code>.</li><li>Mixing up <code>v-bind</code> and <code>v-model</code>.</li><li>Skipping the first load before the user types.</li><li>Keeping the value from <code>created</code>.</li><li>Thinking objects cannot be looped.</li><li>Ignoring the write inside <code>mounted</code>.</li><li>Thinking the index form is only for arrays.</li><li>Expecting one failing instance to blank the other.</li><li>Forgetting that <code>mounted</code> writes the new value back.</li><li>Thinking <code>v-show</code> removes the element.</li><li>Missing the <code>in</code> part of <code>v-for</code>.</li><li>Inventing hook names that sound right.</li><li>Thinking nested changes go unnoticed with <code>deep</code>.</li><li>Expecting the two sets of errors to be added together.</li><li>Letting the outer instance see the inner instance&#39;s data.</li><li>Sharing data between two instances.</li><li>Rejecting <code>of</code>, which Vue supports like <code>in</code>.</li><li>Thinking the second instance overrides the first.</li><li>Counting loop turns as separate runs.</li><li>Thinking computed values run once forever.</li><li>Saying computed values are always faster.</li></ul></section>
+<h2>Other MAD 2 End term topics</h2><ul><li><a href="../md2-js-basics/">JavaScript basics, types, arrays and scope</a></li><li><a href="../md2-js-adv/">Objects, closures, prototypes, this and classes</a></li><li><a href="../md2-async/">Event loop, callbacks, Promises and async/await</a></li><li><a href="../md2-dom-web/">DOM, events, browser storage and frontend tooling</a></li><li><a href="../md2-vue-api/">Fetch API, CORS and Vue with REST APIs</a></li><li><a href="../md2-vue-adv/">Vue components, props, slots and Vue Router</a></li><li><a href="../md2-vuex/">State management with Vuex</a></li><li><a href="../md2-auth-api/">Authentication, JWT, security and API design</a></li><li><a href="../md2-jobs-perf/">Async jobs, SSE, webhooks, caching and Git</a></li></ul>
+</main>
+<footer><p>IITM BS · End term · unofficial, not affiliated with IIT Madras.</p><p><a href="mailto:support@nerdhub.tech?subject=nerdhub%20feedback%3A%20mad2%2Fet%2Fstudy%2Fmd2-vue-core%2F">Report a mistake or ask for something</a> · <a href="/privacy.html">Privacy</a></p></footer>
+<script defer src="../../../../mlt/vendor/katex/katex.min.js"></script>
+<script defer src="../../../../mlt/vendor/katex/auto-render.min.js"></script>
+<script>addEventListener("DOMContentLoaded",function(){window.renderMathInElement&&renderMathInElement(document.body,{delimiters:[{left:"$$",right:"$$",display:true},{left:"$",right:"$",display:false}],ignoredClasses:["dollar"],throwOnError:false})})</script>
+<script defer src="/shared/analytics.js"></script>
+<script defer src="/shared/founding-pass.js"></script>
+</body>
+</html>

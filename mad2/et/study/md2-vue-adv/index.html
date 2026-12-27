@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en" data-level="programming" data-accent="aquamarine">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vue components, props, slots and Vue Router notes · MAD 2 End term (IITM BS)</title>
+<meta name="description" content="Vue components, props, slots and Vue Router for the IIT Madras BS Modern Application Development II end term: 3 worked lessons, formulas and the usual…">
+<link rel="canonical" href="https://nerdhub.tech/mad2/et/study/md2-vue-adv/">
+<meta property="og:type" content="article"><meta property="og:title" content="Vue components, props, slots and Vue Router notes · MAD 2 End term (IITM BS)"><meta property="og:description" content="Vue components, props, slots and Vue Router for the IIT Madras BS Modern Application Development II end term: 3 worked lessons, formulas and the usual…"><meta property="og:url" content="https://nerdhub.tech/mad2/et/study/md2-vue-adv/">
+<meta property="og:image" content="https://nerdhub.tech/assets/og/nerdhub-v2.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="nerdhub: IITM BS End Term. Past papers, solved. 100% free.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://nerdhub.tech/assets/og/nerdhub-v2.png">
+<link rel="stylesheet" href="../../../../mlt/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../../../study.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Vue components, props, slots and Vue Router","description":"Vue components, props, slots and Vue Router for the IIT Madras BS Modern Application Development II end term: 3 worked lessons, formulas and the usual…","url":"https://nerdhub.tech/mad2/et/study/md2-vue-adv/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Lesson notes","about":"Modern Application Development II","educationalLevel":"Undergraduate"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"nerdhub","item":"https://nerdhub.tech/"},{"@type":"ListItem","position":2,"name":"MAD 2 End term notes","item":"https://nerdhub.tech/mad2/et/study/"},{"@type":"ListItem","position":3,"name":"Components & Router","item":"https://nerdhub.tech/mad2/et/study/md2-vue-adv/"}]}]}</script>
+</head>
+<body>
+<header><nav aria-label="Breadcrumb"><a href="/">nerdhub</a> / <a href="/mad2/et/study/">MAD 2 End term notes</a> / Components &amp; Router</nav><h1>Vue components, props, slots and Vue Router</h1></header>
+<main>
+<p>Pass data down with props and up with events, fill slots, and work out which route shows which component.</p>
+<p><a class="btn" href="../../#topic/md2-vue-adv/lesson/md2-vue-adv-1">Start lesson 1 in the app →</a><a class="btn" href="../../#topic/md2-vue-adv/pyqs">Past questions</a></p>
+<p class="meta">3 lessons. In the app each one goes a step at a time, with pictures that move and questions that mark themselves.</p>
+<h2>Contents</h2><ol><li><a href="#l1">Props down, events up</a></li><li><a href="#l2">Routing</a></li><li><a href="#l3">Slots</a></li><li><a href="#mistakes">The usual mistakes</a></li></ol>
+<section id="l1"><h2>1. Props down, events up</h2>
+<p><em>A parent passes data in; a child reports back with an event.</em></p>
+
+<p>Declare <code>props</code> in the child and treat them as read only. <code>this.$emit(&#39;save&#39;, x)</code> sends <code>x</code> to the parent&#39;s <code>@save</code> handler, where it is also <code>$event</code>.</p>
+<div class="q"><p class="qline">Predict first · Props down, events up</p><p>A child needs to change a parent&#39;s value. It should</p><ol type="A"><li>assign the prop</li><li>emit an event</li><li>edit <code>$parent</code></li></ol><details class="fold"><summary>Answer</summary><div><p><b>emit an event</b></p><p>The owner of the data changes it.</p></div></details></div>
+<div class="co def"><b class="bt">Definition</b><p>Writing to a prop inside the child.</p></div>
+
+<div class="co def"><b class="bt">Remember</b><ul><li>Without <code>:</code> a prop is a plain string.</li><li><code>v-model</code> on a component: <code>value</code> prop and <code>input</code> event.</li></ul></div>
+<p>Now a real one: <a href="../../#topic/md2-vue-adv/pyqs">solve past questions on this topic</a>.</p>
+<p><a class="check" href="../../#topic/md2-vue-adv/lesson/md2-vue-adv-1">Do this lesson in the app →</a></p></section>
+<section id="l2"><h2>2. Routing</h2>
+<p><em>The first route that fits the path wins, so the catch all goes last.</em></p>
+
+<p><code>/pet/:id</code> fills <code>$route.params.id</code> as a string. Text after <code>?</code> is in <code>$route.query</code>. <code>$router.push</code> moves; <code>replace</code> leaves no history entry. A reused component does not run <code>created</code> again.</p>
+<div class="q"><p class="qline">Predict first · Routing</p><p>In hash mode, where is the route in the URL?</p><ol type="A"><li>before <code>#</code></li><li>after <code>#</code></li><li>in the query</li></ol><details class="fold"><summary>Answer</summary><div><p><b>after <code>#</code></b></p><p>Everything after <code>#</code> belongs to the router.</p></div></details></div>
+<div class="co def"><b class="bt">Definition</b><p>Using <code>$router</code> to read params.</p></div>
+
+<div class="co def"><b class="bt">Remember</b><ul><li><code>$route</code> is where you are; <code>$router</code> moves you.</li><li><code>beforeEach</code> can redirect before a route shows.</li></ul></div>
+<p>Now a real one: <a href="../../#topic/md2-vue-adv/pyqs">solve past questions on this topic</a>.</p>
+<p><a class="check" href="../../#topic/md2-vue-adv/lesson/md2-vue-adv-2">Do this lesson in the app →</a></p></section>
+<section id="l3"><h2>3. Slots</h2>
+<p><em>A slot is a hole the parent fills; unfilled, it shows its own fallback.</em></p>
+
+<p>Name extra holes with <code>&lt;slot name=&quot;x&quot;&gt;</code> and fill them with <code>v-slot:x</code>. A scoped slot passes child data out: <code>v-slot:x=&quot;{ item }&quot;</code>. Content with no matching slot is dropped.</p>
+<div class="q"><p class="qline">Predict first · Slots</p><p>Slot content is written in the parent. Whose data can it use by default?</p><ol type="A"><li>the child&#39;s</li><li>the parent&#39;s</li><li>both</li></ol><details class="fold"><summary>Answer</summary><div><p><b>the parent&#39;s</b></p><p>It is compiled in the parent&#39;s scope.</p></div></details></div>
+<div class="co def"><b class="bt">Definition</b><p>Using child data without a scoped slot.</p></div>
+
+<div class="co def"><b class="bt">Remember</b><ul><li>The child&#39;s template decides the order.</li><li>Fallback shows only when nothing is passed.</li></ul></div>
+<p>Now a real one: <a href="../../#topic/md2-vue-adv/pyqs">solve past questions on this topic</a>.</p>
+<p><a class="check" href="../../#topic/md2-vue-adv/lesson/md2-vue-adv-3">Do this lesson in the app →</a></p></section>
+<section id="mistakes"><h2>The usual mistakes</h2><ul><li>Thinking the parent class replaces the child class.</li><li>Reading hidden elements as shown.</li><li>Reusing the first selection.</li><li>Forgetting the fixed words before the value.</li><li>Stopping at the initial data.</li><li>Dropping the fixed word from the output.</li><li>Assuming the nested view stays empty.</li><li>Trusting the component&#39;s name over its filter.</li><li>Listing the slot whose status differs.</li><li>Keeping the first slot.</li><li>Guessing from the path name.</li><li>Swapping the two branches.</li><li>Counting the flips as even.</li><li>Choosing a true statement about components.</li><li>Using the odd score.</li><li>Believing hooks exist only on the root.</li><li>Reading <code>player</code> as a profile id.</li><li>Using the other record.</li><li>Reporting the parent&#39;s own text.</li><li>Using the first list.</li><li>Expecting a not found page.</li><li>Showing content for an undeclared slot.</li><li>Reading the child&#39;s scores.</li><li>Leaving out the folder or the hash.</li><li>Looking for one student&#39;s details.</li><li>Using the id directly.</li><li>Matching a plural to a singular route.</li><li>Choosing the dashboard without a user.</li><li>Printing a placeholder word.</li><li>Confusing <code>/user</code> with the dashboard parameter.</li><li>Showing all three templates.</li><li>Following the parent&#39;s order.</li><li>Calling a getter with brackets.</li><li>Expecting a data option to be required.</li><li>Adding only one copy.</li><li>Picking the first profile.</li><li>Expecting the wildcard page.</li><li>Reversing the two.</li><li>Showing both paragraphs.</li><li>Matching only the first segment.</li><li>Reading params from <code>$router</code>.</li><li>Using <code>info</code> without receiving it.</li><li>Putting <code>created</code> before <code>beforeCreate</code>.</li><li>Expecting it at creation.</li><li>Counting each increment separately.</li><li>Reading the other routes.</li><li>Expecting a blank page.</li><li>Counting a URL that has an id.</li><li>Passing the title as a prop.</li><li>Using old or wrong syntax.</li><li>Giving each slot one line.</li><li>Thinking the page reloads.</li><li>Ignoring the order.</li><li>Listing completed ones.</li><li>Forgetting the initial one.</li><li>Saying arrow callbacks break <code>filter</code>.</li><li>Using the route name in the URL.</li><li>Treating <code>replace</code> like <code>push</code>.</li><li>Reading the header with loading true as Welcome.</li><li>Swapping the two.</li><li>Expecting a crash.</li><li>Calling <code>instanceof</code> the parent false.</li><li>Thinking it is a DOM event.</li><li>Replacing the parent with the child.</li><li>Expecting the view to stay.</li><li>Picking only one true reason.</li><li>Looking at <code>displayedProducts</code>.</li><li>Thinking a watcher blocks it.</li><li>Saying Vue blocks all rendering.</li><li>Expecting a fresh instance.</li><li>Saying hooks run on any URL change.</li></ul></section>
+<h2>Other MAD 2 End term topics</h2><ul><li><a href="../md2-js-basics/">JavaScript basics, types, arrays and scope</a></li><li><a href="../md2-js-adv/">Objects, closures, prototypes, this and classes</a></li><li><a href="../md2-async/">Event loop, callbacks, Promises and async/await</a></li><li><a href="../md2-dom-web/">DOM, events, browser storage and frontend tooling</a></li><li><a href="../md2-vue-core/">VueJS instances, reactivity, directives and lifecycle</a></li><li><a href="../md2-vue-api/">Fetch API, CORS and Vue with REST APIs</a></li><li><a href="../md2-vuex/">State management with Vuex</a></li><li><a href="../md2-auth-api/">Authentication, JWT, security and API design</a></li><li><a href="../md2-jobs-perf/">Async jobs, SSE, webhooks, caching and Git</a></li></ul>
+</main>
+<footer><p>IITM BS · End term · unofficial, not affiliated with IIT Madras.</p><p><a href="mailto:support@nerdhub.tech?subject=nerdhub%20feedback%3A%20mad2%2Fet%2Fstudy%2Fmd2-vue-adv%2F">Report a mistake or ask for something</a> · <a href="/privacy.html">Privacy</a></p></footer>
+<script defer src="../../../../mlt/vendor/katex/katex.min.js"></script>
+<script defer src="../../../../mlt/vendor/katex/auto-render.min.js"></script>
+<script>addEventListener("DOMContentLoaded",function(){window.renderMathInElement&&renderMathInElement(document.body,{delimiters:[{left:"$$",right:"$$",display:true},{left:"$",right:"$",display:false}],ignoredClasses:["dollar"],throwOnError:false})})</script>
+<script defer src="/shared/analytics.js"></script>
+<script defer src="/shared/founding-pass.js"></script>
+</body>
+</html>

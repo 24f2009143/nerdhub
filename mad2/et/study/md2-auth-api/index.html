@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en" data-level="programming" data-accent="aquamarine">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Authentication, JWT, security and API design notes · MAD 2 End term (IITM BS)</title>
+<meta name="description" content="Authentication, JWT, security and API design for the IIT Madras BS Modern Application Development II end term: 3 worked lessons, formulas and the usual…">
+<link rel="canonical" href="https://nerdhub.tech/mad2/et/study/md2-auth-api/">
+<meta property="og:type" content="article"><meta property="og:title" content="Authentication, JWT, security and API design notes · MAD 2 End term (IITM BS)"><meta property="og:description" content="Authentication, JWT, security and API design for the IIT Madras BS Modern Application Development II end term: 3 worked lessons, formulas and the usual…"><meta property="og:url" content="https://nerdhub.tech/mad2/et/study/md2-auth-api/">
+<meta property="og:image" content="https://nerdhub.tech/assets/og/nerdhub-v2.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="nerdhub: IITM BS End Term. Past papers, solved. 100% free.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://nerdhub.tech/assets/og/nerdhub-v2.png">
+<link rel="stylesheet" href="../../../../mlt/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../../../study.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Authentication, JWT, security and API design","description":"Authentication, JWT, security and API design for the IIT Madras BS Modern Application Development II end term: 3 worked lessons, formulas and the usual…","url":"https://nerdhub.tech/mad2/et/study/md2-auth-api/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Lesson notes","about":"Modern Application Development II","educationalLevel":"Undergraduate"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"nerdhub","item":"https://nerdhub.tech/"},{"@type":"ListItem","position":2,"name":"MAD 2 End term notes","item":"https://nerdhub.tech/mad2/et/study/"},{"@type":"ListItem","position":3,"name":"Auth & security","item":"https://nerdhub.tech/mad2/et/study/md2-auth-api/"}]}]}</script>
+</head>
+<body>
+<header><nav aria-label="Breadcrumb"><a href="/">nerdhub</a> / <a href="/mad2/et/study/">MAD 2 End term notes</a> / Auth &amp; security</nav><h1>Authentication, JWT, security and API design</h1></header>
+<main>
+<p>Read a token, pick the right status code and method, and name the attack and its defence.</p>
+<p><a class="btn" href="../../#topic/md2-auth-api/lesson/md2-auth-api-1">Start lesson 1 in the app →</a><a class="btn" href="../../#topic/md2-auth-api/pyqs">Past questions</a></p>
+<p class="meta">3 lessons. In the app each one goes a step at a time, with pictures that move and questions that mark themselves.</p>
+<h2>Contents</h2><ol><li><a href="#l1">HTTP and REST</a></li><li><a href="#l2">JSON Web Tokens</a></li><li><a href="#l3">Cookies and attacks</a></li><li><a href="#mistakes">The usual mistakes</a></li></ol>
+<section id="l1"><h2>1. HTTP and REST</h2>
+<p><em>GET reads, POST creates, PUT replaces, PATCH edits, DELETE removes.</em></p>
+
+<p>Idempotent means a repeat changes nothing more: GET, PUT and DELETE. URLs name things, not actions: <code>/books/7</code>.</p>
+<div class="q"><p class="qline">Predict first · HTTP and REST</p><p>Sending the same DELETE twice leaves</p><ol type="A"><li>two changes</li><li>the same state</li><li>an error always</li></ol><details class="fold"><summary>Answer</summary><div><p><b>the same state</b></p><p>The item is already gone.</p></div></details></div>
+<div class="co def"><b class="bt">Definition</b><p>Putting verbs in URLs.</p></div>
+
+<div class="co def"><b class="bt">Remember</b><ul><li>201 created, 204 no content.</li><li>POST is not idempotent.</li></ul></div>
+<p>Now a real one: <a href="../../#topic/md2-auth-api/pyqs">solve past questions on this topic</a>.</p>
+<p><a class="check" href="../../#topic/md2-auth-api/lesson/md2-auth-api-1">Do this lesson in the app →</a></p></section>
+<section id="l2"><h2>2. JSON Web Tokens</h2>
+<p><em>A JWT is header.payload.signature, signed by the server and sent with each request.</em></p>
+
+<p>The payload holds claims such as <code>sub</code> and <code>exp</code>. It is readable by anyone, only protected from change. The client sends <code>Authorization: Bearer &lt;token&gt;</code>. After <code>exp</code> it is refused.</p>
+<div class="q"><p class="qline">Predict first · JSON Web Tokens</p><p>Someone edits the payload. The server</p><ol type="A"><li>accepts it</li><li>rejects the signature</li><li>renews it</li></ol><details class="fold"><summary>Answer</summary><div><p><b>rejects the signature</b></p><p>The signature no longer matches.</p></div></details></div>
+<div class="co def"><b class="bt">Definition</b><p>Putting secrets in the payload.</p></div>
+
+<div class="co def"><b class="bt">Remember</b><ul><li><code>@jwt_required()</code> refuses a missing token with 401.</li><li>Hash passwords with bcrypt or Argon2.</li></ul></div>
+<p>Now a real one: <a href="../../#topic/md2-auth-api/pyqs">solve past questions on this topic</a>.</p>
+<p><a class="check" href="../../#topic/md2-auth-api/lesson/md2-auth-api-2">Do this lesson in the app →</a></p></section>
+<section id="l3"><h2>3. Cookies and attacks</h2>
+<p><em>XSS runs your page&#39;s trust on an attacker&#39;s script; CSRF borrows your cookies for a forged request.</em></p>
+
+<p>Stop XSS by never running user text as code, and set <code>HttpOnly</code>. Stop CSRF with a token or <code>SameSite</code>. <code>Secure</code> sends a cookie only over HTTPS.</p>
+<div class="q"><p class="qline">Predict first · Cookies and attacks</p><p>A hidden form on another site posts to your bank. That is</p><ol type="A"><li>XSS</li><li>CSRF</li><li>SQL injection</li></ol><details class="fold"><summary>Answer</summary><div><p><b>CSRF</b></p><p>Your browser adds the cookie for the attacker.</p></div></details></div>
+<div class="co def"><b class="bt">Definition</b><p>Trusting a check made only in the browser.</p></div>
+
+<div class="co def"><b class="bt">Remember</b><ul><li>Guard routes on the server, not only in the router.</li><li>Use query parameters, never string built SQL.</li></ul></div>
+<p>Now a real one: <a href="../../#topic/md2-auth-api/pyqs">solve past questions on this topic</a>.</p>
+<p><a class="check" href="../../#topic/md2-auth-api/lesson/md2-auth-api-3">Do this lesson in the app →</a></p></section>
+<section id="mistakes"><h2>The usual mistakes</h2><ul><li>Assuming the framework protects forms by itself.</li><li>Calling OAuth itself authentication.</li><li>Stopping at the first true choice.</li><li>Thinking the server keeps the cookie.</li><li>Reading <code>include</code> as same origin only.</li><li>Assuming Flask turns these on.</li><li>Saying a window close deletes session cookies.</li><li>Calling any malicious link cross site scripting.</li><li>Expecting a <code>Pin:</code> label.</li><li>Picking web storage, which must be sent by script.</li><li>Listing true statements when false ones are asked.</li><li>Treating them like web storage.</li><li>Using PUT for partial changes.</li><li>Reading the sandbox statement the wrong way round.</li><li>Stopping at the first route.</li><li>Choosing the outer message because of its wording.</li><li>Expecting a missing page status to reach <code>catch</code>.</li><li>Expecting a server error to reach <code>catch</code>.</li><li>Picking a traffic based attack.</li><li>Treating it as a server side attack only.</li><li>Mixing the two expansions.</li><li>Counting an error code as a response that worked.</li><li>Confusing it with one user&#39;s session state.</li><li>Treating it as a defence against XSS or injection.</li><li>Inventing <code>deleteItem()</code>.</li><li>Thinking it encrypts anything.</li><li>Reporting the inner error text.</li><li>Calling phishing a forgery of requests.</li><li>Adding the values as numbers.</li><li>Expecting <code>null</code> from both ways of reading.</li><li>Choosing <code>None</code>, which allows cross site.</li><li>Naming only one of the three flaws.</li><li>Thinking a refresh clears session storage.</li><li>Expecting Vue to sync storage by itself.</li><li>Ignoring the <code>exp</code> claim.</li><li>Saying JWTs are shorter.</li><li>Thinking data properties alone survive.</li><li>Stopping after <code>created</code>.</li><li>Reading the log message instead of the condition.</li><li>Requiring the exact role name.</li><li>Thinking it restricts the server&#39;s own requests.</li><li>Ignoring that the port is part of the origin.</li><li>Adding the two team times.</li><li>Choosing the team without comparing.</li><li>Adding the score as a number.</li><li>Using <code>v-html</code> on user data.</li><li>Confusing it with local storage.</li><li>Expecting a rejection.</li><li>Keeping plain text for speed.</li><li>Treating it like session storage.</li><li>Saying expiry needs no thought.</li><li>Swapping the unauthenticated and forbidden codes.</li><li>Expecting keys inside the token.</li><li>Sending the token in the request body by default.</li><li>Ignoring the upload cost of cookies.</li></ul></section>
+<h2>Other MAD 2 End term topics</h2><ul><li><a href="../md2-js-basics/">JavaScript basics, types, arrays and scope</a></li><li><a href="../md2-js-adv/">Objects, closures, prototypes, this and classes</a></li><li><a href="../md2-async/">Event loop, callbacks, Promises and async/await</a></li><li><a href="../md2-dom-web/">DOM, events, browser storage and frontend tooling</a></li><li><a href="../md2-vue-core/">VueJS instances, reactivity, directives and lifecycle</a></li><li><a href="../md2-vue-api/">Fetch API, CORS and Vue with REST APIs</a></li><li><a href="../md2-vue-adv/">Vue components, props, slots and Vue Router</a></li><li><a href="../md2-vuex/">State management with Vuex</a></li><li><a href="../md2-jobs-perf/">Async jobs, SSE, webhooks, caching and Git</a></li></ul>
+</main>
+<footer><p>IITM BS · End term · unofficial, not affiliated with IIT Madras.</p><p><a href="mailto:support@nerdhub.tech?subject=nerdhub%20feedback%3A%20mad2%2Fet%2Fstudy%2Fmd2-auth-api%2F">Report a mistake or ask for something</a> · <a href="/privacy.html">Privacy</a></p></footer>
+<script defer src="../../../../mlt/vendor/katex/katex.min.js"></script>
+<script defer src="../../../../mlt/vendor/katex/auto-render.min.js"></script>
+<script>addEventListener("DOMContentLoaded",function(){window.renderMathInElement&&renderMathInElement(document.body,{delimiters:[{left:"$$",right:"$$",display:true},{left:"$",right:"$",display:false}],ignoredClasses:["dollar"],throwOnError:false})})</script>
+<script defer src="/shared/analytics.js"></script>
+<script defer src="/shared/founding-pass.js"></script>
+</body>
+</html>
