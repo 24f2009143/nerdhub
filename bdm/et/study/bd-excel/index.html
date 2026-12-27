@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en" data-level="data-science" data-accent="sapphire">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spreadsheets, formulas and PivotTables notes · BDM End term (IITM BS)</title>
+<meta name="description" content="Spreadsheets, formulas and PivotTables for the IIT Madras BS Business Data Management end term: 2 worked lessons, formulas and the usual mistakes. Trace cell…">
+<link rel="canonical" href="https://nerdhub.tech/bdm/et/study/bd-excel/">
+<meta property="og:type" content="article"><meta property="og:title" content="Spreadsheets, formulas and PivotTables notes · BDM End term (IITM BS)"><meta property="og:description" content="Spreadsheets, formulas and PivotTables for the IIT Madras BS Business Data Management end term: 2 worked lessons, formulas and the usual mistakes. Trace cell…"><meta property="og:url" content="https://nerdhub.tech/bdm/et/study/bd-excel/">
+<meta property="og:image" content="https://nerdhub.tech/assets/og/nerdhub-v2.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="nerdhub: IITM BS End Term. Past papers, solved. 100% free.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://nerdhub.tech/assets/og/nerdhub-v2.png">
+<link rel="stylesheet" href="../../../../mlt/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../../../study.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Spreadsheets, formulas and PivotTables","description":"Spreadsheets, formulas and PivotTables for the IIT Madras BS Business Data Management end term: 2 worked lessons, formulas and the usual mistakes. Trace cell…","url":"https://nerdhub.tech/bdm/et/study/bd-excel/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Lesson notes","about":"Business Data Management","educationalLevel":"Undergraduate"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"nerdhub","item":"https://nerdhub.tech/"},{"@type":"ListItem","position":2,"name":"BDM End term notes","item":"https://nerdhub.tech/bdm/et/study/"},{"@type":"ListItem","position":3,"name":"Spreadsheets","item":"https://nerdhub.tech/bdm/et/study/bd-excel/"}]}]}</script>
+</head>
+<body>
+<header><nav aria-label="Breadcrumb"><a href="/">nerdhub</a> / <a href="/bdm/et/study/">BDM End term notes</a> / Spreadsheets</nav><h1>Spreadsheets, formulas and PivotTables</h1></header>
+<main>
+<p>Trace cell references, lookup/text/SUBTOTAL formulas, and PivotTable aggregations accurately.</p>
+<p><a class="btn" href="../../#topic/bd-excel/lesson/bd-excel-1">Start lesson 1 in the app →</a><a class="btn" href="../../#topic/bd-excel/pyqs">Past questions</a></p>
+<p class="meta">2 lessons. In the app each one goes a step at a time, with pictures that move and questions that mark themselves.</p>
+<h2>Contents</h2><ol><li><a href="#l1">Trace a nested condition</a></li><li><a href="#l2">Read the lookup range</a></li><li><a href="#mistakes">The usual mistakes</a></li></ol>
+<section id="l1"><h2>1. Trace a nested condition</h2>
+
+<h3>Predict</h3><div class="q"><p class="qline">Predict first · Trace a nested condition</p><p>For score 72, award gold at 85 or more, silver at 72 or more, otherwise bronze. Which award?</p><ol type="A"><li>silver</li><li>bronze</li></ol><details class="fold"><summary>Answer</summary><div><p><b>silver</b></p><p>An inclusive boundary accepts equality.</p></div></details></div>
+<h3>Trace each step</h3><p><em>Evaluate the outer comparison first. Enter exactly one branch before evaluating the next test.</em></p><h4>Trace a nested condition</h4><div class="tw"><table><tr><th>Step</th><th>Result</th></tr><tr><td><code>85 test</code></td><td><code>false</code></td></tr><tr><td><code>72 test</code></td><td><code>true</code></td></tr><tr><td><code>second branch</code></td><td><code>silver</code></td></tr></table></div>
+<h3>Check the reasoning</h3><div class="ex"><h4>Worked example</h4><p><b>Problem.</b> For score 72, award gold at 85 or more, silver at 72 or more, otherwise bronze. Which award?</p><ol><li>85 test → false</li><li>72 test → true</li><li>second branch → silver</li><li>silver. An inclusive boundary accepts equality.</li></ol></div>
+<div class="co def"><b class="bt">Definition</b><p>An inclusive boundary accepts equality.</p></div>
+<h3>Change one condition</h3><div class="q"><p class="qline">Check yourself</p><p>Make the silver test strictly above 72. Which award now?</p><ol type="A"><li>silver</li><li>bronze</li></ol><p class="meta">One answer is right.</p><ul><li><b>Hint.</b> Evaluate the outer comparison first. Enter exactly one branch before evaluating the next test.</li></ul><details class="fold"><summary>Worked answer</summary><div><p><b>B.</b> bronze</p><p><b>Idea.</b> Evaluate the outer comparison first. Enter exactly one branch before evaluating the next test.</p><ol><li>Both comparisons now fail.</li><li>bronze.</li></ol><div class="co warn"><b class="bt">The usual mistake</b><p>An inclusive boundary accepts equality.</p></div><p><b>If you got something else.</b></p><ul><li><b>A.</b> Both comparisons now fail.</li></ul></div></details></div><div class="co def"><b class="bt">Remember</b><ul><li>Evaluate the outer comparison first. Enter exactly one branch before evaluating the next test.</li><li>An inclusive boundary accepts equality.</li></ul></div>
+<h3>Try a past question</h3><p>Now a real one: <a href="../../#topic/bd-excel/pyqs">solve past questions on this topic</a>.</p>
+
+
+
+
+<p><a class="check" href="../../#topic/bd-excel/lesson/bd-excel-1">Do this lesson in the app →</a></p></section>
+<section id="l2"><h2>2. Read the lookup range</h2>
+
+<h3>Predict</h3><div class="q"><p class="qline">Predict first · Read the lookup range</p><p>A lookup spans D through G and asks for column 3. Which worksheet column supplies the result?</p><ol type="A"><li>C</li><li>F</li></ol><details class="fold"><summary>Answer</summary><div><p><b>F</b></p><p>The worksheet position and range position can differ.</p></div></details></div>
+<h3>Trace each step</h3><p><em>VLOOKUP counts return columns from the left edge of its range. FALSE requests an exact match.</em></p><h4>Read the lookup range</h4><div class="tw"><table><tr><th>Step</th><th>Result</th></tr><tr><td><code>D</code></td><td><code>first</code></td></tr><tr><td><code>E</code></td><td><code>second</code></td></tr><tr><td><code>F</code></td><td><code>third</code></td></tr></table></div>
+<h3>Check the reasoning</h3><div class="ex"><h4>Worked example</h4><p><b>Problem.</b> A lookup spans D through G and asks for column 3. Which worksheet column supplies the result?</p><ol><li>D → first</li><li>E → second</li><li>F → third</li><li>F. The worksheet position and range position can differ.</li></ol></div>
+<div class="co def"><b class="bt">Definition</b><p>The worksheet position and range position can differ.</p></div>
+<h3>Change one condition</h3><div class="q"><p class="qline">Check yourself</p><p>Move the start to E and keep index 3. Which column now?</p><ol type="A"><li>G</li><li>F</li></ol><p class="meta">One answer is right.</p><ul><li><b>Hint.</b> VLOOKUP counts return columns from the left edge of its range. FALSE requests an exact match.</li></ul><details class="fold"><summary>Worked answer</summary><div><p><b>A.</b> G</p><p><b>Idea.</b> VLOOKUP counts return columns from the left edge of its range. FALSE requests an exact match.</p><ol><li>Count E, F, G starting at one.</li><li>G.</li></ol><div class="co warn"><b class="bt">The usual mistake</b><p>The worksheet position and range position can differ.</p></div><p><b>If you got something else.</b></p><ul><li><b>B.</b> Count E, F, G starting at one.</li></ul></div></details></div><div class="co def"><b class="bt">Remember</b><ul><li>VLOOKUP counts return columns from the left edge of its range. FALSE requests an exact match.</li><li>The worksheet position and range position can differ.</li></ul></div>
+<h3>Try a past question</h3><p>Now a real one: <a href="../../#topic/bd-excel/pyqs">solve past questions on this topic</a>.</p>
+
+
+
+
+<p><a class="check" href="../../#topic/bd-excel/lesson/bd-excel-2">Do this lesson in the app →</a></p></section>
+<section id="mistakes"><h2>The usual mistakes</h2><ul><li>Relative references shift when copied.</li></ul></section>
+<h2>Other BDM End term topics</h2><ul><li><a href="../bd-econ/">Economics, demand, supply and cost curves</a></li><li><a href="../bd-data/">Business data sources, quality and visualization</a></li><li><a href="../bd-acct/">Accounting, cost sheets and financial statements</a></li><li><a href="../bd-credit/">Financial ratios, credit risk and FinTech</a></li><li><a href="../bd-ops/">Manufacturing operations and OEE</a></li><li><a href="../bd-inv/">Inventory, warehouse and retail stock analytics</a></li><li><a href="../bd-sales/">Marketing, B2B selling and revenue analytics</a></li><li><a href="../bd-exp/">Experimentation, funnels and behavioral nudges</a></li><li><a href="../bd-hr/">HR analytics and people management</a></li></ul>
+</main>
+<footer><p>IITM BS · End term · unofficial, not affiliated with IIT Madras.</p><p><a href="mailto:support@nerdhub.tech?subject=nerdhub%20feedback%3A%20bdm%2Fet%2Fstudy%2Fbd-excel%2F">Report a mistake or ask for something</a> · <a href="/privacy.html">Privacy</a></p></footer>
+<script defer src="../../../../mlt/vendor/katex/katex.min.js"></script>
+<script defer src="../../../../mlt/vendor/katex/auto-render.min.js"></script>
+<script>addEventListener("DOMContentLoaded",function(){window.renderMathInElement&&renderMathInElement(document.body,{delimiters:[{left:"$$",right:"$$",display:true},{left:"$",right:"$",display:false}],ignoredClasses:["dollar"],throwOnError:false})})</script>
+<script defer src="/shared/analytics.js"></script>
+<script defer src="/shared/founding-pass.js"></script>
+</body>
+</html>

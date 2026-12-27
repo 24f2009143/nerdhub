@@ -142,6 +142,22 @@
       "level": "data-science",
       "accent": "jade",
       "exams": { "et": { "tier": "A", "topicPages": true, "questions": 478 } }
+    },
+    {
+      "id": "sc",
+      "short": "SC",
+      "title": "System Commands",
+      "level": "programming",
+      "accent": "jade",
+      "exams": { "et": { "tier": "A", "topicPages": true, "questions": 398, "reservedPaper": "13 Sep 2026 AN" } }
+    },
+    {
+      "id": "bdm",
+      "short": "BDM",
+      "title": "Business Data Management",
+      "level": "data-science",
+      "accent": "sapphire",
+      "exams": { "et": { "tier": "A", "topicPages": true, "questions": 516, "reservedPaper": "13 Sep 2026 AN" } }
     }
   ]
 }

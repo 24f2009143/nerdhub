@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en" data-level="data-science" data-accent="sapphire">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manufacturing operations and OEE notes · BDM End term (IITM BS)</title>
+<meta name="description" content="Manufacturing operations and OEE for the IIT Madras BS Business Data Management end term: 2 worked lessons, formulas and the usual mistakes. Decompose OEE…">
+<link rel="canonical" href="https://nerdhub.tech/bdm/et/study/bd-ops/">
+<meta property="og:type" content="article"><meta property="og:title" content="Manufacturing operations and OEE notes · BDM End term (IITM BS)"><meta property="og:description" content="Manufacturing operations and OEE for the IIT Madras BS Business Data Management end term: 2 worked lessons, formulas and the usual mistakes. Decompose OEE…"><meta property="og:url" content="https://nerdhub.tech/bdm/et/study/bd-ops/">
+<meta property="og:image" content="https://nerdhub.tech/assets/og/nerdhub-v2.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="nerdhub: IITM BS End Term. Past papers, solved. 100% free.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://nerdhub.tech/assets/og/nerdhub-v2.png">
+<link rel="stylesheet" href="../../../../mlt/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../../../study.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Manufacturing operations and OEE","description":"Manufacturing operations and OEE for the IIT Madras BS Business Data Management end term: 2 worked lessons, formulas and the usual mistakes. Decompose OEE…","url":"https://nerdhub.tech/bdm/et/study/bd-ops/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Lesson notes","about":"Business Data Management","educationalLevel":"Undergraduate"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"nerdhub","item":"https://nerdhub.tech/"},{"@type":"ListItem","position":2,"name":"BDM End term notes","item":"https://nerdhub.tech/bdm/et/study/"},{"@type":"ListItem","position":3,"name":"Operations & OEE","item":"https://nerdhub.tech/bdm/et/study/bd-ops/"}]}]}</script>
+</head>
+<body>
+<header><nav aria-label="Breadcrumb"><a href="/">nerdhub</a> / <a href="/bdm/et/study/">BDM End term notes</a> / Operations &amp; OEE</nav><h1>Manufacturing operations and OEE</h1></header>
+<main>
+<p>Decompose OEE into availability, performance and quality, trace downtime/scrap, and compare orders vs output.</p>
+<p><a class="btn" href="../../#topic/bd-ops/lesson/bd-ops-1">Start lesson 1 in the app →</a><a class="btn" href="../../#topic/bd-ops/pyqs">Past questions</a></p>
+<p class="meta">2 lessons. In the app each one goes a step at a time, with pictures that move and questions that mark themselves.</p>
+<h2>Contents</h2><ol><li><a href="#l1">Recover productive time</a></li><li><a href="#l2">Plan for scrap</a></li><li><a href="#mistakes">The usual mistakes</a></li></ol>
+<section id="l1"><h2>1. Recover productive time</h2>
+
+<h3>Predict</h3><div class="q"><p class="qline">Predict first · Recover productive time</p><p>A line runs 75% of planned time at 80% of ideal speed with 90% good output. What is OEE?</p><ol type="A"><li>54%</li><li>60%</li></ol><details class="fold"><summary>Answer</summary><div><p><b>54%</b></p><p>Stopping at speed-adjusted output includes rejects.</p></div></details></div>
+<h3>Trace each step</h3><p><em>OEE multiplies availability, performance and quality. Each factor removes a different loss.</em></p><h4>Recover productive time</h4><div class="tw"><table><tr><th>Step</th><th>Result</th></tr><tr><td><code>planned</code></td><td><code>100 equivalents</code></td></tr><tr><td><code>running</code></td><td><code>75</code></td></tr><tr><td><code>produced</code></td><td><code>60</code></td></tr><tr><td><code>good</code></td><td><code>54</code></td></tr></table></div>
+<h3>Check the reasoning</h3><div class="ex"><h4>Worked example</h4><p><b>Problem.</b> A line runs 75% of planned time at 80% of ideal speed with 90% good output. What is OEE?</p><ol><li>planned → 100 equivalents</li><li>running → 75</li><li>produced → 60</li><li>good → 54</li><li>54%. Stopping at speed-adjusted output includes rejects.</li></ol></div>
+<div class="co def"><b class="bt">Definition</b><p>Stopping at speed-adjusted output includes rejects.</p></div>
+<h3>Change one condition</h3><div class="q"><p class="qline">Check yourself</p><p>Restore ideal speed alone. What is OEE?</p><ol type="A"><li>75%</li><li>67.5%</li></ol><p class="meta">One answer is right.</p><ul><li><b>Hint.</b> OEE multiplies availability, performance and quality. Each factor removes a different loss.</li></ul><details class="fold"><summary>Worked answer</summary><div><p><b>B.</b> 67.5%</p><p><b>Idea.</b> OEE multiplies availability, performance and quality. Each factor removes a different loss.</p><ol><li>Multiply three quarters by nine tenths.</li><li>67.5%.</li></ol><div class="co warn"><b class="bt">The usual mistake</b><p>Stopping at speed-adjusted output includes rejects.</p></div><p><b>If you got something else.</b></p><ul><li><b>A.</b> Multiply three quarters by nine tenths.</li></ul></div></details></div><div class="co def"><b class="bt">Remember</b><ul><li>OEE multiplies availability, performance and quality. Each factor removes a different loss.</li><li>Stopping at speed-adjusted output includes rejects.</li></ul></div>
+<h3>Try a past question</h3><p>Now a real one: <a href="../../#topic/bd-ops/pyqs">solve past questions on this topic</a>.</p>
+
+
+
+
+<p><a class="check" href="../../#topic/bd-ops/lesson/bd-ops-1">Do this lesson in the app →</a></p></section>
+<section id="l2"><h2>2. Plan for scrap</h2>
+
+<h3>Predict</h3><div class="q"><p class="qline">Predict first · Plan for scrap</p><p>A batch must deliver 84 pieces at 70% yield. How many starts does the plan require?</p><ol type="A"><li>110</li><li>120</li></ol><details class="fold"><summary>Answer</summary><div><p><b>120</b></p><p>Adding the scrap percentage to the target uses the wrong base.</p></div></details></div>
+<h3>Trace each step</h3><p><em>For a fixed yield divide the required good output by the surviving fraction. Round whole starts upward.</em></p><h4>Plan for scrap</h4><div class="tw"><table><tr><th>Step</th><th>Result</th></tr><tr><td><code>target</code></td><td><code>84</code></td></tr><tr><td><code>yield</code></td><td><code>0.7</code></td></tr><tr><td><code>starts</code></td><td><code>84 ÷ 0.7</code></td></tr><tr><td><code>check</code></td><td><code>120 times 0.7 gives 84</code></td></tr></table></div>
+<h3>Check the reasoning</h3><div class="ex"><h4>Worked example</h4><p><b>Problem.</b> A batch must deliver 84 pieces at 70% yield. How many starts does the plan require?</p><ol><li>target → 84</li><li>yield → 0.7</li><li>starts → 84 ÷ 0.7</li><li>check → 120 times 0.7 gives 84</li><li>120. Adding the scrap percentage to the target uses the wrong base.</li></ol></div>
+<div class="co def"><b class="bt">Definition</b><p>Adding the scrap percentage to the target uses the wrong base.</p></div>
+<h3>Change one condition</h3><div class="q"><p class="qline">Check yourself</p><p>At 80% yield how many starts are needed?</p><ol type="A"><li>105</li><li>100</li></ol><p class="meta">One answer is right.</p><ul><li><b>Hint.</b> For a fixed yield divide the required good output by the surviving fraction. Round whole starts upward.</li></ul><details class="fold"><summary>Worked answer</summary><div><p><b>A.</b> 105</p><p><b>Idea.</b> For a fixed yield divide the required good output by the surviving fraction. Round whole starts upward.</p><ol><li>Eighty percent of one hundred and five is eighty-four.</li><li>105.</li></ol><div class="co warn"><b class="bt">The usual mistake</b><p>Adding the scrap percentage to the target uses the wrong base.</p></div><p><b>If you got something else.</b></p><ul><li><b>B.</b> Eighty percent of one hundred and five is eighty-four.</li></ul></div></details></div><div class="co def"><b class="bt">Remember</b><ul><li>For a fixed yield divide the required good output by the surviving fraction. Round whole starts upward.</li><li>Adding the scrap percentage to the target uses the wrong base.</li></ul></div>
+<h3>Try a past question</h3><p>Now a real one: <a href="../../#topic/bd-ops/pyqs">solve past questions on this topic</a>.</p>
+
+
+
+
+<p><a class="check" href="../../#topic/bd-ops/lesson/bd-ops-2">Do this lesson in the app →</a></p></section>
+<section id="mistakes"><h2>The usual mistakes</h2><ul><li>Counting downtime again in the speed ratio penalizes it twice.</li></ul></section>
+<h2>Other BDM End term topics</h2><ul><li><a href="../bd-econ/">Economics, demand, supply and cost curves</a></li><li><a href="../bd-data/">Business data sources, quality and visualization</a></li><li><a href="../bd-excel/">Spreadsheets, formulas and PivotTables</a></li><li><a href="../bd-acct/">Accounting, cost sheets and financial statements</a></li><li><a href="../bd-credit/">Financial ratios, credit risk and FinTech</a></li><li><a href="../bd-inv/">Inventory, warehouse and retail stock analytics</a></li><li><a href="../bd-sales/">Marketing, B2B selling and revenue analytics</a></li><li><a href="../bd-exp/">Experimentation, funnels and behavioral nudges</a></li><li><a href="../bd-hr/">HR analytics and people management</a></li></ul>
+</main>
+<footer><p>IITM BS · End term · unofficial, not affiliated with IIT Madras.</p><p><a href="mailto:support@nerdhub.tech?subject=nerdhub%20feedback%3A%20bdm%2Fet%2Fstudy%2Fbd-ops%2F">Report a mistake or ask for something</a> · <a href="/privacy.html">Privacy</a></p></footer>
+<script defer src="../../../../mlt/vendor/katex/katex.min.js"></script>
+<script defer src="../../../../mlt/vendor/katex/auto-render.min.js"></script>
+<script>addEventListener("DOMContentLoaded",function(){window.renderMathInElement&&renderMathInElement(document.body,{delimiters:[{left:"$$",right:"$$",display:true},{left:"$",right:"$",display:false}],ignoredClasses:["dollar"],throwOnError:false})})</script>
+<script defer src="/shared/analytics.js"></script>
+<script defer src="/shared/founding-pass.js"></script>
+</body>
+</html>

@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en" data-level="data-science" data-accent="sapphire">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A/B &amp; funnels notes · BDM End term (IITM BS)</title>
+<meta name="description" content="A/B &amp; funnels for the IIT Madras BS Business Data Management end term: 2 worked lessons, formulas and the usual mistakes. Interpret A/B tests, catch funnel…">
+<link rel="canonical" href="https://nerdhub.tech/bdm/et/study/bd-exp/">
+<meta property="og:type" content="article"><meta property="og:title" content="A/B &amp; funnels notes · BDM End term (IITM BS)"><meta property="og:description" content="A/B &amp; funnels for the IIT Madras BS Business Data Management end term: 2 worked lessons, formulas and the usual mistakes. Interpret A/B tests, catch funnel…"><meta property="og:url" content="https://nerdhub.tech/bdm/et/study/bd-exp/">
+<meta property="og:image" content="https://nerdhub.tech/assets/og/nerdhub-v2.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="nerdhub: IITM BS End Term. Past papers, solved. 100% free.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://nerdhub.tech/assets/og/nerdhub-v2.png">
+<link rel="stylesheet" href="../../../../mlt/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../../../study.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Experimentation, funnels and behavioral nudges","description":"A/B & funnels for the IIT Madras BS Business Data Management end term: 2 worked lessons, formulas and the usual mistakes. Interpret A/B tests, catch funnel…","url":"https://nerdhub.tech/bdm/et/study/bd-exp/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Lesson notes","about":"Business Data Management","educationalLevel":"Undergraduate"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"nerdhub","item":"https://nerdhub.tech/"},{"@type":"ListItem","position":2,"name":"BDM End term notes","item":"https://nerdhub.tech/bdm/et/study/"},{"@type":"ListItem","position":3,"name":"A/B & funnels","item":"https://nerdhub.tech/bdm/et/study/bd-exp/"}]}]}</script>
+</head>
+<body>
+<header><nav aria-label="Breadcrumb"><a href="/">nerdhub</a> / <a href="/bdm/et/study/">BDM End term notes</a> / A/B &amp; funnels</nav><h1>Experimentation, funnels and behavioral nudges</h1></header>
+<main>
+<p>Interpret A/B tests, catch funnel conversion and Simpson paradox biases, and evaluate nudges and basket lift.</p>
+<p><a class="btn" href="../../#topic/bd-exp/lesson/bd-exp-1">Start lesson 1 in the app →</a><a class="btn" href="../../#topic/bd-exp/pyqs">Past questions</a></p>
+<p class="meta">2 lessons. In the app each one goes a step at a time, with pictures that move and questions that mark themselves.</p>
+<h2>Contents</h2><ol><li><a href="#l1">Compare conversion rates</a></li><li><a href="#l2">Measure basket lift</a></li><li><a href="#mistakes">The usual mistakes</a></li></ol>
+<section id="l1"><h2>1. Compare conversion rates</h2>
+
+<h3>Predict</h3><div class="q"><p class="qline">Predict first · Compare conversion rates</p><p>A gets 30 clicks in 250 views. B gets 44 in 400. Which has the higher observed rate?</p><ol type="A"><li>A</li><li>B</li></ol><details class="fold"><summary>Answer</summary><div><p><b>A</b></p><p>More clicks can come from more exposures. A rate gap alone does not prove significance.</p></div></details></div>
+<h3>Trace each step</h3><p><em>Use a common outcome definition and divide successes by exposures in each randomly assigned group.</em></p><h4>Compare conversion rates</h4><div class="tw"><table><tr><th>Step</th><th>Result</th></tr><tr><td><code>A</code></td><td><code>12%</code></td></tr><tr><td><code>B</code></td><td><code>11%</code></td></tr><tr><td><code>difference</code></td><td><code>one percentage point</code></td></tr></table></div>
+<h3>Check the reasoning</h3><div class="ex"><h4>Worked example</h4><p><b>Problem.</b> A gets 30 clicks in 250 views. B gets 44 in 400. Which has the higher observed rate?</p><ol><li>A → 12%</li><li>B → 11%</li><li>difference → one percentage point</li><li>A. More clicks can come from more exposures. A rate gap alone does not prove significance.</li></ol></div>
+<div class="co def"><b class="bt">Definition</b><p>More clicks can come from more exposures. A rate gap alone does not prove significance.</p></div>
+<h3>Change one condition</h3><div class="q"><p class="qline">Check yourself</p><p>Raise B to 52 clicks. Which rate is higher?</p><ol type="A"><li>A</li><li>B</li></ol><p class="meta">One answer is right.</p><ul><li><b>Hint.</b> Use a common outcome definition and divide successes by exposures in each randomly assigned group.</li></ul><details class="fold"><summary>Worked answer</summary><div><p><b>B.</b> B</p><p><b>Idea.</b> Use a common outcome definition and divide successes by exposures in each randomly assigned group.</p><ol><li>B now reaches thirteen percent.</li><li>B.</li></ol><div class="co warn"><b class="bt">The usual mistake</b><p>More clicks can come from more exposures. A rate gap alone does not prove significance.</p></div><p><b>If you got something else.</b></p><ul><li><b>A.</b> B now reaches thirteen percent.</li></ul></div></details></div><div class="co def"><b class="bt">Remember</b><ul><li>Use a common outcome definition and divide successes by exposures in each randomly assigned group.</li><li>More clicks can come from more exposures. A rate gap alone does not prove significance.</li></ul></div>
+<h3>Try a past question</h3><p>Now a real one: <a href="../../#topic/bd-exp/pyqs">solve past questions on this topic</a>.</p>
+
+
+
+
+<p><a class="check" href="../../#topic/bd-exp/lesson/bd-exp-1">Do this lesson in the app →</a></p></section>
+<section id="l2"><h2>2. Measure basket lift</h2>
+
+<h3>Predict</h3><div class="q"><p class="qline">Predict first · Measure basket lift</p><p>In 200 baskets, 50 contain pears, 40 contain oats and 20 contain both. What is lift?</p><ol type="A"><li>0.4</li><li>2</li></ol><details class="fold"><summary>Answer</summary><div><p><b>2</b></p><p>Conditional frequency alone ignores the baseline.</p></div></details></div>
+<h3>Trace each step</h3><p><em>Lift divides the observed joint share by the product of the two marginal shares.</em></p><h4>Measure basket lift</h4><div class="tw"><table><tr><th>Step</th><th>Result</th></tr><tr><td><code>pear share</code></td><td><code>one quarter</code></td></tr><tr><td><code>oat share</code></td><td><code>one fifth</code></td></tr><tr><td><code>expected together</code></td><td><code>10 baskets</code></td></tr><tr><td><code>observed</code></td><td><code>20 baskets</code></td></tr></table></div>
+<h3>Check the reasoning</h3><div class="ex"><h4>Worked example</h4><p><b>Problem.</b> In 200 baskets, 50 contain pears, 40 contain oats and 20 contain both. What is lift?</p><ol><li>pear share → one quarter</li><li>oat share → one fifth</li><li>expected together → 10 baskets</li><li>observed → 20 baskets</li><li>2. Conditional frequency alone ignores the baseline.</li></ol></div>
+<div class="co def"><b class="bt">Definition</b><p>Conditional frequency alone ignores the baseline.</p></div>
+<h3>Change one condition</h3><div class="q"><p class="qline">Check yourself</p><p>If only five baskets contain both with marginals fixed, what is lift?</p><ol type="A"><li>0.5</li><li>1</li></ol><p class="meta">One answer is right.</p><ul><li><b>Hint.</b> Lift divides the observed joint share by the product of the two marginal shares.</li></ul><details class="fold"><summary>Worked answer</summary><div><p><b>A.</b> 0.5</p><p><b>Idea.</b> Lift divides the observed joint share by the product of the two marginal shares.</p><ol><li>Five is half the independent expectation.</li><li>0.5.</li></ol><div class="co warn"><b class="bt">The usual mistake</b><p>Conditional frequency alone ignores the baseline.</p></div><p><b>If you got something else.</b></p><ul><li><b>B.</b> Five is half the independent expectation.</li></ul></div></details></div><div class="co def"><b class="bt">Remember</b><ul><li>Lift divides the observed joint share by the product of the two marginal shares.</li><li>Conditional frequency alone ignores the baseline.</li></ul></div>
+<h3>Try a past question</h3><p>Now a real one: <a href="../../#topic/bd-exp/pyqs">solve past questions on this topic</a>.</p>
+
+
+
+
+<p><a class="check" href="../../#topic/bd-exp/lesson/bd-exp-2">Do this lesson in the app →</a></p></section>
+<section id="mistakes"><h2>The usual mistakes</h2><ul><li>A visible difference alone cannot establish statistical significance.</li></ul></section>
+<h2>Other BDM End term topics</h2><ul><li><a href="../bd-econ/">Economics, demand, supply and cost curves</a></li><li><a href="../bd-data/">Business data sources, quality and visualization</a></li><li><a href="../bd-excel/">Spreadsheets, formulas and PivotTables</a></li><li><a href="../bd-acct/">Accounting, cost sheets and financial statements</a></li><li><a href="../bd-credit/">Financial ratios, credit risk and FinTech</a></li><li><a href="../bd-ops/">Manufacturing operations and OEE</a></li><li><a href="../bd-inv/">Inventory, warehouse and retail stock analytics</a></li><li><a href="../bd-sales/">Marketing, B2B selling and revenue analytics</a></li><li><a href="../bd-hr/">HR analytics and people management</a></li></ul>
+</main>
+<footer><p>IITM BS · End term · unofficial, not affiliated with IIT Madras.</p><p><a href="mailto:support@nerdhub.tech?subject=nerdhub%20feedback%3A%20bdm%2Fet%2Fstudy%2Fbd-exp%2F">Report a mistake or ask for something</a> · <a href="/privacy.html">Privacy</a></p></footer>
+<script defer src="../../../../mlt/vendor/katex/katex.min.js"></script>
+<script defer src="../../../../mlt/vendor/katex/auto-render.min.js"></script>
+<script>addEventListener("DOMContentLoaded",function(){window.renderMathInElement&&renderMathInElement(document.body,{delimiters:[{left:"$$",right:"$$",display:true},{left:"$",right:"$",display:false}],ignoredClasses:["dollar"],throwOnError:false})})</script>
+<script defer src="/shared/analytics.js"></script>
+<script defer src="/shared/founding-pass.js"></script>
+</body>
+</html>

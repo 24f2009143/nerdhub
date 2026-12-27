@@ -214,6 +214,9 @@
    */
   function paperTime(p) {
     const s = String(p == null ? "" : p).trim();
+    // Staged sitting labels have a subject prefix and a full ISO date.
+    const labelled = /^[a-z][a-z0-9]*-(\d{4}-\d{2}-\d{2})-(?:AN|FN|QP[A-Z]\d+)-/i.exec(s);
+    if (labelled) return paperTime(labelled[1]);
     let m = /^(\d{4})-(\d{2})(?:-(\d{2}))?/.exec(s);
     if (m) return Date.UTC(+m[1], +m[2] - 1, +(m[3] || 1));
     m = /^(\d{4})\s+([A-Za-z]{3})[a-z]*\.?(?:\s+(\d{1,2}))?/.exec(s);

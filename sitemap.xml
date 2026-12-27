@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://nerdhub.tech/</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://nerdhub.tech/</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://nerdhub.tech/pdsa/</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://nerdhub.tech/pdsa/et/</loc><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://nerdhub.tech/mlt/q1/</loc><lastmod>2026-12-26</lastmod></url>
@@ -21,9 +21,22 @@
   <url><loc>https://nerdhub.tech/dbms/et/</loc><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://nerdhub.tech/python/et/</loc><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://nerdhub.tech/tds/et/</loc><lastmod>2026-12-26</lastmod></url>
-  <url><loc>https://nerdhub.tech/guide/</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://nerdhub.tech/sc/et/</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://nerdhub.tech/bdm/et/</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://nerdhub.tech/guide/</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://nerdhub.tech/key-ledger/</loc><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://nerdhub.tech/oppe/</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://nerdhub.tech/bdm/et/study/</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://nerdhub.tech/bdm/et/study/bd-acct/</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://nerdhub.tech/bdm/et/study/bd-credit/</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://nerdhub.tech/bdm/et/study/bd-data/</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://nerdhub.tech/bdm/et/study/bd-econ/</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://nerdhub.tech/bdm/et/study/bd-excel/</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://nerdhub.tech/bdm/et/study/bd-exp/</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://nerdhub.tech/bdm/et/study/bd-hr/</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://nerdhub.tech/bdm/et/study/bd-inv/</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://nerdhub.tech/bdm/et/study/bd-ops/</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://nerdhub.tech/bdm/et/study/bd-sales/</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://nerdhub.tech/ct/et/study/</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://nerdhub.tech/ct/et/study/ct-dictionaries/</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://nerdhub.tech/ct/et/study/ct-filtering/</loc><lastmod>2026-12-27</lastmod></url>
@@ -255,6 +268,17 @@
   <url><loc>https://nerdhub.tech/python/et/study/py-recursion/</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://nerdhub.tech/python/et/study/py-strings/</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://nerdhub.tech/python/et/study/py-values/</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://nerdhub.tech/sc/et/study/</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://nerdhub.tech/sc/et/study/sc-awk/</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://nerdhub.tech/sc/et/study/sc-env/</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://nerdhub.tech/sc/et/study/sc-files/</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://nerdhub.tech/sc/et/study/sc-find/</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://nerdhub.tech/sc/et/study/sc-pipes/</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://nerdhub.tech/sc/et/study/sc-procs/</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://nerdhub.tech/sc/et/study/sc-regex/</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://nerdhub.tech/sc/et/study/sc-scripting/</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://nerdhub.tech/sc/et/study/sc-sed/</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://nerdhub.tech/sc/et/study/sc-tools/</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://nerdhub.tech/stats1/et/study/</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://nerdhub.tech/stats1/et/study/s1-association/</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://nerdhub.tech/stats1/et/study/s1-counting/</loc><lastmod>2026-12-27</lastmod></url>

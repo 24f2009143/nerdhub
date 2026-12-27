@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en" data-level="programming" data-accent="jade">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Processes, jobs and cron scheduling notes · SC End term (IITM BS)</title>
+<meta name="description" content="Processes, jobs and cron scheduling for the IIT Madras BS System Commands end term: 2 worked lessons, formulas and the usual mistakes. Inspect and signal…">
+<link rel="canonical" href="https://nerdhub.tech/sc/et/study/sc-procs/">
+<meta property="og:type" content="article"><meta property="og:title" content="Processes, jobs and cron scheduling notes · SC End term (IITM BS)"><meta property="og:description" content="Processes, jobs and cron scheduling for the IIT Madras BS System Commands end term: 2 worked lessons, formulas and the usual mistakes. Inspect and signal…"><meta property="og:url" content="https://nerdhub.tech/sc/et/study/sc-procs/">
+<meta property="og:image" content="https://nerdhub.tech/assets/og/nerdhub-v2.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="nerdhub: IITM BS End Term. Past papers, solved. 100% free.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://nerdhub.tech/assets/og/nerdhub-v2.png">
+<link rel="stylesheet" href="../../../../mlt/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../../../study.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Processes, jobs and cron scheduling","description":"Processes, jobs and cron scheduling for the IIT Madras BS System Commands end term: 2 worked lessons, formulas and the usual mistakes. Inspect and signal…","url":"https://nerdhub.tech/sc/et/study/sc-procs/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Lesson notes","about":"System Commands","educationalLevel":"Undergraduate"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"nerdhub","item":"https://nerdhub.tech/"},{"@type":"ListItem","position":2,"name":"SC End term notes","item":"https://nerdhub.tech/sc/et/study/"},{"@type":"ListItem","position":3,"name":"Processes & cron","item":"https://nerdhub.tech/sc/et/study/sc-procs/"}]}]}</script>
+</head>
+<body>
+<header><nav aria-label="Breadcrumb"><a href="/">nerdhub</a> / <a href="/sc/et/study/">SC End term notes</a> / Processes &amp; cron</nav><h1>Processes, jobs and cron scheduling</h1></header>
+<main>
+<p>Inspect and signal processes with ps and kill, track background jobs, and read crontab schedules.</p>
+<p><a class="btn" href="../../#topic/sc-procs/lesson/sc-procs-1">Start lesson 1 in the app →</a><a class="btn" href="../../#topic/sc-procs/pyqs">Past questions</a></p>
+<p class="meta">2 lessons. In the app each one goes a step at a time, with pictures that move and questions that mark themselves.</p>
+<h2>Contents</h2><ol><li><a href="#l1">Expand a cron field</a></li><li><a href="#l2">Track background completion</a></li><li><a href="#mistakes">The usual mistakes</a></li></ol>
+<section id="l1"><h2>1. Expand a cron field</h2>
+
+<h3>Predict</h3><div class="q"><p class="qline">Predict first · Expand a cron field</p><p>How often does <em>/20 8 </em> * 2 fire on an ordinary Tuesday?</p><ol type="A"><li>3 times</li><li>4 times</li></ol><details class="fold"><summary>Answer</summary><div><p><b>3 times</b></p><p>Minute sixty belongs to the next hour.</p></div></details></div>
+<h3>Trace each step</h3><p><em>Read minute, hour, day of month, month and weekday. A step repeats within its own field.</em></p><h4>Expand a cron field</h4><div class="tw"><table><tr><th>Step</th><th>Result</th></tr><tr><td><code>08:00</code></td><td><code>first</code></td></tr><tr><td><code>08:20</code></td><td><code>second</code></td></tr><tr><td><code>08:40</code></td><td><code>third</code></td></tr><tr><td><code>09:00</code></td><td><code>wrong hour</code></td></tr></table></div>
+<h3>Check the reasoning</h3><div class="ex"><h4>Worked example</h4><p><b>Problem.</b> How often does <em>/20 8 </em> * 2 fire on an ordinary Tuesday?</p><ol><li>08:00 → first</li><li>08:20 → second</li><li>08:40 → third</li><li>09:00 → wrong hour</li><li>3 times. Minute sixty belongs to the next hour.</li></ol></div>
+<div class="co def"><b class="bt">Definition</b><p>Minute sixty belongs to the next hour.</p></div>
+<h3>Change one condition</h3><div class="q"><p class="qline">Check yourself</p><p>Change the hour to 8-9. How many starts on Tuesday?</p><ol type="A"><li>3</li><li>6</li></ol><p class="meta">One answer is right.</p><ul><li><b>Hint.</b> Read minute, hour, day of month, month and weekday. A step repeats within its own field.</li></ul><details class="fold"><summary>Worked answer</summary><div><p><b>B.</b> 6</p><p><b>Idea.</b> Read minute, hour, day of month, month and weekday. A step repeats within its own field.</p><ol><li>Both endpoints count, giving two sets of three.</li><li>6.</li></ol><div class="co warn"><b class="bt">The usual mistake</b><p>Minute sixty belongs to the next hour.</p></div><p><b>If you got something else.</b></p><ul><li><b>A.</b> Both endpoints count, giving two sets of three.</li></ul></div></details></div><div class="co def"><b class="bt">Remember</b><ul><li>Read minute, hour, day of month, month and weekday. A step repeats within its own field.</li><li>Minute sixty belongs to the next hour.</li></ul></div>
+<h3>Try a past question</h3><p>Now a real one: <a href="../../#topic/sc-procs/pyqs">solve past questions on this topic</a>.</p>
+
+
+
+
+<p><a class="check" href="../../#topic/sc-procs/lesson/sc-procs-1">Do this lesson in the app →</a></p></section>
+<section id="l2"><h2>2. Track background completion</h2>
+
+<h3>Predict</h3><div class="q"><p class="qline">Predict first · Track background completion</p><p>A child prints pine then exits. The parent waits for it then prints fir. Which comes first?</p><ol type="A"><li>fir</li><li>pine</li></ol><details class="fold"><summary>Answer</summary><div><p><b>pine</b></p><p>Starting first alone cannot guarantee finishing first.</p></div></details></div>
+<h3>Trace each step</h3><p><em>An ampersand permits the shell to continue. Waiting for a specific child blocks until that child finishes.</em></p><h4>Track background completion</h4><div class="tw"><table><tr><th>Step</th><th>Result</th></tr><tr><td><code>launch</code></td><td><code>both runnable</code></td></tr><tr><td><code>wait</code></td><td><code>parent paused</code></td></tr><tr><td><code>child exits</code></td><td><code>pine printed</code></td></tr><tr><td><code>resume</code></td><td><code>fir printed</code></td></tr></table></div>
+<h3>Check the reasoning</h3><div class="ex"><h4>Worked example</h4><p><b>Problem.</b> A child prints pine then exits. The parent waits for it then prints fir. Which comes first?</p><ol><li>launch → both runnable</li><li>wait → parent paused</li><li>child exits → pine printed</li><li>resume → fir printed</li><li>pine. Starting first alone cannot guarantee finishing first.</li></ol></div>
+<div class="co def"><b class="bt">Definition</b><p>Starting first alone cannot guarantee finishing first.</p></div>
+<h3>Change one condition</h3><div class="q"><p class="qline">Check yourself</p><p>Drop the wait. Is the order guaranteed?</p><ol type="A"><li>No</li><li>Yes</li></ol><p class="meta">One answer is right.</p><ul><li><b>Hint.</b> An ampersand permits the shell to continue. Waiting for a specific child blocks until that child finishes.</li></ul><details class="fold"><summary>Worked answer</summary><div><p><b>A.</b> No</p><p><b>Idea.</b> An ampersand permits the shell to continue. Waiting for a specific child blocks until that child finishes.</p><ol><li>Either process can run before the other.</li><li>No.</li></ol><div class="co warn"><b class="bt">The usual mistake</b><p>Starting first alone cannot guarantee finishing first.</p></div><p><b>If you got something else.</b></p><ul><li><b>B.</b> Either process can run before the other.</li></ul></div></details></div><div class="co def"><b class="bt">Remember</b><ul><li>An ampersand permits the shell to continue. Waiting for a specific child blocks until that child finishes.</li><li>Starting first alone cannot guarantee finishing first.</li></ul></div>
+<h3>Try a past question</h3><p>Now a real one: <a href="../../#topic/sc-procs/pyqs">solve past questions on this topic</a>.</p>
+
+
+
+
+<p><a class="check" href="../../#topic/sc-procs/lesson/sc-procs-2">Do this lesson in the app →</a></p></section>
+<section id="mistakes"><h2>The usual mistakes</h2><ul><li>Elapsed time can differ from the sum of individual runtimes.</li></ul></section>
+<h2>Other SC End term topics</h2><ul><li><a href="../sc-files/">Files, links, permissions and storage</a></li><li><a href="../sc-env/">Shell environment, variables and packages</a></li><li><a href="../sc-pipes/">Pipes, redirection, expansion and core filters</a></li><li><a href="../sc-find/">File search, xargs and archiving</a></li><li><a href="../sc-regex/">Regular expressions and grep</a></li><li><a href="../sc-sed/">Stream editing with sed</a></li><li><a href="../sc-awk/">Text processing with AWK</a></li><li><a href="../sc-scripting/">Bash scripting, loops and functions</a></li><li><a href="../sc-tools/">Editors, make, networking and Git</a></li></ul>
+</main>
+<footer><p>IITM BS · End term · unofficial, not affiliated with IIT Madras.</p><p><a href="mailto:support@nerdhub.tech?subject=nerdhub%20feedback%3A%20sc%2Fet%2Fstudy%2Fsc-procs%2F">Report a mistake or ask for something</a> · <a href="/privacy.html">Privacy</a></p></footer>
+<script defer src="../../../../mlt/vendor/katex/katex.min.js"></script>
+<script defer src="../../../../mlt/vendor/katex/auto-render.min.js"></script>
+<script>addEventListener("DOMContentLoaded",function(){window.renderMathInElement&&renderMathInElement(document.body,{delimiters:[{left:"$$",right:"$$",display:true},{left:"$",right:"$",display:false}],ignoredClasses:["dollar"],throwOnError:false})})</script>
+<script defer src="/shared/analytics.js"></script>
+<script defer src="/shared/founding-pass.js"></script>
+</body>
+</html>
