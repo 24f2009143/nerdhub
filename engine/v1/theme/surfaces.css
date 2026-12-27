@@ -289,6 +289,13 @@ dl.nh-dl { margin: 0 0 1em; font-family: var(--nh-font-ui); }
 .nh-table { border-collapse: collapse; font-family: var(--nh-font-ui); font-size: var(--nh-t2); min-width: 100%; }
 .nh-table th, .nh-table td { padding: 8px 12px; border: 1px solid var(--nh-rule); text-align: left; vertical-align: top; overflow-wrap: break-word; }
 .nh-table th { background: var(--nh-tint); }
+/* Keep wrapped source aligned under its line number in programming lessons. */
+:is([data-art="python"], [data-art="dbms"]) .nh-flow .nh-code code { white-space: pre-wrap; overflow-wrap: anywhere; }
+:is([data-art="python"], [data-art="dbms"]) .nh-flow .nh-code[data-ln="1"] .nh-l { padding-left: calc(14px + 3.1em); text-indent: -3.1em; }
+:is([data-art="python"], [data-art="dbms"]) .nh-flow .nh-code[data-ln="1"] .nh-l::before { text-indent: 0; }
+@media (max-width: 480px) {
+  :is([data-art="python"], [data-art="dbms"]) .nh-flow .nh-table :is(td, th) { padding-inline: 4px; overflow-wrap: anywhere; }
+}
 .nh-table tr.nh-hl td { background: var(--nh-highlight); }
 .nh-dm { margin: .6em 0 1em; overflow-x: auto; max-width: 100%; }
 .nh-gl { padding: 0; border: 0; background: none; font: inherit; color: inherit; border-bottom: 1px dotted var(--nh-muted); cursor: help; }
