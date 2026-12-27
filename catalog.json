@@ -12,7 +12,7 @@
       "guide": { "topic1": "#topic-divide-conquer", "mit": true },
       "exams": {
         "q2": { "route": "pdsa", "engine": "legacy", "tier": "C", "questions": 159, "progress": true },
-        "et": { "tier": "A", "questions": 654 }
+        "et": { "tier": "A", "topicPages": true, "questions": 654 }
       }
     },
     {
@@ -23,7 +23,7 @@
       "accent": "amethyst",
       "guide": { "topic1": "#t-linear-regression", "resumes": true, "sideMenu": true },
       "exams": {
-        "q1": { "route": "mlt/q1", "engine": "v1", "tier": "C", "questions": 138 },
+        "q1": { "route": "mlt/q1", "engine": "v1", "tier": "C", "topicPages": true, "questions": 138 },
         "q2": { "route": "mlt", "engine": "legacy", "tier": "C", "questions": 161, "progress": true, "searchName": "MLT Quiz 2" },
         "et": {
           "route": "mlt/endterm",
@@ -51,7 +51,7 @@
       "guide": { "topic1": "#topic/web-arch", "mit": true },
       "exams": {
         "q2": { "route": "mad1", "engine": "legacy", "tier": "C", "questions": 160, "progress": true },
-        "et": { "tier": "A", "questions": 654 }
+        "et": { "tier": "A", "topicPages": true, "questions": 654 }
       }
     },
     {
@@ -62,7 +62,7 @@
       "accent": "ruby",
       "guide": { "topic1": "#topic/eigen-diagonalization", "mit": true },
       "exams": {
-        "q1": { "route": "mlf/q1", "engine": "v1", "tier": "C", "questions": 153 },
+        "q1": { "route": "mlf/q1", "engine": "v1", "tier": "C", "topicPages": true, "questions": 153 },
         "q2": { "route": "mlf", "engine": "legacy", "tier": "C", "questions": 140, "progress": true },
         "et": { "route": "mlf/et", "engine": "v1", "tier": "C", "topicPages": true, "questions": 307 }
       }
@@ -76,7 +76,7 @@
       "guide": { "topic1": "#topic/oop-dispatch" },
       "exams": {
         "q2": { "route": "java", "engine": "legacy", "tier": "C", "questions": 135, "progress": true },
-        "et": { "tier": "A", "questions": 595 }
+        "et": { "tier": "A", "topicPages": true, "questions": 595 }
       }
     },
     {
@@ -85,7 +85,7 @@
       "title": "Mathematics for Data Science II",
       "level": "foundation",
       "accent": "sapphire",
-      "exams": { "et": { "tier": "B", "questions": 279 } }
+      "exams": { "et": { "tier": "B", "topicPages": true, "questions": 279 } }
     },
     {
       "id": "stats1",
@@ -93,7 +93,7 @@
       "title": "Statistics for Data Science I",
       "level": "foundation",
       "accent": "peridot",
-      "exams": { "et": { "tier": "B", "questions": 74 } }
+      "exams": { "et": { "tier": "B", "topicPages": true, "questions": 74 } }
     },
     {
       "id": "math1",
@@ -101,7 +101,7 @@
       "title": "Mathematics for Data Science I",
       "level": "foundation",
       "accent": "amethyst",
-      "exams": { "et": { "tier": "B", "questions": 176 } }
+      "exams": { "et": { "tier": "B", "topicPages": true, "questions": 176 } }
     },
     {
       "id": "stats2",
@@ -109,7 +109,7 @@
       "title": "Statistics for Data Science II",
       "level": "foundation",
       "accent": "ruby",
-      "exams": { "et": { "tier": "B", "questions": 218 } }
+      "exams": { "et": { "tier": "B", "topicPages": true, "questions": 218 } }
     },
     {
       "id": "ct",
@@ -117,7 +117,7 @@
       "title": "Computational Thinking",
       "level": "foundation",
       "accent": "jade",
-      "exams": { "et": { "tier": "B", "questions": 258 } }
+      "exams": { "et": { "tier": "B", "topicPages": true, "questions": 258 } }
     },
     {
       "id": "dbms",
@@ -125,7 +125,7 @@
       "title": "Database Management Systems",
       "level": "programming",
       "accent": "aquamarine",
-      "exams": { "et": { "tier": "A", "questions": 483 } }
+      "exams": { "et": { "tier": "A", "topicPages": true, "questions": 483 } }
     },
     {
       "id": "python",
@@ -133,7 +133,7 @@
       "title": "Programming in Python",
       "level": "foundation",
       "accent": "aquamarine",
-      "exams": { "et": { "tier": "A", "questions": 258 } }
+      "exams": { "et": { "tier": "A", "topicPages": true, "questions": 258 } }
     },
     {
       "id": "tds",
@@ -141,7 +141,7 @@
       "title": "Tools in Data Science",
       "level": "data-science",
       "accent": "jade",
-      "exams": { "et": { "tier": "A", "questions": 478 } }
+      "exams": { "et": { "tier": "A", "topicPages": true, "questions": 478 } }
     }
   ]
 }

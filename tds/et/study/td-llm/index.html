@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en" data-level="data-science" data-accent="jade">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Large language models notes · TDS End term (IITM BS)</title>
+<meta name="description" content="Large language models for the IIT Madras BS Tools in Data Science end term: 2 worked lessons and the formulas to keep. Writing prompts, grounding answers in…">
+<link rel="canonical" href="https://nerdhub.tech/tds/et/study/td-llm/">
+<meta property="og:type" content="article"><meta property="og:title" content="Large language models notes · TDS End term (IITM BS)"><meta property="og:description" content="Large language models for the IIT Madras BS Tools in Data Science end term: 2 worked lessons and the formulas to keep. Writing prompts, grounding answers in…"><meta property="og:url" content="https://nerdhub.tech/tds/et/study/td-llm/">
+<meta property="og:image" content="https://nerdhub.tech/assets/og/nerdhub-v2.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="nerdhub: IITM BS End Term. Past papers, solved. 100% free.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://nerdhub.tech/assets/og/nerdhub-v2.png">
+<link rel="stylesheet" href="../../../../mlt/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../../../study.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Large language models","description":"Large language models for the IIT Madras BS Tools in Data Science end term: 2 worked lessons and the formulas to keep. Writing prompts, grounding answers in…","url":"https://nerdhub.tech/tds/et/study/td-llm/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Lesson notes","about":"Tools in Data Science","educationalLevel":"Undergraduate"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"nerdhub","item":"https://nerdhub.tech/"},{"@type":"ListItem","position":2,"name":"TDS End term notes","item":"https://nerdhub.tech/tds/et/study/"},{"@type":"ListItem","position":3,"name":"LLMs","item":"https://nerdhub.tech/tds/et/study/td-llm/"}]}]}</script>
+</head>
+<body>
+<header><nav aria-label="Breadcrumb"><a href="/">nerdhub</a> / <a href="/tds/et/study/">TDS End term notes</a> / LLMs</nav><h1>Large language models</h1></header>
+<main>
+<p>Writing prompts, grounding answers in your own documents, and knowing what a model cannot do.</p>
+<p><a class="btn" href="../../#topic/td-llm/lesson/td-instructions">Start lesson 1 in the app →</a><a class="btn" href="../../#topic/td-llm/pyqs">Past questions</a></p>
+<p class="meta">2 lessons. In the app each one goes a step at a time, with pictures that move and questions that mark themselves.</p>
+<h2>Contents</h2><ol><li><a href="#l1">Turn a vague prompt into a test</a></li><li><a href="#l2">Trace an answer back to a passage</a></li><li><a href="#formulas">Formulas to keep</a></li></ol>
+<section id="l1"><h2>1. Turn a vague prompt into a test</h2>
+
+<h3>Make a prediction</h3><div class="q"><p class="qline">Predict first</p><p>A notice reads “Studio opens Friday”. A calendar extractor must return a weekday and an exact date, using null for missing fields. What date should it give?</p><ol type="A"><li>null</li><li>The next Friday</li></ol><details class="fold"><summary>Answer</summary><div><p><b>null</b></p><p>Friday supplies the weekday. Picking the next occurrence adds a reference date the notice never gave.</p></div></details></div>
+<h3>What makes an extraction prompt testable?</h3><p><em>An extraction task copies supported facts into fields. A generation task may create new wording. Specify which freedom the model has.</em></p><p>A language model learns patterns in token sequences. A fluent completion may invent a detail. Put stable behaviour and boundaries in a system instruction, the current task and delimited data in the user message. State the output shape and what to do when evidence is missing. Test examples that include ambiguity.</p>
+<h3>Audit each field</h3><h4>Audit each field</h4><div class="tw"><table><tr><th>Field</th><th>Output</th><th>What happens</th></tr><tr><td><code>weekday</code></td><td><code>Friday</code></td><td>Copy the explicit weekday.</td></tr><tr><td><code>date</code></td><td><code>null</code></td><td>There is no day, month or year.</td></tr><tr><td><code>evidence</code></td><td><code>opens Friday</code></td><td>Keep the supporting words for review.</td></tr></table></div>
+<h3>Make the output measurable</h3><div class="ex"><h4>Worked example: Make the output measurable</h4><p><b>Problem.</b> A library wants to extract room names and start times from club notices. How can you tell whether a prompt works?</p><ol><li>Define two fields and accept only explicit values. Tell the model to treat each notice as data and use null for anything absent.</li><li>For “Meet in Cedar at dusk”, expect Cedar and a missing clock time under a strict hours-and-minutes format.</li><li>Compare each field against reviewed examples. Track invented values separately from omissions. Remove unnecessary personal details before processing.</li></ol><p><b>Common mistake.</b> A response can be valid JSON and still contain an invented fact.</p></div>
+<h3>Try a new case</h3><div class="q"><p class="qline">Check yourself</p><p>A record says “Talk ends at 4 pm”. Extract only an explicit start time. Which answer passes?</p><ol type="A"><li>null</li><li>4 pm</li><li>3 pm</li></ol><p class="meta">One answer is right.</p><details class="fold"><summary>Worked answer</summary><div><p><b>A.</b> null</p><p><b>Idea.</b> An extraction task copies supported facts into fields. A generation task may create new wording. Specify which freedom the model has.</p><ol><li>Find the event attached to the time.</li><li>No time is attached to a start, so use the missing-value rule.</li></ol><div class="co warn"><b class="bt">The usual mistake</b><p>A response can be valid JSON and still contain an invented fact.</p></div><p><b>If you got something else.</b></p><ul><li><b>B.</b> That time labels an ending.</li><li><b>C.</b> An hour-long duration would have to be assumed.</li></ul></div></details></div>
+<h3>Recall the rule</h3><div class="co def"><b class="bt">Remember</b><ul><li>Name the fields, define valid evidence, give a missing-value rule and check the result against labelled examples.</li><li>A response can be valid JSON and still contain an invented fact.</li></ul></div>
+<h3>Try a past question</h3><p>Now a real one: <a href="../../#topic/td-llm/pyqs">solve past questions on this topic</a>.</p>
+
+
+
+
+<p><a class="check" href="../../#topic/td-llm/lesson/td-instructions">Do this lesson in the app →</a></p></section>
+<section id="l2"><h2>2. Trace an answer back to a passage</h2>
+
+<h3>Make a prediction</h3><div class="q"><p class="qline">Predict first</p><p>A query asks about the west studio. The top passage describes the east studio. What has the search score established?</p><ol type="A"><li>That the passage answers the question</li><li>Similarity</li></ol><details class="fold"><summary>Answer</summary><div><p><b>Similarity</b></p><p>Both studios share vocabulary. Similarity ranks candidates, while the location must still match.</p></div></details></div>
+<h3>How do you separate retrieval from generation errors?</h3><p><em>Retrieval-augmented generation (RAG) looks up relevant evidence and places it in context before the model writes an answer.</em></p><p>Split documents into meaningful passages with source and date. An embedding represents content as numbers. Compare query and passage vectors to shortlist similar material, then check the exact entity, date and permission to use it. A multimodal system may also retrieve diagrams or image captions.</p>
+<h3>Review the shortlist</h3><h4>Review the shortlist</h4><div class="tw"><table><tr><th>Score</th><th>Room</th><th>What happens</th></tr><tr><td><code>0.96</code></td><td><code>East</code></td><td>Reject the wrong room.</td></tr><tr><td><code>0.91</code></td><td><code>West</code></td><td>Check whether this timetable is current.</td></tr><tr><td><code>0.82</code></td><td><code>West</code></td><td>An older timetable can help with historical questions.</td></tr></table></div>
+<h3>Find the failing stage</h3><div class="ex"><h4>Worked example: Find the failing stage</h4><p><b>Problem.</b> A visitor asks whether the west studio opens on Sunday. The index contains the correct current timetable, yet only the east timetable reaches the model.</p><ol><li>Inspect the retrieved passages before inspecting the prose. The supplied evidence already misses the requested room.</li><li>Filter by room and effective date, retrieve again and check the relevant Sunday entry.</li><li>Pass that entry with a source reference. Require an explicit “unknown” when hours are absent, then check that the answer agrees with the entry.</li></ol><p><b>Common mistake.</b> A larger response limit gives the model more space to write. It cannot supply an omitted document.</p></div>
+<h3>Try a new case</h3><div class="q"><p class="qline">Check yourself</p><p>A current page in context says “Lift closed”. The assistant says “Lift open”. Where is the first clear failure?</p><ol type="A"><li>Index coverage</li><li>Answer generation</li><li>Query retrieval</li></ol><p class="meta">One answer is right.</p><details class="fold"><summary>Worked answer</summary><div><p><b>B.</b> Answer generation</p><p><b>Idea.</b> Retrieval-augmented generation (RAG) looks up relevant evidence and places it in context before the model writes an answer.</p><ol><li>Check the provided evidence first.</li><li>The final claim reverses the supplied fact.</li></ol><div class="co warn"><b class="bt">The usual mistake</b><p>A larger response limit gives the model more space to write. It cannot supply an omitted document.</p></div><p><b>If you got something else.</b></p><ul><li><b>A.</b> The required page was indexed and found.</li><li><b>C.</b> The correct passage reached the model.</li></ul></div></details></div>
+<h3>Recall the rule</h3><div class="co def"><b class="bt">Remember</b><ul><li>First ask whether the correct evidence reached the model. Then ask whether the answer follows from it.</li><li>A larger response limit gives the model more space to write. It cannot supply an omitted document.</li></ul></div>
+<h3>Try a past question</h3><p>Now a real one: <a href="../../#topic/td-llm/pyqs">solve past questions on this topic</a>.</p>
+
+
+
+
+<p><a class="check" href="../../#topic/td-llm/lesson/td-evidence">Do this lesson in the app →</a></p></section>
+<section id="formulas"><h2>Formulas to keep</h2><div class="tw"><table><thead><tr><th scope="col">Formula</th><th scope="col">What it means</th></tr></thead><tbody><tr><td>Name the fields, define valid evidence, give a missing-value rule and check the result against labelled examples.</td><td>What makes an extraction prompt testable?</td></tr><tr><td>First ask whether the correct evidence reached the model. Then ask whether the answer follows from it.</td><td>How do you separate retrieval from generation errors?</td></tr></tbody></table></div></section>
+<h2>Other TDS End term topics</h2><ul><li><a href="../td-dev/">Development tools</a></li><li><a href="../td-deploy/">Deployment</a></li><li><a href="../td-source/">Data sourcing</a></li><li><a href="../td-prep/">Data preparation</a></li><li><a href="../td-analysis/">Data analysis</a></li><li><a href="../td-geo/">Maps and networks</a></li><li><a href="../td-visual/">Visualisation and stories</a></li></ul>
+</main>
+<footer><p>IITM BS · End term · unofficial, not affiliated with IIT Madras.</p><p><a href="mailto:support@nerdhub.tech?subject=nerdhub%20feedback%3A%20tds%2Fet%2Fstudy%2Ftd-llm%2F">Report a mistake or ask for something</a> · <a href="/privacy.html">Privacy</a></p></footer>
+<script defer src="../../../../mlt/vendor/katex/katex.min.js"></script>
+<script defer src="../../../../mlt/vendor/katex/auto-render.min.js"></script>
+<script>addEventListener("DOMContentLoaded",function(){window.renderMathInElement&&renderMathInElement(document.body,{delimiters:[{left:"$$",right:"$$",display:true},{left:"$",right:"$",display:false}],ignoredClasses:["dollar"],throwOnError:false})})</script>
+<script defer src="/shared/analytics.js"></script>
+<script defer src="/shared/founding-pass.js"></script>
+</body>
+</html>

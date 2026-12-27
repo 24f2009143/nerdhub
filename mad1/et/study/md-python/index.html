@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en" data-level="programming" data-accent="jade">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Python for web programs notes · MAD 1 End term (IITM BS)</title>
+<meta name="description" content="Python for web programs for the IIT Madras BS Modern Application Development I end term: 3 worked lessons, formulas and the usual mistakes. What a program…">
+<link rel="canonical" href="https://nerdhub.tech/mad1/et/study/md-python/">
+<meta property="og:type" content="article"><meta property="og:title" content="Python for web programs notes · MAD 1 End term (IITM BS)"><meta property="og:description" content="Python for web programs for the IIT Madras BS Modern Application Development I end term: 3 worked lessons, formulas and the usual mistakes. What a program…"><meta property="og:url" content="https://nerdhub.tech/mad1/et/study/md-python/">
+<meta property="og:image" content="https://nerdhub.tech/assets/og/nerdhub-v2.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="nerdhub: IITM BS End Term. Past papers, solved. 100% free.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://nerdhub.tech/assets/og/nerdhub-v2.png">
+<link rel="stylesheet" href="../../../../mlt/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../../../study.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Python for web programs","description":"Python for web programs for the IIT Madras BS Modern Application Development I end term: 3 worked lessons, formulas and the usual mistakes. What a program…","url":"https://nerdhub.tech/mad1/et/study/md-python/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Lesson notes","about":"Modern Application Development I","educationalLevel":"Undergraduate"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"nerdhub","item":"https://nerdhub.tech/"},{"@type":"ListItem","position":2,"name":"MAD 1 End term notes","item":"https://nerdhub.tech/mad1/et/study/"},{"@type":"ListItem","position":3,"name":"Python","item":"https://nerdhub.tech/mad1/et/study/md-python/"}]}]}</script>
+</head>
+<body>
+<header><nav aria-label="Breadcrumb"><a href="/">nerdhub</a> / <a href="/mad1/et/study/">MAD 1 End term notes</a> / Python</nav><h1>Python for web programs</h1></header>
+<main>
+<p>What a program prints, from its arguments, strings and functions.</p>
+<p><a class="btn" href="../../#topic/md-python/lesson/py-argv">Start lesson 1 in the app →</a><a class="btn" href="../../#topic/md-python/pyqs">Past questions</a></p>
+<p class="meta">3 lessons. In the app each one goes a step at a time, with pictures that move and questions that mark themselves.</p>
+<h2>Contents</h2><ol><li><a href="#l1">Command line arguments and program flow</a></li><li><a href="#l2">Strings, collections and functions</a></li><li><a href="#l3">Files, CSV and charts</a></li><li><a href="#formulas">Formulas to keep</a></li><li><a href="#mistakes">The usual mistakes</a></li></ol>
+<section id="l1"><h2>1. Command line arguments and program flow</h2>
+
+<h3>Guess first</h3><div class="q"><p class="qline">Predict first · Numbers or text?</p><p>A program prints <code>sys.argv[1] + sys.argv[2]</code> and is run with <code>7 5</code>. What appears?</p><ol type="A"><li>12</li><li>75</li></ol><details class="fold"><summary>Answer</summary><div><p><b>75</b></p><p>Every argument is a string, so <code>+</code> joins them.</p></div></details></div>
+<h3>The list</h3><p><em><code>sys.argv</code> is a list of strings: the program&#39;s name first, then what was typed after it.</em></p><h4>python calc.py 8 2</h4><div class="tw"><table><tr><th>index</th><th>value</th></tr><tr><td><code>0</code></td><td><code>&#39;calc.py&#39;</code></td></tr><tr><td><code>1</code></td><td><code>&#39;8&#39;</code></td></tr><tr><td><code>2</code></td><td><code>&#39;2&#39;</code></td></tr></table></div>
+<h3>Convert first</h3><pre><code>import sys
+
+if len(sys.argv) &lt; 3:
+    sys.exit(&quot;need two numbers&quot;)
+print(int(sys.argv[1]) * int(sys.argv[2]))</code></pre>
+<h3>Your turn</h3><div class="q"><p class="qline">Check yourself</p><p>A program is <code>print(len(sys.argv), sys.argv[1] + sys.argv[2])</code>, after <code>import sys</code>. It is run as <code>python j.py 10 20</code>. What is printed?</p><ol type="A"><li><code>3 30</code></li><li><code>3 1020</code></li><li><code>2 1020</code></li></ol><p class="meta">One answer is right.</p><ul><li><b>Hint.</b> Count the name; add strings.</li></ul><details class="fold"><summary>Worked answer</summary><div><p><b>B.</b> <code>3 1020</code></p><p><b>Idea.</b> Count the name; add strings.</p><ol><li>argv has 3 items.</li><li>&#39;10&#39; + &#39;20&#39; joins to &#39;1020&#39;.</li></ol><div class="co warn"><b class="bt">The usual mistake</b><p>Adding as numbers.</p></div><p><b>If you got something else.</b></p><ul><li><b>A.</b> The arguments are strings.</li><li><b>C.</b> The program name is an item too.</li></ul></div></details></div>
+<h3>Truth of text</h3><div class="tw"><table><thead><tr><th scope="col">expression</th><th scope="col">value</th></tr></thead><tbody><tr><td><code>bool(&quot;0&quot;)</code></td><td>True: the string is not empty</td></tr><tr><td><code>bool(&quot;&quot;)</code></td><td>False</td></tr><tr><td><code>int(&quot;08&quot;)</code></td><td>8</td></tr><tr><td><code>&quot;3&quot; * 2</code></td><td>&#39;33&#39;</td></tr></tbody></table></div>
+<h3>Run or import</h3><pre><code># tools.py
+def hello():
+    print(&quot;hi&quot;)
+
+if __name__ == &quot;__main__&quot;:
+    hello()
+
+# main.py
+import tools            # hello() does not run
+print(tools.__name__)   # tools</code></pre>
+<h3>Your turn: predict</h3><div class="q"><p class="qline">Fill in the table · python s.py 4 9 1</p><p>The program is <code>print(sys.argv[2:])</code> and <code>print(max(sys.argv[1:]))</code>. Strings compare character by character.</p><div class="tw"><table><tr><th>line</th><th>output</th></tr><tr><td>1</td><td>?</td></tr><tr><td>2</td><td>?</td></tr></table></div><details class="fold"><summary>The filled table</summary><div><div class="tw"><table><tr><th>line</th><th>output</th></tr><tr><td>1</td><td><b>[&#39;9&#39;, &#39;1&#39;]</b></td></tr><tr><td>2</td><td><b>9</b></td></tr></table></div></div></details></div>
+<h3>Your turn</h3><div class="q"><p class="qline">Check yourself</p><p><code>tools.py</code> defines <code>hello()</code> and calls it only under <code>if __name__ == &quot;__main__&quot;:</code>. Another file does <code>import tools</code> and then <code>print(tools.__name__)</code>. What is printed?</p><ol type="A"><li><code>hi</code> then <code>tools</code></li><li><code>tools</code></li><li><code>__main__</code></li></ol><p class="meta">One answer is right.</p><ul><li><b>Hint.</b> Is tools being run or imported?</li></ul><details class="fold"><summary>Worked answer</summary><div><p><b>B.</b> <code>tools</code></p><p><b>Idea.</b> Is tools being run or imported?</p><ol><li>It is imported, so the guarded call is skipped.</li><li>Its name is the module name.</li></ol><div class="co warn"><b class="bt">The usual mistake</b><p>Thinking import runs the guarded block.</p></div><p><b>If you got something else.</b></p><ul><li><b>A.</b> The guard is false on import.</li><li><b>C.</b> Only the file being run is <code>__main__</code>.</li></ul></div></details></div>
+<h3>The shell groups the words</h3><div class="ex"><h4>Worked example: The shell groups the words</h4><p><b>Problem.</b> Run <code>python card.py &quot;blue sky&quot; 3</code>. What prints?</p><pre><code>import sys
+from jinja2 import Template
+s, n = sys.argv[1:]
+print(Template(&quot;{{ s * n }}&quot;).render(s=s[0], n=int(n)))</code></pre><ol><li>The quotes make blue sky one argument. Skipping the script name leaves two strings.</li><li>The template receives the letter b and the integer 3.</li><li>String repetition produces <code>bbb</code>, followed by the newline from print.</li></ol><p><b>Common mistake.</b> Shell quotes group text. They are absent from the argument itself.</p></div>
+<h3>The trap</h3><div class="co warn"><b class="bt">Index out of range</b><p>Reading <code>sys.argv[1]</code> when nothing was typed raises <code>IndexError</code>. Test the length first.</p></div><div class="co def"><b class="bt">Remember</b><ul><li>Arguments are always strings.</li><li>The guard runs only when the file itself is run.</li></ul></div>
+<h3>Now a real one</h3><p>Now a real one: <a href="../../#topic/md-python/pyqs">solve past questions on this topic</a>.</p>
+
+
+<h3>New words</h3><div class="tw"><table><thead><tr><th scope="col">Word</th><th scope="col">What it means</th></tr></thead><tbody><tr><td>sys.argv[0]</td><td>The name of the program being run.</td></tr><tr><td>__name__</td><td><code>&quot;__main__&quot;</code> when the file is run, the module&#39;s name when imported.</td></tr><tr><td>Exit</td><td><code>sys.exit()</code> stops the program.</td></tr></tbody></table></div>
+
+<p><a class="check" href="../../#topic/md-python/lesson/py-argv">Do this lesson in the app →</a></p></section>
+<section id="l2"><h2>2. Strings, collections and functions</h2>
+
+<h3>Guess first</h3><div class="q"><p class="qline">Predict first · Who changes?</p><p><code>s = &quot;ab&quot;</code> then <code>s.upper()</code> is called and its result ignored. What is <code>s</code>?</p><ol type="A"><li>&#39;AB&#39;</li><li>&#39;ab&#39;</li></ol><details class="fold"><summary>Answer</summary><div><p><b>&#39;ab&#39;</b></p><p>Strings are immutable: the method returns a new one.</p></div></details></div>
+<h3>String methods</h3><p><em>Know what each method returns and whether it changes the object or makes a new one.</em></p><div class="tw"><table><thead><tr><th scope="col">call on <code>&quot;a-b-c&quot;</code></th><th scope="col">returns</th></tr></thead><tbody><tr><td><code>.split(&quot;-&quot;)</code></td><td>[&#39;a&#39;, &#39;b&#39;, &#39;c&#39;]</td></tr><tr><td><code>.replace(&quot;-&quot;, &quot;&quot;)</code></td><td>&#39;abc&#39;</td></tr><tr><td><code>.count(&quot;-&quot;)</code></td><td>2</td></tr><tr><td><code>[::-1]</code></td><td>&#39;c-b-a&#39;</td></tr><tr><td><code>&quot;+&quot;.join(&quot;xy&quot;)</code></td><td>&#39;x+y&#39;</td></tr></tbody></table></div>
+<h3>Two names, one list</h3><pre><code>a = [1, 2]
+b = a
+c = a[:]
+b.append(3)
+print(len(a), len(c))   # 3 2</code></pre>
+<h3>Your turn</h3><div class="q"><p class="qline">Check yourself</p><p>The code is <code>a = [1, 2]</code>, <code>b = a</code>, <code>c = a[:]</code>, <code>b.append(3)</code>, <code>print(len(a), len(c))</code>. What is printed?</p><ol type="A"><li><code>2 2</code></li><li><code>3 2</code></li><li><code>3 3</code></li></ol><p class="meta">One answer is right.</p><ul><li><b>Hint.</b> Which names share one list?</li></ul><details class="fold"><summary>Worked answer</summary><div><p><b>B.</b> <code>3 2</code></p><p><b>Idea.</b> Which names share one list?</p><ol><li>b is another name for a.</li><li>c is a copy made before the append.</li></ol><div class="co warn"><b class="bt">The usual mistake</b><p>Treating assignment as a copy.</p></div><p><b>If you got something else.</b></p><ul><li><b>A.</b> b and a are one list.</li><li><b>C.</b> The slice made a separate copy.</li></ul></div></details></div>
+<h3>Dictionaries</h3><div class="tw"><table><thead><tr><th scope="col">call on <code>d = {&quot;a&quot;: 1}</code></th><th scope="col">gives</th></tr></thead><tbody><tr><td><code>d[&quot;b&quot;]</code></td><td>KeyError</td></tr><tr><td><code>d.get(&quot;b&quot;)</code></td><td>None</td></tr><tr><td><code>d.get(&quot;b&quot;, 0)</code></td><td>0</td></tr><tr><td><code>list(d.items())</code></td><td>[(&#39;a&#39;, 1)]</td></tr></tbody></table></div>
+<h3>Decorators</h3><p>Writing <code>@wrap</code> above <code>def f</code> means <code>f = wrap(f)</code>. Calling <code>f</code> now calls what <code>wrap</code> returned. Flask&#39;s <code>@app.route</code> is a decorator that records the function for a path. When two are stacked, the one nearest the function wraps it first.</p>
+<h3>Your turn: comprehension</h3><div class="q"><p class="qline">Your move · Read it</p><p>What is <code>[x*x for x in range(5) if x % 2]</code>?</p><ol type="A"><li>[1, 9]</li><li>[0, 4, 16]</li><li>[1, 4, 9, 16]</li></ol><details class="fold"><summary>Answer</summary><div><p><b>A</b></p><ul><li><b>A.</b> x % 2 is true for 1 and 3.</li><li><b>B.</b> Those are the even ones.</li><li><b>C.</b> The condition is being ignored.</li></ul></div></details></div>
+<h3>Your turn</h3><div class="q"><p class="qline">Check yourself</p><p><code>twice(f)</code> returns a wrapper that gives <code>f(f(x))</code>. It decorates <code>def add3(n): return n + 3</code>. What does <code>add3(1)</code> give?</p><p class="meta">Type the answer.</p><ul><li><b>Hint.</b> The name now means the wrapper.</li></ul><details class="fold"><summary>Worked answer</summary><div><p><b>7</b></p><p><b>Idea.</b> The name now means the wrapper.</p><ol><li>add3(1) runs f(f(1)).</li><li>1 → 4 → 7.</li></ol><div class="co warn"><b class="bt">The usual mistake</b><p>Calling the original once.</p></div><p><b>If you got something else.</b></p><ul><li><b>4.</b> The decorated name calls the function twice.</li></ul></div></details></div>
+<h3>A decorator changes the result</h3><div class="ex"><h4>Worked example: A decorator changes the result</h4><p><b>Problem.</b> What prints when the decorated function runs?</p><pre><code>def wrap(f):
+    def run(x):
+        return f(x + 2) * 3
+    return run
+@wrap
+def score(x):
+    return x - 1
+print(score(4))</code></pre><ol><li>Decoration replaces the name score with the wrapper run. Its f still refers to the original function.</li><li>The wrapper passes 6 into the original, which returns 5.</li><li>The wrapper multiplies by 3 and returns 15. The outer print displays 15.</li></ol><p><b>Common mistake.</b> Apply the argument transformation before entering the original function.</p></div>
+<h3>The trap</h3><div class="co warn"><b class="bt">append returns None</b><p><code>items = items.append(4)</code> loses the list: <code>append</code>, <code>sort</code> and <code>reverse</code> change in place and return <code>None</code>.</p></div><div class="co def"><b class="bt">Remember</b><ul><li>Assignment names; it does not copy.</li><li>Methods that change in place return None.</li></ul></div>
+<h3>Now a real one</h3><p>Now a real one: <a href="../../#topic/md-python/pyqs">solve past questions on this topic</a>.</p>
+
+
+<h3>New words</h3><div class="tw"><table><thead><tr><th scope="col">Word</th><th scope="col">What it means</th></tr></thead><tbody><tr><td>Mutable</td><td>Can be changed in place: list, dict, set.</td></tr><tr><td>Immutable</td><td>Cannot: str, tuple, int.</td></tr><tr><td>Decorator</td><td>A function that wraps another function.</td></tr></tbody></table></div>
+
+<p><a class="check" href="../../#topic/md-python/lesson/py-lang">Do this lesson in the app →</a></p></section>
+<section id="l3"><h2>3. Files, CSV and charts</h2>
+
+<h3>Guess first</h3><div class="q"><p class="qline">Predict first · What type?</p><p>A CSV cell reads <code>40</code>. What does Python give you for it?</p><ol type="A"><li>the int 40</li><li>the string &#39;40&#39;</li></ol><details class="fold"><summary>Answer</summary><div><p><b>the string &#39;40&#39;</b></p><p>The csv module does not guess types.</p></div></details></div>
+<h3>Read rows</h3><p><em>Open a file with <code>with</code>, read its rows, and everything read is text until converted.</em></p><pre><code>import csv
+with open(&quot;m.csv&quot;) as f:
+    rows = list(csv.DictReader(f))
+print(sum(int(r[&quot;marks&quot;]) for r in rows))</code></pre>
+<h3>Modes</h3><div class="tw"><table><thead><tr><th scope="col">mode</th><th scope="col">does</th></tr></thead><tbody><tr><td><code>r</code></td><td>read; the file must exist</td></tr><tr><td><code>w</code></td><td>empty it, then write</td></tr><tr><td><code>a</code></td><td>write at the end</td></tr></tbody></table></div>
+<h3>Your turn</h3><div class="q"><p class="qline">Check yourself</p><p><code>m.csv</code> holds the header <code>name,marks</code> and the rows <code>Ravi,40</code> and <code>Meena,55</code>. A program sums <code>int(r[&quot;marks&quot;])</code> over <code>csv.DictReader</code> rows. What does it print?</p><p class="meta">Type the answer.</p><ul><li><b>Hint.</b> Convert each cell, then add.</li></ul><details class="fold"><summary>Worked answer</summary><div><p><b>95</b></p><p><b>Idea.</b> Convert each cell, then add.</p><ol><li>Two rows: &#39;40&#39; and &#39;55&#39;.</li><li>40 + 55 = 95.</li></ol><div class="co warn"><b class="bt">The usual mistake</b><p>Joining the strings.</p></div><p><b>If you got something else.</b></p><ul><li><b>4055.</b> int() makes them numbers.</li></ul></div></details></div>
+<h3>A chart</h3><pre><code>import matplotlib.pyplot as plt
+plt.bar([&quot;A&quot;, &quot;B&quot;], [3, 5])
+plt.savefig(&quot;static/marks.svg&quot;)</code></pre>
+<h3>Your turn: total</h3><div class="q"><p class="qline">Fill in the table · Header name,marks; rows Ravi,40 and Meena,55</p><p>Fill in what the program holds.</p><div class="tw"><table><tr><th>expression</th><th>value</th></tr><tr><td>len(rows)</td><td>?</td></tr><tr><td>total of marks</td><td>?</td></tr></table></div><details class="fold"><summary>The filled table</summary><div><div class="tw"><table><tr><th>expression</th><th>value</th></tr><tr><td>len(rows)</td><td><b>2</b></td></tr><tr><td>total of marks</td><td><b>95</b></td></tr></table></div></div></details></div>
+<h3>A comma inside one field</h3><div class="ex"><h4>Worked example: A comma inside one field</h4><p><b>Problem.</b> Read the line <code>&quot;North, gate&quot;,12,7</code> with Python’s default <code>csv.reader</code>. What is the sum of the last two columns?</p><ol><li>Quotes protect the comma inside the first field, so the reader gives three strings.</li><li>Convert the last two with <code>int(row[1])</code> and <code>int(row[2])</code>.</li><li>The result is 12 + 7 = 19. Direct string addition would give <code>127</code>.</li></ol><p><b>Common mistake.</b> Splitting on every comma would shift the column positions.</p></div>
+<h3>The trap</h3><div class="co warn"><b class="bt">w erases</b><p>Opening with <code>&quot;w&quot;</code> empties the file at once, even if nothing is written.</p></div><div class="co def"><b class="bt">Remember</b><ul><li>CSV cells are strings.</li><li><code>w</code> empties, <code>a</code> appends.</li></ul></div>
+<h3>Your turn</h3><div class="q"><p class="qline">Check yourself</p><p>Which mode keeps the old contents and adds to them?</p><ol type="A"><li><code>w</code></li><li><code>a</code></li><li><code>r</code></li></ol><p class="meta">One answer is right.</p><ul><li><b>Hint.</b> Append.</li></ul><details class="fold"><summary>Worked answer</summary><div><p><b>B.</b> <code>a</code></p><p><b>Idea.</b> Append.</p><ol><li><code>w</code> truncates.</li><li><code>a</code> appends.</li></ol><div class="co warn"><b class="bt">The usual mistake</b><p>Using w to add.</p></div><p><b>If you got something else.</b></p><ul><li><b>A.</b> It empties the file first.</li><li><b>C.</b> It cannot write.</li></ul></div></details></div>
+
+
+<h3>New words</h3><div class="tw"><table><thead><tr><th scope="col">Word</th><th scope="col">What it means</th></tr></thead><tbody><tr><td>with</td><td>Closes the file when the block ends.</td></tr><tr><td>DictReader</td><td>Each row becomes a dict keyed by the header.</td></tr><tr><td>savefig</td><td>Writes a chart to a picture file.</td></tr></tbody></table></div>
+<p>Now a real one: <a href="../../#topic/md-python/pyqs">solve past questions on this topic</a>.</p>
+<p><a class="check" href="../../#topic/md-python/lesson/py-file">Do this lesson in the app →</a></p></section>
+<section id="formulas"><h2>Formulas to keep</h2><div class="tw"><table><thead><tr><th scope="col">Formula</th><th scope="col">What it means</th></tr></thead><tbody><tr><td>$\text{argv}[0]=\text{program name}$</td><td>Arguments start at index 1.</td></tr><tr><td>$\text{append}\to\text{None}$</td><td>In-place methods return nothing.</td></tr></tbody></table></div></section>
+<section id="mistakes"><h2>The usual mistakes</h2><ul><li>Comparing the arguments as numbers.</li><li>Treating an unquoted name with a space as one argument.</li><li>Expecting the decorated name to stay a function.</li><li>Reading <code>in</code> as an equality test.</li><li>Multiplying the number inside the tuple.</li><li>Rejecting a dictionary because it has a key the text never uses.</li><li>Making <code>argv[0]</code> the name of the imported module.</li><li>Reading the operation number as one of the operands.</li><li>Printing the file name, which is what an import would give.</li><li>Reading the third argument as a number to calculate with.</li><li>Rejecting the dictionary with an unused key.</li><li>Thinking the default list is fresh on each call.</li><li>Reading <code>argv[0]</code> as the first argument typed.</li><li>Assuming DELETE removes and PUT updates.</li><li>Treating both methods as strict, or both as forgiving.</li><li>Reading <code>in</code> as equality with the long name.</li><li>Keeping &quot;Web Developer&quot; together.</li><li>Looking up the argument that was only tested.</li><li>Running without quotes, which leaves only the first word in <code>argv[1]</code>.</li><li>Reading the two words as one argument.</li><li>Treating a value of the dictionary as one of its keys.</li><li>Applying the rule for <code>substitute</code> to the safe version.</li><li>Picking the error message because it is there in the code.</li><li>Taking the first word as <code>argv[2]</code>.</li><li>Judging the message by its meaning instead of which line raised it.</li><li>Rejecting a partial <code>safe_substitute</code>, or a reordered dictionary.</li><li>Printing the two strings as if they were printed one by one.</li><li>Reading the default as the answer.</li><li>Stopping after the first engine.</li><li>Counting the trimmed text.</li><li>Checking the letters one at a time instead of as a pair.</li><li>Forgetting that the script name is one of the items.</li><li>Ruling out a call just because a value is missing, without checking which method it uses.</li><li>Counting words instead of arguments.</li><li>Looping over the reader after the <code>with</code> block has ended.</li></ul></section>
+<h2>Other MAD 1 End term topics</h2><ul><li><a href="../md-web/">Web architecture, MVC and the web's protocols</a></li><li><a href="../md-perf/">Data, networks, storage and performance</a></li><li><a href="../md-frontend/">HTML, CSS, accessibility and the browser</a></li><li><a href="../md-flask/">Flask: routes, requests and responses</a></li><li><a href="../md-template/">Jinja templates</a></li><li><a href="../md-rest/">REST APIs and Flask-RESTful</a></li><li><a href="../md-db/">Databases, SQL and Flask-SQLAlchemy</a></li><li><a href="../md-security/">Sign in, access control and web security</a></li><li><a href="../md-testing/">Testing, Git, logging and deployment</a></li></ul>
+</main>
+<footer><p>IITM BS · End term · unofficial, not affiliated with IIT Madras.</p><p><a href="mailto:support@nerdhub.tech?subject=nerdhub%20feedback%3A%20mad1%2Fet%2Fstudy%2Fmd-python%2F">Report a mistake or ask for something</a> · <a href="/privacy.html">Privacy</a></p></footer>
+<script defer src="../../../../mlt/vendor/katex/katex.min.js"></script>
+<script defer src="../../../../mlt/vendor/katex/auto-render.min.js"></script>
+<script>addEventListener("DOMContentLoaded",function(){window.renderMathInElement&&renderMathInElement(document.body,{delimiters:[{left:"$$",right:"$$",display:true},{left:"$",right:"$",display:false}],ignoredClasses:["dollar"],throwOnError:false})})</script>
+<script defer src="/shared/analytics.js"></script>
+<script defer src="/shared/founding-pass.js"></script>
+</body>
+</html>
