@@ -63,7 +63,8 @@ async function all(list, detail) {
   const bad = runs.filter(r => !r.ok);
   return { ok: !bad.length, detail: bad.length ? bad.length + " of " + runs.length + " failed" : detail(runs), out: bad.map(r => "$ node " + r.what + "\n" + r.out).join("\n") };
 }
-const tests = (files, opts) => sh(["--test", "--test-concurrency=2", ...files], opts);
+/** the reporter is named because an older Node prints TAP into a pipe, and count() reads the "ℹ pass" lines of spec */
+const tests = (files, opts) => sh(["--test", "--test-reporter=spec", "--test-concurrency=2", ...files], opts);
 const count = (runs, word) => runs.reduce((n, r) => n + Number((r.out.match(new RegExp("^ℹ " + word + " (\\d+)$", "m")) || [])[1] || 0), 0);
 const passed = runs => count(runs, "pass") + " passed" + (count(runs, "skipped") ? ", " + count(runs, "skipped") + " need packs" : "");
 const problems = (list, detail) => ({ ok: !list.length, detail: list.length ? list.length + " problem(s)" : detail, out: list.join("\n") });
