@@ -1,0 +1,127 @@
+{
+ "out": "sc/et/js/data",
+ "manifest": {
+  "slug": "sc",
+  "subject": "System Commands",
+  "short": "SC",
+  "dataVersion": 1,
+  "defaultExam": "et",
+  "hubUrl": "../../",
+  "fullCourse": false,
+  "officialKeys": true,
+  "coming": []
+ },
+ "exams": {
+  "et": {
+   "label": "End term",
+   "status": "ready",
+   "weeks": []
+  }
+ },
+ "syllabus": {
+  "source": "https://study.iitm.ac.in/ds/course_pages/BSSE2001.html",
+  "checked": "2026-12-27",
+  "weeks": [
+   "Introduction to GNU/Linux OS, CLI environment and hardware commands",
+   "Packages (apt), file types, permissions and environment variables",
+   "Shell variables, prompts, links, inodes, root filesystem, slicing and processes",
+   "Redirection, pipes, regex/egrep, find, editors (nano/vi/emacs) and simple scripts",
+   "Shell scripting: arguments, conditionals, loops, functions and cron scheduling",
+   "Text processing with AWK and sed (regex, placeholders, statistics)",
+   "Make, archiving (tar/gzip/bzip2/xz), networking, DNS and diagnostics",
+   "RAID storage, Git version control, branches, remotes and collaboration workflows",
+   "Revision — Files and the shell",
+   "Revision — Pipelines and scripts",
+   "Revision — Regular expressions, sed and awk",
+   "Revision — Build tools and version control"
+  ]
+ },
+ "notation": {
+  "NR": "Record number across input files",
+  "FNR": "Record number in the current file",
+  "NF": "Field count in the current record"
+ },
+ "outOfScope": [],
+ "topics": [
+  {
+   "bankTitle": "Topic 1: Files, links, permissions and storage",
+   "id": "sc-files",
+   "name": "Files, links, permissions and storage",
+   "short": "Files & links",
+   "why": "Navigate paths, trace hard versus soft links and inodes, decode chmod modes, and check disks and integrity.",
+   "sections": []
+  },
+  {
+   "bankTitle": "Topic 2: Shell environment, variables and packages",
+   "id": "sc-env",
+   "name": "Shell environment, variables and packages",
+   "short": "Environment",
+   "why": "Follow PATH, export, subshell scope, PS1, quoting and echo escapes, and manage apt/dpkg packages.",
+   "sections": []
+  },
+  {
+   "bankTitle": "Topic 3: Pipes, redirection, expansion and core filters",
+   "id": "sc-pipes",
+   "name": "Pipes, redirection, expansion and core filters",
+   "short": "Pipes & filters",
+   "why": "Route stdout/stderr, expand braces and process substitutions, and combine cut, tr, sort, uniq, comm and diff.",
+   "sections": []
+  },
+  {
+   "bankTitle": "Topic 4: File search, xargs and archiving",
+   "id": "sc-find",
+   "name": "File search, xargs and archiving",
+   "short": "Search & archives",
+   "why": "Select files with find and globbing, batch commands with xargs, and package trees with tar and gzip.",
+   "sections": []
+  },
+  {
+   "bankTitle": "Topic 5: Processes, jobs and cron scheduling",
+   "id": "sc-procs",
+   "name": "Processes, jobs and cron scheduling",
+   "short": "Processes & cron",
+   "why": "Inspect and signal processes with ps and kill, track background jobs, and read crontab schedules.",
+   "sections": []
+  },
+  {
+   "bankTitle": "Topic 6: Regular expressions and grep",
+   "id": "sc-regex",
+   "name": "Regular expressions and grep",
+   "short": "Regex & grep",
+   "why": "Distinguish BRE, ERE and PCRE syntax, match anchors and backreferences, and pick the right grep flags.",
+   "sections": []
+  },
+  {
+   "bankTitle": "Topic 7: Stream editing with sed",
+   "id": "sc-sed",
+   "name": "Stream editing with sed",
+   "short": "sed",
+   "why": "Trace address ranges, substitutions, backreferences, pattern-space N/P/D cycles and hold-space commands.",
+   "sections": []
+  },
+  {
+   "bankTitle": "Topic 8: Text processing with AWK",
+   "id": "sc-awk",
+   "name": "Text processing with AWK",
+   "short": "AWK",
+   "why": "Handle FS/OFS/NR/FNR, build associative arrays for multi-file joins, and compute stats in BEGIN/END.",
+   "sections": []
+  },
+  {
+   "bankTitle": "Topic 9: Bash scripting, loops and functions",
+   "id": "sc-scripting",
+   "name": "Bash scripting, loops and functions",
+   "short": "Bash scripting",
+   "why": "Trace conditionals, loops, IFS, parameter expansion, arithmetic, functions and exit statuses line by line.",
+   "sections": []
+  },
+  {
+   "bankTitle": "Topic 10: Editors, make, networking and Git",
+   "id": "sc-tools",
+   "name": "Editors, make, networking and Git",
+   "short": "Editors, Net, Git",
+   "why": "Recall vi/emacs/nano keys, trace Makefile dependencies, diagnose networks, and follow Git status and merges.",
+   "sections": []
+  }
+ ]
+}

@@ -1,0 +1,127 @@
+{
+ "out": "bdm/et/js/data",
+ "manifest": {
+  "slug": "bdm",
+  "subject": "Business Data Management",
+  "short": "BDM",
+  "dataVersion": 1,
+  "defaultExam": "et",
+  "hubUrl": "../../",
+  "fullCourse": false,
+  "officialKeys": true,
+  "coming": []
+ },
+ "exams": {
+  "et": {
+   "label": "End term",
+   "status": "ready",
+   "weeks": []
+  }
+ },
+ "syllabus": {
+  "source": "https://study.iitm.ac.in/ds/course_pages/BSMS2001.html",
+  "checked": "2026-12-27",
+  "weeks": [
+   "Introduction to Economics and basic concepts",
+   "Demand, supply, equilibrium and elasticity",
+   "Basics of business: B2C vs B2B, services and buying behaviour",
+   "Excel live sessions: formulas, lookups, PivotTables and charts",
+   "Finance and accounts: accounting equation, balance sheet and income statement",
+   "Overview of financial statements, inventory valuation, depreciation and cash flow",
+   "Financial statement analysis: liquidity, solvency, efficiency, profitability and valuation ratios",
+   "Case study on financial statement analysis",
+   "Management accounting: cost classification, cost sheets and profits",
+   "7 steps of B2B professional selling",
+   "Negotiation, dashboard/KPI ownership and conflict management",
+   "Service failure and recovery"
+  ]
+ },
+ "notation": {
+  "OEE": "Overall equipment effectiveness",
+  "SKU": "Stock keeping unit",
+  "AVC": "Average variable cost"
+ },
+ "outOfScope": [],
+ "topics": [
+  {
+   "bankTitle": "Topic 1: Economics, demand, supply and cost curves",
+   "id": "bd-econ",
+   "name": "Economics, demand, supply and cost curves",
+   "short": "Economics",
+   "why": "Read demand/supply shifts, elasticity and price controls, cost curves (ATC/AVC/MC), and macro indicators.",
+   "sections": []
+  },
+  {
+   "bankTitle": "Topic 2: Business data sources, quality and visualization",
+   "id": "bd-data",
+   "name": "Business data sources, quality and visualization",
+   "short": "Data & charts",
+   "why": "Distinguish survey and census sources, spot data quality and join bias, and interpret charts and Pareto plots.",
+   "sections": []
+  },
+  {
+   "bankTitle": "Topic 3: Spreadsheets, formulas and PivotTables",
+   "id": "bd-excel",
+   "name": "Spreadsheets, formulas and PivotTables",
+   "short": "Spreadsheets",
+   "why": "Trace cell references, lookup/text/SUBTOTAL formulas, and PivotTable aggregations accurately.",
+   "sections": []
+  },
+  {
+   "bankTitle": "Topic 4: Accounting, cost sheets and financial statements",
+   "id": "bd-acct",
+   "name": "Accounting, cost sheets and financial statements",
+   "short": "Accounting",
+   "why": "Map transactions across income statements, balance sheets and cash flows, and build cost sheets.",
+   "sections": []
+  },
+  {
+   "bankTitle": "Topic 5: Financial ratios, credit risk and FinTech",
+   "id": "bd-credit",
+   "name": "Financial ratios, credit risk and FinTech",
+   "short": "Ratios & credit",
+   "why": "Compute liquidity, solvency and margin ratios, score loan applicants, and evaluate digital lending metrics.",
+   "sections": []
+  },
+  {
+   "bankTitle": "Topic 6: Manufacturing operations and OEE",
+   "id": "bd-ops",
+   "name": "Manufacturing operations and OEE",
+   "short": "Operations & OEE",
+   "why": "Decompose OEE into availability, performance and quality, trace downtime/scrap, and compare orders vs output.",
+   "sections": []
+  },
+  {
+   "bankTitle": "Topic 7: Inventory, warehouse and retail stock analytics",
+   "id": "bd-inv",
+   "name": "Inventory, warehouse and retail stock analytics",
+   "short": "Inventory",
+   "why": "Calculate days of inventory, closing stock and stockouts, and prioritize SKUs with ABC and placement rules.",
+   "sections": []
+  },
+  {
+   "bankTitle": "Topic 8: Marketing, B2B selling and revenue analytics",
+   "id": "bd-sales",
+   "name": "Marketing, B2B selling and revenue analytics",
+   "short": "Sales & marketing",
+   "why": "Apply the B2B selling steps, estimate market size and revenue growth, and analyze retention and service recovery.",
+   "sections": []
+  },
+  {
+   "bankTitle": "Topic 9: Experimentation, funnels and behavioral nudges",
+   "id": "bd-exp",
+   "name": "Experimentation, funnels and behavioral nudges",
+   "short": "A/B & funnels",
+   "why": "Interpret A/B tests, catch funnel conversion and Simpson paradox biases, and evaluate nudges and basket lift.",
+   "sections": []
+  },
+  {
+   "bankTitle": "Topic 10: HR analytics and people management",
+   "id": "bd-hr",
+   "name": "HR analytics and people management",
+   "short": "HR analytics",
+   "why": "Evaluate recruitment channels, candidate screening funnels, attrition, appraisals and SMART workforce metrics.",
+   "sections": []
+  }
+ ]
+}
