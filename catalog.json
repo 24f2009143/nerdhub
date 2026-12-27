@@ -149,7 +149,7 @@
       "title": "System Commands",
       "level": "programming",
       "accent": "jade",
-      "exams": { "et": { "tier": "A", "topicPages": true, "questions": 398, "reservedPaper": "sc-2026-09-13-AN-86231b" } }
+      "exams": { "et": { "tier": "A", "topicPages": true, "questions": 398, "reservedPaper": "13 Sep 2026 AN" } }
     },
     {
       "id": "bdm",
@@ -157,7 +157,7 @@
       "title": "Business Data Management",
       "level": "data-science",
       "accent": "sapphire",
-      "exams": { "et": { "tier": "A", "topicPages": true, "questions": 516, "reservedPaper": "bdm-2026-09-13-AN-7fbc59" } }
+      "exams": { "et": { "tier": "A", "topicPages": true, "questions": 516, "reservedPaper": "13 Sep 2026 AN" } }
     }
   ]
 }
