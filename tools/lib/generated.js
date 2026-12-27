@@ -8,6 +8,14 @@
 const { imageTags, headTags, examShare, homeShare } = require("./share-meta");
 const js = JSON.stringify;
 
+/* Every Foundation and Diploma course, built or not. Founding Pass rules list them all, so adding one of these to catalog.json needs no
+ * rules deploy. The page still offers only the subjects a student can open. A test holds catalog.json to these ids. */
+const PASS_ROSTER = [
+  "math1", "math2", "stats1", "stats2", "ct", "python", "english1", "english2",   /* Foundation */
+  "pdsa", "dbms", "mad1", "java", "mad2", "sc",                                  /* Diploma in Programming */
+  "mlf", "mlt", "mlp", "bdm", "ba", "tds"                                        /* Diploma in Data Science */
+];
+
 function fill(source, name, body, file) {
   for (const [open, close] of [["/* ", " */"], ["<!-- ", " -->"]]) {
     const a = open + "catalog:" + name + close, b = open + "end catalog:" + name + close;
@@ -27,7 +35,7 @@ const object = o => "{ " + Object.entries(o).map(([k, v]) => k + ": " + js(v)).j
 function blocks(c) {
   const live = c.subjects.filter(s => s.exams.some(e => e.status === "ready"));   /* subjects a student can open */
   const alt = c.subjectIds.join("|");
-  const quoted = live.map(s => "'" + s.id + "'").join(", ");
+  const quoted = [...new Set([...PASS_ROSTER, ...live.map(s => s.id)])].map(id => "'" + id + "'").join(", ");
   const progress = c.ready.filter(e => e.progress).sort((a, b) => Number(b.legacy) - Number(a.legacy) || 0);
   const head = tags => "\n" + tags + "\n";
   /* the pages with their own HTML take their sharing tags here; entries.js writes the other exams whole */
@@ -83,4 +91,4 @@ function formatCatalog(value, pad = "", key = "") {
   return (list ? "[" : "{") + "\n" + body.join(",\n") + "\n" + pad + (list ? "]" : "}");
 }
 
-module.exports = { blocks, fill, generate, formatCatalog };
+module.exports = { blocks, fill, generate, formatCatalog, PASS_ROSTER };

@@ -190,6 +190,16 @@ const mail = (n, d) => n + "@" + (d || "ds.study.iitm.ac.in");
   await check("3rd subject with exactly +1 works", raw("X", P.allocatePlan(x3, "mad1", month)));
   await check("passesAllocated above passesEarned denied", (async () => { await reset(); await seed("Y", { passesEarned: 1, passesAllocated: 1, subjectPasses: { mlt: 1 } }); return raw("Y", P.allocatePlan({ passesEarned: 5, passesAllocated: 1, subjectPasses: { mlt: 1 }, monthSubjects: {}, allAccessPasses: 0 }, "pdsa", month)); })(), "deny");
 
+  /* ===== every course of the two levels takes a pass, built or not; nothing else does ===== */
+  const COURSES = ["math1", "math2", "stats1", "stats2", "ct", "python", "english1", "english2", "pdsa", "dbms", "mad1", "java", "mad2", "sc", "mlf", "mlt", "mlp", "bdm", "ba", "tds"];
+  /* written out by hand: the page's allocatePlan refuses a course it does not offer yet */
+  const onePass = id => ({ subjectPasses: { [id]: 1 }, passesAllocated: 1, monthSubjects: { [month]: { [id]: true } }, allAccessPasses: 0, lastAllocated: id });
+  await reset();
+  await check("20 course ids, none repeated", new Set(COURSES).size === 20 ? Promise.resolve() : Promise.reject(new Error("repeated")));
+  for (const id of COURSES) { await seed("C-" + id, { passesEarned: 1 }); await check("a pass on " + id + " allowed", raw("C-" + id, onePass(id))); }
+  await seed("C-bad", { passesEarned: 1 });
+  for (const id of ["zzz", "english3", "english", "MLT", "mlt ", "sc-et", "mad"]) await check("a pass on " + JSON.stringify(id) + " denied", raw("C-bad", onePass(id)), "deny");
+
   /* ===== classmates joining with one code at the same moment ===== */
   async function burst(n, start) {
     await reset(); await seed("H", { passesEarned: start }); const ch = await codeOf("H");
