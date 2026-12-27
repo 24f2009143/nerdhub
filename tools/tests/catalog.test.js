@@ -3,7 +3,7 @@
 const test = require("node:test"), assert = require("node:assert/strict");
 const fs = require("node:fs"), os = require("node:os"), path = require("node:path"), vm = require("node:vm");
 const catalog = require("../lib/catalog");
-const { generate, formatCatalog } = require("../lib/generated");
+const { generate, formatCatalog, PASS_ROSTER } = require("../lib/generated");
 const { leftOut } = require("../lib/publish");
 const { describe } = require("../banks/banks");
 const root = path.resolve(__dirname, "../..");
@@ -43,6 +43,13 @@ test("an exam added only to catalog.json is routed, published and listed with no
   for (const name of ["pwa.js", "shared/analytics.js"]) assert.match(files.get(name), /\|dummy\)/, name);
   assert.match(files.get("index.html"), / · Dummy<!-- end catalog:tags -->/);
   assert.doesNotMatch(files.get(".oxlintrc.json"), /dummy/, "a new subject's folder is linted");
+});
+
+test("every subject in catalog.json is one the Founding Pass rules already list, so adding it needs no rules deploy", () => {
+  assert.equal(new Set(PASS_ROSTER).size, 20);
+  assert.deepEqual(raw().subjects.map(s => s.id).filter(id => !PASS_ROSTER.includes(id)), [], "not a Foundation or Diploma id in PASS_ROSTER (tools/lib/generated.js): check the spelling");
+  const rules = generate(catalog.loadCatalog(path.join(root, "catalog.json")), read).get("firestore.rules");
+  for (const id of PASS_ROSTER) assert.ok(rules.includes("'" + id + "'"), id);
 });
 
 test("a planned exam is routed but nothing links to it", () => {

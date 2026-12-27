@@ -27,3 +27,14 @@ jobs:
       # Without the private packs, the rows that need them say SKIP.
       - name: Gate
         run: npm run gate
+
+      # The commit the deploy will take from the private packs must be pushed and current. This fails when it cannot be read, so it
+      # needs the secret NERDHUB_PACKS_TOKEN (read access to the packs repository). Forks and other branches do not run it.
+      - name: Packs pin
+        if: >-
+          github.repository == 'krishnbhagat/nerdhub-oss' && (github.ref == 'refs/heads/main' ||
+          (github.base_ref == 'main' && github.event.pull_request.head.repo.full_name == github.repository))
+        env:
+          NERDHUB_PACKS_REPO: krishnbhagat/nerdhub-packs
+          NERDHUB_PACKS_TOKEN: ${{ secrets.NERDHUB_PACKS_TOKEN }}
+        run: node tools/packs-lock.mjs release
