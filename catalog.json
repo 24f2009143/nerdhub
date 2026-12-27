@@ -182,6 +182,14 @@
       "level": "foundation",
       "accent": "aquamarine",
       "exams": { "et": { "tier": "A", "topicPages": true, "questions": 1104, "reservedPaper": "13 Sep 2026" } }
+    },
+    {
+      "id": "mlp",
+      "short": "MLP",
+      "title": "Machine Learning Practice",
+      "level": "data-science",
+      "exams": { "et": { "tier": "C", "questions": 792 } },
+      "accent": "peridot"
     }
   ]
 }
