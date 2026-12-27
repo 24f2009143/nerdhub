@@ -16,7 +16,7 @@ import { createRequire } from "node:module";
 const require = createRequire(import.meta.url);
 const ROOT = path.resolve(import.meta.dirname, "..");
 process.chdir(ROOT);
-const { packsDir, isPrivate, STUBS, walk } = require("./lib/packs.js");
+const { packsDir, privateBuildFiles, walk } = require("./lib/packs.js");
 const catalog = require("./lib/catalog.js");
 const { openTree } = require("./lib/tree.js");
 if (process.argv.length > 2) { console.error("usage: npm run gate   (it takes no options)"); process.exit(2); }
@@ -121,7 +121,7 @@ function reservedLeaks() {
 }
 /** the public build has no private file, and no page or index entry that needs one */
 function publicOnly() {
-  const files = walk(OSS), bad = files.filter(f => isPrivate(f) && fs.readFileSync(path.join(OSS, f), "utf8") !== STUBS[path.basename(f)]).map(f => f + " is private");
+  const files = walk(OSS), bad = privateBuildFiles(files, f => fs.readFileSync(path.join(OSS, f), "utf8")).map(f => f + " is private");
   bad.push(...files.filter(f => f.includes("-pyq/")).map(f => f + " is a past-question page"));
   return problems(bad, files.length + " files, none private");
 }

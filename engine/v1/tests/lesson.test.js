@@ -210,3 +210,20 @@ test("a calm miss on a choice explains that choice, and keeps the notes on the o
   assert.match(top, /Why your choice is wrong/); assert.match(top, /Why c\. Slip c\./); assert.match(top, /s two/); assert.ok(!/Why b\./.test(top));
   assert.ok(!/Why b\./.test(html.slice(0, html.indexOf("nh-calm-r"))), "the choices themselves stay short"); assert.match(html.slice(html.indexOf("nh-full")), /Why b\./);
 });
+
+test("a second try stays on the lesson concept, counts dates once and prefers fresh questions", () => {
+  const app = makeApp(), s = { id: "s", title: "One", concepts: ["x", "y"] }, t = { sections: [s] };
+  const q = (uid, date, extra) => ({ uid, date, paper: date + " AM", concept: "x", type: "MCQ", key: "A", options: ["u", "v"], ...extra });
+  const goal = q("e1:1", "2024-01-01"), same = q("e1:2", goal.date, { paper: "PM" });
+  const other = q("e1:3", "2023-01-01", { concept: "y" }), ungraded = q("e1:4", "2023-02-01", { key: null });
+  const seen = q("e1:5", "2022-01-01", { sol: {} }), fresh = q("e1:6", seen.date, { qno: 9, paper: EVIL });
+  const base = [goal, same, other, ungraded];
+  assert.equal(L.anotherPaper(app, t, s, goal, base), "");
+  assert.equal(L.anotherPaper(app, t, s, null, []), "");
+  const html = L.anotherPaper(app, t, s, goal, [...base, seen, fresh], { [seen.uid]: { ok: true } });
+  clean(html);
+  assert.match(html, /2 exam dates/);
+  assert.match(html, /Q9/);
+  assert.ok(html.includes(app.href("pyq", { id: fresh.uid })));
+  assert.ok(!html.includes("2023-01-01"));
+});
