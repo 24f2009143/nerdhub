@@ -254,7 +254,7 @@ A.route=function(){
   $$("[data-n]").forEach(function(a){var on=a.dataset.n===navKey||(page==="topic"&&a.dataset.n==="home"&&a.closest(".mbar"));a.classList.toggle("on",on);if(on)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
   try{
     if(page==="endterm"&&visitSibling("et",true))return;
-    if(page==="exam"){var ex=r.parts[0];if(visitSibling(ex,true))return;if(ex&&(ex==="all"||A.manifest.exams[ex])){A.setExam(ex);$$(".exsel").forEach(function(s){s.value=ex})}A.pages.home(root)}
+    if(page==="exam"){var ex=r.parts[0];if(visitSibling(ex,true))return;if(ex&&(ex==="all"||A.examIds().indexOf(ex)>=0)){A.setExam(ex);$$(".exsel").forEach(function(s){s.value=ex})}A.pages.home(root)}
     else if(A.pages[page])A.pages[page](root,r.parts);
     else A.pages.home(root);
   }catch(e){root.innerHTML='<div class="page"><div class="box"><h2>Something went wrong</h2><pre style="white-space:pre-wrap">'+esc(String(e&&e.stack||e))+"</pre></div></div>";console.error(e)}

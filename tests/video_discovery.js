@@ -32,7 +32,7 @@ function clips(root) {
 
 module.exports = async function discovery(name, shots) {
   const site = SITES[name], root = path.resolve(__dirname, "..", name), data = clips(root), topics = [...new Set(data.map(c => c.topicId))];
-  const boot = new Set((fs.readFileSync(path.join(root, "index.html"), "utf8").match(/<script src="[^"]+"/g) || []).map(x => path.posix.normalize("/" + x.slice(13, -1))));
+  const boot = new Set((fs.readFileSync(path.join(root, "index.html"), "utf8").match(/<script\b[^>]*? src="[^"]+"/g) || []).map(x => path.posix.normalize("/" + x.slice(x.indexOf(' src="') + 6, -1))));
   const problems = [], requests = [], external = [];
   let checks = 0, where = "start";
   const ok = (c, m) => { checks++; if (!c) problems.push(where + ": " + m); };

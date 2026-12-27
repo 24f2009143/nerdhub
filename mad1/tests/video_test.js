@@ -93,7 +93,7 @@ class CDP {
   const asked = f => requests.filter(u => u === f).length;
   const click = sel => ev(`(document.querySelector(${JSON.stringify(sel)}).click(),true)`);
 
-  const boot = (fs.readFileSync(path.join(ROOT, "index.html"), "utf8").match(/<script src="[^"]+"/g) || []).map(x => path.posix.normalize("/" + x.slice(13, -1))).sort();
+  const boot = (fs.readFileSync(path.join(ROOT, "index.html"), "utf8").match(/<script\b[^>]*? src="[^"]+"/g) || []).map(x => path.posix.normalize("/" + x.slice(x.indexOf(' src="') + 6, -1))).sort();
   const scripts = () => requests.filter(u => u.endsWith(".js") && !/^\/(pwa|shared\/(analytics|founding-pass))\.js$/.test(u)).sort();   /* pwa.js and the two it adds are on every page */
   const card = `document.querySelector("#main .vstrip .vcard")`;
   const cardsIn = async () => { for (let i = 0; i < 100 && !(await ev(`!!${card}`)); i++) await sleep(50); };

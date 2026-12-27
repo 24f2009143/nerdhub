@@ -1,0 +1,3 @@
+# Cloudflare Pages redirects (tools/lib/publish.js publishes this file). The MLT End term lives at /mlt/endterm/.
+/mlt/et /mlt/endterm/ 301
+/mlt/et/* /mlt/endterm/:splat 301

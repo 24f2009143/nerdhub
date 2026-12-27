@@ -3,7 +3,7 @@
  * ROOT_FILES; a new subject's folder comes from catalog.json by itself. */
 const { rootDirs } = require("./catalog");
 
-const ROOT_FILES = ["index.html", "404.html", "dashboard.css", "dashboard.js", "search.js", "search-index.json", "study.css", "pwa.js", "sw.js", "manifest.webmanifest", "privacy.html", "favicon.ico", "robots.txt", "sitemap.xml", "_headers"];
+const ROOT_FILES = ["index.html", "404.html", "dashboard.css", "dashboard.js", "search.js", "search-index.json", "study.css", "pwa.js", "sw.js", "manifest.webmanifest", "privacy.html", "favicon.ico", "robots.txt", "sitemap.xml", "_headers", "_redirects"];
 /* never published, even inside an allowed folder */
 const DENY = [
   [/(^|\/)tests\//, "tests"],
