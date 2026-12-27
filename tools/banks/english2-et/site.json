@@ -1,0 +1,167 @@
+{
+  "out": "english2/et/js/data",
+  "manifest": {
+    "slug": "english2",
+    "subject": "English II",
+    "short": "English II",
+    "dataVersion": 1,
+    "defaultExam": "et",
+    "hubUrl": "../../",
+    "fullCourse": false,
+    "officialKeys": true,
+    "coming": [
+      "proof",
+      "cheat"
+    ]
+  },
+  "exams": {
+    "et": {
+      "label": "End term",
+      "status": "ready",
+      "weeks": []
+    }
+  },
+  "topics": [
+    {
+      "bankTitle": "Sentence patterns, clauses and types",
+      "id": "e2-sentences",
+      "name": "Sentence patterns, clauses and types",
+      "short": "Sentence patterns",
+      "why": "Identify clauses and sentence patterns, and rewrite sentences.",
+      "weeks": [
+        1,
+        2,
+        3
+      ],
+      "sections": []
+    },
+    {
+      "bankTitle": "Functional grammar, tenses and agreement",
+      "id": "e2-grammar",
+      "name": "Functional grammar, tenses and agreement",
+      "short": "Grammar",
+      "why": "Find and fix errors in tense, agreement and function words.",
+      "weeks": [
+        1,
+        2,
+        3
+      ],
+      "sections": []
+    },
+    {
+      "bankTitle": "Punctuation, mechanics and editing",
+      "id": "e2-punctuation",
+      "name": "Punctuation, mechanics and editing",
+      "short": "Punctuation",
+      "why": "Place commas, colons, apostrophes and dashes correctly.",
+      "weeks": [
+        1,
+        2,
+        3,
+        9
+      ],
+      "sections": []
+    },
+    {
+      "bankTitle": "Vocabulary, roots, affixes and usage",
+      "id": "e2-vocab",
+      "name": "Vocabulary, roots, affixes and usage",
+      "short": "Vocabulary",
+      "why": "Use roots, prefixes and suffixes to work out meaning.",
+      "weeks": [
+        1,
+        2,
+        3,
+        8
+      ],
+      "sections": []
+    },
+    {
+      "bankTitle": "Idioms, phrasal verbs and collocations",
+      "id": "e2-idioms",
+      "name": "Idioms, phrasal verbs and collocations",
+      "short": "Idioms & phrases",
+      "why": "Recognise figures of speech and use phrasal verbs.",
+      "weeks": [
+        1,
+        2,
+        3,
+        6
+      ],
+      "sections": []
+    },
+    {
+      "bankTitle": "Speaking, listening theory and dialogues",
+      "id": "e2-speaking",
+      "name": "Speaking, listening theory and dialogues",
+      "short": "Speaking & listening",
+      "why": "Complete dialogues and judge presentations, pronunciation and listening.",
+      "weeks": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "sections": []
+    },
+    {
+      "bankTitle": "Reading comprehension and passage analysis",
+      "id": "e2-reading",
+      "name": "Reading comprehension and passage analysis",
+      "short": "Reading",
+      "why": "Draw inferences from prose and poetry.",
+      "weeks": [
+        8
+      ],
+      "sections": []
+    },
+    {
+      "bankTitle": "Writing skills, emails, notes and reports",
+      "id": "e2-writing",
+      "name": "Writing skills, emails, notes and reports",
+      "short": "Writing & emails",
+      "why": "Write emails, memos, essays and reports in the right tone.",
+      "weeks": [
+        9,
+        10
+      ],
+      "sections": []
+    },
+    {
+      "bankTitle": "Social, interview and workplace skills",
+      "id": "e2-social",
+      "name": "Social, interview and workplace skills",
+      "short": "Social & interviews",
+      "why": "Handle interviews, etiquette and workplace conversations.",
+      "weeks": [
+        11,
+        12
+      ],
+      "sections": []
+    }
+  ],
+  "syllabus": {
+    "source": "https://study.iitm.ac.in/ds/course_pages/BSHS1002.html",
+    "checked": "2026-12-27",
+    "weeks": [
+      "Patterns in Sentences",
+      "Patterns in Sentences (Continued)",
+      "Patterns in Sentences (Continued)",
+      "Listening Skills",
+      "Listening Skills (Continued)",
+      "Speaking Skills",
+      "Speaking Skills (Continued)",
+      "Reading Skills",
+      "Writing Skills",
+      "Writing Skills (Continued)",
+      "Social Skills",
+      "Social Skills (Continued)"
+    ]
+  },
+  "notation": {
+    "S": "Subject",
+    "V": "Verb",
+    "O": "Object"
+  },
+  "outOfScope": []
+}

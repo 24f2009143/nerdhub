@@ -158,6 +158,22 @@
       "level": "data-science",
       "accent": "sapphire",
       "exams": { "et": { "tier": "A", "topicPages": true, "questions": 516, "reservedPaper": "13 Sep 2026 AN" } }
+    },
+    {
+      "id": "english1",
+      "short": "English I",
+      "title": "English I",
+      "level": "foundation",
+      "accent": "peridot",
+      "exams": { "et": { "tier": "A", "topicPages": true, "questions": 1406, "reservedPaper": "13 Sep 2026" } }
+    },
+    {
+      "id": "english2",
+      "short": "English II",
+      "title": "English II",
+      "level": "foundation",
+      "accent": "aquamarine",
+      "exams": { "et": { "tier": "A", "topicPages": true, "questions": 1104, "reservedPaper": "13 Sep 2026" } }
     }
   ]
 }
