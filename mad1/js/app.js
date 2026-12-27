@@ -46,19 +46,25 @@ function navCount(r){return r==="practice"?' <em class="mc"></em>':r==="pinned"?
 function link(n){return '<a href="#'+n[0]+'" data-n="'+n[0]+'" title="'+esc(n[1]+": "+n[3])+'">'+ico(n[2])+'<span class="lt"><b>'+esc(n[1])+navCount(n[0])+"</b><small>"+esc(n[3])+"</small></span></a>"}
 function ring(pct,state){var r=8,C=2*Math.PI*r;return '<svg class="mring '+state+'" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="'+r+'" class="tr"/>'+(pct?'<circle cx="11" cy="11" r="'+r+'" class="fg" stroke-dasharray="'+(C*pct/100).toFixed(1)+" "+C.toFixed(1)+'" transform="rotate(-90 11 11)"/>':"")+"</svg>"}
 A.ring=ring;
+var siblings=A.siblings||{};
+function visitSibling(key,replace){
+  if(!Object.hasOwn(siblings,key))return false;
+  location[replace?"replace":"assign"](siblings[key].url);
+  return true;
+}
 function examSeg(){
   var cur=A.exam();
-  return '<div class="exseg" role="group" aria-label="Exam">'+A.examIds().map(function(k){var e=A.manifest.exams[k];return '<button type="button" data-ex="'+k+'" class="'+(k===cur?"on":"")+'" aria-pressed="'+(k===cur)+'" title="'+esc(e.label+(e.status!=="ready"&&e.status!=="in-progress"?" ("+e.status+")":""))+'">'+esc(e.label.replace("End Term","End-term"))+"</button>"}).join("")+"</div>";
+  return '<div class="exseg" role="group" aria-label="Exam">'+A.examIds().map(function(k){var e=siblings[k]||A.manifest.exams[k];return '<button type="button" data-ex="'+k+'" class="'+(k===cur?"on":"")+'" aria-pressed="'+(k===cur)+'" title="'+esc(e.label+(!siblings[k]&&e.status!=="ready"&&e.status!=="in-progress"?" ("+e.status+")":""))+'">'+esc(e.label.replace("End Term","End-term"))+"</button>"}).join("")+"</div>";
 }
-document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest(".exseg button");if(!b)return;A.setExam(b.dataset.ex);$$(".exseg button").forEach(function(x){var on=x.dataset.ex===b.dataset.ex;x.classList.toggle("on",on);x.setAttribute("aria-pressed",on)});$$(".exsel").forEach(function(s){s.value=b.dataset.ex});location.hash="#exam/"+b.dataset.ex});
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest(".exseg button");if(!b||visitSibling(b.dataset.ex))return;A.setExam(b.dataset.ex);$$(".exseg button").forEach(function(x){var on=x.dataset.ex===b.dataset.ex;x.classList.toggle("on",on);x.setAttribute("aria-pressed",on)});$$(".exsel").forEach(function(s){s.value=b.dataset.ex});location.hash="#exam/"+b.dataset.ex});
 /* the exams a student can open now; with one there is nothing to choose, so the home page has no menu for it */
 A.openExams=function(){return A.examIds().filter(function(k){return /^(ready|in-progress)$/.test(A.manifest.exams[k].status)})};
 function examSelect(id){
   var cur=A.exam();
-  return '<label class="exsw" for="'+id+'"><span>Exam</span><select id="'+id+'" class="field exsel">'+A.examIds().map(function(k){var e=A.manifest.exams[k];return '<option value="'+k+'"'+(k===cur?" selected":"")+">"+esc(e.label)+(e.status!=="ready"&&e.status!=="in-progress"?" ("+esc(e.status)+")":"")+"</option>"}).join("")+'<option value="all"'+(cur==="all"?" selected":"")+'>Full course</option></select></label>';
+  return '<label class="exsw" for="'+id+'"><span>Exam</span><select id="'+id+'" class="field exsel">'+A.examIds().map(function(k){var e=siblings[k]||A.manifest.exams[k];return '<option value="'+k+'"'+(k===cur?" selected":"")+">"+esc(e.label)+(!siblings[k]&&e.status!=="ready"&&e.status!=="in-progress"?" ("+esc(e.status)+")":"")+"</option>"}).join("")+'<option value="all"'+(cur==="all"?" selected":"")+'>Full course</option></select></label>';
 }
 A.examSelect=examSelect;
-document.addEventListener("change",function(e){if(e.target.classList&&e.target.classList.contains("exsel")){A.setExam(e.target.value);$$(".exsel").forEach(function(s){s.value=e.target.value});location.hash="#exam/"+e.target.value}});
+document.addEventListener("change",function(e){if(e.target.classList&&e.target.classList.contains("exsel")){if(visitSibling(e.target.value)){e.target.value=A.exam();return}A.setExam(e.target.value);$$(".exsel").forEach(function(s){s.value=e.target.value});location.hash="#exam/"+e.target.value}});
 function railTopics(){
   var box=$("#rtopics");if(!box)return;var cur=A.curTopic;
   var T=A.examTopics(A.exam());
@@ -251,7 +257,8 @@ A.route=function(){
   var navKey=A.superOf(page)||page;
   $$("[data-n]").forEach(function(a){var on=a.dataset.n===navKey||(page==="topic"&&a.dataset.n==="home"&&a.closest(".mbar"));a.classList.toggle("on",on);if(on)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
   try{
-    if(page==="exam"){var ex=r.parts[0];if(ex&&(ex==="all"||A.manifest.exams[ex])){A.setExam(ex);$$(".exsel").forEach(function(s){s.value=ex})}A.pages.home(root)}
+    if(page==="endterm"&&visitSibling("et",true))return;
+    if(page==="exam"){var ex=r.parts[0];if(visitSibling(ex,true))return;if(ex&&(ex==="all"||A.manifest.exams[ex])){A.setExam(ex);$$(".exsel").forEach(function(s){s.value=ex})}A.pages.home(root)}
     else if(A.pages[page])A.pages[page](root,r.parts);
     else A.pages.home(root);
   }catch(e){root.innerHTML='<div class="page"><div class="box"><h2>Something went wrong</h2><pre style="white-space:pre-wrap">'+esc(String(e&&e.stack||e))+"</pre></div></div>";console.error(e)}

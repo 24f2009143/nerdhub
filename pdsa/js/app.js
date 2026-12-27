@@ -162,7 +162,7 @@ P.badge=badge;
 P.route=function(){
   if(P.cleanup){try{P.cleanup()}catch(e){}P.cleanup=null}
   var h=(location.hash||"#home").slice(1),root=$("#main");root.innerHTML="";
-  var parts=h.split("-"),page=parts[0],navKey=P.superOf(page)||page;
+  var parts=h.replace(/^exam\//,"exam-").split("-"),page=parts[0],navKey=P.superOf(page)||page;
   document.body.classList.remove("railopen");$$("[data-n]").forEach(function(a){a.classList.toggle("on",a.dataset.n===navKey||(page==="topic"&&a.dataset.n==="home"&&a.closest(".mbar")))});document.body.dataset.page=page;
   if(page==="proof"&&!P.pages.proof)P.pages.proof=proofLoader;
   if(page==="panic"&&!P.pages.panic)P.pages.panic=panicLoader;

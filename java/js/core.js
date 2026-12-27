@@ -363,7 +363,7 @@ A.resetState=function(){try{localStorage.removeItem(A.storeKey())}catch(e){}if(A
 
 /* ---------- exam scoping ---------- */
 A.examIds=function(){return Object.keys(A.manifest.exams).filter(function(k){return A.manifest.exams[k].status!=="hidden"})};
-A.exam=function(){var S=A.load(),e=S.prefs.exam||A.manifest.defaultExam;return e==="all"||A.manifest.exams[e]?e:A.manifest.defaultExam};
+A.exam=function(){var S=A.load(),e=S.prefs.exam||A.manifest.defaultExam;return e==="all"||(A.manifest.exams[e]&&!(A.siblings&&A.siblings[e]))?e:A.manifest.defaultExam};
 A.setExam=function(e){var S=A.load();S.prefs.exam=e;A.save()};
 A.examInfo=function(e){e=e||A.exam();if(e==="all")return {label:"Full course",weeks:A.manifest.weeks.map(function(w){return w.num}),newWeeks:[],status:"ready"};return A.manifest.exams[e]};
 A.examLabel=function(e){return A.examInfo(e).label};

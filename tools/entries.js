@@ -88,8 +88,8 @@ function run(write) {
     if (e.legacy || e.pilot) {
       const html = read(file);
       if (!html.trim()) throw Error(file + ": empty exam destination");
-      // Other legacy sites still own their switchers until they adopt a catalog adapter.
-      if (e.legacy && !html.includes('src="js/courses.js"') && !html.includes("data-siblings=")) continue;
+      // A legacy page with no other exam has nothing to link; one with other exams must load the adapter.
+      if (e.legacy && !Object.keys(siblings).length) continue;
       const src = e.pilot ? "js/start.js" : "js/courses.js";
       const tag = '<script data-siblings="' + esc(JSON.stringify(siblings)) + '"' + (e.pilot ? markAttr(e) : "") + ' src="' + src + '"></script>';
       const updated = html.replace(/<script(?: data-siblings="[^"]*")?(?: data-mark="[^"]*")? src="([^"]+)"><\/script>/g,

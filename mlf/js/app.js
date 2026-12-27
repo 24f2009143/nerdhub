@@ -46,9 +46,9 @@ function link(n){return '<a href="#'+n[0]+'" data-n="'+n[0]+'" title="'+esc(n[1]
 function ring(pct,state){var r=8,C=2*Math.PI*r;return '<svg class="mring '+state+'" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="'+r+'" class="tr"/>'+(pct?'<circle cx="11" cy="11" r="'+r+'" class="fg" stroke-dasharray="'+(C*pct/100).toFixed(1)+" "+C.toFixed(1)+'" transform="rotate(-90 11 11)"/>':"")+"</svg>"}
 A.ring=ring;
 var siblings=A.siblings||{};
-function visitSibling(key){
+function visitSibling(key,replace){
   if(!Object.hasOwn(siblings,key))return false;
-  location.assign(siblings[key].url);
+  location[replace?"replace":"assign"](siblings[key].url);
   return true;
 }
 function examSeg(){
@@ -249,7 +249,8 @@ A.route=function(){
   var navKey=A.superOf(page)||page;
   $$("[data-n]").forEach(function(a){var on=a.dataset.n===navKey||(page==="topic"&&a.dataset.n==="home"&&a.closest(".mbar"));a.classList.toggle("on",on);if(on)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
   try{
-    if(page==="exam"){var ex=r.parts[0];if(visitSibling(ex))return;if(ex&&(ex==="all"||A.manifest.exams[ex])){A.setExam(ex);$$(".exsel").forEach(function(s){s.value=ex})}A.pages.home(root)}
+    if(page==="endterm"&&visitSibling("et",true))return;
+    if(page==="exam"){var ex=r.parts[0];if(visitSibling(ex,true))return;if(ex&&(ex==="all"||A.manifest.exams[ex])){A.setExam(ex);$$(".exsel").forEach(function(s){s.value=ex})}A.pages.home(root)}
     else if(A.pages[page])A.pages[page](root,r.parts);
     else A.pages.home(root);
   }catch(e){root.innerHTML='<div class="page"><div class="box"><h2>Something went wrong</h2><pre style="white-space:pre-wrap">'+esc(String(e&&e.stack||e))+"</pre></div></div>";console.error(e)}
