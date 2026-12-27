@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en" data-level="programming" data-accent="jade">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pipes &amp; filters notes · SC End term (IITM BS)</title>
+<meta name="description" content="Pipes &amp; filters for the IIT Madras BS System Commands end term: 2 worked lessons, formulas and the usual mistakes. Route stdout/stderr, expand braces and…">
+<link rel="canonical" href="https://nerdhub.tech/sc/et/study/sc-pipes/">
+<meta property="og:type" content="article"><meta property="og:title" content="Pipes &amp; filters notes · SC End term (IITM BS)"><meta property="og:description" content="Pipes &amp; filters for the IIT Madras BS System Commands end term: 2 worked lessons, formulas and the usual mistakes. Route stdout/stderr, expand braces and…"><meta property="og:url" content="https://nerdhub.tech/sc/et/study/sc-pipes/">
+<meta property="og:image" content="https://nerdhub.tech/assets/og/nerdhub-v2.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="nerdhub: IITM BS End Term. Past papers, solved. 100% free.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://nerdhub.tech/assets/og/nerdhub-v2.png">
+<link rel="stylesheet" href="../../../../mlt/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../../../study.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Pipes, redirection, expansion and core filters","description":"Pipes & filters for the IIT Madras BS System Commands end term: 2 worked lessons, formulas and the usual mistakes. Route stdout/stderr, expand braces and…","url":"https://nerdhub.tech/sc/et/study/sc-pipes/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Lesson notes","about":"System Commands","educationalLevel":"Undergraduate"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"nerdhub","item":"https://nerdhub.tech/"},{"@type":"ListItem","position":2,"name":"SC End term notes","item":"https://nerdhub.tech/sc/et/study/"},{"@type":"ListItem","position":3,"name":"Pipes & filters","item":"https://nerdhub.tech/sc/et/study/sc-pipes/"}]}]}</script>
+</head>
+<body>
+<header><nav aria-label="Breadcrumb"><a href="/">nerdhub</a> / <a href="/sc/et/study/">SC End term notes</a> / Pipes &amp; filters</nav><h1>Pipes, redirection, expansion and core filters</h1></header>
+<main>
+<p>Route stdout/stderr, expand braces and process substitutions, and combine cut, tr, sort, uniq, comm and diff.</p>
+<p><a class="btn" href="../../#topic/sc-pipes/lesson/sc-pipes-1">Start lesson 1 in the app →</a><a class="btn" href="../../#topic/sc-pipes/pyqs">Past questions</a></p>
+<p class="meta">2 lessons. In the app each one goes a step at a time, with pictures that move and questions that mark themselves.</p>
+<h2>Contents</h2><ol><li><a href="#l1">Count runs versus values</a></li><li><a href="#l2">Freeze a descriptor copy</a></li><li><a href="#mistakes">The usual mistakes</a></li></ol>
+<section id="l1"><h2>1. Count runs versus values</h2>
+
+<h3>Predict</h3><div class="q"><p class="qline">Predict first · Count runs versus values</p><p>The lines are k, m, k, k. How many lines leave uniq?</p><ol type="A"><li>3</li><li>2</li></ol><details class="fold"><summary>Answer</summary><div><p><b>3</b></p><p>The middle m breaks the first run.</p></div></details></div>
+<h3>Trace each step</h3><p><em>uniq merges adjacent repeats. Sorting makes equal lines neighbours.</em></p><h4>Count runs versus values</h4><div class="tw"><table><tr><th>Step</th><th>Result</th></tr><tr><td><code>k</code></td><td><code>emit k</code></td></tr><tr><td><code>m</code></td><td><code>emit m</code></td></tr><tr><td><code>k</code></td><td><code>emit k</code></td></tr><tr><td><code>last k</code></td><td><code>skip</code></td></tr></table></div>
+<h3>Check the reasoning</h3><div class="ex"><h4>Worked example</h4><p><b>Problem.</b> The lines are k, m, k, k. How many lines leave uniq?</p><ol><li>k → emit k</li><li>m → emit m</li><li>k → emit k</li><li>last k → skip</li><li>3. The middle m breaks the first run.</li></ol></div>
+<div class="co def"><b class="bt">Definition</b><p>The middle m breaks the first run.</p></div>
+<h3>Change one condition</h3><div class="q"><p class="qline">Check yourself</p><p>How many lines leave sort followed by uniq?</p><ol type="A"><li>3</li><li>2</li></ol><p class="meta">One answer is right.</p><ul><li><b>Hint.</b> uniq merges adjacent repeats. Sorting makes equal lines neighbours.</li></ul><details class="fold"><summary>Worked answer</summary><div><p><b>B.</b> 2</p><p><b>Idea.</b> uniq merges adjacent repeats. Sorting makes equal lines neighbours.</p><ol><li>The sorted run k k k collapses to k, leaving m too.</li><li>2.</li></ol><div class="co warn"><b class="bt">The usual mistake</b><p>The middle m breaks the first run.</p></div><p><b>If you got something else.</b></p><ul><li><b>A.</b> The sorted run k k k collapses to k, leaving m too.</li></ul></div></details></div><div class="co def"><b class="bt">Remember</b><ul><li>uniq merges adjacent repeats. Sorting makes equal lines neighbours.</li><li>The middle m breaks the first run.</li></ul></div>
+<h3>Try a past question</h3><p>Now a real one: <a href="../../#topic/sc-pipes/pyqs">solve past questions on this topic</a>.</p>
+
+
+
+
+<p><a class="check" href="../../#topic/sc-pipes/lesson/sc-pipes-1">Do this lesson in the app →</a></p></section>
+<section id="l2"><h2>2. Freeze a descriptor copy</h2>
+
+<h3>Predict</h3><div class="q"><p class="qline">Predict first · Freeze a descriptor copy</p><p>A tool runs with 2&gt;&amp;1 &gt;log from a terminal. Where do errors go?</p><ol type="A"><li>log</li><li>terminal</li></ol><details class="fold"><summary>Answer</summary><div><p><b>terminal</b></p><p>A copy does not follow later changes to the original.</p></div></details></div>
+<h3>Trace each step</h3><p><em>Redirections apply left to right. Duplicating a descriptor copies its current destination.</em></p><h4>Freeze a descriptor copy</h4><div class="tw"><table><tr><th>Step</th><th>Result</th></tr><tr><td><code>start</code></td><td><code>both terminal</code></td></tr><tr><td><code>copy 1 to 2</code></td><td><code>errors to terminal</code></td></tr><tr><td><code>open log</code></td><td><code>output to log</code></td></tr></table></div>
+<h3>Check the reasoning</h3><div class="ex"><h4>Worked example</h4><p><b>Problem.</b> A tool runs with 2&gt;&amp;1 &gt;log from a terminal. Where do errors go?</p><ol><li>start → both terminal</li><li>copy 1 to 2 → errors to terminal</li><li>open log → output to log</li><li>terminal. A copy does not follow later changes to the original.</li></ol></div>
+<div class="co def"><b class="bt">Definition</b><p>A copy does not follow later changes to the original.</p></div>
+<h3>Change one condition</h3><div class="q"><p class="qline">Check yourself</p><p>Reverse the redirections. Where do errors go?</p><ol type="A"><li>log</li><li>terminal</li></ol><p class="meta">One answer is right.</p><ul><li><b>Hint.</b> Redirections apply left to right. Duplicating a descriptor copies its current destination.</li></ul><details class="fold"><summary>Worked answer</summary><div><p><b>A.</b> log</p><p><b>Idea.</b> Redirections apply left to right. Duplicating a descriptor copies its current destination.</p><ol><li>Standard output already points to log when copied.</li><li>log.</li></ol><div class="co warn"><b class="bt">The usual mistake</b><p>A copy does not follow later changes to the original.</p></div><p><b>If you got something else.</b></p><ul><li><b>B.</b> Standard output already points to log when copied.</li></ul></div></details></div><div class="co def"><b class="bt">Remember</b><ul><li>Redirections apply left to right. Duplicating a descriptor copies its current destination.</li><li>A copy does not follow later changes to the original.</li></ul></div>
+<h3>Try a past question</h3><p>Now a real one: <a href="../../#topic/sc-pipes/pyqs">solve past questions on this topic</a>.</p>
+
+
+
+
+<p><a class="check" href="../../#topic/sc-pipes/lesson/sc-pipes-2">Do this lesson in the app →</a></p></section>
+<section id="mistakes"><h2>The usual mistakes</h2><ul><li>Errors use a separate stream unless explicitly redirected.</li></ul></section>
+<h2>Other SC End term topics</h2><ul><li><a href="../sc-files/">Files, links, permissions and storage</a></li><li><a href="../sc-env/">Shell environment, variables and packages</a></li><li><a href="../sc-find/">File search, xargs and archiving</a></li><li><a href="../sc-procs/">Processes, jobs and cron scheduling</a></li><li><a href="../sc-regex/">Regular expressions and grep</a></li><li><a href="../sc-sed/">Stream editing with sed</a></li><li><a href="../sc-awk/">Text processing with AWK</a></li><li><a href="../sc-scripting/">Bash scripting, loops and functions</a></li><li><a href="../sc-tools/">Editors, make, networking and Git</a></li></ul>
+</main>
+<footer><p>IITM BS · End term · unofficial, not affiliated with IIT Madras.</p><p><a href="mailto:support@nerdhub.tech?subject=nerdhub%20feedback%3A%20sc%2Fet%2Fstudy%2Fsc-pipes%2F">Report a mistake or ask for something</a> · <a href="/privacy.html">Privacy</a></p></footer>
+<script defer src="../../../../mlt/vendor/katex/katex.min.js"></script>
+<script defer src="../../../../mlt/vendor/katex/auto-render.min.js"></script>
+<script>addEventListener("DOMContentLoaded",function(){window.renderMathInElement&&renderMathInElement(document.body,{delimiters:[{left:"$$",right:"$$",display:true},{left:"$",right:"$",display:false}],ignoredClasses:["dollar"],throwOnError:false})})</script>
+<script defer src="/shared/analytics.js"></script>
+<script defer src="/shared/founding-pass.js"></script>
+</body>
+</html>

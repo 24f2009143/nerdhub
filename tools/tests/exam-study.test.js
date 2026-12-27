@@ -17,13 +17,14 @@ const one = (html, re) => { const m = [...html.matchAll(re)]; assert.equal(m.len
 
 test("every exam has a study guide, a hand-written index.html or not, and an exam with topicPages has a page for each topic", () => {
   for (const e of catalog.exams) assert.ok(open.has(e.dir + "/study/index.html"), e.dir);
-  assert.deepEqual(withTopics.map(e => e.id), ["mlt-et", "mlf-et"]);
+  assert.deepEqual(withTopics.map(e => e.id), ["pdsa-et", "mlt-q1", "mlt-et", "mad1-et", "mlf-q1", "mlf-et", "java-et", "math2-et", "stats1-et",
+    "math1-et", "stats2-et", "ct-et", "dbms-et", "python-et", "tds-et", "sc-et", "bdm-et"]);
   for (const e of withTopics) for (const { m, t } of load(e.dir, openTree(root), true).rows) {
     const html = open.get(e.dir + "/study/" + topicSlug(m.id) + "/index.html");
     assert.ok(html, m.id);
     for (const s of t.sections) assert.ok(html.includes('href="../../#topic/' + m.id + "/lesson/" + s.id + '"'), s.id);
     assert.ok(open.get(e.dir + "/study/index.html").includes('href="' + topicSlug(m.id) + '/"'), "the guide links to " + m.id);
-    assert.match(html, /<h2>The usual mistakes<\/h2>/);
+    assert.equal(html.includes("<h2>The usual mistakes</h2>"), Boolean((t.remember || {}).traps?.length), m.id + ": the usual mistakes, where the topic has them");
   }
 });
 
@@ -60,10 +61,20 @@ test("each page has a head of its own: title, description, address and sharing c
   }
 });
 
+/* "undefined" and a cell reading null are holes, unless the lesson on that page is about them */
+function words(x, out = []) {
+  if (typeof x === "string") out.push(x);
+  else if (x && typeof x === "object") for (const v of Object.values(x)) words(v, out);
+  return out;
+}
+const written = new Map(withTopics.flatMap(e => load(e.dir, openTree(root), true).rows.map(({ m, t }) => [e.dir + "/study/" + topicSlug(m.id) + "/index.html", words(t).join("\n")])));
+
 test("a page is whole without JavaScript: no hole, no script of a picture, no id twice, nothing outside the site's colours", () => {
   for (const [file, html] of [...open, ...full]) {
     const main = html.slice(html.indexOf("<main>"), html.indexOf("</main>"));
-    assert.doesNotMatch(main, /undefined|\[object Object\]|>null<|needs a viewer|<script|<img|<input|<button| on[a-z]+=/, file);
+    const said = written.get(file) || "";
+    assert.doesNotMatch(main, /\[object Object\]|needs a viewer|<script|<img|<input|<button|<[a-z][^<>]* on[a-z]+=/, file);
+    for (const word of ["undefined", "null"]) if (!said.includes(word)) assert.doesNotMatch(main, word === "null" ? />null</ : /undefined/, file);
     assert.doesNotMatch(main, /(?:fill|stroke|color)[:=]"?#[0-9a-f]{3}/i, file);
     assert.doesNotMatch(main, /class="nh-(?:dollar|tw|table|badge)/, file);
     const ids = [...html.matchAll(/\sid="([^"]+)"/g)].map(m => m[1]);

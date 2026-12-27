@@ -51,21 +51,22 @@ P.quickBar=function(art){
   art.appendChild(bar);
 };
 
-/* exam switcher, as on the MLF site: Quiz 2 is built; the other exams say they will be updated */
-var EXAMS=[["q1","Quiz 1"],["q2","Quiz 2"],["et","End term"]];
+/* exam switcher: this page is Quiz 2; the others are the exams the catalog has on pages of their own (P.siblings) */
+var siblings=P.siblings||{};
+var EXAMS=[["q1","Quiz 1"],["q2","Quiz 2"],["et","End term"]].filter(function(e){return e[0]==="q2"||siblings[e[0]]});
+/* #exam-et, #exam/et and #endterm are older addresses of a page that now exists */
+P.pages.endterm=function(root){if(siblings.et)location.replace(siblings.et.url);else P.pages.home(root)};
 P.pages.exam=function(root){
-  var id=(location.hash.split("-")[1]||""),name=(EXAMS.filter(function(e){return e[0]===id})[0]||["","This exam"])[1];
-  var p=wrap(root,name,"PDSA");
-  p.appendChild(el("div","box prose","<p><b>"+esc(name)+" will be updated.</b></p><p>There are no lessons or past questions for it yet. Quiz 2 is ready to study now.</p><p><a class='btn sm' href='#home'>Go to Quiz 2</a></p>"));
+  var id=(/^#exam[-\/](\w+)/.exec(location.hash)||[])[1]||"";
+  if(siblings[id])location.replace(siblings[id].url);else P.pages.home(root);
 };
 function examSwitch(){
   var head=$("#app-top .rail-head");if(!head)return;
   var box=$("#app-top .exseg");
   if(!box){box=el("div","exseg");box.setAttribute("role","group");box.setAttribute("aria-label","Exam");
-    box.innerHTML=EXAMS.map(function(e){return '<a href="'+(e[0]==="q2"?"#home":"#exam-"+e[0])+'" data-ex="'+e[0]+'" title="'+e[1]+(e[0]==="q2"?"":" (will be updated)")+'">'+e[1]+"</a>"}).join("");
+    box.innerHTML=EXAMS.map(function(e){var there=siblings[e[0]];return '<a href="'+(there?there.url:"#home")+'" data-ex="'+e[0]+'" title="'+e[1]+'">'+e[1]+"</a>"}).join("");
     head.parentNode.insertBefore(box,head.nextSibling)}
-  var cur=location.hash.indexOf("#exam-")===0?location.hash.split("-")[1]:"q2";
-  $$("a",box).forEach(function(a){var on=a.dataset.ex===cur;a.classList.toggle("on",on);if(on)a.setAttribute("aria-current","true");else a.removeAttribute("aria-current")});
+  $$("a",box).forEach(function(a){var on=a.dataset.ex==="q2";a.classList.toggle("on",on);if(on)a.setAttribute("aria-current","true");else a.removeAttribute("aria-current")});
 }
 window.addEventListener("load",function(){setTimeout(examSwitch,0)});
 window.addEventListener("hashchange",function(){setTimeout(examSwitch,0)});

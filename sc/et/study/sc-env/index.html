@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en" data-level="programming" data-accent="jade">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shell environment, variables and packages notes · SC End term (IITM BS)</title>
+<meta name="description" content="Shell environment, variables and packages for the IIT Madras BS System Commands end term: 2 worked lessons, formulas and the usual mistakes. Follow PATH,…">
+<link rel="canonical" href="https://nerdhub.tech/sc/et/study/sc-env/">
+<meta property="og:type" content="article"><meta property="og:title" content="Shell environment, variables and packages notes · SC End term (IITM BS)"><meta property="og:description" content="Shell environment, variables and packages for the IIT Madras BS System Commands end term: 2 worked lessons, formulas and the usual mistakes. Follow PATH,…"><meta property="og:url" content="https://nerdhub.tech/sc/et/study/sc-env/">
+<meta property="og:image" content="https://nerdhub.tech/assets/og/nerdhub-v2.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="nerdhub: IITM BS End Term. Past papers, solved. 100% free.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://nerdhub.tech/assets/og/nerdhub-v2.png">
+<link rel="stylesheet" href="../../../../mlt/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../../../study.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Shell environment, variables and packages","description":"Shell environment, variables and packages for the IIT Madras BS System Commands end term: 2 worked lessons, formulas and the usual mistakes. Follow PATH,…","url":"https://nerdhub.tech/sc/et/study/sc-env/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Lesson notes","about":"System Commands","educationalLevel":"Undergraduate"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"nerdhub","item":"https://nerdhub.tech/"},{"@type":"ListItem","position":2,"name":"SC End term notes","item":"https://nerdhub.tech/sc/et/study/"},{"@type":"ListItem","position":3,"name":"Environment","item":"https://nerdhub.tech/sc/et/study/sc-env/"}]}]}</script>
+</head>
+<body>
+<header><nav aria-label="Breadcrumb"><a href="/">nerdhub</a> / <a href="/sc/et/study/">SC End term notes</a> / Environment</nav><h1>Shell environment, variables and packages</h1></header>
+<main>
+<p>Follow PATH, export, subshell scope, PS1, quoting and echo escapes, and manage apt/dpkg packages.</p>
+<p><a class="btn" href="../../#topic/sc-env/lesson/sc-env-1">Start lesson 1 in the app →</a><a class="btn" href="../../#topic/sc-env/pyqs">Past questions</a></p>
+<p class="meta">2 lessons. In the app each one goes a step at a time, with pictures that move and questions that mark themselves.</p>
+<h2>Contents</h2><ol><li><a href="#l1">Find the executable</a></li><li><a href="#l2">Follow the child environment</a></li><li><a href="#mistakes">The usual mistakes</a></li></ol>
+<section id="l1"><h2>1. Find the executable</h2>
+
+<h3>Predict</h3><div class="q"><p class="qline">Predict first · Find the executable</p><p>PATH is /a:/b and both contain executable lime. From /b, which file does lime run?</p><ol type="A"><li>/a/lime</li><li>/b/lime</li></ol><details class="fold"><summary>Answer</summary><div><p><b>/a/lime</b></p><p>The current directory gets no automatic priority.</p></div></details></div>
+<h3>Trace each step</h3><p><em>A command with a slash names a path. For an external command without one the shell searches PATH in order.</em></p><h4>Find the executable</h4><div class="tw"><table><tr><th>Step</th><th>Result</th></tr><tr><td><code>parse lime</code></td><td><code>no slash</code></td></tr><tr><td><code>first directory</code></td><td><code>/a</code></td></tr><tr><td><code>test lime</code></td><td><code>executable, stop</code></td></tr></table></div>
+<h3>Check the reasoning</h3><div class="ex"><h4>Worked example</h4><p><b>Problem.</b> PATH is /a:/b and both contain executable lime. From /b, which file does lime run?</p><ol><li>parse lime → no slash</li><li>first directory → /a</li><li>test lime → executable, stop</li><li>/a/lime. The current directory gets no automatic priority.</li></ol></div>
+<div class="co def"><b class="bt">Definition</b><p>The current directory gets no automatic priority.</p></div>
+<h3>Change one condition</h3><div class="q"><p class="qline">Check yourself</p><p>What does ./lime run from /b?</p><ol type="A"><li>/a/lime</li><li>/b/lime</li></ol><p class="meta">One answer is right.</p><ul><li><b>Hint.</b> A command with a slash names a path. For an external command without one the shell searches PATH in order.</li></ul><details class="fold"><summary>Worked answer</summary><div><p><b>B.</b> /b/lime</p><p><b>Idea.</b> A command with a slash names a path. For an external command without one the shell searches PATH in order.</p><ol><li>The slash bypasses the search.</li><li>/b/lime.</li></ol><div class="co warn"><b class="bt">The usual mistake</b><p>The current directory gets no automatic priority.</p></div><p><b>If you got something else.</b></p><ul><li><b>A.</b> The slash bypasses the search.</li></ul></div></details></div><div class="co def"><b class="bt">Remember</b><ul><li>A command with a slash names a path. For an external command without one the shell searches PATH in order.</li><li>The current directory gets no automatic priority.</li></ul></div>
+<h3>Try a past question</h3><p>Now a real one: <a href="../../#topic/sc-env/pyqs">solve past questions on this topic</a>.</p>
+
+
+
+
+<p><a class="check" href="../../#topic/sc-env/lesson/sc-env-1">Do this lesson in the app →</a></p></section>
+<section id="l2"><h2>2. Follow the child environment</h2>
+
+<h3>Predict</h3><div class="q"><p class="qline">Predict first · Follow the child environment</p><p>Export shade=red. A child shell sets shade=blue and exits. What does the parent see?</p><ol type="A"><li>blue</li><li>red</li></ol><details class="fold"><summary>Answer</summary><div><p><b>red</b></p><p>A new process has its own variable storage.</p></div></details></div>
+<h3>Trace each step</h3><p><em>Export marks a variable for inheritance. A child receives a copy when it starts.</em></p><h4>Follow the child environment</h4><div class="tw"><table><tr><th>Step</th><th>Result</th></tr><tr><td><code>parent</code></td><td><code>red</code></td></tr><tr><td><code>child starts</code></td><td><code>red</code></td></tr><tr><td><code>child writes</code></td><td><code>blue in child</code></td></tr><tr><td><code>parent resumes</code></td><td><code>red</code></td></tr></table></div>
+<h3>Check the reasoning</h3><div class="ex"><h4>Worked example</h4><p><b>Problem.</b> Export shade=red. A child shell sets shade=blue and exits. What does the parent see?</p><ol><li>parent → red</li><li>child starts → red</li><li>child writes → blue in child</li><li>parent resumes → red</li><li>red. A new process has its own variable storage.</li></ol></div>
+<div class="co def"><b class="bt">Definition</b><p>A new process has its own variable storage.</p></div>
+<h3>Change one condition</h3><div class="q"><p class="qline">Check yourself</p><p>The parent sources the same assignment file instead. What remains?</p><ol type="A"><li>blue</li><li>red</li></ol><p class="meta">One answer is right.</p><ul><li><b>Hint.</b> Export marks a variable for inheritance. A child receives a copy when it starts.</li></ul><details class="fold"><summary>Worked answer</summary><div><p><b>A.</b> blue</p><p><b>Idea.</b> Export marks a variable for inheritance. A child receives a copy when it starts.</p><ol><li>Sourcing runs the assignment in the calling shell.</li><li>blue.</li></ol><div class="co warn"><b class="bt">The usual mistake</b><p>A new process has its own variable storage.</p></div><p><b>If you got something else.</b></p><ul><li><b>B.</b> Sourcing runs the assignment in the calling shell.</li></ul></div></details></div><div class="co def"><b class="bt">Remember</b><ul><li>Export marks a variable for inheritance. A child receives a copy when it starts.</li><li>A new process has its own variable storage.</li></ul></div>
+<h3>Try a past question</h3><p>Now a real one: <a href="../../#topic/sc-env/pyqs">solve past questions on this topic</a>.</p>
+
+
+
+
+<p><a class="check" href="../../#topic/sc-env/lesson/sc-env-2">Do this lesson in the app →</a></p></section>
+<section id="mistakes"><h2>The usual mistakes</h2><ul><li>A local assignment alone need not reach a child process.</li></ul></section>
+<h2>Other SC End term topics</h2><ul><li><a href="../sc-files/">Files, links, permissions and storage</a></li><li><a href="../sc-pipes/">Pipes, redirection, expansion and core filters</a></li><li><a href="../sc-find/">File search, xargs and archiving</a></li><li><a href="../sc-procs/">Processes, jobs and cron scheduling</a></li><li><a href="../sc-regex/">Regular expressions and grep</a></li><li><a href="../sc-sed/">Stream editing with sed</a></li><li><a href="../sc-awk/">Text processing with AWK</a></li><li><a href="../sc-scripting/">Bash scripting, loops and functions</a></li><li><a href="../sc-tools/">Editors, make, networking and Git</a></li></ul>
+</main>
+<footer><p>IITM BS · End term · unofficial, not affiliated with IIT Madras.</p><p><a href="mailto:support@nerdhub.tech?subject=nerdhub%20feedback%3A%20sc%2Fet%2Fstudy%2Fsc-env%2F">Report a mistake or ask for something</a> · <a href="/privacy.html">Privacy</a></p></footer>
+<script defer src="../../../../mlt/vendor/katex/katex.min.js"></script>
+<script defer src="../../../../mlt/vendor/katex/auto-render.min.js"></script>
+<script>addEventListener("DOMContentLoaded",function(){window.renderMathInElement&&renderMathInElement(document.body,{delimiters:[{left:"$$",right:"$$",display:true},{left:"$",right:"$",display:false}],ignoredClasses:["dollar"],throwOnError:false})})</script>
+<script defer src="/shared/analytics.js"></script>
+<script defer src="/shared/founding-pass.js"></script>
+</body>
+</html>

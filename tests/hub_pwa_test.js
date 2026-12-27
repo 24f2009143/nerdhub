@@ -17,7 +17,7 @@ const PAPER = { light, dark };
 const SUBJECTS = catalog.legacy.map(e => e.dir);
 const destinations = new Map(SUBJECTS.map(s => [s, "/" + s + "/"]));
 for (const e of catalog.exams) {
-  if (!destinations.has(e.subject)) destinations.set(e.subject, "/" + e.dir + "/");
+  if (!destinations.has(e.subject) || e.exam === "et") destinations.set(e.subject, "/" + e.dir + "/");   /* a card opens the End term */
 }
 const cardsReady = "document.querySelectorAll('.card').length===" + destinations.size;
 const SYNC = /^https:\/\/(www\.gstatic\.com\/firebasejs\/|[\w-]+\.googleapis\.com\/|[\w-]+\.firebaseapp\.com\/)/;
@@ -233,7 +233,8 @@ const WANT = { pdsa: [40, 30], mlt: [20, 5], mad1: [16, 16], mlf: [70, 35], java
     const [att, right] = WANT[s], total = bank[s];
     ok(c.done === `${s === "mlt" ? "Quiz 2 · " : ""}${right}/${total} solved`, "card " + c.done);
     ok(c.shown === 6 && c.now === right && c.max === total && Math.abs(parseFloat(c.tw) - 100 * att / total) < 0.01 && Math.abs(parseFloat(c.sw) - 100 * right / total) < 0.01, "progress bar " + JSON.stringify(c));
-    ok(c.links.join() === `/${s}/,/${s}/study/,/${s}/#panic,/${s}/#proof`, "links " + c.links);
+    const at = destinations.get(s);
+    ok(c.links.join() === `${at},${at}study/,${at}#panic,${at}#proof`, "links " + c.links);
   }
   where = "resume";
   const resume = () => ev("[document.getElementById('db-resume-go').getAttribute('href'),document.getElementById('db-resume').textContent]");

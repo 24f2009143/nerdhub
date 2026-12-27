@@ -6,8 +6,9 @@
   const $ = (s, r) => (r || document).querySelector(s);
   const siblings = JSON.parse(document.currentScript.dataset.siblings || "{}");
   /* #hub was a landing page and #endterm a list of links: both open what they led to */
-  const handles = h => h === 'hub' || (h === 'endterm' && !!siblings.et);
-  function view(h) { location.replace(h === 'hub' ? '#home' : siblings.et.url); }
+  const elsewhere = h => siblings[h === 'endterm' ? 'et' : h.replace(/^exam[/-]/, '')];
+  const handles = h => h === 'hub' || /^(endterm$|exam[/-])/.test(h) && !!elsewhere(h);
+  function view(h) { location.replace(h === 'hub' ? '#home' : elsewhere(h).url); }
 
   /* ---------- tabs at the top of the sidebar ---------- */
   function tabsHTML() {

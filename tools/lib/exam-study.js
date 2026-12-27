@@ -43,8 +43,10 @@ function examPages(e, tree, noPyqs) {
   if (slugs.size !== readable.length || slugs.has("upsolve") || slugs.has("forecast")) throw Error(e.dir + ": two study pages have one address");
   const add = (slug, crumbs, o) => {
     const rel = e.dir + "/study/" + (slug ? slug + "/" : "");
-    pages.push([rel + "index.html", frame({ ...o, rel, site: e, about: e.title, foot: e.label, katex: "../".repeat(rel.split("/").length - 1) + "mlt/vendor/katex/",
-      crumbs: [["nerdhub", "/"], [name + " notes", base], ...crumbs.map(([label, s]) => [label, base + s + "/"])] })]);
+    const html = frame({ ...o, rel, site: e, about: e.title, foot: e.label, katex: "../".repeat(rel.split("/").length - 1) + "mlt/vendor/katex/",
+      crumbs: [["nerdhub", "/"], [name + " notes", base], ...crumbs.map(([label, s]) => [label, base + s + "/"])] });
+    /* the code boxes' Copy button is wired by the app; a page without scripts must not show a dead one */
+    pages.push([rel + "index.html", html.replace(/<button type="button" class="nh-copy"[^>]*>Copy<\/button>/g, "")]);
   };
 
   const forecast = forecastPage(e, tree);
@@ -78,7 +80,7 @@ function examPages(e, tree, noPyqs) {
       part("unseen", "Unseen problems on this topic", L.list("ul", mine.map(p => '<a href="../upsolve/' + problemSlug(p.id) + '/">' + L.inline(p.title) + "</a>")))
     ].filter(Boolean);
     add(x.slug, [[m.short || m.name, x.slug]], { kind: "Lesson notes", h1: m.name, title: short + " notes · " + name + " (IITM BS)",
-      description: clip(short + " for the IIT Madras BS " + e.title + " " + e.label.toLowerCase() + ": " + count(sections.length, "worked lesson") + ", formulas and the usual mistakes. " + plain(m.why), 158),
+      description: clip(short + " for the IIT Madras BS " + e.title + " " + e.label.toLowerCase() + ": " + count(sections.length, "worked lesson") + (traps.length ? ", formulas and the usual mistakes. " : " and the formulas to keep. ") + plain(m.why), 158),
       body: `<p>${L.inline(m.why || "")}</p>
 <p>${btn(app + "/lesson/" + sections[0].id, "Start lesson 1 in the app →")}${btn(app + "/pyqs", "Past questions")}</p>
 <p class="meta">${count(sections.length, "lesson")}. In the app each one goes a step at a time, with pictures that move and questions that mark themselves.</p>

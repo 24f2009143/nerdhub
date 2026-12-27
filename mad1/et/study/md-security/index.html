@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en" data-level="programming" data-accent="jade">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign in, access control and web security notes · MAD 1 End term (IITM BS)</title>
+<meta name="description" content="Sign in, access control and web security for the IIT Madras BS Modern Application Development I end term: 2 worked lessons, formulas and the usual mistakes.…">
+<link rel="canonical" href="https://nerdhub.tech/mad1/et/study/md-security/">
+<meta property="og:type" content="article"><meta property="og:title" content="Sign in, access control and web security notes · MAD 1 End term (IITM BS)"><meta property="og:description" content="Sign in, access control and web security for the IIT Madras BS Modern Application Development I end term: 2 worked lessons, formulas and the usual mistakes.…"><meta property="og:url" content="https://nerdhub.tech/mad1/et/study/md-security/">
+<meta property="og:image" content="https://nerdhub.tech/assets/og/nerdhub-v2.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="nerdhub: IITM BS End Term. Past papers, solved. 100% free.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://nerdhub.tech/assets/og/nerdhub-v2.png">
+<link rel="stylesheet" href="../../../../mlt/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../../../study.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Sign in, access control and web security","description":"Sign in, access control and web security for the IIT Madras BS Modern Application Development I end term: 2 worked lessons, formulas and the usual mistakes.…","url":"https://nerdhub.tech/mad1/et/study/md-security/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Lesson notes","about":"Modern Application Development I","educationalLevel":"Undergraduate"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"nerdhub","item":"https://nerdhub.tech/"},{"@type":"ListItem","position":2,"name":"MAD 1 End term notes","item":"https://nerdhub.tech/mad1/et/study/"},{"@type":"ListItem","position":3,"name":"Security","item":"https://nerdhub.tech/mad1/et/study/md-security/"}]}]}</script>
+</head>
+<body>
+<header><nav aria-label="Breadcrumb"><a href="/">nerdhub</a> / <a href="/mad1/et/study/">MAD 1 End term notes</a> / Security</nav><h1>Sign in, access control and web security</h1></header>
+<main>
+<p>Who may do what, and how the usual web attacks are stopped.</p>
+<p><a class="btn" href="../../#topic/md-security/lesson/se-access">Start lesson 1 in the app →</a><a class="btn" href="../../#topic/md-security/pyqs">Past questions</a></p>
+<p class="meta">2 lessons. In the app each one goes a step at a time, with pictures that move and questions that mark themselves.</p>
+<h2>Contents</h2><ol><li><a href="#l1">Signing in and deciding who may</a></li><li><a href="#l2">HTTPS and common attacks</a></li><li><a href="#formulas">Formulas to keep</a></li><li><a href="#mistakes">The usual mistakes</a></li></ol>
+<section id="l1"><h2>1. Signing in and deciding who may</h2>
+
+<h3>Guess first</h3><div class="q"><p class="qline">Predict first · Which check?</p><p>A signed-in student opens the marking page and is refused. Which check failed?</p><ol type="A"><li>authentication</li><li>authorization</li></ol><details class="fold"><summary>Answer</summary><div><p><b>authorization</b></p><p>The server knows who they are; they are not allowed.</p></div></details></div>
+<h3>Two questions</h3><p><em>Authentication asks who you are. Authorization asks what you may do.</em></p><div class="tw"><table><thead><tr><th scope="col"></th><th scope="col">authentication</th><th scope="col">authorization</th></tr></thead><tbody><tr><td>asks</td><td>who are you?</td><td>may you?</td></tr><tr><td>comes</td><td>first</td><td>after</td></tr><tr><td>fails with</td><td>401</td><td>403</td></tr></tbody></table></div>
+<h3>Models of control</h3><div class="tw"><table><thead><tr><th scope="col">model</th><th scope="col">decides by</th></tr></thead><tbody><tr><td>role-based (RBAC)</td><td>the user&#39;s role</td></tr><tr><td>attribute-based (ABAC)</td><td>facts: age, time, place, owner</td></tr><tr><td>access list</td><td>names listed on the resource</td></tr></tbody></table></div>
+<h3>Your turn</h3><div class="q"><p class="qline">Check yourself</p><p>A forum lets a user post pictures once they have written more than 100 posts. Which model is this?</p><ol type="A"><li>role-based</li><li>attribute-based</li><li>access list</li></ol><p class="meta">One answer is right.</p><ul><li><b>Hint.</b> What decides?</li></ul><details class="fold"><summary>Worked answer</summary><div><p><b>B.</b> attribute-based</p><p><b>Idea.</b> What decides?</p><ol><li>A fact about the user is tested.</li><li>That is an attribute.</li></ol><div class="co warn"><b class="bt">The usual mistake</b><p>Calling any rule a role.</p></div><p><b>If you got something else.</b></p><ul><li><b>A.</b> No role is assigned.</li><li><b>C.</b> Nobody is named on a list.</li></ul></div></details></div>
+<h3>Passwords</h3><p>Store a salted <strong>hash</strong> of a password, never the password. To check a login, hash what was typed and compare. A salt makes equal passwords hash differently.</p>
+<h3>Protecting a view</h3><pre><code>@app.route(&quot;/marks&quot;)
+def marks():
+    if &quot;user&quot; not in session:
+        abort(401)
+    if session.get(&quot;role&quot;) != &quot;teacher&quot;:
+        abort(403)
+    return render_template(&quot;marks.html&quot;)</code></pre>
+<h3>Your turn: statuses</h3><div class="q"><p class="qline">Fill in the table · /marks needs a signed-in teacher</p><p>Give the status for each visitor.</p><div class="tw"><table><tr><th>visitor</th><th>status</th></tr><tr><td>not signed in</td><td>?</td></tr><tr><td>signed-in student</td><td>?</td></tr><tr><td>signed-in teacher</td><td>?</td></tr></table></div><details class="fold"><summary>The filled table</summary><div><div class="tw"><table><tr><th>visitor</th><th>status</th></tr><tr><td>not signed in</td><td><b>401</b></td></tr><tr><td>signed-in student</td><td><b>403</b></td></tr><tr><td>signed-in teacher</td><td><b>200</b></td></tr></table></div></div></details></div>
+<h3>Your turn</h3><div class="q"><p class="qline">Check yourself</p><p>A site removes the Admin link for normal users but <code>/admin</code> checks nothing. Is it protected?</p><ol type="A"><li>no</li><li>yes</li></ol><p class="meta">One answer is right.</p><ul><li><b>Hint.</b> Can the address be typed?</li></ul><details class="fold"><summary>Worked answer</summary><div><p><b>A.</b> no</p><p><b>Idea.</b> Can the address be typed?</p><ol><li>Anyone can request the address.</li><li>Only a server check refuses.</li></ol><div class="co warn"><b class="bt">The usual mistake</b><p>Trusting the page.</p></div><p><b>If you got something else.</b></p><ul><li><b>B.</b> The link is only a convenience.</li></ul></div></details></div>
+<h3>A signed-in visitor</h3><div class="ex"><h4>Worked example: A signed-in visitor</h4><p><b>Problem.</b> An app requires a signed-in editor to publish. A signed-in reader loads the draft. Should the publish action succeed?</p><ol><li>The session identifies a valid reader.</li><li>The publish handler checks the required permission. This account has read access only.</li><li>The handler refuses publication and leaves the draft unchanged. A 403 response expresses this decision.</li></ol><p><b>Common mistake.</b> A successful sign-in does not grant every action.</p></div>
+<h3>The trap</h3><div class="co warn"><b class="bt">Hiding is not guarding</b><p>Leaving a link off the page stops nobody typing the address. Every protected view must check on the server.</p></div><div class="co def"><b class="bt">Remember</b><ul><li>401: who are you? 403: not allowed.</li><li>Check permissions on the server.</li></ul></div>
+<h3>Now a real one</h3><p>Now a real one: <a href="../../#topic/md-security/pyqs">solve past questions on this topic</a>.</p>
+
+
+<h3>New words</h3><div class="tw"><table><thead><tr><th scope="col">Word</th><th scope="col">What it means</th></tr></thead><tbody><tr><td>Authentication</td><td>Proving identity.</td></tr><tr><td>Authorization</td><td>Granting or refusing an action.</td></tr><tr><td>Role</td><td>A named set of permissions given to users.</td></tr></tbody></table></div>
+
+<p><a class="check" href="../../#topic/md-security/lesson/se-access">Do this lesson in the app →</a></p></section>
+<section id="l2"><h2>2. HTTPS and common attacks</h2>
+
+<h3>Guess first</h3><div class="q"><p class="qline">Predict first · Where is the fault?</p><p>A search builds <code>&quot;... WHERE name = &#39;&quot; + q + &quot;&#39;&quot;</code> from what the user typed. What can go wrong?</p><ol type="A"><li>The input can change the query</li><li>The page loads slowly</li></ol><details class="fold"><summary>Answer</summary><div><p><b>The input can change the query</b></p><p>Text glued into SQL is read as SQL.</p></div></details></div>
+<h3>Attacks and defences</h3><p><em>HTTPS protects data on the way. Separate defences stop bad input from being run as code.</em></p><div class="tw"><table><thead><tr><th scope="col">attack</th><th scope="col">defence</th></tr></thead><tbody><tr><td>SQL injection</td><td>parameters or the ORM</td></tr><tr><td>cross-site scripting</td><td>escape output</td></tr><tr><td>CSRF</td><td>a token in each form</td></tr><tr><td>bots filling forms</td><td>CAPTCHA, rate limits</td></tr></tbody></table></div>
+<h3>Parameters</h3><pre><code>db.execute(&quot;SELECT * FROM user WHERE name = ?&quot;, (q,))   # safe
+db.execute(&quot;SELECT * FROM user WHERE name = &#39;%s&#39;&quot; % q)    # not safe</code></pre>
+<h3>Your turn</h3><div class="q"><p class="qline">Check yourself</p><p>Which defends against SQL injection?</p><ol type="A"><li>passing values as query parameters</li><li>using HTTPS</li><li>using POST</li></ol><p class="meta">One answer is right.</p><ul><li><b>Hint.</b> Keep data out of the SQL text.</li></ul><details class="fold"><summary>Worked answer</summary><div><p><b>A.</b> passing values as query parameters</p><p><b>Idea.</b> Keep data out of the SQL text.</p><ol><li>A parameter is never read as SQL.</li><li>Transport does not change the query.</li></ol><div class="co warn"><b class="bt">The usual mistake</b><p>Thinking encryption helps.</p></div><p><b>If you got something else.</b></p><ul><li><b>B.</b> It only protects the journey.</li><li><b>C.</b> POST data can be hostile too.</li></ul></div></details></div>
+<h3>HTTPS</h3><p>TLS encrypts the traffic and a <strong>certificate</strong> lets the browser check it reached the right site. It does not make the server&#39;s code safe.</p>
+<h3>Your turn: name it</h3><div class="q"><p class="qline">Your move · Which attack?</p><p>A comment containing a <code>&lt;script&gt;</code> tag is shown to other visitors and runs in their browsers. This is…</p><ol type="A"><li>cross-site scripting</li><li>SQL injection</li><li>CSRF</li></ol><details class="fold"><summary>Answer</summary><div><p><b>A</b></p><ul><li><b>A.</b> Yes: script in another user&#39;s page.</li><li><b>B.</b> No query was changed.</li><li><b>C.</b> No request was forged.</li></ul></div></details></div>
+<h3>A form with two checks</h3><div class="ex"><h4>Worked example: A form with two checks</h4><p><b>Problem.</b> A feedback form needs to reject invalid quantities and limit automated submissions. Would adding a human-verification challenge cover both requirements?</p><ol><li>A completed challenge gives a signal about automation.</li><li>It says nothing about whether a submitted quantity belongs in the allowed range.</li><li>Keep an independent server-side range check. A quantity outside the allowed range must still be rejected.</li></ol><p><b>Common mistake.</b> Each control answers a different question about the request.</p></div>
+<h3>The trap</h3><div class="co warn"><b class="bt">The lock is not a shield</b><p>HTTPS stops eavesdropping. An injection travels inside the encrypted request and arrives unchanged.</p></div><div class="co def"><b class="bt">Remember</b><ul><li>Never glue input into SQL.</li><li>HTTPS protects the road, not the code.</li></ul></div>
+<h3>Your turn</h3><div class="q"><p class="qline">Check yourself</p><p>Which stops automated programs from submitting a quiz thousands of times?</p><ol type="A"><li>a rate limit or CAPTCHA</li><li>a larger database</li></ol><p class="meta">One answer is right.</p><ul><li><b>Hint.</b> What tells a bot from a person?</li></ul><details class="fold"><summary>Worked answer</summary><div><p><b>A.</b> a rate limit or CAPTCHA</p><p><b>Idea.</b> What tells a bot from a person?</p><ol><li>Bots are fast and repetitive.</li><li>Limit or challenge them.</li></ol><div class="co warn"><b class="bt">The usual mistake</b><p>Buying capacity.</p></div><p><b>If you got something else.</b></p><ul><li><b>B.</b> It accepts the flood.</li></ul></div></details></div>
+<h3>Now a real one</h3><p>Now a real one: <a href="../../#topic/md-security/pyqs">solve past questions on this topic</a>.</p>
+
+
+<h3>New words</h3><div class="tw"><table><thead><tr><th scope="col">Word</th><th scope="col">What it means</th></tr></thead><tbody><tr><td>HTTPS</td><td>HTTP over TLS: private and tamper-evident.</td></tr><tr><td>XSS</td><td>Attacker&#39;s script runs in another user&#39;s page.</td></tr><tr><td>SQL injection</td><td>Input becomes part of the query.</td></tr></tbody></table></div>
+
+<p><a class="check" href="../../#topic/md-security/lesson/se-attack">Do this lesson in the app →</a></p></section>
+<section id="formulas"><h2>Formulas to keep</h2><div class="tw"><table><thead><tr><th scope="col">Formula</th><th scope="col">What it means</th></tr></thead><tbody><tr><td>$401\ne403$</td><td>Unknown visitor against known but not allowed.</td></tr><tr><td>$\text{input}\ne\text{code}$</td><td>Keep values out of queries and markup.</td></tr></tbody></table></div></section>
+<section id="mistakes"><h2>The usual mistakes</h2><ul><li>Picking the second user that was added.</li><li>Expecting the user to stay logged in after <code>logout_user</code>.</li><li>Treating an encoding as if it were encryption or hashing.</li><li>Calling any restriction role-based. No role is assigned here.</li><li>Calling the module as if it were a function.</li><li>Picking the role-based description.</li><li>Picking an extension because it is popular, not because it handles forms.</li><li>Thinking the view runs with an empty user.</li><li>Passing one attribute of the user.</li></ul></section>
+<h2>Other MAD 1 End term topics</h2><ul><li><a href="../md-web/">Web architecture, MVC and the web's protocols</a></li><li><a href="../md-perf/">Data, networks, storage and performance</a></li><li><a href="../md-frontend/">HTML, CSS, accessibility and the browser</a></li><li><a href="../md-python/">Python for web programs</a></li><li><a href="../md-flask/">Flask: routes, requests and responses</a></li><li><a href="../md-template/">Jinja templates</a></li><li><a href="../md-rest/">REST APIs and Flask-RESTful</a></li><li><a href="../md-db/">Databases, SQL and Flask-SQLAlchemy</a></li><li><a href="../md-testing/">Testing, Git, logging and deployment</a></li></ul>
+</main>
+<footer><p>IITM BS · End term · unofficial, not affiliated with IIT Madras.</p><p><a href="mailto:support@nerdhub.tech?subject=nerdhub%20feedback%3A%20mad1%2Fet%2Fstudy%2Fmd-security%2F">Report a mistake or ask for something</a> · <a href="/privacy.html">Privacy</a></p></footer>
+<script defer src="../../../../mlt/vendor/katex/katex.min.js"></script>
+<script defer src="../../../../mlt/vendor/katex/auto-render.min.js"></script>
+<script>addEventListener("DOMContentLoaded",function(){window.renderMathInElement&&renderMathInElement(document.body,{delimiters:[{left:"$$",right:"$$",display:true},{left:"$",right:"$",display:false}],ignoredClasses:["dollar"],throwOnError:false})})</script>
+<script defer src="/shared/analytics.js"></script>
+<script defer src="/shared/founding-pass.js"></script>
+</body>
+</html>

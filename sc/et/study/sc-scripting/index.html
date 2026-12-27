@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en" data-level="programming" data-accent="jade">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bash scripting, loops and functions notes · SC End term (IITM BS)</title>
+<meta name="description" content="Bash scripting, loops and functions for the IIT Madras BS System Commands end term: 2 worked lessons, formulas and the usual mistakes. Trace conditionals,…">
+<link rel="canonical" href="https://nerdhub.tech/sc/et/study/sc-scripting/">
+<meta property="og:type" content="article"><meta property="og:title" content="Bash scripting, loops and functions notes · SC End term (IITM BS)"><meta property="og:description" content="Bash scripting, loops and functions for the IIT Madras BS System Commands end term: 2 worked lessons, formulas and the usual mistakes. Trace conditionals,…"><meta property="og:url" content="https://nerdhub.tech/sc/et/study/sc-scripting/">
+<meta property="og:image" content="https://nerdhub.tech/assets/og/nerdhub-v2.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="nerdhub: IITM BS End Term. Past papers, solved. 100% free.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://nerdhub.tech/assets/og/nerdhub-v2.png">
+<link rel="stylesheet" href="../../../../mlt/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../../../study.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Bash scripting, loops and functions","description":"Bash scripting, loops and functions for the IIT Madras BS System Commands end term: 2 worked lessons, formulas and the usual mistakes. Trace conditionals,…","url":"https://nerdhub.tech/sc/et/study/sc-scripting/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Lesson notes","about":"System Commands","educationalLevel":"Undergraduate"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"nerdhub","item":"https://nerdhub.tech/"},{"@type":"ListItem","position":2,"name":"SC End term notes","item":"https://nerdhub.tech/sc/et/study/"},{"@type":"ListItem","position":3,"name":"Bash scripting","item":"https://nerdhub.tech/sc/et/study/sc-scripting/"}]}]}</script>
+</head>
+<body>
+<header><nav aria-label="Breadcrumb"><a href="/">nerdhub</a> / <a href="/sc/et/study/">SC End term notes</a> / Bash scripting</nav><h1>Bash scripting, loops and functions</h1></header>
+<main>
+<p>Trace conditionals, loops, IFS, parameter expansion, arithmetic, functions and exit statuses line by line.</p>
+<p><a class="btn" href="../../#topic/sc-scripting/lesson/sc-scripting-1">Start lesson 1 in the app →</a><a class="btn" href="../../#topic/sc-scripting/pyqs">Past questions</a></p>
+<p class="meta">2 lessons. In the app each one goes a step at a time, with pictures that move and questions that mark themselves.</p>
+<h2>Contents</h2><ol><li><a href="#l1">Follow a loop update</a></li><li><a href="#l2">Keep array boundaries</a></li><li><a href="#mistakes">The usual mistakes</a></li></ol>
+<section id="l1"><h2>1. Follow a loop update</h2>
+
+<h3>Predict</h3><div class="q"><p class="qline">Predict first · Follow a loop update</p><p>Start i at 2. While i is below 9 print i then add 3. What prints last?</p><ol type="A"><li>8</li><li>11</li></ol><details class="fold"><summary>Answer</summary><div><p><b>8</b></p><p>The final stored value never reaches the print.</p></div></details></div>
+<h3>Trace each step</h3><p><em>Record the value at the test, at the print and after the update separately.</em></p><h4>Follow a loop update</h4><div class="tw"><table><tr><th>Step</th><th>Result</th></tr><tr><td><code>2</code></td><td><code>print then 5</code></td></tr><tr><td><code>5</code></td><td><code>print then 8</code></td></tr><tr><td><code>8</code></td><td><code>print then 11</code></td></tr><tr><td><code>11</code></td><td><code>stop</code></td></tr></table></div>
+<h3>Check the reasoning</h3><div class="ex"><h4>Worked example</h4><p><b>Problem.</b> Start i at 2. While i is below 9 print i then add 3. What prints last?</p><ol><li>2 → print then 5</li><li>5 → print then 8</li><li>8 → print then 11</li><li>11 → stop</li><li>8. The final stored value never reaches the print.</li></ol></div>
+<div class="co def"><b class="bt">Definition</b><p>The final stored value never reaches the print.</p></div>
+<h3>Change one condition</h3><div class="q"><p class="qline">Check yourself</p><p>Move the print after the addition inside the loop. What prints last?</p><ol type="A"><li>8</li><li>11</li></ol><p class="meta">One answer is right.</p><ul><li><b>Hint.</b> Record the value at the test, at the print and after the update separately.</li></ul><details class="fold"><summary>Worked answer</summary><div><p><b>B.</b> 11</p><p><b>Idea.</b> Record the value at the test, at the print and after the update separately.</p><ol><li>Eight passes the test before the update.</li><li>11.</li></ol><div class="co warn"><b class="bt">The usual mistake</b><p>The final stored value never reaches the print.</p></div><p><b>If you got something else.</b></p><ul><li><b>A.</b> Eight passes the test before the update.</li></ul></div></details></div><div class="co def"><b class="bt">Remember</b><ul><li>Record the value at the test, at the print and after the update separately.</li><li>The final stored value never reaches the print.</li></ul></div>
+<h3>Try a past question</h3><p>Now a real one: <a href="../../#topic/sc-scripting/pyqs">solve past questions on this topic</a>.</p>
+
+
+
+
+<p><a class="check" href="../../#topic/sc-scripting/lesson/sc-scripting-1">Do this lesson in the app →</a></p></section>
+<section id="l2"><h2>2. Keep array boundaries</h2>
+
+<h3>Predict</h3><div class="q"><p class="qline">Predict first · Keep array boundaries</p><p>An array contains &#39;ice tea&#39; and &#39;mint&#39;. How many arguments does quoted @ supply?</p><ol type="A"><li>3</li><li>2</li></ol><details class="fold"><summary>Answer</summary><div><p><b>2</b></p><p>The internal space stays inside its element.</p></div></details></div>
+<h3>Trace each step</h3><p><em>Double-quoted array expansion with @ preserves one argument per element. Quoted star joins using the first IFS character.</em></p><h4>Keep array boundaries</h4><div class="tw"><table><tr><th>Step</th><th>Result</th></tr><tr><td><code>first element</code></td><td><code>ice tea</code></td></tr><tr><td><code>second element</code></td><td><code>mint</code></td></tr><tr><td><code>argument count</code></td><td><code>2</code></td></tr></table></div>
+<h3>Check the reasoning</h3><div class="ex"><h4>Worked example</h4><p><b>Problem.</b> An array contains &#39;ice tea&#39; and &#39;mint&#39;. How many arguments does quoted @ supply?</p><ol><li>first element → ice tea</li><li>second element → mint</li><li>argument count → 2</li><li>2. The internal space stays inside its element.</li></ol></div>
+<div class="co def"><b class="bt">Definition</b><p>The internal space stays inside its element.</p></div>
+<h3>Change one condition</h3><div class="q"><p class="qline">Check yourself</p><p>With quoted star and default IFS, how many arguments?</p><ol type="A"><li>1</li><li>2</li></ol><p class="meta">One answer is right.</p><ul><li><b>Hint.</b> Double-quoted array expansion with @ preserves one argument per element. Quoted star joins using the first IFS character.</li></ul><details class="fold"><summary>Worked answer</summary><div><p><b>A.</b> 1</p><p><b>Idea.</b> Double-quoted array expansion with @ preserves one argument per element. Quoted star joins using the first IFS character.</p><ol><li>The joined string is one quoted word.</li><li>1.</li></ol><div class="co warn"><b class="bt">The usual mistake</b><p>The internal space stays inside its element.</p></div><p><b>If you got something else.</b></p><ul><li><b>B.</b> The joined string is one quoted word.</li></ul></div></details></div><div class="co def"><b class="bt">Remember</b><ul><li>Double-quoted array expansion with @ preserves one argument per element. Quoted star joins using the first IFS character.</li><li>The internal space stays inside its element.</li></ul></div>
+<h3>Try a past question</h3><p>Now a real one: <a href="../../#topic/sc-scripting/pyqs">solve past questions on this topic</a>.</p>
+
+
+
+
+<p><a class="check" href="../../#topic/sc-scripting/lesson/sc-scripting-2">Do this lesson in the app →</a></p></section>
+<section id="mistakes"><h2>The usual mistakes</h2><ul><li>A successful shell status has numeric value zero.</li></ul></section>
+<h2>Other SC End term topics</h2><ul><li><a href="../sc-files/">Files, links, permissions and storage</a></li><li><a href="../sc-env/">Shell environment, variables and packages</a></li><li><a href="../sc-pipes/">Pipes, redirection, expansion and core filters</a></li><li><a href="../sc-find/">File search, xargs and archiving</a></li><li><a href="../sc-procs/">Processes, jobs and cron scheduling</a></li><li><a href="../sc-regex/">Regular expressions and grep</a></li><li><a href="../sc-sed/">Stream editing with sed</a></li><li><a href="../sc-awk/">Text processing with AWK</a></li><li><a href="../sc-tools/">Editors, make, networking and Git</a></li></ul>
+</main>
+<footer><p>IITM BS · End term · unofficial, not affiliated with IIT Madras.</p><p><a href="mailto:support@nerdhub.tech?subject=nerdhub%20feedback%3A%20sc%2Fet%2Fstudy%2Fsc-scripting%2F">Report a mistake or ask for something</a> · <a href="/privacy.html">Privacy</a></p></footer>
+<script defer src="../../../../mlt/vendor/katex/katex.min.js"></script>
+<script defer src="../../../../mlt/vendor/katex/auto-render.min.js"></script>
+<script>addEventListener("DOMContentLoaded",function(){window.renderMathInElement&&renderMathInElement(document.body,{delimiters:[{left:"$$",right:"$$",display:true},{left:"$",right:"$",display:false}],ignoredClasses:["dollar"],throwOnError:false})})</script>
+<script defer src="/shared/analytics.js"></script>
+<script defer src="/shared/founding-pass.js"></script>
+</body>
+</html>

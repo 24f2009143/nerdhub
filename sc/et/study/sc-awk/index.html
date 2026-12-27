@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en" data-level="programming" data-accent="jade">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Text processing with AWK notes · SC End term (IITM BS)</title>
+<meta name="description" content="Text processing with AWK for the IIT Madras BS System Commands end term: 2 worked lessons, formulas and the usual mistakes. Handle FS/OFS/NR/FNR, build…">
+<link rel="canonical" href="https://nerdhub.tech/sc/et/study/sc-awk/">
+<meta property="og:type" content="article"><meta property="og:title" content="Text processing with AWK notes · SC End term (IITM BS)"><meta property="og:description" content="Text processing with AWK for the IIT Madras BS System Commands end term: 2 worked lessons, formulas and the usual mistakes. Handle FS/OFS/NR/FNR, build…"><meta property="og:url" content="https://nerdhub.tech/sc/et/study/sc-awk/">
+<meta property="og:image" content="https://nerdhub.tech/assets/og/nerdhub-v2.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="nerdhub: IITM BS End Term. Past papers, solved. 100% free.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://nerdhub.tech/assets/og/nerdhub-v2.png">
+<link rel="stylesheet" href="../../../../mlt/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../../../study.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Text processing with AWK","description":"Text processing with AWK for the IIT Madras BS System Commands end term: 2 worked lessons, formulas and the usual mistakes. Handle FS/OFS/NR/FNR, build…","url":"https://nerdhub.tech/sc/et/study/sc-awk/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Lesson notes","about":"System Commands","educationalLevel":"Undergraduate"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"nerdhub","item":"https://nerdhub.tech/"},{"@type":"ListItem","position":2,"name":"SC End term notes","item":"https://nerdhub.tech/sc/et/study/"},{"@type":"ListItem","position":3,"name":"AWK","item":"https://nerdhub.tech/sc/et/study/sc-awk/"}]}]}</script>
+</head>
+<body>
+<header><nav aria-label="Breadcrumb"><a href="/">nerdhub</a> / <a href="/sc/et/study/">SC End term notes</a> / AWK</nav><h1>Text processing with AWK</h1></header>
+<main>
+<p>Handle FS/OFS/NR/FNR, build associative arrays for multi-file joins, and compute stats in BEGIN/END.</p>
+<p><a class="btn" href="../../#topic/sc-awk/lesson/sc-awk-1">Start lesson 1 in the app →</a><a class="btn" href="../../#topic/sc-awk/pyqs">Past questions</a></p>
+<p class="meta">2 lessons. In the app each one goes a step at a time, with pictures that move and questions that mark themselves.</p>
+<h2>Contents</h2><ol><li><a href="#l1">Accumulate by key</a></li><li><a href="#l2">Spot a file boundary</a></li><li><a href="#mistakes">The usual mistakes</a></li></ol>
+<section id="l1"><h2>1. Accumulate by key</h2>
+
+<h3>Predict</h3><div class="q"><p class="qline">Predict first · Accumulate by key</p><p>Add the second field by label for p 4, q 8, p 3. What is p at END?</p><ol type="A"><li>7</li><li>15</li></ol><details class="fold"><summary>Answer</summary><div><p><b>7</b></p><p>A grand total merges unrelated keys.</p></div></details></div>
+<h3>Trace each step</h3><p><em>An unseen awk array element acts like zero in addition. Repeated keys update their own total.</em></p><h4>Accumulate by key</h4><div class="tw"><table><tr><th>Step</th><th>Result</th></tr><tr><td><code>p 4</code></td><td><code>p becomes 4</code></td></tr><tr><td><code>q 8</code></td><td><code>q becomes 8</code></td></tr><tr><td><code>p 3</code></td><td><code>p becomes 7</code></td></tr></table></div>
+<h3>Check the reasoning</h3><div class="ex"><h4>Worked example</h4><p><b>Problem.</b> Add the second field by label for p 4, q 8, p 3. What is p at END?</p><ol><li>p 4 → p becomes 4</li><li>q 8 → q becomes 8</li><li>p 3 → p becomes 7</li><li>7. A grand total merges unrelated keys.</li></ol></div>
+<div class="co def"><b class="bt">Definition</b><p>A grand total merges unrelated keys.</p></div>
+<h3>Change one condition</h3><div class="q"><p class="qline">Check yourself</p><p>Replace addition with assignment. What is p now?</p><ol type="A"><li>7</li><li>3</li></ol><p class="meta">One answer is right.</p><ul><li><b>Hint.</b> An unseen awk array element acts like zero in addition. Repeated keys update their own total.</li></ul><details class="fold"><summary>Worked answer</summary><div><p><b>B.</b> 3</p><p><b>Idea.</b> An unseen awk array element acts like zero in addition. Repeated keys update their own total.</p><ol><li>The last p record overwrites the earlier value.</li><li>3.</li></ol><div class="co warn"><b class="bt">The usual mistake</b><p>A grand total merges unrelated keys.</p></div><p><b>If you got something else.</b></p><ul><li><b>A.</b> The last p record overwrites the earlier value.</li></ul></div></details></div><div class="co def"><b class="bt">Remember</b><ul><li>An unseen awk array element acts like zero in addition. Repeated keys update their own total.</li><li>A grand total merges unrelated keys.</li></ul></div>
+<h3>Try a past question</h3><p>Now a real one: <a href="../../#topic/sc-awk/pyqs">solve past questions on this topic</a>.</p>
+
+
+
+
+<p><a class="check" href="../../#topic/sc-awk/lesson/sc-awk-1">Do this lesson in the app →</a></p></section>
+<section id="l2"><h2>2. Spot a file boundary</h2>
+
+<h3>Predict</h3><div class="q"><p class="qline">Predict first · Spot a file boundary</p><p>The first file has three records. On the first line of file two, what is NR minus FNR?</p><ol type="A"><li>0</li><li>3</li></ol><details class="fold"><summary>Answer</summary><div><p><b>3</b></p><p>Only the per-file counter resets.</p></div></details></div>
+<h3>Trace each step</h3><p><em>NR counts all records and FNR restarts per file. Compare them before any next statement.</em></p><h4>Spot a file boundary</h4><div class="tw"><table><tr><th>Step</th><th>Result</th></tr><tr><td><code>file one ends</code></td><td><code>3 and 3</code></td></tr><tr><td><code>file two starts</code></td><td><code>4 and 1</code></td></tr><tr><td><code>difference</code></td><td><code>3</code></td></tr></table></div>
+<h3>Check the reasoning</h3><div class="ex"><h4>Worked example</h4><p><b>Problem.</b> The first file has three records. On the first line of file two, what is NR minus FNR?</p><ol><li>file one ends → 3 and 3</li><li>file two starts → 4 and 1</li><li>difference → 3</li><li>3. Only the per-file counter resets.</li></ol></div>
+<div class="co def"><b class="bt">Definition</b><p>Only the per-file counter resets.</p></div>
+<h3>Change one condition</h3><div class="q"><p class="qline">Check yourself</p><p>If file one is empty, is NR equal to FNR throughout file two?</p><ol type="A"><li>Yes</li><li>No</li></ol><p class="meta">One answer is right.</p><ul><li><b>Hint.</b> NR counts all records and FNR restarts per file. Compare them before any next statement.</li></ul><details class="fold"><summary>Worked answer</summary><div><p><b>A.</b> Yes</p><p><b>Idea.</b> NR counts all records and FNR restarts per file. Compare them before any next statement.</p><ol><li>There are no earlier records to offset the counters.</li><li>Yes.</li></ol><div class="co warn"><b class="bt">The usual mistake</b><p>Only the per-file counter resets.</p></div><p><b>If you got something else.</b></p><ul><li><b>B.</b> There are no earlier records to offset the counters.</li></ul></div></details></div><div class="co def"><b class="bt">Remember</b><ul><li>NR counts all records and FNR restarts per file. Compare them before any next statement.</li><li>Only the per-file counter resets.</li></ul></div>
+<h3>Try a past question</h3><p>Now a real one: <a href="../../#topic/sc-awk/pyqs">solve past questions on this topic</a>.</p>
+
+
+
+
+<p><a class="check" href="../../#topic/sc-awk/lesson/sc-awk-2">Do this lesson in the app →</a></p></section>
+<section id="mistakes"><h2>The usual mistakes</h2><ul><li>A file boundary resets the local record count only.</li></ul></section>
+<h2>Other SC End term topics</h2><ul><li><a href="../sc-files/">Files, links, permissions and storage</a></li><li><a href="../sc-env/">Shell environment, variables and packages</a></li><li><a href="../sc-pipes/">Pipes, redirection, expansion and core filters</a></li><li><a href="../sc-find/">File search, xargs and archiving</a></li><li><a href="../sc-procs/">Processes, jobs and cron scheduling</a></li><li><a href="../sc-regex/">Regular expressions and grep</a></li><li><a href="../sc-sed/">Stream editing with sed</a></li><li><a href="../sc-scripting/">Bash scripting, loops and functions</a></li><li><a href="../sc-tools/">Editors, make, networking and Git</a></li></ul>
+</main>
+<footer><p>IITM BS · End term · unofficial, not affiliated with IIT Madras.</p><p><a href="mailto:support@nerdhub.tech?subject=nerdhub%20feedback%3A%20sc%2Fet%2Fstudy%2Fsc-awk%2F">Report a mistake or ask for something</a> · <a href="/privacy.html">Privacy</a></p></footer>
+<script defer src="../../../../mlt/vendor/katex/katex.min.js"></script>
+<script defer src="../../../../mlt/vendor/katex/auto-render.min.js"></script>
+<script>addEventListener("DOMContentLoaded",function(){window.renderMathInElement&&renderMathInElement(document.body,{delimiters:[{left:"$$",right:"$$",display:true},{left:"$",right:"$",display:false}],ignoredClasses:["dollar"],throwOnError:false})})</script>
+<script defer src="/shared/analytics.js"></script>
+<script defer src="/shared/founding-pass.js"></script>
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en" data-level="data-science" data-accent="jade">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Development tools notes · TDS End term (IITM BS)</title>
+<meta name="description" content="Development tools for the IIT Madras BS Tools in Data Science end term: 2 worked lessons and the formulas to keep. Git, the shell and the environment are…">
+<link rel="canonical" href="https://nerdhub.tech/tds/et/study/td-dev/">
+<meta property="og:type" content="article"><meta property="og:title" content="Development tools notes · TDS End term (IITM BS)"><meta property="og:description" content="Development tools for the IIT Madras BS Tools in Data Science end term: 2 worked lessons and the formulas to keep. Git, the shell and the environment are…"><meta property="og:url" content="https://nerdhub.tech/tds/et/study/td-dev/">
+<meta property="og:image" content="https://nerdhub.tech/assets/og/nerdhub-v2.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="nerdhub: IITM BS End Term. Past papers, solved. 100% free.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://nerdhub.tech/assets/og/nerdhub-v2.png">
+<link rel="stylesheet" href="../../../../mlt/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../../../study.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Development tools","description":"Development tools for the IIT Madras BS Tools in Data Science end term: 2 worked lessons and the formulas to keep. Git, the shell and the environment are…","url":"https://nerdhub.tech/tds/et/study/td-dev/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Lesson notes","about":"Tools in Data Science","educationalLevel":"Undergraduate"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"nerdhub","item":"https://nerdhub.tech/"},{"@type":"ListItem","position":2,"name":"TDS End term notes","item":"https://nerdhub.tech/tds/et/study/"},{"@type":"ListItem","position":3,"name":"Dev tools","item":"https://nerdhub.tech/tds/et/study/td-dev/"}]}]}</script>
+</head>
+<body>
+<header><nav aria-label="Breadcrumb"><a href="/">nerdhub</a> / <a href="/tds/et/study/">TDS End term notes</a> / Dev tools</nav><h1>Development tools</h1></header>
+<main>
+<p>Git, the shell and the environment are where every TDS project starts.</p>
+<p><a class="btn" href="../../#topic/td-dev/lesson/td-snapshots">Start lesson 1 in the app →</a><a class="btn" href="../../#topic/td-dev/pyqs">Past questions</a></p>
+<p class="meta">2 lessons. In the app each one goes a step at a time, with pictures that move and questions that mark themselves.</p>
+<h2>Contents</h2><ol><li><a href="#l1">Which version reaches your teammate?</a></li><li><a href="#l2">Reproduce a run on a clean machine</a></li><li><a href="#formulas">Formulas to keep</a></li></ol>
+<section id="l1"><h2>1. Which version reaches your teammate?</h2>
+
+<h3>Make a prediction</h3><div class="q"><p class="qline">Predict first</p><p>You stage a blue theme, edit it to green and commit without adding again. What goes into the commit?</p><ol type="A"><li>Blue</li><li>Green</li></ol><details class="fold"><summary>Answer</summary><div><p><b>Blue</b></p><p>Adding captured blue. Saving green in the editor only changed the working tree.</p></div></details></div>
+<h3>Which differences will a plain commit include?</h3><p><em>Git keeps three local versions worth comparing. The working tree is what you see, the index is the proposed snapshot and HEAD usually names your branch’s latest commit.</em></p><p>Create and switch to a branch with <code>git switch -c captions</code>. Stage a file with <code>git add</code>. A plain <code>git commit</code> records the staged version. Push the branch to share the commits and open a pull request for review. Fetching updates your view of remote branches. Merging brings another history into the current branch.</p>
+<h3>Follow one colour</h3><h4>Follow one colour</h4><div class="tw"><table><tr><th>Action</th><th>Index</th><th>HEAD</th><th>What happens</th></tr><tr><td><code>Start</code></td><td><code>grey</code></td><td><code>grey</code></td><td>The file also says grey.</td></tr><tr><td><code>Add blue</code></td><td><code>blue</code></td><td><code>grey</code></td><td>The next snapshot changes.</td></tr><tr><td><code>Edit green</code></td><td><code>blue</code></td><td><code>grey</code></td><td>Only the file changes.</td></tr><tr><td><code>Commit</code></td><td><code>blue</code></td><td><code>blue</code></td><td>The green edit stays local.</td></tr></table></div>
+<h3>Resolve a clash</h3><div class="ex"><h4>Worked example: Resolve a clash</h4><p><b>Problem.</b> Two branches change the same caption differently. Git stops mid-merge. How do you keep both facts?</p><ol><li>Find the conflicting file with <code>git status</code> and open it. Identify which words carry each fact.</li><li>Write one final caption, remove the conflict markers and run the checks.</li><li>Stage the resolved file. Finish the merge commit and push the reviewed result.</li></ol><p><b>Common mistake.</b> Choosing an entire side can silently lose the other author’s change.</p></div>
+<h3>Try a new case</h3><div class="q"><p class="qline">Check yourself</p><p>A tracked file was edited, staged, then edited again. Which command shows just the latest unstaged edit?</p><ol type="A"><li><code>git diff --staged</code></li><li><code>git diff</code></li><li><code>git log</code></li></ol><p class="meta">One answer is right.</p><details class="fold"><summary>Worked answer</summary><div><p><b>B.</b> <code>git diff</code></p><p><b>Idea.</b> Git keeps three local versions worth comparing. The working tree is what you see, the index is the proposed snapshot and HEAD usually names your branch’s latest commit.</p><ol><li>Locate the edit in the working tree.</li><li>Compare the working tree with the staged copy.</li></ol><div class="co warn"><b class="bt">The usual mistake</b><p>Choosing an entire side can silently lose the other author’s change.</p></div><p><b>If you got something else.</b></p><ul><li><b>A.</b> This selects the index against HEAD.</li><li><b>C.</b> History cannot show an uncommitted edit.</li></ul></div></details></div>
+<h3>Recall the rule</h3><div class="co def"><b class="bt">Remember</b><ul><li><code>git diff --staged</code> compares the index with HEAD. A plain <code>git diff</code> compares tracked working files with the index.</li><li>Choosing an entire side can silently lose the other author’s change.</li></ul></div>
+<h3>Try a past question</h3><p>Now a real one: <a href="../../#topic/td-dev/pyqs">solve past questions on this topic</a>.</p>
+
+
+
+
+<p><a class="check" href="../../#topic/td-dev/lesson/td-snapshots">Do this lesson in the app →</a></p></section>
+<section id="l2"><h2>2. Reproduce a run on a clean machine</h2>
+
+<h3>Make a prediction</h3><div class="q"><p class="qline">Predict first</p><p>The same notebook and locked libraries now give a different row count. The download link always serves the latest catalogue. What should you check first?</p><ol type="A"><li>Editor theme</li><li>Input version</li></ol><details class="fold"><summary>Answer</summary><div><p><b>Input version</b></p><p>The link can return a new file each day. A theme only changes how code looks.</p></div></details></div>
+<h3>What belongs alongside the notebook?</h3><p><em>A reproducible run needs the same code, interpreter, dependencies and inputs.</em></p><p>An IDE can navigate code and launch a debugger. It cannot recover yesterday’s data from a changing URL. Store a versioned input reference, record the Python version, commit the project specification and lockfile, then test the run in a clean environment. With a uv project, <code>uv sync --locked</code> checks the lock against the project before syncing.</p>
+<h3>Follow a shell pipeline</h3><h4>Follow a shell pipeline</h4><div class="tw"><table><tr><th>Stage</th><th>Output</th><th>What happens</th></tr><tr><td><code>Input</code></td><td><code>5 rows</code></td><td>Two lines start with OK and three with SKIP.</td></tr><tr><td><code>grep &#39;^OK&#39;</code></td><td><code>2 rows</code></td><td>The caret anchors the match to the start.</td></tr><tr><td><code>wc -l</code></td><td><code>2</code></td><td>Count newline characters in the filtered output. Here each line ends in a newline.</td></tr></table></div>
+<h3>Test cleanup on both paths</h3><div class="ex"><h4>Worked example: Test cleanup on both paths</h4><p><b>Problem.</b> A Python function opens a local catalogue and parses a quantity inside a try block. It catches ValueError and closes the file in finally. Predict the two paths.</p><ol><li>With text <code>&quot;8&quot;</code>, conversion succeeds. Skip the exception handler and run the optional else block.</li><li>With text <code>&quot;lots&quot;</code>, conversion raises ValueError. Run the matching handler and skip else.</li><li>Run finally on both paths. Test both valid and invalid input and assert the file closes.</li></ol><p><b>Common mistake.</b> One successful run gives no evidence about the error path.</p></div>
+<h3>Try a new case</h3><div class="q"><p class="qline">Check yourself</p><p>A log has lines “ok”, “book”, “ok”. Which pattern matches just the complete word on its own line?</p><ol type="A"><li><code>ok</code></li><li><code>^book</code></li><li><code>^ok$</code></li></ol><p class="meta">One answer is right.</p><details class="fold"><summary>Worked answer</summary><div><p><b>C.</b> <code>^ok$</code></p><p><b>Idea.</b> A reproducible run needs the same code, interpreter, dependencies and inputs.</p><ol><li>Require the match to start at the beginning.</li><li>Require the end immediately after ok.</li></ol><div class="co warn"><b class="bt">The usual mistake</b><p>One successful run gives no evidence about the error path.</p></div><p><b>If you got something else.</b></p><ul><li><b>A.</b> This also matches the end of book.</li><li><b>B.</b> This selects the unwanted row.</li></ul></div></details></div>
+<h3>Recall the rule</h3><div class="co def"><b class="bt">Remember</b><ul><li>Pin the runtime and packages, preserve the input version and record the command and expected output.</li><li>One successful run gives no evidence about the error path.</li></ul></div>
+<h3>Try a past question</h3><p>Now a real one: <a href="../../#topic/td-dev/pyqs">solve past questions on this topic</a>.</p>
+
+
+
+
+<p><a class="check" href="../../#topic/td-dev/lesson/td-rerun">Do this lesson in the app →</a></p></section>
+<section id="formulas"><h2>Formulas to keep</h2><div class="tw"><table><thead><tr><th scope="col">Formula</th><th scope="col">What it means</th></tr></thead><tbody><tr><td><code>git diff --staged</code> compares the index with HEAD. A plain <code>git diff</code> compares tracked working files with the index.</td><td>Which differences will a plain commit include?</td></tr><tr><td>Pin the runtime and packages, preserve the input version and record the command and expected output.</td><td>What belongs alongside the notebook?</td></tr></tbody></table></div></section>
+<h2>Other TDS End term topics</h2><ul><li><a href="../td-deploy/">Deployment</a></li><li><a href="../td-llm/">Large language models</a></li><li><a href="../td-source/">Data sourcing</a></li><li><a href="../td-prep/">Data preparation</a></li><li><a href="../td-analysis/">Data analysis</a></li><li><a href="../td-geo/">Maps and networks</a></li><li><a href="../td-visual/">Visualisation and stories</a></li></ul>
+</main>
+<footer><p>IITM BS · End term · unofficial, not affiliated with IIT Madras.</p><p><a href="mailto:support@nerdhub.tech?subject=nerdhub%20feedback%3A%20tds%2Fet%2Fstudy%2Ftd-dev%2F">Report a mistake or ask for something</a> · <a href="/privacy.html">Privacy</a></p></footer>
+<script defer src="../../../../mlt/vendor/katex/katex.min.js"></script>
+<script defer src="../../../../mlt/vendor/katex/auto-render.min.js"></script>
+<script>addEventListener("DOMContentLoaded",function(){window.renderMathInElement&&renderMathInElement(document.body,{delimiters:[{left:"$$",right:"$$",display:true},{left:"$",right:"$",display:false}],ignoredClasses:["dollar"],throwOnError:false})})</script>
+<script defer src="/shared/analytics.js"></script>
+<script defer src="/shared/founding-pass.js"></script>
+</body>
+</html>

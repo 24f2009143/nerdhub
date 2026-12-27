@@ -212,7 +212,7 @@ const PAGE = `window.T={
       if (await ev(`APP.manifest.topics.every(function(m){return !APP.isReady(m)})`)) await expect(r + " placeholder", `return /Available after all topics/.test(T.main().innerText)?"ok":"no honest placeholder"`);
     }
     await go("#exam/q1");
-    await expect("coming soon", `return /coming soon/i.test(T.main().innerText)?"ok":"an unbuilt exam does not say Coming soon"`);
+    await expect("no Quiz 1", `return APP.examIds().indexOf("q1")<0&&APP.exam()==="q2"&&!/coming soon/i.test(T.main().innerText)?"ok":"an exam with no site is still offered"`);
   }
 
   /* ---------- every PYQ answered with its stored key ---------- */
@@ -450,6 +450,7 @@ const PAGE = `window.T={
     /* search, drawer, ET pill */
     await go("#search");
     await expect("search", `var i=document.getElementById("sp");i.value="alias";i.oninput();return /Lesson/.test(T.main().textContent)?"ok":"lesson body not searchable"`);
+    await ev(`(delete APP.siblings.et,true)`);   /* the live End term has a page of its own; this checks the one built in */
     await go("#exam/et"); await go("#topic/fixture/pyqs");
     await expect("ET pill", `return /ET PYQs only[\\s\\S]*All course PYQs/.test(T.main().textContent)?"ok":"no ET scope pill"`);
     await go("#exam/q2"); await go("#topic/fixture/pyqs");

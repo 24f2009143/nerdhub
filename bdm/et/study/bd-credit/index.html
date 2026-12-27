@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en" data-level="data-science" data-accent="sapphire">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Financial ratios, credit risk and FinTech notes · BDM End term (IITM BS)</title>
+<meta name="description" content="Financial ratios, credit risk and FinTech for the IIT Madras BS Business Data Management end term: 2 worked lessons, formulas and the usual mistakes. Compute…">
+<link rel="canonical" href="https://nerdhub.tech/bdm/et/study/bd-credit/">
+<meta property="og:type" content="article"><meta property="og:title" content="Financial ratios, credit risk and FinTech notes · BDM End term (IITM BS)"><meta property="og:description" content="Financial ratios, credit risk and FinTech for the IIT Madras BS Business Data Management end term: 2 worked lessons, formulas and the usual mistakes. Compute…"><meta property="og:url" content="https://nerdhub.tech/bdm/et/study/bd-credit/">
+<meta property="og:image" content="https://nerdhub.tech/assets/og/nerdhub-v2.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="nerdhub: IITM BS End Term. Past papers, solved. 100% free.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://nerdhub.tech/assets/og/nerdhub-v2.png">
+<link rel="stylesheet" href="../../../../mlt/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../../../study.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Financial ratios, credit risk and FinTech","description":"Financial ratios, credit risk and FinTech for the IIT Madras BS Business Data Management end term: 2 worked lessons, formulas and the usual mistakes. Compute…","url":"https://nerdhub.tech/bdm/et/study/bd-credit/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Lesson notes","about":"Business Data Management","educationalLevel":"Undergraduate"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"nerdhub","item":"https://nerdhub.tech/"},{"@type":"ListItem","position":2,"name":"BDM End term notes","item":"https://nerdhub.tech/bdm/et/study/"},{"@type":"ListItem","position":3,"name":"Ratios & credit","item":"https://nerdhub.tech/bdm/et/study/bd-credit/"}]}]}</script>
+</head>
+<body>
+<header><nav aria-label="Breadcrumb"><a href="/">nerdhub</a> / <a href="/bdm/et/study/">BDM End term notes</a> / Ratios &amp; credit</nav><h1>Financial ratios, credit risk and FinTech</h1></header>
+<main>
+<p>Compute liquidity, solvency and margin ratios, score loan applicants, and evaluate digital lending metrics.</p>
+<p><a class="btn" href="../../#topic/bd-credit/lesson/bd-credit-1">Start lesson 1 in the app →</a><a class="btn" href="../../#topic/bd-credit/pyqs">Past questions</a></p>
+<p class="meta">2 lessons. In the app each one goes a step at a time, with pictures that move and questions that mark themselves.</p>
+<h2>Contents</h2><ol><li><a href="#l1">Separate count from payment value</a></li><li><a href="#l2">Compare approval risk</a></li><li><a href="#mistakes">The usual mistakes</a></li></ol>
+<section id="l1"><h2>1. Separate count from payment value</h2>
+
+<h3>Predict</h3><div class="q"><p class="qline">Predict first · Separate count from payment value</p><p>A service records 14 successful payments worth 630 and four failures. What is the mean successful ticket?</p><ol type="A"><li>45</li><li>35</li></ol><details class="fold"><summary>Answer</summary><div><p><b>45</b></p><p>Failed attempts cannot enter a completed-payment average.</p></div></details></div>
+<h3>Trace each step</h3><p><em>Average ticket size divides total transaction value by the number of completed payments.</em></p><h4>Separate count from payment value</h4><div class="tw"><table><tr><th>Step</th><th>Result</th></tr><tr><td><code>completed</code></td><td><code>14</code></td></tr><tr><td><code>total value</code></td><td><code>630</code></td></tr><tr><td><code>divide</code></td><td><code>45</code></td></tr></table></div>
+<h3>Check the reasoning</h3><div class="ex"><h4>Worked example</h4><p><b>Problem.</b> A service records 14 successful payments worth 630 and four failures. What is the mean successful ticket?</p><ol><li>completed → 14</li><li>total value → 630</li><li>divide → 45</li><li>45. Failed attempts cannot enter a completed-payment average.</li></ol></div>
+<div class="co def"><b class="bt">Definition</b><p>Failed attempts cannot enter a completed-payment average.</p></div>
+<h3>Change one condition</h3><div class="q"><p class="qline">Check yourself</p><p>Two more payments of 85 each succeed. What is the mean?</p><ol type="A"><li>45</li><li>50</li></ol><p class="meta">One answer is right.</p><ul><li><b>Hint.</b> Average ticket size divides total transaction value by the number of completed payments.</li></ul><details class="fold"><summary>Worked answer</summary><div><p><b>B.</b> 50</p><p><b>Idea.</b> Average ticket size divides total transaction value by the number of completed payments.</p><ol><li>Value reaches eight hundred across sixteen payments.</li><li>50.</li></ol><div class="co warn"><b class="bt">The usual mistake</b><p>Failed attempts cannot enter a completed-payment average.</p></div><p><b>If you got something else.</b></p><ul><li><b>A.</b> Value reaches eight hundred across sixteen payments.</li></ul></div></details></div><div class="co def"><b class="bt">Remember</b><ul><li>Average ticket size divides total transaction value by the number of completed payments.</li><li>Failed attempts cannot enter a completed-payment average.</li></ul></div>
+<h3>Try a past question</h3><p>Now a real one: <a href="../../#topic/bd-credit/pyqs">solve past questions on this topic</a>.</p>
+
+
+
+
+<p><a class="check" href="../../#topic/bd-credit/lesson/bd-credit-1">Do this lesson in the app →</a></p></section>
+<section id="l2"><h2>2. Compare approval risk</h2>
+
+<h3>Predict</h3><div class="q"><p class="qline">Predict first · Compare approval risk</p><p>Of 300 applicants, 120 received loans and six defaulted. What is the observed default rate among borrowers?</p><ol type="A"><li>2%</li><li>5%</li></ol><details class="fold"><summary>Answer</summary><div><p><b>5%</b></p><p>Rejected applicants never entered this repayment pool.</p></div></details></div>
+<h3>Trace each step</h3><p><em>A default rate uses the funded cohort whose repayment outcomes can be observed.</em></p><h4>Compare approval risk</h4><div class="tw"><table><tr><th>Step</th><th>Result</th></tr><tr><td><code>applications</code></td><td><code>300</code></td></tr><tr><td><code>funded</code></td><td><code>120</code></td></tr><tr><td><code>defaults</code></td><td><code>6</code></td></tr><tr><td><code>share</code></td><td><code>6 ÷ 120</code></td></tr></table></div>
+<h3>Check the reasoning</h3><div class="ex"><h4>Worked example</h4><p><b>Problem.</b> Of 300 applicants, 120 received loans and six defaulted. What is the observed default rate among borrowers?</p><ol><li>applications → 300</li><li>funded → 120</li><li>defaults → 6</li><li>share → 6 ÷ 120</li><li>5%. Rejected applicants never entered this repayment pool.</li></ol></div>
+<div class="co def"><b class="bt">Definition</b><p>Rejected applicants never entered this repayment pool.</p></div>
+<h3>Change one condition</h3><div class="q"><p class="qline">Check yourself</p><p>If only 75 loans were funded and six defaulted, what rate results?</p><ol type="A"><li>8%</li><li>5%</li></ol><p class="meta">One answer is right.</p><ul><li><b>Hint.</b> A default rate uses the funded cohort whose repayment outcomes can be observed.</li></ul><details class="fold"><summary>Worked answer</summary><div><p><b>A.</b> 8%</p><p><b>Idea.</b> A default rate uses the funded cohort whose repayment outcomes can be observed.</p><ol><li>Six divided by seventy-five is eight percent.</li><li>8%.</li></ol><div class="co warn"><b class="bt">The usual mistake</b><p>Rejected applicants never entered this repayment pool.</p></div><p><b>If you got something else.</b></p><ul><li><b>B.</b> Six divided by seventy-five is eight percent.</li></ul></div></details></div><div class="co def"><b class="bt">Remember</b><ul><li>A default rate uses the funded cohort whose repayment outcomes can be observed.</li><li>Rejected applicants never entered this repayment pool.</li></ul></div>
+<h3>Try a past question</h3><p>Now a real one: <a href="../../#topic/bd-credit/pyqs">solve past questions on this topic</a>.</p>
+
+
+
+
+<p><a class="check" href="../../#topic/bd-credit/lesson/bd-credit-2">Do this lesson in the app →</a></p></section>
+<section id="mistakes"><h2>The usual mistakes</h2><ul><li>An annual rate applied to a shorter period needs a time adjustment.</li></ul></section>
+<h2>Other BDM End term topics</h2><ul><li><a href="../bd-econ/">Economics, demand, supply and cost curves</a></li><li><a href="../bd-data/">Business data sources, quality and visualization</a></li><li><a href="../bd-excel/">Spreadsheets, formulas and PivotTables</a></li><li><a href="../bd-acct/">Accounting, cost sheets and financial statements</a></li><li><a href="../bd-ops/">Manufacturing operations and OEE</a></li><li><a href="../bd-inv/">Inventory, warehouse and retail stock analytics</a></li><li><a href="../bd-sales/">Marketing, B2B selling and revenue analytics</a></li><li><a href="../bd-exp/">Experimentation, funnels and behavioral nudges</a></li><li><a href="../bd-hr/">HR analytics and people management</a></li></ul>
+</main>
+<footer><p>IITM BS · End term · unofficial, not affiliated with IIT Madras.</p><p><a href="mailto:support@nerdhub.tech?subject=nerdhub%20feedback%3A%20bdm%2Fet%2Fstudy%2Fbd-credit%2F">Report a mistake or ask for something</a> · <a href="/privacy.html">Privacy</a></p></footer>
+<script defer src="../../../../mlt/vendor/katex/katex.min.js"></script>
+<script defer src="../../../../mlt/vendor/katex/auto-render.min.js"></script>
+<script>addEventListener("DOMContentLoaded",function(){window.renderMathInElement&&renderMathInElement(document.body,{delimiters:[{left:"$$",right:"$$",display:true},{left:"$",right:"$",display:false}],ignoredClasses:["dollar"],throwOnError:false})})</script>
+<script defer src="/shared/analytics.js"></script>
+<script defer src="/shared/founding-pass.js"></script>
+</body>
+</html>
