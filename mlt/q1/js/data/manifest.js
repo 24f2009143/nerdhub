@@ -193,6 +193,142 @@ APP.manifest = {
    "packs": {}
   }
  ],
+ "spine": {
+  "views": [
+   {
+    "exam": "et",
+    "keys": [
+     "nerdhub:mlt:v1"
+    ],
+    "owner": "nerdhub:mlt:et-sync-uid",
+    "links": [
+     {
+      "from": [
+       "et-pca:spread"
+      ],
+      "to": [
+       "q1-t1:directions",
+       "q1-t1:variance",
+       "q1-t1:error"
+      ],
+      "learnt": [
+       "et-pca:variance-eigenvalues-of-covariance-matrix",
+       "et-pca:principal-component-directions-orthogonality",
+       "et-pca:reconstruction-error-dimensionality-reduction"
+      ],
+      "teaches": [
+       "q1-t1:pca-properties-directions",
+       "q1-t1:covariance-centering",
+       "q1-t1:variance-along-components",
+       "q1-t1:reconstruction-error-line-fitting"
+      ]
+     },
+     {
+      "from": [
+       "et-pca:similar"
+      ],
+      "to": [
+       "q1-t2:maps",
+       "q1-t2:valid",
+       "q1-t2:kpca"
+      ],
+      "learnt": [
+       "et-pca:kernel-matrix-properties",
+       "et-pca:kernel-pca-vs-linear-pca-degree-selection",
+       "et-pca:explicit-feature-map-extraction"
+      ],
+      "teaches": [
+       "q1-t2:feature-maps-kernel-values",
+       "q1-t2:valid-kernel-rules",
+       "q1-t2:kernel-pca-dual-projections"
+      ]
+     },
+     {
+      "from": [
+       "et-clustering:rounds"
+      ],
+      "to": [
+       "q1-t3:assign",
+       "q1-t3:update",
+       "q1-t3:run"
+      ],
+      "learnt": [
+       "et-clustering:iterative-execution-objective-function",
+       "et-clustering:algorithm-steps-initialization-properties"
+      ],
+      "teaches": [
+       "q1-t3:cluster-assignment-geometry",
+       "q1-t3:centroid-updates-objective-value",
+       "q1-t3:running-k-means-to-convergence"
+      ]
+     },
+     {
+      "from": [
+       "et-clustering:soft"
+      ],
+      "to": [
+       "q1-t4:estep"
+      ],
+      "learnt": [
+       "et-clustering:e-step-responsibility-computation"
+      ],
+      "teaches": [
+       "q1-t4:e-step-responsibilities"
+      ]
+     },
+     {
+      "from": [
+       "et-clustering:extras"
+      ],
+      "to": [
+       "q1-t3:assign",
+       "q1-t3:properties",
+       "q1-t3:kpp"
+      ],
+      "learnt": [
+       "et-clustering:convexity-of-voronoi-cells-cluster-geometry"
+      ],
+      "teaches": [
+       "q1-t3:cluster-assignment-geometry",
+       "q1-t3:convergence-objective-properties",
+       "q1-t3:k-means-initialization"
+      ]
+     },
+     {
+      "from": [
+       "et-estimation:likely"
+      ],
+      "to": [
+       "q1-t4:likelihood",
+       "q1-t4:mle"
+      ],
+      "learnt": [
+       "et-estimation:bernoulli-gaussian-mle-derivation"
+      ],
+      "teaches": [
+       "q1-t4:likelihood-log-likelihood",
+       "q1-t4:maximum-likelihood-estimates"
+      ]
+     },
+     {
+      "from": [
+       "et-estimation:belief"
+      ],
+      "to": [
+       "q1-t4:bayes"
+      ],
+      "learnt": [
+       "et-estimation:beta-binomial-conjugate-prior",
+       "et-estimation:map-estimation-with-uniform-prior"
+      ],
+      "teaches": [
+       "q1-t4:beta-bernoulli-bayesian-estimation"
+      ]
+     }
+    ]
+   }
+  ]
+ },
  "teacher": {
   "file": "js/data/teacher.js",
   "topics": [

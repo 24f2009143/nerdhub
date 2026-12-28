@@ -13,7 +13,7 @@
   else { root.NHEngine = root.NHEngine || {}; root.NHEngine.lesson = factory(n => root.NHEngine[n], n => root.NHEngine[n]); }
 })(typeof self !== "undefined" ? self : this, function (core, surf) {
   "use strict";
-  const R = core("render"), Q = core("quiz");
+  const R = core("render"), Q = core("quiz"), P = core("spine");
   const { esc, inline } = R;
 
   /* ---------- the lesson list ---------- */
@@ -84,7 +84,7 @@
 
   /* ---------- a lesson in steps, one idea to a screen ---------- */
   /**
-   * A section with a `flow` is taught one idea at a time: [{ title, core: [indexes into core], check: "id of a quiz question", remember: true, goal: true }].
+   * A section with a `flow` is taught one idea at a time: [{ title, core: [indexes into core], check: "id of a quiz question", pyq: "id of a past question", recall: { ask: [ids] }, remember: true, goal: true }].
    * What the flow leaves out of core waits under More with the word list and the clips, so nothing is lost.
    * @returns {?{steps: object[], rest: object[]}} the blocks of each step (a picture stands before the block its `before` names), or null
    */
@@ -158,6 +158,8 @@
       paint(); show(at);
     }
     box.addEventListener("click", e => {
+      const jump = e.target.closest("[data-jump]");
+      if (jump) { if (all) show(+jump.dataset.jump); else move(+jump.dataset.jump); return; }
       const j = e.target.closest("[data-go]"), b = e.target.closest("button[data-flow]");
       if (j) { if (all) show(+j.dataset.go); else move(+j.dataset.go); return; }
       if (!b) { clearTimeout(timer); timer = setTimeout(() => { if (box.isConnected && app.paintQuestionBar) app.paintQuestionBar(); }); return; }   /* an answer was given: the phone's bar follows */
@@ -179,6 +181,56 @@
     return () => { clearTimeout(timer); if (io) io.disconnect(); };
   }
 
+  /* ---------- past questions on the way ---------- */
+  /** the past question a step names; null when it is not here to be asked (a page without the packs, or one kept for the mock) */
+  const pyqOf = (id, pyqs) => pyqs.find(q => (q.uid === id || String(q.id) === String(id)) && Q.grade(q, "").verdict !== "unscored") || null;
+  const pyqHtml = k => '<section class="nh-paperq"><p class="nh-small nh-muted">One try, like in the exam. It counts as solved in your past questions too.</p><article class="nh-q" data-paperq="' + k + '"></article></section>';
+
+  /* ---------- the cold check of a lesson met before ---------- */
+  /** the questions a recall step asks: checks of this very section, or their twins with new numbers */
+  function recallQs(s, ids) {
+    const all = [].concat(s.diagnostic ? [s.diagnostic] : [], s.quiz || []);
+    const every = all.concat(all.map(q => q.again).filter(q => q && typeof q === "object"));
+    return (ids || []).map(id => every.find(q => q.id === id)).filter(Boolean);
+  }
+  const recallHtml = n => '<section class="nh-cold" data-recall><p>Get ' + (n === 1 ? "this" : n) + ' right, cold, and skip ahead.</p><div data-r="recall-q"></div><div data-r="recall-say" role="status"></div>'
+    + '<p class="nh-small nh-muted">New to you? Press Continue.</p></section>';
+  /**
+   * One question at a time. All right: on to the past question. One miss: what to remember, on one screen, then the rest. Two: the lesson.
+   * @param {Element} root @param {object} app
+   * @param {{topic: string, section: object, qs: object[], ask: function, bctx: object, twist: number, start: number}} o qs are prepared; twist and start are step numbers
+   * @returns {function(): object[]} the cards on the page, newest first
+   */
+  function mountRecall(root, app, o) {
+    const box = root.querySelector("[data-recall]"), cards = [], marks = [];
+    if (!box || !o.qs.length) return () => cards;
+    const list = box.querySelector('[data-r="recall-q"]'), say = box.querySelector('[data-r="recall-say"]'), s = o.section;
+    const button = (attr, text) => '<p><button type="button" class="nh-btn nh-btn-sm" ' + attr + ">" + text + "</button></p>";
+    function next() {
+      say.innerHTML = "";
+      const host = list.appendChild(root.ownerDocument.createElement("article"));
+      host.className = "nh-q";
+      cards.unshift(o.ask(app, host, o.qs[marks.length], { mode: "practice", pyq: false, calm: true, lend: false, onDone: done }));
+      app.math(host);
+      if (marks.length) host.scrollIntoView({ block: "nearest" });
+    }
+    function done(res) {
+      marks.push(!!res.ok);
+      const now = P.recallState(marks, o.qs.length);
+      if (now === "ask") { next(); return; }
+      const slip = !res.ok && now !== "learn";   /* the idea is shown for a miss on the last question too */
+      if (now !== "rescue") P.recallSave(app.store, o.topic, s.id, now === "pass", app.now());
+      const idea = slip ? '<div class="nh-co nh-co-remember"><div class="nh-co-title">The idea in one screen</div><div class="nh-prose">' + (s.plain ? "<p>" + inline(s.plain, o.bctx) + "</p>" : "") + ((s.remember || []).length ? "<ul>" + s.remember.map(x => "<li>" + inline(x, o.bctx) + "</li>").join("") + "</ul>" : "") + "</div></div>" : "";
+      say.innerHTML = now === "pass" ? idea + "<p><b>" + (slip ? "One slip." : marks.every(Boolean) ? "Still yours." : "Mended.") + "</b> Now the way this exam asks it.</p>" + button('data-jump="' + o.twist + '"', "Go to the past question")
+        : now === "learn" ? "<p><b>This one has faded.</b> Ten minutes with the lesson brings it back.</p>" + button('data-jump="' + o.start + '"', "Start the lesson")
+          : idea + button("data-recall-on", "Try the next one");
+      app.math(say);
+    }
+    say.addEventListener("click", e => { if (e.target.closest("[data-recall-on]")) next(); });
+    next();
+    return () => cards;
+  }
+
   /* ---------- the past question a lesson opens and closes with ---------- */
   /**
    * The one past question this lesson leads to: the section's own `goal` (an id) when it names one, else the best of the past questions
@@ -197,11 +249,12 @@
   /** Use the same study-only list as goalOf. A recurring concept is evidence for another try,
    * not a forecast. Keep the second question on its own page so it cannot give away the first. */
   function anotherPaper(app, t, s, goal, pyqs, answers) {
+    const here = new Set((s.flow || []).map(f => f.pyq).filter(Boolean));   /* asked on the way already */
     if (!goal || !goal.concept || !goal.paper || !goal.date) return "";
     const row = surf("overview").unlocked(t, pyqs).rows.find(r => r.sec.id === s.id);
     if (!row) return "";
     const byDay = new Set([goal.date]);
-    const candidates = row.qs.filter(q => q.concept === goal.concept && q.uid && q.uid !== goal.uid &&
+    const candidates = row.qs.filter(q => q.concept === goal.concept && q.uid && q.uid !== goal.uid && !here.has(q.id) && !here.has(q.uid) &&
       q.paper && q.paper !== goal.paper && q.date && q.date !== goal.date && Q.grade(q, "").verdict !== "unscored");
     if (!candidates.length) return "";
     candidates.forEach(q => byDay.add(q.date));
@@ -273,5 +326,5 @@
       onDone: res => { line.textContent = said(earlier(), res); } });
   }
 
-  return { rail, closedIn, plain, words, order, orderOf, file, coreOf, flowOf, flowHtml, stepAt, mountFlow, goalOf, anotherPaper, goalStart, goalEnd, said, mountRail, mountGoal };
+  return { rail, closedIn, plain, words, order, orderOf, file, coreOf, flowOf, flowHtml, stepAt, mountFlow, pyqOf, pyqHtml, recallQs, recallHtml, mountRecall, goalOf, anotherPaper, goalStart, goalEnd, said, mountRail, mountGoal };
 });

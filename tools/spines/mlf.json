@@ -1,0 +1,63 @@
+{
+  "_": "One row for each lesson that more than one exam page of the course teaches, named by the topic and section ids of each page. See Spines in tools/banks/README.md.",
+  "views": {
+    "q1": {},
+    "q2": {
+      "keys": ["nerdhub:mlf:v1"], "owner": "nerdhub:mlf:sync-uid",
+      "concepts": {
+        "eigen-diagonalization:s1": ["eigen-compute"],
+        "eigen-diagonalization:s2": ["trace-det"],
+        "eigen-diagonalization:s4": ["diagonalization"],
+        "complex-matrices:s2": ["hermitian-test"],
+        "complex-matrices:s3": ["hermitian-spectrum"],
+        "complex-matrices:s4": ["unitary-test","unitary-properties"],
+        "quadratic-forms:s1": ["form-matrix"],
+        "quadratic-forms:s2": ["definiteness-test"],
+        "svd:s1": ["gram-eigen","singular-values","condition-number"],
+        "svd:s2": ["left-vectors","right-vectors"],
+        "svd:s3": ["assemble-reconstruct"],
+        "svd:s4": ["rank-subspaces","svd-action"],
+        "optimization:s2": ["taylor-approx","taylor-multivariate"],
+        "optimization:s6": ["gd-step","gd-schedule"],
+        "optimization:s7": ["step-size"],
+        "pca:s1": ["mean-centring","covariance"],
+        "pca:s2": ["cov-eigen","variance-explained"],
+        "pca:s3": ["principal-direction"],
+        "pca:s5": ["pca-properties","dual-pca"],
+        "pca:s4": ["projection","reconstruction-error"],
+        "optimization:s8": ["convexity"],
+        "optimization:s3": ["optimality-tests"],
+        "optimization:s4": ["closest-point"],
+        "optimization:s5": ["applied-constrained"]
+      }
+    },
+    "et": {}
+  },
+  "lessons": [
+    {"id":"learning","q1":["q1-learning:learning-from-data"],"et":["et-learning:learning-from-examples"]},
+    {"id":"task-types","q1":["q1-learning:task-types"],"et":["et-learning:regression-or-classification"]},
+    {"id":"squared-loss","q1":["q1-supervised:losses"],"et":["et-supervised:squared-loss"]},
+    {"id":"least-squares","q1":["q1-supervised:least-squares"],"et":["et-supervised:least-squares"]},
+    {"id":"linear-classifiers","q1":["q1-supervised:linear-classifiers"],"et":["et-supervised:zero-one-loss"]},
+    {"id":"encoder-decoder","q1":["q1-dimensionality:reconstruction"],"et":["et-dimensionality:encode-decode","et-dimensionality:reconstruction-error"]},
+    {"id":"dot-product","q1":["q1-spaces:vectors-lines"],"et":["et-spaces:lengths-angles"]},
+    {"id":"rank-subspaces","q1":["q1-spaces:rank-spaces"],"et":["et-spaces:rank-subspaces"]},
+    {"id":"null-spaces","q1":["q1-spaces:rank-spaces","q1-spaces:null-spaces"],"et":["et-spaces:computing-spaces"]},
+    {"id":"projection-line","q1":["q1-projections:projection-line"],"et":["et-projections:projection-line"]},
+    {"id":"eigen-pairs","q1":["q1-eigen:eigen-pairs"],"q2":["eigen-diagonalization:s1","eigen-diagonalization:s2"],"et":["et-eigen:eigen-basics"]},
+    {"id":"diagonalisation","q1":["q1-eigen:diagonalization"],"q2":["eigen-diagonalization:s4"],"et":["et-eigen:powers-diagonalisation"]},
+    {"id":"special-matrices","q2":["complex-matrices:s2","complex-matrices:s3","complex-matrices:s4"],"et":["et-eigen:special-matrices"]},
+    {"id":"definiteness","q2":["quadratic-forms:s1","quadratic-forms:s2"],"et":["et-eigen:definiteness"]},
+    {"id":"svd","q2":["svd:s1","svd:s2","svd:s3","svd:s4"],"et":["et-eigen:svd"]},
+    {"id":"limits","q1":["q1-calculus:limits-continuity"],"et":["et-calculus:limits","et-calculus:continuity"]},
+    {"id":"linear-approximation","q1":["q1-optimization:linear-approximation"],"q2":["optimization:s2"],"et":["et-multivariable:linear-approx"]},
+    {"id":"gradients","q1":["q1-optimization:gradient-directions"],"et":["et-multivariable:gradients-directional"]},
+    {"id":"gradient-descent","q1":["q1-optimization:gradient-descent"],"q2":["optimization:s6","optimization:s7"],"et":["et-multivariable:gradient-descent"]},
+    {"id":"covariance","q2":["pca:s1"],"et":["et-pca:covariance-matrix"]},
+    {"id":"principal-directions","q2":["pca:s2","pca:s3","pca:s5"],"et":["et-pca:principal-directions"]},
+    {"id":"pca-error","q2":["pca:s4"],"et":["et-pca:pca-error"]},
+    {"id":"convex-functions","q2":["optimization:s8"],"et":["et-convexity:convex-functions"]},
+    {"id":"optimality","q2":["optimization:s3"],"et":["et-convexity:unconstrained-opt"]},
+    {"id":"constrained","q2":["optimization:s4","optimization:s5"],"et":["et-convexity:constrained-opt"]}
+  ]
+}

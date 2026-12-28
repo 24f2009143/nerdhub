@@ -529,6 +529,472 @@ APP.manifest = {
    "packs": {}
   }
  ],
+ "spine": {
+  "views": [
+   {
+    "exam": "q1",
+    "keys": [
+     "nerdhub:mlf-q1:v1"
+    ],
+    "owner": "nerdhub:mlf-q1:sync-uid",
+    "links": [
+     {
+      "from": [
+       "q1-learning:learning-from-data"
+      ],
+      "to": [
+       "et-learning:learning-from-examples"
+      ],
+      "learnt": [
+       "q1-learning:supervised-unsupervised-and-rule-based-learning"
+      ],
+      "teaches": [
+       "et-learning:supervised-unsupervised-and-rule-based-learning"
+      ]
+     },
+     {
+      "from": [
+       "q1-learning:task-types"
+      ],
+      "to": [
+       "et-learning:regression-or-classification"
+      ],
+      "learnt": [
+       "q1-learning:supervised-unsupervised-and-rule-based-learning"
+      ],
+      "teaches": [
+       "et-learning:supervised-unsupervised-and-rule-based-learning"
+      ]
+     },
+     {
+      "from": [
+       "q1-supervised:losses"
+      ],
+      "to": [
+       "et-supervised:squared-loss"
+      ],
+      "learnt": [
+       "q1-supervised:loss-functions-model-evaluation"
+      ],
+      "teaches": [
+       "et-supervised:loss-functions-model-evaluation"
+      ]
+     },
+     {
+      "from": [
+       "q1-supervised:least-squares"
+      ],
+      "to": [
+       "et-supervised:least-squares"
+      ],
+      "learnt": [
+       "q1-supervised:least-squares-method"
+      ],
+      "teaches": [
+       "et-supervised:least-squares-method"
+      ]
+     },
+     {
+      "from": [
+       "q1-supervised:linear-classifiers"
+      ],
+      "to": [
+       "et-supervised:zero-one-loss"
+      ],
+      "learnt": [
+       "q1-supervised:linear-classifiers-step-functions"
+      ],
+      "teaches": [
+       "et-supervised:linear-classifiers-step-functions"
+      ]
+     },
+     {
+      "from": [
+       "q1-dimensionality:reconstruction"
+      ],
+      "to": [
+       "et-dimensionality:encode-decode",
+       "et-dimensionality:reconstruction-error"
+      ],
+      "learnt": [
+       "q1-dimensionality:encoder-decoder-models-reconstruction-error"
+      ],
+      "teaches": [
+       "et-dimensionality:encoder-decoder-models-reconstruction-error"
+      ]
+     },
+     {
+      "from": [
+       "q1-spaces:vectors-lines"
+      ],
+      "to": [
+       "et-spaces:lengths-angles"
+      ],
+      "learnt": [
+       "q1-spaces:vector-norms-inner-products-orthogonality-lines"
+      ],
+      "teaches": [
+       "et-spaces:vector-norms-inner-products"
+      ]
+     },
+     {
+      "from": [
+       "q1-spaces:rank-spaces"
+      ],
+      "to": [
+       "et-spaces:rank-subspaces"
+      ],
+      "learnt": [
+       "q1-spaces:rank-nullity-the-four-fundamental-subspaces"
+      ],
+      "teaches": [
+       "et-spaces:rank-nullity-fundamental-subspaces"
+      ]
+     },
+     {
+      "from": [
+       "q1-spaces:rank-spaces",
+       "q1-spaces:null-spaces"
+      ],
+      "to": [
+       "et-spaces:computing-spaces"
+      ],
+      "learnt": [
+       "q1-spaces:rank-nullity-the-four-fundamental-subspaces"
+      ],
+      "teaches": [
+       "et-spaces:null-space-column-space"
+      ]
+     },
+     {
+      "from": [
+       "q1-projections:projection-line"
+      ],
+      "to": [
+       "et-projections:projection-line"
+      ],
+      "learnt": [
+       "q1-projections:projections-onto-lines-subspaces"
+      ],
+      "teaches": [
+       "et-projections:projections-onto-lines-subspaces"
+      ]
+     },
+     {
+      "from": [
+       "q1-eigen:eigen-pairs"
+      ],
+      "to": [
+       "et-eigen:eigen-basics"
+      ],
+      "learnt": [
+       "q1-eigen:eigenvalues-eigenvectors-computation-and"
+      ],
+      "teaches": [
+       "et-eigen:eigenvalues-eigenvectors-computation-and"
+      ]
+     },
+     {
+      "from": [
+       "q1-eigen:diagonalization"
+      ],
+      "to": [
+       "et-eigen:powers-diagonalisation"
+      ],
+      "learnt": [
+       "q1-eigen:diagonalization-matrix-powers-similarity"
+      ],
+      "teaches": [
+       "et-eigen:diagonalization-matrix-powers-similarity"
+      ]
+     },
+     {
+      "from": [
+       "q1-calculus:limits-continuity"
+      ],
+      "to": [
+       "et-calculus:limits",
+       "et-calculus:continuity"
+      ],
+      "learnt": [
+       "q1-calculus:sequences-limits",
+       "q1-calculus:continuity-differentiability-of-functions"
+      ],
+      "teaches": [
+       "et-calculus:sequences-limits",
+       "et-calculus:continuity-differentiability-of-functions"
+      ]
+     },
+     {
+      "from": [
+       "q1-optimization:linear-approximation"
+      ],
+      "to": [
+       "et-multivariable:linear-approx"
+      ],
+      "learnt": [
+       "q1-optimization:taylor-series-linear-quadratic-approximations"
+      ],
+      "teaches": [
+       "et-multivariable:taylor-series-linear-quadratic-approximations"
+      ]
+     },
+     {
+      "from": [
+       "q1-optimization:gradient-directions"
+      ],
+      "to": [
+       "et-multivariable:gradients-directional"
+      ],
+      "learnt": [
+       "q1-optimization:gradients-directional-derivatives"
+      ],
+      "teaches": [
+       "et-multivariable:gradients-directional-derivatives"
+      ]
+     },
+     {
+      "from": [
+       "q1-optimization:gradient-descent"
+      ],
+      "to": [
+       "et-multivariable:gradient-descent"
+      ],
+      "learnt": [
+       "q1-optimization:gradient-descent-algorithm"
+      ],
+      "teaches": [
+       "et-multivariable:gradient-descent-algorithm"
+      ]
+     }
+    ]
+   },
+   {
+    "exam": "q2",
+    "keys": [
+     "nerdhub:mlf:v1"
+    ],
+    "owner": "nerdhub:mlf:sync-uid",
+    "links": [
+     {
+      "from": [
+       "eigen-diagonalization:s1",
+       "eigen-diagonalization:s2"
+      ],
+      "to": [
+       "et-eigen:eigen-basics"
+      ],
+      "learnt": [
+       "eigen-diagonalization:eigen-compute",
+       "eigen-diagonalization:trace-det"
+      ],
+      "teaches": [
+       "et-eigen:eigenvalues-eigenvectors-computation-and"
+      ]
+     },
+     {
+      "from": [
+       "eigen-diagonalization:s4"
+      ],
+      "to": [
+       "et-eigen:powers-diagonalisation"
+      ],
+      "learnt": [
+       "eigen-diagonalization:diagonalization"
+      ],
+      "teaches": [
+       "et-eigen:diagonalization-matrix-powers-similarity"
+      ]
+     },
+     {
+      "from": [
+       "complex-matrices:s2",
+       "complex-matrices:s3",
+       "complex-matrices:s4"
+      ],
+      "to": [
+       "et-eigen:special-matrices"
+      ],
+      "learnt": [
+       "complex-matrices:hermitian-test",
+       "complex-matrices:hermitian-spectrum",
+       "complex-matrices:unitary-test",
+       "complex-matrices:unitary-properties"
+      ],
+      "teaches": [
+       "et-eigen:symmetric-orthogonal-hermitian-unitary-matrices"
+      ]
+     },
+     {
+      "from": [
+       "quadratic-forms:s1",
+       "quadratic-forms:s2"
+      ],
+      "to": [
+       "et-eigen:definiteness"
+      ],
+      "learnt": [
+       "quadratic-forms:form-matrix",
+       "quadratic-forms:definiteness-test"
+      ],
+      "teaches": [
+       "et-eigen:quadratic-forms-definiteness-of-matrices"
+      ]
+     },
+     {
+      "from": [
+       "svd:s1",
+       "svd:s2",
+       "svd:s3",
+       "svd:s4"
+      ],
+      "to": [
+       "et-eigen:svd"
+      ],
+      "learnt": [
+       "svd:gram-eigen",
+       "svd:singular-values",
+       "svd:condition-number",
+       "svd:left-vectors",
+       "svd:right-vectors",
+       "svd:assemble-reconstruct",
+       "svd:rank-subspaces",
+       "svd:svd-action"
+      ],
+      "teaches": [
+       "et-eigen:singular-value-decomposition-fundamental"
+      ]
+     },
+     {
+      "from": [
+       "optimization:s2"
+      ],
+      "to": [
+       "et-multivariable:linear-approx"
+      ],
+      "learnt": [
+       "optimization:taylor-approx",
+       "optimization:taylor-multivariate"
+      ],
+      "teaches": [
+       "et-multivariable:taylor-series-linear-quadratic-approximations"
+      ]
+     },
+     {
+      "from": [
+       "optimization:s6",
+       "optimization:s7"
+      ],
+      "to": [
+       "et-multivariable:gradient-descent"
+      ],
+      "learnt": [
+       "optimization:gd-step",
+       "optimization:gd-schedule",
+       "optimization:step-size"
+      ],
+      "teaches": [
+       "et-multivariable:gradient-descent-algorithm"
+      ]
+     },
+     {
+      "from": [
+       "pca:s1"
+      ],
+      "to": [
+       "et-pca:covariance-matrix"
+      ],
+      "learnt": [
+       "pca:mean-centring",
+       "pca:covariance"
+      ],
+      "teaches": [
+       "et-pca:sample-mean-covariance-matrix-eigenvalues"
+      ]
+     },
+     {
+      "from": [
+       "pca:s2",
+       "pca:s3",
+       "pca:s5"
+      ],
+      "to": [
+       "et-pca:principal-directions"
+      ],
+      "learnt": [
+       "pca:cov-eigen",
+       "pca:variance-explained",
+       "pca:principal-direction",
+       "pca:pca-properties",
+       "pca:dual-pca"
+      ],
+      "teaches": [
+       "et-pca:pca-theory-variance-dual-space-concepts"
+      ]
+     },
+     {
+      "from": [
+       "pca:s4"
+      ],
+      "to": [
+       "et-pca:pca-error"
+      ],
+      "learnt": [
+       "pca:projection",
+       "pca:reconstruction-error"
+      ],
+      "teaches": [
+       "et-pca:principal-component-directions-projections"
+      ]
+     },
+     {
+      "from": [
+       "optimization:s8"
+      ],
+      "to": [
+       "et-convexity:convex-functions"
+      ],
+      "learnt": [
+       "optimization:convexity"
+      ],
+      "teaches": [
+       "et-convexity:convex-functions-curvature"
+      ]
+     },
+     {
+      "from": [
+       "optimization:s3"
+      ],
+      "to": [
+       "et-convexity:unconstrained-opt"
+      ],
+      "learnt": [
+       "optimization:optimality-tests"
+      ],
+      "teaches": [
+       "et-convexity:unconstrained-optimization-optimality-conditions"
+      ]
+     },
+     {
+      "from": [
+       "optimization:s4",
+       "optimization:s5"
+      ],
+      "to": [
+       "et-convexity:constrained-opt"
+      ],
+      "learnt": [
+       "optimization:closest-point",
+       "optimization:applied-constrained"
+      ],
+      "teaches": [
+       "et-convexity:constrained-optimization-feasible-directions"
+      ]
+     }
+    ]
+   }
+  ]
+ },
  "teacher": {
   "file": "js/data/teacher.js",
   "topics": [

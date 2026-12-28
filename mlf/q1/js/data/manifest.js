@@ -309,6 +309,319 @@ APP.manifest = {
    "packs": {}
   }
  ],
+ "spine": {
+  "views": [
+   {
+    "exam": "q2",
+    "keys": [
+     "nerdhub:mlf:v1"
+    ],
+    "owner": "nerdhub:mlf:sync-uid",
+    "links": [
+     {
+      "from": [
+       "eigen-diagonalization:s1",
+       "eigen-diagonalization:s2"
+      ],
+      "to": [
+       "q1-eigen:eigen-pairs"
+      ],
+      "learnt": [
+       "eigen-diagonalization:eigen-compute",
+       "eigen-diagonalization:trace-det"
+      ],
+      "teaches": [
+       "q1-eigen:eigenvalues-eigenvectors-computation-and"
+      ]
+     },
+     {
+      "from": [
+       "eigen-diagonalization:s4"
+      ],
+      "to": [
+       "q1-eigen:diagonalization"
+      ],
+      "learnt": [
+       "eigen-diagonalization:diagonalization"
+      ],
+      "teaches": [
+       "q1-eigen:diagonalization-matrix-powers-similarity"
+      ]
+     },
+     {
+      "from": [
+       "optimization:s2"
+      ],
+      "to": [
+       "q1-optimization:linear-approximation"
+      ],
+      "learnt": [
+       "optimization:taylor-approx",
+       "optimization:taylor-multivariate"
+      ],
+      "teaches": [
+       "q1-optimization:taylor-series-linear-quadratic-approximations"
+      ]
+     },
+     {
+      "from": [
+       "optimization:s6",
+       "optimization:s7"
+      ],
+      "to": [
+       "q1-optimization:gradient-descent"
+      ],
+      "learnt": [
+       "optimization:gd-step",
+       "optimization:gd-schedule",
+       "optimization:step-size"
+      ],
+      "teaches": [
+       "q1-optimization:gradient-descent-algorithm"
+      ]
+     }
+    ]
+   },
+   {
+    "exam": "et",
+    "keys": [
+     "nerdhub:mlf-et:v1"
+    ],
+    "owner": "nerdhub:mlf-et:sync-uid",
+    "links": [
+     {
+      "from": [
+       "et-learning:learning-from-examples"
+      ],
+      "to": [
+       "q1-learning:learning-from-data"
+      ],
+      "learnt": [
+       "et-learning:supervised-unsupervised-and-rule-based-learning"
+      ],
+      "teaches": [
+       "q1-learning:supervised-unsupervised-and-rule-based-learning"
+      ]
+     },
+     {
+      "from": [
+       "et-learning:regression-or-classification"
+      ],
+      "to": [
+       "q1-learning:task-types"
+      ],
+      "learnt": [
+       "et-learning:supervised-unsupervised-and-rule-based-learning"
+      ],
+      "teaches": [
+       "q1-learning:supervised-unsupervised-and-rule-based-learning"
+      ]
+     },
+     {
+      "from": [
+       "et-supervised:squared-loss"
+      ],
+      "to": [
+       "q1-supervised:losses"
+      ],
+      "learnt": [
+       "et-supervised:loss-functions-model-evaluation"
+      ],
+      "teaches": [
+       "q1-supervised:loss-functions-model-evaluation"
+      ]
+     },
+     {
+      "from": [
+       "et-supervised:least-squares"
+      ],
+      "to": [
+       "q1-supervised:least-squares"
+      ],
+      "learnt": [
+       "et-supervised:least-squares-method"
+      ],
+      "teaches": [
+       "q1-supervised:least-squares-method"
+      ]
+     },
+     {
+      "from": [
+       "et-supervised:zero-one-loss"
+      ],
+      "to": [
+       "q1-supervised:linear-classifiers"
+      ],
+      "learnt": [
+       "et-supervised:linear-classifiers-step-functions"
+      ],
+      "teaches": [
+       "q1-supervised:linear-classifiers-step-functions"
+      ]
+     },
+     {
+      "from": [
+       "et-dimensionality:encode-decode",
+       "et-dimensionality:reconstruction-error"
+      ],
+      "to": [
+       "q1-dimensionality:reconstruction"
+      ],
+      "learnt": [
+       "et-dimensionality:encoder-decoder-models-reconstruction-error"
+      ],
+      "teaches": [
+       "q1-dimensionality:encoder-decoder-models-reconstruction-error"
+      ]
+     },
+     {
+      "from": [
+       "et-spaces:lengths-angles"
+      ],
+      "to": [
+       "q1-spaces:vectors-lines"
+      ],
+      "learnt": [
+       "et-spaces:vector-norms-inner-products"
+      ],
+      "teaches": [
+       "q1-spaces:vector-norms-inner-products-orthogonality-lines"
+      ]
+     },
+     {
+      "from": [
+       "et-spaces:rank-subspaces"
+      ],
+      "to": [
+       "q1-spaces:rank-spaces"
+      ],
+      "learnt": [
+       "et-spaces:rank-nullity-fundamental-subspaces"
+      ],
+      "teaches": [
+       "q1-spaces:rank-nullity-the-four-fundamental-subspaces"
+      ]
+     },
+     {
+      "from": [
+       "et-spaces:computing-spaces"
+      ],
+      "to": [
+       "q1-spaces:rank-spaces",
+       "q1-spaces:null-spaces"
+      ],
+      "learnt": [
+       "et-spaces:null-space-column-space"
+      ],
+      "teaches": [
+       "q1-spaces:rank-nullity-the-four-fundamental-subspaces"
+      ]
+     },
+     {
+      "from": [
+       "et-projections:projection-line"
+      ],
+      "to": [
+       "q1-projections:projection-line"
+      ],
+      "learnt": [
+       "et-projections:projections-onto-lines-subspaces"
+      ],
+      "teaches": [
+       "q1-projections:projections-onto-lines-subspaces"
+      ]
+     },
+     {
+      "from": [
+       "et-eigen:eigen-basics"
+      ],
+      "to": [
+       "q1-eigen:eigen-pairs"
+      ],
+      "learnt": [
+       "et-eigen:eigenvalues-eigenvectors-computation-and"
+      ],
+      "teaches": [
+       "q1-eigen:eigenvalues-eigenvectors-computation-and"
+      ]
+     },
+     {
+      "from": [
+       "et-eigen:powers-diagonalisation"
+      ],
+      "to": [
+       "q1-eigen:diagonalization"
+      ],
+      "learnt": [
+       "et-eigen:diagonalization-matrix-powers-similarity"
+      ],
+      "teaches": [
+       "q1-eigen:diagonalization-matrix-powers-similarity"
+      ]
+     },
+     {
+      "from": [
+       "et-calculus:limits",
+       "et-calculus:continuity"
+      ],
+      "to": [
+       "q1-calculus:limits-continuity"
+      ],
+      "learnt": [
+       "et-calculus:sequences-limits",
+       "et-calculus:continuity-differentiability-of-functions"
+      ],
+      "teaches": [
+       "q1-calculus:sequences-limits",
+       "q1-calculus:continuity-differentiability-of-functions"
+      ]
+     },
+     {
+      "from": [
+       "et-multivariable:linear-approx"
+      ],
+      "to": [
+       "q1-optimization:linear-approximation"
+      ],
+      "learnt": [
+       "et-multivariable:taylor-series-linear-quadratic-approximations"
+      ],
+      "teaches": [
+       "q1-optimization:taylor-series-linear-quadratic-approximations"
+      ]
+     },
+     {
+      "from": [
+       "et-multivariable:gradients-directional"
+      ],
+      "to": [
+       "q1-optimization:gradient-directions"
+      ],
+      "learnt": [
+       "et-multivariable:gradients-directional-derivatives"
+      ],
+      "teaches": [
+       "q1-optimization:gradients-directional-derivatives"
+      ]
+     },
+     {
+      "from": [
+       "et-multivariable:gradient-descent"
+      ],
+      "to": [
+       "q1-optimization:gradient-descent"
+      ],
+      "learnt": [
+       "et-multivariable:gradient-descent-algorithm"
+      ],
+      "teaches": [
+       "q1-optimization:gradient-descent-algorithm"
+      ]
+     }
+    ]
+   }
+  ]
+ },
  "teacher": {
   "file": "js/data/teacher.js",
   "topics": [

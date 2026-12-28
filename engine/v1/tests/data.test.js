@@ -59,7 +59,9 @@ test("a lesson in steps names only blocks and checks that exist, uses each once,
   const fs = require("node:fs"), path = require("node:path"), vm = require("node:vm"), root = path.join(__dirname, "../../.."), seen = [];
   const catalog = JSON.parse(fs.readFileSync(path.join(root, "catalog.json"), "utf8"));
   for (const s of catalog.subjects) for (const [k, e] of Object.entries(s.exams)) {
-    const dir = path.join(root, e.route || s.id + "/" + k, "js/data");
+    const dir = path.join(root, e.route || s.id + "/" + k, "js/data"), site = path.join(root, "tools/banks", s.id + "-" + k, "site.json");
+    /* steps made by the build out of a plain lesson: what its checks lack is counted by tools/lib/teaching.js */
+    const auto = fs.existsSync(site) && JSON.parse(fs.readFileSync(site, "utf8")).steps === "auto";
     if (e.engine === "legacy" || !fs.existsSync(dir)) continue;
     for (const f of fs.readdirSync(dir).filter(x => /^topic-.*\.js$/.test(x))) {
       const win = { APP: { registerTopic(id, t) { win.topic = t; } } }; win.window = win;
@@ -71,9 +73,9 @@ test("a lesson in steps names only blocks and checks that exist, uses each once,
         assert.ok(used.every(i => sec.core[i]), at + ": a block that is not there");
         assert.equal(new Set(used).size, used.length, at + ": a block in two steps");
         assert.ok(asked.every(id => (sec.quiz || []).some(q => q.id === id)), at + ": a check that is not there");
-        assert.ok(sec.flow.every(x => x.title && (x.core || x.check || x.remember || x.goal)), at + ": an empty step");
+        assert.ok(sec.flow.every(x => x.title && (x.core || x.check || x.remember || x.goal || x.pyq || x.recall)), at + ": an empty step");
         assert.ok(sec.flow.slice(0, -1).every(x => !x.goal), at + ": the past question comes last");
-        for (const q of sec.quiz.filter(x => asked.includes(x.id))) {
+        if (!auto) for (const q of (sec.quiz || []).filter(x => asked.includes(x.id))) {
           assert.ok(q.again && q.again.id !== q.id && q.sol.steps.length > 1, at + ": " + q.id + " has no twin or only one step");
           for (const one of [q, q.again]) {
             const notes = Object.values(one.sol.optionNotes || {}).concat(one.sol.slips || []);

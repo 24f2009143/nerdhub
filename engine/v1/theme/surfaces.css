@@ -1273,6 +1273,32 @@ html[data-focus="on"] .nh-lwrap { grid-template-columns: minmax(0, 1fr); }
 .nh-goal .nh-goal-said { margin: 10px 0 0; font: 600 var(--nh-t3) var(--nh-font-ui); }
 .nh-goal-said:empty { display: none; }
 
+/* a past question on the way through a lesson, and the cold check of a lesson met before (surfaces/_lesson.js) */
+.nh-paperq > p, .nh-cold > p { margin: 0 0 10px; }
+.nh-paperq .nh-q { margin: 0; }
+.nh-cold .nh-q { margin: 20px 0 12px; }
+.nh-cold [data-r="recall-say"] p { margin: 0 0 10px; }
+.nh-cold > p:last-child { margin: 12px 0 0; }
+
+/* a decision tree: one question at a time, the way here above it, each turning a way back */
+.nh-tree-way { display: grid; gap: 6px; margin: 10px 0 0; padding: 0; list-style: none; }
+.nh-tree-way > li { margin: 0; }
+.nh-tree-way button, .nh-tree-opt { display: block; width: 100%; min-height: 44px; padding: 8px 14px; border: 0; border-radius: var(--r); color: var(--nh-ink); font: var(--nh-t2) var(--nh-font-ui); text-align: left; overflow-wrap: anywhere; cursor: pointer; }
+.nh-tree-way button { padding-inline: 0; background: none; }
+.nh-tree-way b { text-decoration: underline; text-underline-offset: 3px; }
+.nh-tree-was { color: var(--nh-muted); }
+.nh-tree-ask { margin: 16px 0 8px; font-family: var(--nh-font-read); font-weight: 600; }
+.nh-tree-opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: 8px; }
+.nh-tree-opt { min-height: 52px; border: 1px solid var(--nh-line); background: var(--nh-part); font-family: var(--nh-font-read); font-size: var(--nh-t3); }
+.nh-tree-opt:hover, .nh-tree-way button:hover { background: var(--nh-hover); }
+.nh-tree-end { margin-top: 12px; padding: 12px 14px; border-left: 3px solid var(--nh-rule-c); background: var(--nh-part); }
+.nh-tree-do { margin: 0 0 6px; font-family: var(--nh-font-read); }
+.nh-tree-do > .nh-micro { display: block; }
+.nh-tree :is(.nh-tree-ask, .nh-tree-do):focus { outline: none; }
+.nh-tree-why { color: var(--nh-muted); }
+.nh-tree-paper { display: none; }
+@media print { .nh-tree [data-r="tree"] { display: none; } .nh-tree-paper { display: block; } }
+
 /* the learning order: tiers of boxes, top to bottom */
 .nh-order > ol { display: grid; margin: 0; padding: 0; list-style: none; }
 .nh-order-tier { position: relative; margin: 0; padding: 0; text-align: center; font-family: var(--nh-font-ui); }

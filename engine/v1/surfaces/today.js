@@ -64,6 +64,15 @@
     return h;
   }
 
+  /** lessons met in an earlier exam whose cold check is due; the three that have waited longest */
+  function recallsHtml(app, state) {
+    const due = core("spine").recallDue(state, app.data.toc, app.now());
+    if (!due.length) return "";
+    return '<section class="nh-recalls" aria-labelledby="nh-recalls-h"><h2 id="nh-recalls-h">Still remember these?</h2><p class="nh-sub">Three cold questions each. Right answers push a lesson further away, up to 16 days at a time.</p><ul class="nh-list">'
+      + due.slice(0, 3).map(d => '<li><a href="' + esc(app.href("topic.lesson", { id: d.topic, section: d.section })) + '">' + R.inline(d.title) + "</a></li>").join("") + "</ul>"
+      + (due.length > 3 ? '<p class="nh-small nh-muted">' + R.plural(due.length - 3, "more lesson") + " after these.</p>" : "") + "</section>";
+  }
+
   return {
     routes: ["today"], dateText, rowsFor, triageHtml, hm, HOURS,
     need: ctx => ctx.app.ensureExam(ctx.exam),
@@ -81,6 +90,7 @@
       let h = U.head("Today", live ? clock.t + " · " + dateText(app.examDate(exam)) : clock.state === "past" ? "The " + label + " date has passed." : "Plan the days to " + label + ".") + U.examChips(app, exam);
       if (live) h += '<p class="nh-sub">' + (clock.days === 0 ? "<b>Today is the exam.</b> No new content." : "<b>" + R.plural(clock.days, "day") + "</b> to " + esc(label) + (clock.days > 7 ? ". Your last week starts in " + R.plural(clock.days - 7, "day") + "." : ".")) + "</p>";
       h += '<div data-r="prompts"></div>';
+      h += recallsHtml(app, st);
       if (panicNow) h += '<div class="nh-notice nh-panic-note" role="status"><p><b>' + (clock.days === 0 ? "Exam day." : "Under " + (clock.hoursLeft <= 24 ? 24 : 48) + " hours to go.") + "</b> Revision only: the traps, your mistakes and the checklist.</p>"
         + '<a class="nh-btn nh-btn-primary" href="' + esc(app.href("panic")) + '">Open the 24-hours-to-go plan</a></div>';
       if (clock.state === "undated" || clock.state === "past") {

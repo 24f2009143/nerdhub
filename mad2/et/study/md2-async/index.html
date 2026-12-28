@@ -27,39 +27,44 @@
 <p class="meta">3 lessons. In the app each one goes a step at a time, with pictures that move and questions that mark themselves.</p>
 <h2>Contents</h2><ol><li><a href="#l1">What runs first</a></li><li><a href="#l2">then, catch and finally</a></li><li><a href="#l3">async and await</a></li><li><a href="#mistakes">The usual mistakes</a></li></ol>
 <section id="l1"><h2>1. What runs first</h2>
-<p><em>Straight code first, then promise callbacks, then timers.</em></p>
 
-<p>The current script runs to the end. Then every waiting microtask (<code>then</code>, <code>await</code>) runs. Only then is one timer taken, even a 0 ms one.</p>
+<h3>The idea</h3><p><em>Straight code first, then promise callbacks, then timers.</em></p><p>The current script runs to the end. Then every waiting microtask (<code>then</code>, <code>await</code>) runs. Only then is one timer taken, even a 0 ms one.</p>
 <pre><code>console.log(&#39;a&#39;);
 setTimeout(() =&gt; console.log(&#39;b&#39;), 0);
 Promise.resolve()
   .then(() =&gt; console.log(&#39;c&#39;));
 console.log(&#39;d&#39;);</code></pre>
-<div class="q"><p class="qline">Predict first · What runs first</p><p>A 0 ms timer and a resolved <code>then</code>: which runs first?</p><ol type="A"><li>the timer</li><li>the then</li><li>either</li></ol><details class="fold"><summary>Answer</summary><div><p><b>the then</b></p><p>Microtasks run before the next timer.</p></div></details></div>
-<div class="co def"><b class="bt">Definition</b><p>Reading <code>setTimeout(f, 0)</code> as run now.</p></div>
+<h3>Predict first</h3><div class="q"><p class="qline">Predict first · What runs first</p><p>A 0 ms timer and a resolved <code>then</code>: which runs first?</p><ol type="A"><li>the timer</li><li>the then</li><li>either</li></ol><details class="fold"><summary>Answer</summary><div><p><b>the then</b></p><p>Microtasks run before the next timer.</p></div></details></div>
+<h3>Watch for this</h3><div class="co def"><b class="bt">Definition</b><p>Reading <code>setTimeout(f, 0)</code> as run now.</p></div>
+<h3>Check yourself</h3><div class="q"><p class="qline">Check yourself</p><p>Which prints last: <code>log(1)</code>, a <code>then</code> logging 2, a 0 ms timer logging 3?</p><ol type="A"><li>1</li><li>2</li><li>3</li></ol><p class="meta">One answer is right.</p><ul><li><b>Hint.</b> Straight code first, then promise callbacks, then timers.</li></ul><details class="fold"><summary>Worked answer</summary><div><p><b>C.</b> 3</p><p><b>Idea.</b> Straight code first, then promise callbacks, then timers.</p><ol><li>Straight code first, then promise callbacks, then timers.</li><li>The order is 1, 2, 3.</li></ol><div class="co warn"><b class="bt">The usual mistake</b><p>Reading <code>setTimeout(f, 0)</code> as run now.</p></div><p><b>If you got something else.</b></p><ul><li><b>A.</b> Straight code runs first.</li><li><b>B.</b> Microtasks run before timers.</li></ul></div></details></div>
+<h3>What to keep</h3><div class="co def"><b class="bt">Remember</b><ul><li>Sync, then microtasks, then macrotasks.</li><li>An executor passed to <code>new Promise</code> runs at once.</li></ul></div>
+<h3>Now a real one</h3><p>Now a real one: <a href="../../#topic/md2-async/pyqs">solve past questions on this topic</a>.</p>
 
-<div class="co def"><b class="bt">Remember</b><ul><li>Sync, then microtasks, then macrotasks.</li><li>An executor passed to <code>new Promise</code> runs at once.</li></ul></div>
-<p>Now a real one: <a href="../../#topic/md2-async/pyqs">solve past questions on this topic</a>.</p>
+
+
+
 <p><a class="check" href="../../#topic/md2-async/lesson/md2-async-1">Do this lesson in the app →</a></p></section>
 <section id="l2"><h2>2. then, catch and finally</h2>
-<p><em>A rejection skips to the next handler for it; a value returned from catch continues the chain.</em></p>
 
-<p>Each <code>then</code> returns a new promise. Throwing inside rejects it. <code>finally</code> runs either way, gets no value and passes the earlier one along. A promise settles only once.</p>
+<h3>The idea</h3><p><em>A rejection skips to the next handler for it; a value returned from catch continues the chain.</em></p><p>Each <code>then</code> returns a new promise. Throwing inside rejects it. <code>finally</code> runs either way, gets no value and passes the earlier one along. A promise settles only once.</p>
 <pre><code>Promise.reject(&#39;no&#39;)
   .then(() =&gt; &#39;skipped&#39;)
   .catch(e =&gt; e + &#39;!&#39;)
   .finally(() =&gt; &#39;ignored&#39;)
   .then(v =&gt; console.log(v));</code></pre>
-<div class="q"><p class="qline">Predict first · then, catch and finally</p><p>After <code>catch</code> returns a value, which runs next?</p><ol type="A"><li>the next then</li><li>the next catch</li><li>nothing</li></ol><details class="fold"><summary>Answer</summary><div><p><b>the next then</b></p><p>The chain has recovered.</p></div></details></div>
-<div class="co def"><b class="bt">Definition</b><p>Expecting <code>finally</code> to receive or replace the value.</p></div>
+<h3>Predict first</h3><div class="q"><p class="qline">Predict first · then, catch and finally</p><p>After <code>catch</code> returns a value, which runs next?</p><ol type="A"><li>the next then</li><li>the next catch</li><li>nothing</li></ol><details class="fold"><summary>Answer</summary><div><p><b>the next then</b></p><p>The chain has recovered.</p></div></details></div>
+<h3>Watch for this</h3><div class="co def"><b class="bt">Definition</b><p>Expecting <code>finally</code> to receive or replace the value.</p></div>
+<h3>Check yourself</h3><div class="q"><p class="qline">Check yourself</p><p><code>new Promise((ok, no) =&gt; { ok(1); no(2); })</code> settles as</p><ol type="A"><li>rejected with 2</li><li>resolved with 1</li><li>pending</li></ol><p class="meta">One answer is right.</p><ul><li><b>Hint.</b> A rejection skips to the next handler for it; a value returned from catch continues the chain.</li></ul><details class="fold"><summary>Worked answer</summary><div><p><b>B.</b> resolved with 1</p><p><b>Idea.</b> A rejection skips to the next handler for it; a value returned from catch continues the chain.</p><ol><li>A rejection skips to the next handler for it; a value returned from catch continues the chain.</li><li>The first call wins.</li></ol><div class="co warn"><b class="bt">The usual mistake</b><p>Expecting <code>finally</code> to receive or replace the value.</p></div><p><b>If you got something else.</b></p><ul><li><b>A.</b> A later call is ignored.</li><li><b>C.</b> It was resolved at once.</li></ul></div></details></div>
+<h3>What to keep</h3><div class="co def"><b class="bt">Remember</b><ul><li><code>Promise.all</code> rejects on the first failure; <code>race</code> takes the first to settle.</li><li>A <code>then</code> without a return passes <code>undefined</code>.</li></ul></div>
+<h3>Now a real one</h3><p>Now a real one: <a href="../../#topic/md2-async/pyqs">solve past questions on this topic</a>.</p>
 
-<div class="co def"><b class="bt">Remember</b><ul><li><code>Promise.all</code> rejects on the first failure; <code>race</code> takes the first to settle.</li><li>A <code>then</code> without a return passes <code>undefined</code>.</li></ul></div>
-<p>Now a real one: <a href="../../#topic/md2-async/pyqs">solve past questions on this topic</a>.</p>
+
+
+
 <p><a class="check" href="../../#topic/md2-async/lesson/md2-async-2">Do this lesson in the app →</a></p></section>
 <section id="l3"><h2>3. async and await</h2>
-<p><em>An async function returns a promise, and await pauses only that function.</em></p>
 
-<p>Code before the first <code>await</code> runs at once. What follows waits, while the caller carries on. A rejected <code>await</code> throws, so <code>try</code> and <code>catch</code> handle it.</p>
+<h3>The idea</h3><p><em>An async function returns a promise, and await pauses only that function.</em></p><p>Code before the first <code>await</code> runs at once. What follows waits, while the caller carries on. A rejected <code>await</code> throws, so <code>try</code> and <code>catch</code> handle it.</p>
 <pre><code>async function f() {
   console.log(1);
   await null;
@@ -67,11 +72,15 @@ console.log(&#39;d&#39;);</code></pre>
 }
 f();
 console.log(2);</code></pre>
-<div class="q"><p class="qline">Predict first · async and await</p><p>What does calling an async function give?</p><ol type="A"><li>its return value</li><li>a promise</li><li>undefined</li></ol><details class="fold"><summary>Answer</summary><div><p><b>a promise</b></p><p>Even a plain return value is wrapped in a promise.</p></div></details></div>
-<div class="co def"><b class="bt">Definition</b><p>Expecting the caller to wait without <code>await</code>.</p></div>
+<h3>Predict first</h3><div class="q"><p class="qline">Predict first · async and await</p><p>What does calling an async function give?</p><ol type="A"><li>its return value</li><li>a promise</li><li>undefined</li></ol><details class="fold"><summary>Answer</summary><div><p><b>a promise</b></p><p>Even a plain return value is wrapped in a promise.</p></div></details></div>
+<h3>Watch for this</h3><div class="co def"><b class="bt">Definition</b><p>Expecting the caller to wait without <code>await</code>.</p></div>
+<h3>Check yourself</h3><div class="q"><p class="qline">Check yourself</p><p>Two <code>await</code>s on 2 s and 3 s promises, both already started, take about</p><ol type="A"><li>5 s</li><li>3 s</li><li>2 s</li></ol><p class="meta">One answer is right.</p><ul><li><b>Hint.</b> An async function returns a promise, and await pauses only that function.</li></ul><details class="fold"><summary>Worked answer</summary><div><p><b>B.</b> 3 s</p><p><b>Idea.</b> An async function returns a promise, and await pauses only that function.</p><ol><li>An async function returns a promise, and await pauses only that function.</li><li>Both timers run together, so the longer one decides.</li></ol><div class="co warn"><b class="bt">The usual mistake</b><p>Expecting the caller to wait without <code>await</code>.</p></div><p><b>If you got something else.</b></p><ul><li><b>A.</b> That is for starting the second after the first.</li><li><b>C.</b> The slower one is still awaited.</li></ul></div></details></div>
+<h3>What to keep</h3><div class="co def"><b class="bt">Remember</b><ul><li>Start together, then await: the time is the longest.</li><li><code>fetch</code> rejects only on network failure; check <code>response.ok</code>.</li></ul></div>
+<h3>Now a real one</h3><p>Now a real one: <a href="../../#topic/md2-async/pyqs">solve past questions on this topic</a>.</p>
 
-<div class="co def"><b class="bt">Remember</b><ul><li>Start together, then await: the time is the longest.</li><li><code>fetch</code> rejects only on network failure; check <code>response.ok</code>.</li></ul></div>
-<p>Now a real one: <a href="../../#topic/md2-async/pyqs">solve past questions on this topic</a>.</p>
+
+
+
 <p><a class="check" href="../../#topic/md2-async/lesson/md2-async-3">Do this lesson in the app →</a></p></section>
 <section id="mistakes"><h2>The usual mistakes</h2><ul><li>Trusting the parameter names over their order.</li><li>Waiting for the awaits before reading the log.</li><li>Expecting each callback to keep its own <code>i</code>.</li><li>Reading <code>rej</code> as a rejection because of its name.</li><li>Printing the promise result before the synchronous line.</li><li>Treating <code>let</code> like <code>var</code>.</li><li>Running the <code>then</code> callback for a rejected promise.</li><li>Giving <code>finally</code> a value or letting its return change the chain.</li><li>Assuming a resolved promise runs its callback at once.</li><li>Letting <code>finally</code> replace the value.</li><li>Sending the error to <code>catch</code> although an earlier handler already took it.</li><li>Assuming an async function prints nothing until it is awaited.</li><li>Using the parameter names, or letting <code>finally</code> pass its return value down the chain.</li><li>Forgetting that <code>finally</code> runs after a rejection too.</li><li>Believing <code>await</code> blocks the whole program.</li><li>Adding the delays of timers that run side by side.</li><li>Expecting the earlier values to be logged.</li><li>Printing the line after <code>await</code> before the caller continues.</li><li>Printing the last resolved message although nothing returns it.</li><li>Assuming a script appended from code runs immediately.</li><li>Tying <code>finally</code> to success only.</li><li>Ignoring that two callbacks at the same moment leave only the later title.</li><li>Adding the four delays together.</li><li>Calling back before the result is stored.</li><li>Running Step 2 after a rejection.</li><li>Running a zero delay timer before a promise callback.</li><li>Adding the number to the last numeric value.</li><li>Notifying before there is a result to fetch.</li><li>Marking a true statement when the false one is asked for.</li><li>Delaying the whole body of the async function.</li><li>Counting the inner delay from the start of the program.</li><li>Letting both calls take effect.</li><li>Preferring <code>resolve</code> because it looks like the happy path.</li><li>Continuing with the success path after the first rejection.</li><li>Assuming the queue drops or blocks right away.</li><li>Printing Q before the caller&#39;s next line.</li><li>Printing the thrown value without the doubling.</li><li>Running the chain before the synchronous log.</li><li>Expecting both messages.</li></ul></section>
 <h2>Other MAD 2 End term topics</h2><ul><li><a href="../md2-js-basics/">JavaScript basics, types, arrays and scope</a></li><li><a href="../md2-js-adv/">Objects, closures, prototypes, this and classes</a></li><li><a href="../md2-dom-web/">DOM, events, browser storage and frontend tooling</a></li><li><a href="../md2-vue-core/">VueJS instances, reactivity, directives and lifecycle</a></li><li><a href="../md2-vue-api/">Fetch API, CORS and Vue with REST APIs</a></li><li><a href="../md2-vue-adv/">Vue components, props, slots and Vue Router</a></li><li><a href="../md2-vuex/">State management with Vuex</a></li><li><a href="../md2-auth-api/">Authentication, JWT, security and API design</a></li><li><a href="../md2-jobs-perf/">Async jobs, SSE, webhooks, caching and Git</a></li></ul>

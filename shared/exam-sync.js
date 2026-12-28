@@ -144,7 +144,7 @@
 
     /* The progress on this device belongs to the account that last synced it. Another account gets it only if the student
      * says so: a shared computer must not hand one student's answers to the next. */
-    var wipe = function () { applying = true; try { store.update(function (s) { STUDY.forEach(function (k) { s[k] = {}; }); }); } finally { applying = false; } app.refresh(); };
+    var wipe = function () { applying = true; try { store.update(function (s) { STUDY.forEach(function (k) { s[k] = {}; }); s.prefs.spineFrom = Date.now(); }); } finally { applying = false; } app.refresh(); };
     /* what erasing takes with it, in words */
     function lossText() {
       var s = store.get(), n = function (k) { return Object.keys(obj(s[k])).length; };

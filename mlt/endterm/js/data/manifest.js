@@ -534,6 +534,324 @@ APP.manifest = {
    "packs": {}
   }
  ],
+ "spine": {
+  "views": [
+   {
+    "exam": "q1",
+    "keys": [
+     "nerdhub:mlt-q1:v1"
+    ],
+    "owner": "nerdhub:mlt-q1:sync-uid",
+    "links": [
+     {
+      "from": [
+       "q1-t1:directions",
+       "q1-t1:variance",
+       "q1-t1:error"
+      ],
+      "to": [
+       "et-pca:spread"
+      ],
+      "learnt": [
+       "q1-t1:pca-properties-directions",
+       "q1-t1:covariance-centering",
+       "q1-t1:variance-along-components",
+       "q1-t1:reconstruction-error-line-fitting"
+      ],
+      "teaches": [
+       "et-pca:variance-eigenvalues-of-covariance-matrix",
+       "et-pca:principal-component-directions-orthogonality",
+       "et-pca:reconstruction-error-dimensionality-reduction"
+      ]
+     },
+     {
+      "from": [
+       "q1-t2:maps",
+       "q1-t2:valid",
+       "q1-t2:kpca"
+      ],
+      "to": [
+       "et-pca:similar"
+      ],
+      "learnt": [
+       "q1-t2:feature-maps-kernel-values",
+       "q1-t2:valid-kernel-rules",
+       "q1-t2:kernel-pca-dual-projections"
+      ],
+      "teaches": [
+       "et-pca:kernel-matrix-properties",
+       "et-pca:kernel-pca-vs-linear-pca-degree-selection",
+       "et-pca:explicit-feature-map-extraction"
+      ]
+     },
+     {
+      "from": [
+       "q1-t3:assign",
+       "q1-t3:update",
+       "q1-t3:run"
+      ],
+      "to": [
+       "et-clustering:rounds"
+      ],
+      "learnt": [
+       "q1-t3:cluster-assignment-geometry",
+       "q1-t3:centroid-updates-objective-value",
+       "q1-t3:running-k-means-to-convergence"
+      ],
+      "teaches": [
+       "et-clustering:iterative-execution-objective-function",
+       "et-clustering:algorithm-steps-initialization-properties"
+      ]
+     },
+     {
+      "from": [
+       "q1-t4:estep"
+      ],
+      "to": [
+       "et-clustering:soft"
+      ],
+      "learnt": [
+       "q1-t4:e-step-responsibilities"
+      ],
+      "teaches": [
+       "et-clustering:e-step-responsibility-computation"
+      ]
+     },
+     {
+      "from": [
+       "q1-t3:assign",
+       "q1-t3:properties",
+       "q1-t3:kpp"
+      ],
+      "to": [
+       "et-clustering:extras"
+      ],
+      "learnt": [
+       "q1-t3:cluster-assignment-geometry",
+       "q1-t3:convergence-objective-properties",
+       "q1-t3:k-means-initialization"
+      ],
+      "teaches": [
+       "et-clustering:convexity-of-voronoi-cells-cluster-geometry"
+      ]
+     },
+     {
+      "from": [
+       "q1-t4:likelihood",
+       "q1-t4:mle"
+      ],
+      "to": [
+       "et-estimation:likely"
+      ],
+      "learnt": [
+       "q1-t4:likelihood-log-likelihood",
+       "q1-t4:maximum-likelihood-estimates"
+      ],
+      "teaches": [
+       "et-estimation:bernoulli-gaussian-mle-derivation"
+      ]
+     },
+     {
+      "from": [
+       "q1-t4:bayes"
+      ],
+      "to": [
+       "et-estimation:belief"
+      ],
+      "learnt": [
+       "q1-t4:beta-bernoulli-bayesian-estimation"
+      ],
+      "teaches": [
+       "et-estimation:beta-binomial-conjugate-prior",
+       "et-estimation:map-estimation-with-uniform-prior"
+      ]
+     }
+    ]
+   },
+   {
+    "exam": "q2",
+    "keys": [
+     "mltq2.v1"
+    ],
+    "owner": "nerdhub:mlt:sync-uid",
+    "links": [
+     {
+      "from": [
+       "kernel-regression:kdef",
+       "kernel-regression:kpred"
+      ],
+      "to": [
+       "et-pca:extras"
+      ],
+      "learnt": [],
+      "teaches": [
+       "et-pca:kernel-regression-prediction"
+      ]
+     },
+     {
+      "from": [
+       "linear-regression:setup",
+       "linear-regression:normal",
+       "linear-regression:geom"
+      ],
+      "to": [
+       "et-regression:fit"
+      ],
+      "learnt": [],
+      "teaches": [
+       "et-regression:ols-solution-space-orthogonality-zero-loss"
+      ]
+     },
+     {
+      "from": [
+       "linear-regression:gd"
+      ],
+      "to": [
+       "et-regression:descent"
+      ],
+      "learnt": [],
+      "teaches": [
+       "et-regression:gradient-descent-update-sse-gradient"
+      ]
+     },
+     {
+      "from": [
+       "ridge-lasso-map:ridge",
+       "ridge-lasso-map:lasso",
+       "ridge-lasso-map:map"
+      ],
+      "to": [
+       "et-regression:shrink"
+      ],
+      "learnt": [],
+      "teaches": [
+       "et-regression:ridge-regression-closed-form-calculation",
+       "et-regression:bayesian-map-equivalence-regularization"
+      ]
+     },
+     {
+      "from": [
+       "cross-validation:tune",
+       "cross-validation:cvproc",
+       "cross-validation:loolr"
+      ],
+      "to": [
+       "et-regression:choose"
+      ],
+      "learnt": [],
+      "teaches": [
+       "et-regression:overfitting-underfitting-bias-variance-learning",
+       "et-regression:leave-one-out-cross-validation"
+      ]
+     },
+     {
+      "from": [
+       "naive-bayes:nbmodel",
+       "naive-bayes:params",
+       "naive-bayes:est"
+      ],
+      "to": [
+       "et-naive-bayes:assume"
+      ],
+      "learnt": [],
+      "teaches": [
+       "et-naive-bayes:conditional-independence-priors-parameter",
+       "et-naive-bayes:parameter-estimation-posterior-probability"
+      ]
+     },
+     {
+      "from": [
+       "naive-bayes:bayes",
+       "naive-bayes:pred"
+      ],
+      "to": [
+       "et-naive-bayes:posterior"
+      ],
+      "learnt": [],
+      "teaches": [
+       "et-naive-bayes:parameter-estimation-posterior-probability",
+       "et-naive-bayes:conditional-independence-priors-parameter"
+      ]
+     },
+     {
+      "from": [
+       "decision-trees:entropy",
+       "decision-trees:ig"
+      ],
+      "to": [
+       "et-trees-knn:entropy"
+      ],
+      "learnt": [],
+      "teaches": [
+       "et-trees-knn:entropy-information-gain-node-purity"
+      ]
+     },
+     {
+      "from": [
+       "decision-trees:thresh",
+       "decision-trees:struct"
+      ],
+      "to": [
+       "et-trees-knn:cuts"
+      ],
+      "learnt": [],
+      "teaches": [
+       "et-trees-knn:decision-tree-partitioning-thresholds-general"
+      ]
+     },
+     {
+      "from": [
+       "knn:algo",
+       "knn:kfit"
+      ],
+      "to": [
+       "et-trees-knn:nearest"
+      ],
+      "learnt": [],
+      "teaches": [
+       "et-trees-knn:k-nn-classification-properties-bias-variance"
+      ]
+     },
+     {
+      "from": [
+       "legacy:logi"
+      ],
+      "to": [
+       "et-linear-classifiers:odds"
+      ],
+      "learnt": [],
+      "teaches": [
+       "et-linear-classifiers:sigmoid-function-probabilities-decision"
+      ]
+     },
+     {
+      "from": [
+       "legacy:hm"
+      ],
+      "to": [
+       "et-svm:width"
+      ],
+      "learnt": [],
+      "teaches": [
+       "et-svm:margin-width-perpendicular-distance-decision"
+      ]
+     },
+     {
+      "from": [
+       "legacy:sm"
+      ],
+      "to": [
+       "et-svm:slack"
+      ],
+      "learnt": [],
+      "teaches": [
+       "et-svm:graphical-evaluation-of-slack-variables-dual"
+      ]
+     }
+    ]
+   }
+  ]
+ },
  "teacher": {
   "file": "js/data/teacher.js",
   "topics": [

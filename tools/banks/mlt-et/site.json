@@ -19364,7 +19364,8 @@
                   "why": "The line is too stiff for the shape. More data does not cure underfitting."
                 }
               ]
-            }
+            },
+            {"t": "tree", "title": "What do the errors say?", "root": {"ask": "Is the training error low?", "opts": [{"say": "No, it is high", "then": {"do": "Underfitting", "use": "a richer model, more features, or less regularisation", "why": "The model cannot even fit what it has seen."}}, {"say": "Yes", "then": {"ask": "Is the validation error close to it?", "opts": [{"say": "Yes", "then": {"do": "Keep this model", "use": "report its error on test data nobody has used to choose"}}, {"say": "No, it is much higher", "then": {"ask": "What can you change?", "opts": [{"say": "The model", "then": {"do": "More regularisation or a simpler model", "use": "larger $\\lambda$, lower degree, smaller depth"}}, {"say": "The data", "then": {"do": "More training data", "use": "it lowers variance, not bias"}}]}}]}}]}}
           ],
           "quiz": [
             {
@@ -19644,6 +19645,7 @@
                 12
               ]
             },
+            {"title": "Pick the method", "core": [17]},
             {
               "title": "Choose λ on unseen points",
               "core": [

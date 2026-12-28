@@ -111,6 +111,7 @@ Engine v1 already draws these. Check here before writing a new SVG or widget. A 
 | `trace` | a table revealed row by row; paper gets every row |
 | `handTrace` | a trace with blank cells the student fills and checks |
 | `predict`, `yourMove` | a guess before the reveal; choose the next step, with a reason for each choice |
+| `tree` | which method does this question ask for: one tap for each clue, ending in the method. `{"title", "root": {"ask", "opts": [{"say", "then": {another question} or {"do", "use", "why"}}]}}`, two to five choices, four answers deep at most. Pairs with a `contrast` of the two methods most often mixed up |
 | `whatIf`, `contrast`, `compare` | change one thing at a time; two near cases side by side; a comparison table |
 
 ### A lesson in steps
@@ -130,10 +131,32 @@ A section with a `flow` is taught one idea to a screen, with Back, Continue, a R
 - `core` lists blocks by their place in the section's `core`. A step should fit one phone screen: one idea, one picture or one question. Split a long callout before you list it.
 - `plain` puts the section's `plain` sentence on that step, so a guess can come before it. No step asks for it: it opens the first one.
 - `check` is the id of one of the section's `quiz` questions. `remember` shows the section's `remember` lines, `goal` its past question. Put `goal` last.
+- `pyq` is the id of a past question the lesson asks on the way: `{"title": "Past question: Rank", "pyq": "640653000000"}`. **Leave it out as a rule**: `emit` places two or three (the `goal` included; fewer where the papers ask fewer), never the same question twice in a course, never the reserved paper, and leaves the rest unseen for practice. Write one only to insist on a question. Lesson files hold the id alone; the words come from the packs, and a page without the packs leaves the step out.
+- `recall` (`{"ask": ["check id", ...]}`) opens a lesson met on an earlier exam's page: up to three cold checks. All right goes to the past question, one miss shows `plain` and `remember` on one screen, two open the lesson. `emit` writes it from the spine (below), and Today offers it again after 1, 2, 4, 8 and 16 days.
+- `"steps": "auto"` in `site.json` teaches lessons that have no `flow` in steps, one block to a screen. A lesson with its own `flow` is left as written.
 - What no step names (blocks, `diagnostic`, checks, `terms`, clips, `deep`) waits under More. Nothing is dropped.
 - A check there is answered once. After a miss the page shows why, the one step that was missed, and "Try one like it". For that, give it two or more `steps`, a `step` in each `optionNotes` entry or `slips` for a typed answer (below), and `again`: a whole question with the same idea and new numbers, which is never counted.
 
 A solution takes `figure` (beside the method) and `visual` (a `player` with plot frames, or a `trace`, under the method). Both show only after the answer.
+
+## Spines
+
+`tools/spines/<subject>.json` joins the lessons that more than one exam of a course teaches. A course with one page needs no file.
+
+```json
+{
+  "views": {"q2": {"keys": ["nerdhub:mlf:v1"], "owner": "nerdhub:mlf:sync-uid"}, "et": {}},
+  "lessons": [{"id": "projections", "q2": ["proj:line", "proj:plane"], "et": ["et-projections:projection-line"]}]
+}
+```
+
+- A row names each page's own `topic:section` ids, so nothing is renamed and no saved progress moves. `views` says where an older page keeps its progress; an engine page needs `{}`.
+- From it `emit` writes `manifest.spine`, which `engine/v1/core/spine.js` reads when a page opens: a lesson counts as read once every lesson it stands for was read, and a concept starts from what was shown on the other page. Answers stay with their exam, what was learnt here is never overwritten, and another account's progress is never taken.
+- A new exam page: add its view and its ids to the rows, then emit every page of the course. The gate's `teaching` row fails on an id that is not there.
+
+## The teaching check
+
+The gate's `teaching` and `archive dates` rows are `tools/lib/teaching.js`. A question asked in two lessons of a course fails. Template lessons, untaught patterns, lessons short of past questions, long steps and checks with no second version are counted against `tools/lib/teaching-debt.json`: a number there may only go down, so write the new one in when a rebuild lowers it.
 
 ## Upsolve
 

@@ -358,6 +358,377 @@ APP.manifest = {
    "packs": {}
   }
  ],
+ "spine": {
+  "views": [
+   {
+    "exam": "q2",
+    "keys": [
+     "nerdhub:java:v1"
+    ],
+    "owner": "nerdhub:java:sync-uid",
+    "links": [
+     {
+      "from": [
+       "java-core:jc-arrays",
+       "java-core:jc-equals"
+      ],
+      "to": [
+       "jv-objects:obj-ref"
+      ],
+      "learnt": [
+       "java-core:array-refs",
+       "java-core:ref-equality",
+       "java-core:boxing-cache"
+      ],
+      "teaches": [
+       "jv-objects:references-and-copy-constructors"
+      ]
+     },
+     {
+      "from": [
+       "java-core:jc-equals",
+       "oop-dispatch:od-object"
+      ],
+      "to": [
+       "jv-objects:obj-equals"
+      ],
+      "learnt": [
+       "java-core:ref-equality",
+       "java-core:boxing-cache",
+       "oop-dispatch:tostring",
+       "oop-dispatch:equals-cast"
+      ],
+      "teaches": [
+       "jv-objects:equals-hashcode-and-tostring"
+      ]
+     },
+     {
+      "from": [
+       "oop-dispatch:od-overload",
+       "oop-dispatch:od-dispatch"
+      ],
+      "to": [
+       "jv-dispatch:inh-dynamic"
+      ],
+      "learnt": [
+       "oop-dispatch:overload-override",
+       "oop-dispatch:dispatch"
+      ],
+      "teaches": [
+       "jv-dispatch:overriding-and-dynamic-dispatch"
+      ]
+     },
+     {
+      "from": [
+       "oop-dispatch:od-ctor"
+      ],
+      "to": [
+       "jv-dispatch:inh-super"
+      ],
+      "learnt": [
+       "oop-dispatch:ctor-chain"
+      ],
+      "teaches": [
+       "jv-dispatch:super-and-constructor-chaining",
+       "jv-dispatch:visibility-across-a-class-hierarchy"
+      ]
+     },
+     {
+      "from": [
+       "oop-dispatch:od-casts"
+      ],
+      "to": [
+       "jv-dispatch:inh-cast"
+      ],
+      "learnt": [
+       "oop-dispatch:static-type",
+       "oop-dispatch:downcast-iface",
+       "oop-dispatch:instanceof"
+      ],
+      "teaches": [
+       "jv-dispatch:upcasting-downcasting-and-instanceof"
+      ]
+     },
+     {
+      "from": [
+       "oop-dispatch:od-abstract"
+      ],
+      "to": [
+       "jv-abstract:abs-contract"
+      ],
+      "learnt": [
+       "oop-dispatch:abstract-class",
+       "oop-dispatch:iface-static-default",
+       "oop-dispatch:class-wins"
+      ],
+      "teaches": [
+       "jv-abstract:abstract-classes",
+       "jv-abstract:interface-contracts"
+      ]
+     },
+     {
+      "from": [
+       "cloning:cl-alias",
+       "cloning:cl-shallow"
+      ],
+      "to": [
+       "jv-cloning:cln-shallow"
+      ],
+      "learnt": [
+       "cloning:field-copy",
+       "cloning:shallow-shared"
+      ],
+      "teaches": [
+       "jv-cloning:shallow-copies"
+      ]
+     },
+     {
+      "from": [
+       "cloning:cl-deep",
+       "cloning:cl-contract"
+      ],
+      "to": [
+       "jv-cloning:cln-deep"
+      ],
+      "learnt": [
+       "cloning:deep-clone",
+       "cloning:cloneable-contract",
+       "cloning:clone-inherit"
+      ],
+      "teaches": [
+       "jv-cloning:deep-copies"
+      ]
+     },
+     {
+      "from": [
+       "collections:col-sets",
+       "collections:col-listiter"
+      ],
+      "to": [
+       "jv-collections:col-list"
+      ],
+      "learnt": [
+       "collections:set-unique",
+       "collections:linked-vs-tree",
+       "collections:tree-classify",
+       "collections:hash-order",
+       "collections:list-iterator"
+      ],
+      "teaches": [
+       "jv-collections:lists-and-iteration",
+       "jv-collections:sets-and-ordering"
+      ]
+     },
+     {
+      "from": [
+       "collections:col-deque"
+      ],
+      "to": [
+       "jv-collections:col-queue"
+      ],
+      "learnt": [
+       "collections:stack-vs-queue",
+       "collections:deque-ends"
+      ],
+      "teaches": [
+       "jv-collections:queues-stacks-and-priority-queues",
+       "jv-collections:the-collection-interfaces"
+      ]
+     },
+     {
+      "from": [
+       "collections:col-maporder",
+       "collections:col-merge"
+      ],
+      "to": [
+       "jv-collections:col-map"
+      ],
+      "learnt": [
+       "collections:map-order",
+       "collections:map-accumulate",
+       "collections:map-merge"
+      ],
+      "teaches": [
+       "jv-collections:maps-and-their-views"
+      ]
+     },
+     {
+      "from": [
+       "exceptions:ex-flow"
+      ],
+      "to": [
+       "jv-exceptions:exc-flow"
+      ],
+      "learnt": [
+       "exceptions:try-abort"
+      ],
+      "teaches": [
+       "jv-exceptions:try-catch-and-finally"
+      ]
+     },
+     {
+      "from": [
+       "exceptions:ex-custom",
+       "exceptions:ex-rethrow",
+       "exceptions:ex-chain"
+      ],
+      "to": [
+       "jv-exceptions:exc-custom"
+      ],
+      "learnt": [
+       "exceptions:custom-exception",
+       "exceptions:checked-unchecked",
+       "exceptions:rethrow",
+       "exceptions:chaining"
+      ],
+      "teaches": [
+       "jv-exceptions:custom-exception-classes",
+       "jv-exceptions:rethrowing-and-exception-causes"
+      ]
+     },
+     {
+      "from": [
+       "exceptions:ex-assert",
+       "exceptions:ex-ea"
+      ],
+      "to": [
+       "jv-exceptions:exc-assert"
+      ],
+      "learnt": [
+       "exceptions:assert-first-fail",
+       "exceptions:assert-order-null",
+       "exceptions:assert-enable"
+      ],
+      "teaches": [
+       "jv-exceptions:assertions-and-logging"
+      ]
+     },
+     {
+      "from": [
+       "generics:gn-params"
+      ],
+      "to": [
+       "jv-generics:gen-bound"
+      ],
+      "learnt": [
+       "generics:type-param-scope"
+      ],
+      "teaches": [
+       "jv-generics:bounded-type-parameters"
+      ]
+     },
+     {
+      "from": [
+       "generics:gn-variance",
+       "generics:gn-wild"
+      ],
+      "to": [
+       "jv-generics:gen-wild"
+      ],
+      "learnt": [
+       "generics:invariance",
+       "generics:array-covariance",
+       "generics:wildcard-extends",
+       "generics:wildcard-arg"
+      ],
+      "teaches": [
+       "jv-generics:wildcards"
+      ]
+     },
+     {
+      "from": [
+       "generics:gn-erasure",
+       "generics:gn-clash"
+      ],
+      "to": [
+       "jv-generics:gen-erase"
+      ],
+      "learnt": [
+       "generics:erase-bound",
+       "generics:erase-nested",
+       "generics:name-clash"
+      ],
+      "teaches": [
+       "jv-generics:type-erasure-and-reflection"
+      ]
+     },
+     {
+      "from": [
+       "oop-dispatch:od-inner"
+      ],
+      "to": [
+       "jv-nested:nes-inner",
+       "jv-nested:nes-private"
+      ],
+      "learnt": [
+       "oop-dispatch:callback",
+       "oop-dispatch:private-inner"
+      ],
+      "teaches": [
+       "jv-nested:member-local-and-anonymous-classes",
+       "jv-nested:private-classes-behind-interfaces"
+      ]
+     },
+     {
+      "from": [
+       "packages-access:pa-packages",
+       "packages-access:pa-levels",
+       "packages-access:pa-protected"
+      ],
+      "to": [
+       "jv-nested:nes-access"
+      ],
+      "learnt": [
+       "packages-access:pkg-names",
+       "packages-access:import-rules",
+       "packages-access:access-matrix",
+       "packages-access:subclass-access",
+       "packages-access:protected-nonsub"
+      ],
+      "teaches": [
+       "jv-nested:packages-and-access-modifiers"
+      ]
+     },
+     {
+      "from": [
+       "streams-lambdas:sl-lambda"
+      ],
+      "to": [
+       "jv-streams:str-lambda"
+      ],
+      "learnt": [
+       "streams-lambdas:lambda-syntax",
+       "streams-lambdas:functional-iface"
+      ],
+      "teaches": [
+       "jv-streams:lambdas-and-functional-interfaces"
+      ]
+     },
+     {
+      "from": [
+       "streams-lambdas:sl-lazy",
+       "streams-lambdas:sl-filtermap",
+       "streams-lambdas:sl-while"
+      ],
+      "to": [
+       "jv-streams:str-pipe"
+      ],
+      "learnt": [
+       "streams-lambdas:pipeline-order",
+       "streams-lambdas:foreach-count",
+       "streams-lambdas:lazy-once",
+       "streams-lambdas:filter-vs-map",
+       "streams-lambdas:take-vs-filter",
+       "streams-lambdas:take-drop"
+      ],
+      "teaches": [
+       "jv-streams:stream-pipelines"
+      ]
+     }
+    ]
+   }
+  ]
+ },
  "teacher": {
   "file": "js/data/teacher.js",
   "topics": [

@@ -27,34 +27,43 @@
 <p class="meta">3 lessons. In the app each one goes a step at a time, with pictures that move and questions that mark themselves.</p>
 <h2>Contents</h2><ol><li><a href="#l1">The store</a></li><li><a href="#l2">Actions</a></li><li><a href="#l3">Helpers</a></li><li><a href="#mistakes">The usual mistakes</a></li></ol>
 <section id="l1"><h2>1. The store</h2>
-<p><em>State is read through getters and changed only by mutations.</em></p>
 
-<p>Components reach the store as <code>this.$store</code>. <code>commit(&#39;name&#39;, payload)</code> runs a mutation, which takes one payload and must finish at once.</p>
-<div class="q"><p class="qline">Predict first · The store</p><p>How do you pass two values to a mutation?</p><ol type="A"><li>two arguments</li><li>one object</li><li>two commits only</li></ol><details class="fold"><summary>Answer</summary><div><p><b>one object</b></p><p>A mutation takes one payload.</p></div></details></div>
-<div class="co def"><b class="bt">Definition</b><p>Changing state directly from a component.</p></div>
+<h3>The idea</h3><p><em>State is read through getters and changed only by mutations.</em></p><p>Components reach the store as <code>this.$store</code>. <code>commit(&#39;name&#39;, payload)</code> runs a mutation, which takes one payload and must finish at once.</p>
+<h3>Predict first</h3><div class="q"><p class="qline">Predict first · The store</p><p>How do you pass two values to a mutation?</p><ol type="A"><li>two arguments</li><li>one object</li><li>two commits only</li></ol><details class="fold"><summary>Answer</summary><div><p><b>one object</b></p><p>A mutation takes one payload.</p></div></details></div>
+<h3>Watch for this</h3><div class="co def"><b class="bt">Definition</b><p>Changing state directly from a component.</p></div>
+<h3>Check yourself</h3><div class="q"><p class="qline">Check yourself</p><p>A getter is like</p><ol type="A"><li>an action</li><li>a computed property of the store</li><li>a route</li></ol><p class="meta">One answer is right.</p><ul><li><b>Hint.</b> State is read through getters and changed only by mutations.</li></ul><details class="fold"><summary>Worked answer</summary><div><p><b>B.</b> a computed property of the store</p><p><b>Idea.</b> State is read through getters and changed only by mutations.</p><ol><li>State is read through getters and changed only by mutations.</li><li>It derives a value and caches it.</li></ol><div class="co warn"><b class="bt">The usual mistake</b><p>Changing state directly from a component.</p></div><p><b>If you got something else.</b></p><ul><li><b>A.</b> Actions do work.</li><li><b>C.</b> Routes are unrelated.</li></ul></div></details></div>
+<h3>What to keep</h3><div class="co def"><b class="bt">Remember</b><ul><li>Mutations are synchronous.</li><li>One store per app.</li></ul></div>
+<h3>Now a real one</h3><p>Now a real one: <a href="../../#topic/md2-vuex/pyqs">solve past questions on this topic</a>.</p>
 
-<div class="co def"><b class="bt">Remember</b><ul><li>Mutations are synchronous.</li><li>One store per app.</li></ul></div>
-<p>Now a real one: <a href="../../#topic/md2-vuex/pyqs">solve past questions on this topic</a>.</p>
+
+
+
 <p><a class="check" href="../../#topic/md2-vuex/lesson/md2-vuex-1">Do this lesson in the app →</a></p></section>
 <section id="l2"><h2>2. Actions</h2>
-<p><em>Actions may wait, then commit.</em></p>
 
-<p><code>dispatch(&#39;name&#39;)</code> runs an action and returns a promise. State read on the next line has not changed yet if the action waits first.</p>
-<div class="q"><p class="qline">Predict first · Actions</p><p><code>dispatch</code> an action that waits 1 s, then log the state at once. You see</p><ol type="A"><li>the new value</li><li>the old value</li><li>an error</li></ol><details class="fold"><summary>Answer</summary><div><p><b>the old value</b></p><p>The commit has not happened.</p></div></details></div>
-<div class="co def"><b class="bt">Definition</b><p>Writing state inside an action.</p></div>
+<h3>The idea</h3><p><em>Actions may wait, then commit.</em></p><p><code>dispatch(&#39;name&#39;)</code> runs an action and returns a promise. State read on the next line has not changed yet if the action waits first.</p>
+<h3>Predict first</h3><div class="q"><p class="qline">Predict first · Actions</p><p><code>dispatch</code> an action that waits 1 s, then log the state at once. You see</p><ol type="A"><li>the new value</li><li>the old value</li><li>an error</li></ol><details class="fold"><summary>Answer</summary><div><p><b>the old value</b></p><p>The commit has not happened.</p></div></details></div>
+<h3>Watch for this</h3><div class="co def"><b class="bt">Definition</b><p>Writing state inside an action.</p></div>
+<h3>Check yourself</h3><div class="q"><p class="qline">Check yourself</p><p>Where does a server call belong?</p><ol type="A"><li>a getter</li><li>an action</li><li>a mutation</li></ol><p class="meta">One answer is right.</p><ul><li><b>Hint.</b> Actions may wait, then commit.</li></ul><details class="fold"><summary>Worked answer</summary><div><p><b>B.</b> an action</p><p><b>Idea.</b> Actions may wait, then commit.</p><ol><li>Actions may wait, then commit.</li><li>Actions allow asynchronous work.</li></ol><div class="co warn"><b class="bt">The usual mistake</b><p>Writing state inside an action.</p></div><p><b>If you got something else.</b></p><ul><li><b>A.</b> Getters only compute.</li><li><b>C.</b> Mutations must not wait.</li></ul></div></details></div>
+<h3>What to keep</h3><div class="co def"><b class="bt">Remember</b><ul><li>dispatch → action → commit → mutation → state.</li><li>Action names must match exactly.</li></ul></div>
+<h3>Now a real one</h3><p>Now a real one: <a href="../../#topic/md2-vuex/pyqs">solve past questions on this topic</a>.</p>
 
-<div class="co def"><b class="bt">Remember</b><ul><li>dispatch → action → commit → mutation → state.</li><li>Action names must match exactly.</li></ul></div>
-<p>Now a real one: <a href="../../#topic/md2-vuex/pyqs">solve past questions on this topic</a>.</p>
+
+
+
 <p><a class="check" href="../../#topic/md2-vuex/lesson/md2-vuex-2">Do this lesson in the app →</a></p></section>
 <section id="l3"><h2>3. Helpers</h2>
-<p><em>The map helpers return objects that you spread into the component.</em></p>
 
-<p><code>mapState</code> and <code>mapGetters</code> go in <code>computed</code>; <code>mapMutations</code> and <code>mapActions</code> go in <code>methods</code>, each with <code>...</code> inside the braces.</p>
-<div class="q"><p class="qline">Predict first · Helpers</p><p><code>mapActions</code> belongs in</p><ol type="A"><li><code>computed</code></li><li><code>methods</code></li><li><code>data</code></li></ol><details class="fold"><summary>Answer</summary><div><p><b><code>methods</code></b></p><p>Actions are called, so they are methods.</p></div></details></div>
-<div class="co def"><b class="bt">Definition</b><p>Forgetting the <code>...</code>.</p></div>
+<h3>The idea</h3><p><em>The map helpers return objects that you spread into the component.</em></p><p><code>mapState</code> and <code>mapGetters</code> go in <code>computed</code>; <code>mapMutations</code> and <code>mapActions</code> go in <code>methods</code>, each with <code>...</code> inside the braces.</p>
+<h3>Predict first</h3><div class="q"><p class="qline">Predict first · Helpers</p><p><code>mapActions</code> belongs in</p><ol type="A"><li><code>computed</code></li><li><code>methods</code></li><li><code>data</code></li></ol><details class="fold"><summary>Answer</summary><div><p><b><code>methods</code></b></p><p>Actions are called, so they are methods.</p></div></details></div>
+<h3>Watch for this</h3><div class="co def"><b class="bt">Definition</b><p>Forgetting the <code>...</code>.</p></div>
+<h3>Check yourself</h3><div class="q"><p class="qline">Check yourself</p><p><code>...mapState([&#39;cart&#39;])</code> lets the template use</p><ol type="A"><li><code>cart</code></li><li><code>state.cart()</code></li><li><code>$cart</code></li></ol><p class="meta">One answer is right.</p><ul><li><b>Hint.</b> The map helpers return objects that you spread into the component.</li></ul><details class="fold"><summary>Worked answer</summary><div><p><b>A.</b> <code>cart</code></p><p><b>Idea.</b> The map helpers return objects that you spread into the component.</p><ol><li>The map helpers return objects that you spread into the component.</li><li>It creates a computed with that name.</li></ol><div class="co warn"><b class="bt">The usual mistake</b><p>Forgetting the <code>...</code>.</p></div><p><b>If you got something else.</b></p><ul><li><b>B.</b> No call is needed.</li><li><b>C.</b> No <code>$</code> is added.</li></ul></div></details></div>
+<h3>What to keep</h3><div class="co def"><b class="bt">Remember</b><ul><li>computed: state and getters.</li><li>methods: mutations and actions.</li></ul></div>
+<h3>Now a real one</h3><p>Now a real one: <a href="../../#topic/md2-vuex/pyqs">solve past questions on this topic</a>.</p>
 
-<div class="co def"><b class="bt">Remember</b><ul><li>computed: state and getters.</li><li>methods: mutations and actions.</li></ul></div>
-<p>Now a real one: <a href="../../#topic/md2-vuex/pyqs">solve past questions on this topic</a>.</p>
+
+
+
 <p><a class="check" href="../../#topic/md2-vuex/lesson/md2-vuex-3">Do this lesson in the app →</a></p></section>
 <section id="mistakes"><h2>The usual mistakes</h2><ul><li>Accepting a stated length without filtering the data.</li><li>Putting the catch-all route first.</li><li>Writing the spread operator outside braces.</li><li>Thinking Vuex forbids local state.</li><li>Passing two arguments to <code>commit</code>.</li><li>Forgetting the <code>state.</code> prefix.</li><li>Changing state directly inside an action.</li><li>Picking a tool from another framework.</li><li>Reading the paragraph before the delay ends.</li><li>Committing before dispatching.</li><li>Expecting the change right after <code>dispatch</code>.</li><li>Sending the error straight to the final <code>catch</code>.</li><li>Calling multiple writes a problem.</li><li>Counting the item twice for one dispatch.</li><li>Expecting <code>dispatch</code> to block.</li><li>Assuming a similar name runs the existing action.</li><li>Forgetting to start from the store&#39;s value.</li><li>Starting from zero.</li><li>Allowing asynchronous mutations.</li><li>Changing state from an action or a getter.</li><li>Reading the list before the timer ends.</li></ul></section>
 <h2>Other MAD 2 End term topics</h2><ul><li><a href="../md2-js-basics/">JavaScript basics, types, arrays and scope</a></li><li><a href="../md2-js-adv/">Objects, closures, prototypes, this and classes</a></li><li><a href="../md2-async/">Event loop, callbacks, Promises and async/await</a></li><li><a href="../md2-dom-web/">DOM, events, browser storage and frontend tooling</a></li><li><a href="../md2-vue-core/">VueJS instances, reactivity, directives and lifecycle</a></li><li><a href="../md2-vue-api/">Fetch API, CORS and Vue with REST APIs</a></li><li><a href="../md2-vue-adv/">Vue components, props, slots and Vue Router</a></li><li><a href="../md2-auth-api/">Authentication, JWT, security and API design</a></li><li><a href="../md2-jobs-perf/">Async jobs, SSE, webhooks, caching and Git</a></li></ul>

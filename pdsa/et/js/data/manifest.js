@@ -406,6 +406,225 @@ APP.manifest = {
    "packs": {}
   }
  ],
+ "spine": {
+  "views": [
+   {
+    "exam": "q2",
+    "keys": [
+     "pdsa-q2-v1"
+    ],
+    "owner": "nerdhub:pdsa:sync-uid",
+    "links": [
+     {
+      "from": [
+       "divide-conquer:write",
+       "divide-conquer:tree",
+       "divide-conquer:master"
+      ],
+      "to": [
+       "pd-analysis:an-rec"
+      ],
+      "learnt": [],
+      "teaches": [
+       "pd-analysis:solving-recurrences"
+      ]
+     },
+     {
+      "from": [
+       "graphs:rep",
+       "graphs:bfs"
+      ],
+      "to": [
+       "pd-graphs:gr-bfs"
+      ],
+      "learnt": [],
+      "teaches": [
+       "pd-graphs:graph-representation",
+       "pd-graphs:breadth-first-search"
+      ]
+     },
+     {
+      "from": [
+       "graphs:dfs"
+      ],
+      "to": [
+       "pd-graphs:gr-dfs"
+      ],
+      "learnt": [],
+      "teaches": [
+       "pd-graphs:depth-first-search",
+       "pd-graphs:graph-properties-and-modelling"
+      ]
+     },
+     {
+      "from": [
+       "graphs:dag"
+      ],
+      "to": [
+       "pd-graphs:gr-dag"
+      ],
+      "learnt": [],
+      "teaches": [
+       "pd-graphs:topological-ordering",
+       "pd-graphs:longest-path-in-a-dag"
+      ]
+     },
+     {
+      "from": [
+       "graphs:idea",
+       "graphs:dij"
+      ],
+      "to": [
+       "pd-paths:sp-dij"
+      ],
+      "learnt": [],
+      "teaches": [
+       "pd-paths:dijkstras-algorithm",
+       "pd-paths:properties-of-shortest-paths"
+      ]
+     },
+     {
+      "from": [
+       "graphs:bf"
+      ],
+      "to": [
+       "pd-paths:sp-neg"
+      ],
+      "learnt": [],
+      "teaches": [
+       "pd-paths:bellman-ford-and-negative-edges",
+       "pd-paths:all-pairs-shortest-paths"
+      ]
+     },
+     {
+      "from": [
+       "graphs:mst",
+       "graphs:dsu"
+      ],
+      "to": [
+       "pd-mst:ms-build"
+      ],
+      "learnt": [],
+      "teaches": [
+       "pd-mst:kruskals-algorithm",
+       "pd-mst:prims-algorithm"
+      ]
+     },
+     {
+      "from": [
+       "heaps:struct"
+      ],
+      "to": [
+       "pd-heaps:hp-shape"
+      ],
+      "learnt": [],
+      "teaches": [
+       "pd-heaps:heap-shape-and-heapify"
+      ]
+     },
+     {
+      "from": [
+       "heaps:ins",
+       "heaps:del",
+       "heaps:sort"
+      ],
+      "to": [
+       "pd-heaps:hp-ops"
+      ],
+      "learnt": [],
+      "teaches": [
+       "pd-heaps:heap-insert-and-delete",
+       "pd-heaps:using-a-priority-queue",
+       "pd-heaps:heap-sort-and-selection"
+      ]
+     },
+     {
+      "from": [
+       "trees:bst",
+       "trees:trav"
+      ],
+      "to": [
+       "pd-trees:tr-bst"
+      ],
+      "learnt": [],
+      "teaches": [
+       "pd-trees:binary-search-tree-operations",
+       "pd-trees:tree-traversals"
+      ]
+     },
+     {
+      "from": [
+       "trees:avlb",
+       "trees:avli"
+      ],
+      "to": [
+       "pd-trees:tr-avl"
+      ],
+      "learnt": [],
+      "teaches": [
+       "pd-trees:avl-balance-and-rotations",
+       "pd-trees:height-and-node-counts"
+      ]
+     },
+     {
+      "from": [
+       "greedy:idea",
+       "greedy:ivl",
+       "greedy:late"
+      ],
+      "to": [
+       "pd-greedy:gd-sched"
+      ],
+      "learnt": [],
+      "teaches": [
+       "pd-greedy:interval-scheduling",
+       "pd-greedy:deadlines-and-lateness",
+       "pd-greedy:when-a-greedy-choice-works"
+      ]
+     },
+     {
+      "from": [
+       "greedy:huff"
+      ],
+      "to": [
+       "pd-greedy:gd-huff"
+      ],
+      "learnt": [],
+      "teaches": [
+       "pd-greedy:huffman-coding"
+      ]
+     },
+     {
+      "from": [
+       "divide-conquer:idea",
+       "divide-conquer:inv"
+      ],
+      "to": [
+       "pd-divide:dc-inv"
+      ],
+      "learnt": [],
+      "teaches": [
+       "pd-divide:counting-inversions",
+       "pd-divide:divide-solve-and-combine"
+      ]
+     },
+     {
+      "from": [
+       "divide-conquer:qs",
+       "divide-conquer:mom"
+      ],
+      "to": [
+       "pd-divide:dc-select"
+      ],
+      "learnt": [],
+      "teaches": [
+       "pd-divide:selection-and-medians"
+      ]
+     }
+    ]
+   }
+  ]
+ },
  "teacher": {
   "file": "js/data/teacher.js",
   "topics": [

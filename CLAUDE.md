@@ -105,6 +105,8 @@ and exact text; it cannot see a paraphrase, so you must.
 - **`trace` and `handTrace`** cells and answers are printed as written: plain text and Unicode, no TeX.
 - **`predict`, `yourMove`, quizzes**: vary which choice is right; all-first-choice fails the check. Give a reason for each choice.
 - Topic, section and question ids are saved in students' progress: never rename one.
+- **Past questions in lessons** are placed by `emit` (two or three a lesson, ids only): do not place them by hand. A course's shared lessons are joined in `tools/spines/<subject>.json`.
+- `tools/lib/teaching-debt.json` is what each course still owes. Never raise a number; lower it when a rebuild earns it.
 - Blocks, fields and examples: `tools/banks/README.md`. Look there before inventing a widget.
 
 ## Design system

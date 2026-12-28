@@ -1187,7 +1187,7 @@ const MATHS = `(function(){var m=document.getElementById('nh-main'),raw='',n;
     const STEP = "document.querySelector('.nh-fs:not([hidden])')", BAR = "document.querySelector('.nh-app').getAttribute('data-qsteps')";
     const to = i => ev(`(document.querySelector('.nh-flow [data-go="${i}"]').click(),true)`).then(drawn);
     const answer = async v => { await ev(`(function(){var s=${STEP},i=s.querySelector('input:not([type=radio])');i.value=${JSON.stringify(v)};i.dispatchEvent(new Event('input',{bubbles:true}));s.querySelector('[data-act=submit]').click();return true})()`); await sleep(200); };
-    /* every step of a lesson on a phone; a past question at the end may be longer than the screen */
+    /* every step of a lesson on a phone; a past question, on the way or at the end, is in the paper's words and may be longer than the screen */
     const steps = async lesson => {
       const n = await ev(`document.querySelectorAll('.nh-fs').length`);
       for (let i = 0; i < n; i++) {
@@ -1196,12 +1196,12 @@ const MATHS = `(function(){var m=document.getElementById('nh-main'),raw='',n;
         /* the longest it gets: a table or a player on its last row */
         await ev(`(function(){var b=${STEP}.querySelector('[data-a=next]');for(var k=0;b&&k<9&&!b.disabled;k++)b.click();return true})()`);
         const b = await ev(`Math.round(${STEP}.getBoundingClientRect().bottom+scrollY)`);
-        ok(b <= 720 || lesson !== "width" && i === n - 1, name + " is longer than a phone screen: " + b);
+        ok(b <= 720 || lesson !== "width" && i === n - 1 || await ev(`!!${STEP}.querySelector('[data-paperq]')`), name + " is longer than a phone screen: " + b);
         ok(await ev(OVERFLOW) <= 0, name + " scrolls sideways");
         const cut = await ev(`[].filter.call(${STEP}.querySelectorAll('.nh-tw'),function(t){return t.scrollWidth>t.clientWidth+1&&!t.closest('.nh-q')}).length`);
         ok(!cut, name + ": a table is cut off at the side");
         /* the stop after each piece of maths, by where it is drawn: level with the maths, not on the line below */
-        const fell = await ev(`(function(){var out=[];[].forEach.call(${STEP}.querySelectorAll('.katex'),function(k){if(k.closest('.katex-display')||!k.getClientRects().length)return;
+        const fell = await ev(`(function(){var out=[];[].forEach.call(${STEP}.querySelectorAll('.katex'),function(k){if(k.closest('.katex-display,.nh-paperq')||!k.getClientRects().length)return;
           var e=k;while(e&&!e.nextSibling&&e.parentElement&&/^SPAN$/.test(e.parentElement.tagName))e=e.parentElement;var t=e&&e.nextSibling;if(!t||t.nodeType!==3||!/^[.,;:?!]/.test(t.data))return;
           var r=document.createRange();r.setStart(t,0);r.setEnd(t,1);var a=r.getBoundingClientRect(),b=k.getBoundingClientRect();if(a.top>=b.bottom-2)out.push(k.textContent.slice(-12))});return out})()`);
         ok(!fell.length, name + ": a full stop fell to the next line after " + fell.join(", "));
@@ -1215,7 +1215,7 @@ const MATHS = `(function(){var m=document.getElementById('nh-main'),raw='',n;
     ok(await ev(`(function(){var y=[].map.call(document.querySelectorAll('.nh-top .nh-iconbtn, .nh-top > .nh-search'),function(e){var b=e.getBoundingClientRect();return b.width?b.top+b.height/2:null}).filter(function(v){return v!==null});return y.length>2&&Math.max.apply(null,y)-Math.min.apply(null,y)<2})()`), "the top bar's icons are out of line");
     ok(await ev(`document.querySelectorAll('.nh-fs:not([hidden])').length===1&&${STEP}.querySelector('h3').getBoundingClientRect().top<160`), "the teaching starts at the top of a phone");
     const n = await steps("width");
-    const ask = await ev(`[].findIndex.call(document.querySelectorAll('.nh-fs'),function(s){return !!s.querySelector('input:not([type=radio])')})`);
+    const ask = await ev(`[].findIndex.call(document.querySelectorAll('.nh-fs'),function(s){return !s.querySelector('[data-recall],[data-paperq]')&&!!s.querySelector('input:not([type=radio])')})`);
     await to(ask);
     ok(await ev(BAR) === "ask", "the bar offers Submit while a question waits");
     await answer("0.143");
