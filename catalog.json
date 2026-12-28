@@ -188,7 +188,7 @@
       "short": "MLP",
       "title": "Machine Learning Practice",
       "level": "data-science",
-      "exams": { "et": { "tier": "C", "questions": 792 } },
+      "exams": { "et": { "tier": "C", "topicPages": true, "questions": 792 } },
       "accent": "peridot"
     },
     {
