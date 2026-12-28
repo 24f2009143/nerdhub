@@ -31,7 +31,7 @@ const examName = e => (e.exam === "et" ? "End Term" : e.label);
 function examShare(e) {
   const count = e.questions ? num(e.questions) + " past " : "Past ";
   return headTags({
-    title: e.short + " " + examName(e) + (e.questions ? ": " + num(e.questions) + " past questions, free" : " past questions, free"),
+    title: "IITM BS " + e.short + " " + examName(e) + " PYQs & Mock Test",   /* the words students search with; the count is in the description */
     /* "practice", since the newest paper is kept for the timed one and need not be solved */
     description: count + examName(e) + " questions in " + e.title + " for IIT Madras BS. Practice with " + (e.tier === "A" ? "answers" : "worked solutions") +
       ", plus a timed paper. Free, no sign-up. Unofficial.",
@@ -44,7 +44,7 @@ function homeShare(c) {
   const ends = c.ready.filter(e => e.exam === "et"), total = ends.reduce((sum, e) => sum + (e.questions || 0), 0);
   const count = ends.every(e => e.questions) ? num(total) + " past " : "Past ";
   return headTags({
-    title: "IITM BS End Term prep: " + (count === "Past " ? "past" : num(total) + " past") + " questions, free",
+    title: "IITM BS End Term PYQs & Mock Tests",
     description: count + "End Term questions across " + ends.length + " IIT Madras BS subjects, with answers and timed papers. Free, no sign-up. Unofficial.",
     path: ""
   });
