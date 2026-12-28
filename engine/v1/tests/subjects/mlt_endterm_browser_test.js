@@ -473,8 +473,10 @@ const MATHS = `(function(){var m=document.getElementById('nh-main'),raw='',n;
   /* Date.now is NOT frozen here: with a frozen clock the mock records none of the taps (every item stays unanswered), so the check below
    * would fail every run. If it flakes, the message prints what was tapped and what the mock marked. */
   await click('#nh-main [data-min="45"]');
+  await ev(SPY);
   ok(await click("#nh-main [data-a=start]"), "the mock starts");
   ok(await until(`!!document.querySelector('#nh-main .nh-mock[data-phase=run]')`, "the running mock"), "running");
+  ok(await ev("__ev.length===1&&__ev[0][0]==='mock_started'&&__ev[0][1].exam==='et'&&__ev[0][1].question_count===9&&__ev[0][1].limit_sec===2700"), "a started paper is told once: " + await ev("JSON.stringify(__ev)"));
   ok(await ev(`document.querySelectorAll('#nh-main .nh-mq').length`) === 9, "45 minutes fills nine questions: " + await ev(`document.querySelectorAll('#nh-main .nh-mq').length`));
   ok(await ev(OVERFLOW) <= 0, "the running mock scrolls sideways");
   await shot("mock-run-360");
@@ -491,7 +493,8 @@ const MATHS = `(function(){var m=document.getElementById('nh-main'),raw='',n;
   await click('.nh-modal button[data-i="1"]');   /* "Finish and see results" */
   ok(await until(`!!document.querySelector('#nh-main .nh-mock[data-phase=review]')`, "the review"), "review shows");
   /* the paper is drawn at random and not every tap above makes an answer, so compare with what the mock itself marked */
-  ok(await ev("(function(n){return n>0&&__ev.length===n&&__ev.every(function(x){return x[0]==='pyq_answered'})})(nhApp.store.get().prefs.pacing[0].items.filter(function(i){return i[3]!==0}).length)"), "the mock counts its answered questions only: events " + await ev("JSON.stringify(__ev)") + "; tapped " + JSON.stringify(tapped) + "; marked " + await ev("JSON.stringify(nhApp.store.get().prefs.pacing[0].items)"));
+  ok(await ev("(function(e){return e.length===1&&e[0][1].question_count===9&&e[0][1].timed_out===false&&e[0][1].score_pct>=0&&e[0][1].score_pct<=100&&e[0][1].duration_sec>=0})(__ev.filter(function(x){return x[0]==='mock_completed'}))"), "a finished paper is told once, with score and time: " + await ev("JSON.stringify(__ev)"));
+  ok(await ev("(function(n,a){return n>0&&a.length===n&&a.every(function(x){return x[0]==='pyq_answered'})})(nhApp.store.get().prefs.pacing[0].items.filter(function(i){return i[3]!==0}).length,__ev.filter(function(x){return x[0]!=='mock_completed'}))"), "the mock counts its answered questions only: events " + await ev("JSON.stringify(__ev)") + "; tapped " + JSON.stringify(tapped) + "; marked " + await ev("JSON.stringify(nhApp.store.get().prefs.pacing[0].items)"));
   ok(/of \d+(\.\d+)? marks\./.test(await text()), "the review gives marks");
   ok(await ev(OVERFLOW) <= 0, "the review scrolls sideways");
   await shot("mock-review-360");
