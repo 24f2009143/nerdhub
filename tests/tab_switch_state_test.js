@@ -28,7 +28,7 @@ const FIREBASE = {
   "firebase-firestore.js": "const M=window.__cloud=new Map();window.__reads=0;export const getFirestore=()=>({});"
     + "export const doc=(d,...p)=>p.join('/');export const collection=(d,p)=>p;"
     + "export const getDoc=async k=>{window.__reads++;return{exists:()=>M.has(k),data:()=>M.get(k)}};"
-    + "export const setDoc=async(k,v)=>{M.set(k,v)};export const deleteDoc=async k=>{M.delete(k)};export const runTransaction=async()=>{};"
+    + "export const setDoc=async(k,v)=>{M.set(k,v)};export const deleteDoc=async k=>{M.delete(k)};export const runTransaction=async(d,f)=>{await f({get:getDoc,set:(k,v)=>M.set(k,v)})};"
 };
 
 const pack = {
