@@ -190,6 +190,14 @@
       "level": "data-science",
       "exams": { "et": { "tier": "C", "questions": 792 } },
       "accent": "peridot"
+    },
+    {
+      "id": "mad2",
+      "short": "MAD 2",
+      "title": "Modern Application Development II",
+      "level": "programming",
+      "accent": "aquamarine",
+      "exams": { "et": { "tier": "A", "topicPages": true, "questions": 575, "reservedPaper": "13 Sep 2026 AN" } }
     }
   ]
 }

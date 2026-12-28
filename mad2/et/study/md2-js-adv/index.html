@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en" data-level="programming" data-accent="aquamarine">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Advanced JS notes · MAD 2 End term (IITM BS)</title>
+<meta name="description" content="Advanced JS for the IIT Madras BS Modern Application Development II end term: 3 worked lessons, formulas and the usual mistakes. Decide what this points to,…">
+<link rel="canonical" href="https://nerdhub.tech/mad2/et/study/md2-js-adv/">
+<meta property="og:type" content="article"><meta property="og:title" content="Advanced JS notes · MAD 2 End term (IITM BS)"><meta property="og:description" content="Advanced JS for the IIT Madras BS Modern Application Development II end term: 3 worked lessons, formulas and the usual mistakes. Decide what this points to,…"><meta property="og:url" content="https://nerdhub.tech/mad2/et/study/md2-js-adv/">
+<meta property="og:image" content="https://nerdhub.tech/assets/og/nerdhub-v2.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="nerdhub: IITM BS End Term. Past papers, solved. 100% free.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://nerdhub.tech/assets/og/nerdhub-v2.png">
+<link rel="stylesheet" href="../../../../mlt/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../../../study.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Objects, closures, prototypes, this and classes","description":"Advanced JS for the IIT Madras BS Modern Application Development II end term: 3 worked lessons, formulas and the usual mistakes. Decide what this points to,…","url":"https://nerdhub.tech/mad2/et/study/md2-js-adv/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Lesson notes","about":"Modern Application Development II","educationalLevel":"Undergraduate"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"nerdhub","item":"https://nerdhub.tech/"},{"@type":"ListItem","position":2,"name":"MAD 2 End term notes","item":"https://nerdhub.tech/mad2/et/study/"},{"@type":"ListItem","position":3,"name":"Advanced JS","item":"https://nerdhub.tech/mad2/et/study/md2-js-adv/"}]}]}</script>
+</head>
+<body>
+<header><nav aria-label="Breadcrumb"><a href="/">nerdhub</a> / <a href="/mad2/et/study/">MAD 2 End term notes</a> / Advanced JS</nav><h1>Objects, closures, prototypes, this and classes</h1></header>
+<main>
+<p>Decide what this points to, follow prototypes and classes, and see what a closure keeps alive.</p>
+<p><a class="btn" href="../../#topic/md2-js-adv/lesson/md2-js-adv-1">Start lesson 1 in the app →</a><a class="btn" href="../../#topic/md2-js-adv/pyqs">Past questions</a></p>
+<p class="meta">3 lessons. In the app each one goes a step at a time, with pictures that move and questions that mark themselves.</p>
+<h2>Contents</h2><ol><li><a href="#l1">Closures and copies</a></li><li><a href="#l2">Where <code>this</code> comes from</a></li><li><a href="#l3">Classes and the prototype chain</a></li><li><a href="#mistakes">The usual mistakes</a></li></ol>
+<section id="l1"><h2>1. Closures and copies</h2>
+<p><em>A function keeps the variables around it; copying an object&#39;s name does not copy the object.</em></p>
+
+<p>An inner function still sees the variables of the call that made it. <code>const b = a</code> gives a second name for one object. Spread copies only the first level.</p>
+<pre><code>function counter() {
+  let c = 0;
+  return () =&gt; ++c;
+}
+const f = counter();
+f();
+console.log(f(), counter()());</code></pre>
+<div class="q"><p class="qline">Predict first · Closures and copies</p><p><code>const a = {n: 1}; const b = a; b.n = 5;</code> What is <code>a.n</code>?</p><ol type="A"><li>5</li><li>1</li><li>undefined</li></ol><details class="fold"><summary>Answer</summary><div><p><b>5</b></p><p>Both names point to one object.</p></div></details></div>
+<div class="co def"><b class="bt">Definition</b><p>Expecting <code>const</code> to stop changes inside an object.</p></div>
+
+<div class="co def"><b class="bt">Remember</b><ul><li>Each call to the outer function makes fresh variables.</li><li>Spread and <code>Object.assign</code> are shallow.</li></ul></div>
+<p>Now a real one: <a href="../../#topic/md2-js-adv/pyqs">solve past questions on this topic</a>.</p>
+<p><a class="check" href="../../#topic/md2-js-adv/lesson/md2-js-adv-1">Do this lesson in the app →</a></p></section>
+<section id="l2"><h2>2. Where <code>this</code> comes from</h2>
+<p><em>A normal function takes <code>this</code> from the call; an arrow takes it from where it was written.</em></p>
+
+<p>Call <code>obj.f()</code> and <code>this</code> is <code>obj</code>. Pull the function out and that link is lost. <code>call</code>, <code>apply</code> and <code>bind</code> set it by hand. They do nothing to an arrow.</p>
+<pre><code>const cup = {
+  size: 3,
+  get() { return this.size; }
+};
+const big = { size: 9 };
+console.log(cup.get());
+console.log(cup.get.call(big));</code></pre>
+<div class="q"><p class="qline">Predict first · Where <code>this</code> comes from</p><p>A method written as an arrow reads <code>this.size</code>. Which <code>this</code> is it?</p><ol type="A"><li>the object</li><li>the surrounding code&#39;s</li><li>the caller</li></ol><details class="fold"><summary>Answer</summary><div><p><b>the surrounding code&#39;s</b></p><p>An arrow has no <code>this</code> of its own.</p></div></details></div>
+<div class="co def"><b class="bt">Definition</b><p>Using an arrow for a method that needs its object.</p></div>
+
+<div class="co def"><b class="bt">Remember</b><ul><li><code>call</code> takes arguments one by one, <code>apply</code> takes an array.</li><li>Arrow functions ignore <code>call</code>, <code>apply</code> and <code>bind</code>.</li></ul></div>
+<p>Now a real one: <a href="../../#topic/md2-js-adv/pyqs">solve past questions on this topic</a>.</p>
+<p><a class="check" href="../../#topic/md2-js-adv/lesson/md2-js-adv-2">Do this lesson in the app →</a></p></section>
+<section id="l3"><h2>3. Classes and the prototype chain</h2>
+<p><em>A missing property is looked up on the prototype, then on its prototype.</em></p>
+
+<p><code>class B extends A</code> links <code>B.prototype</code> to <code>A.prototype</code>. In a child constructor call <code>super()</code> before using <code>this</code>. <code>super.f()</code> runs the parent&#39;s version.</p>
+<pre><code>class Box {
+  say() { return &#39;box&#39;; }
+}
+class Gift extends Box {
+  say() {
+    return &#39;gift &#39; + super.say();
+  }
+}
+console.log(new Gift().say());</code></pre>
+<div class="q"><p class="qline">Predict first · Classes and the prototype chain</p><p>Where do class methods live?</p><ol type="A"><li>On each instance</li><li>On the prototype</li><li>In the constructor</li></ol><details class="fold"><summary>Answer</summary><div><p><b>On the prototype</b></p><p>All instances share the methods through the prototype.</p></div></details></div>
+<div class="co def"><b class="bt">Definition</b><p>Reading <code>obj.prototype</code>; an object uses <code>__proto__</code>.</p></div>
+
+<div class="co def"><b class="bt">Remember</b><ul><li>Own property first, then up the chain.</li><li>Functions have <code>prototype</code>; objects have <code>__proto__</code>.</li></ul></div>
+<p>Now a real one: <a href="../../#topic/md2-js-adv/pyqs">solve past questions on this topic</a>.</p>
+<p><a class="check" href="../../#topic/md2-js-adv/lesson/md2-js-adv-3">Do this lesson in the app →</a></p></section>
+<section id="mistakes"><h2>The usual mistakes</h2><ul><li>Carrying types over from C or Java.</li><li>Describing a closure as a stored value or state alone.</li><li>Reading <code>this</code> as the object the method was written in.</li><li>Adding a label that the template does not contain.</li><li>Keeping <code>this</code> pointing at <code>obj1</code> although <code>call</code> replaced it.</li><li>Assuming arrow functions are hoisted like declarations.</li><li>Assuming a top-level <code>var</code> always becomes a global property.</li><li>Selecting the true sentences when the false ones are asked for.</li><li>Calling Node.js an engine.</li><li>Swapping forward and reverse proxies.</li><li>Using <code>b.num</code> although <code>apply</code> changed <code>this</code>.</li><li>Forgetting that a prototype chain ends in <code>null</code>.</li><li>Counting the cart as temporary view state.</li><li>Following <code>obj2</code> although <code>call</code> replaced <code>this</code>.</li><li>Returning the unit price instead of the total.</li><li>Expecting <code>catch</code> to run for arithmetic on <code>undefined</code>.</li><li>Missing the extra factor in the return line.</li><li>Expecting an error message from the <code>catch</code> block.</li><li>Believing <code>call</code> can change the <code>this</code> of an arrow function.</li><li>Treating an arrow property like a normal method.</li><li>Mixing up first class with higher order.</li><li>Using the parameter name although no argument is given.</li><li>Thinking the parent method also runs.</li><li>Freezing the value at the moment the inner function was written.</li><li>Reading <code>value</code> as if it were <code>num</code>.</li><li>Expecting <code>delete</code> to remove an inherited method.</li><li>Expecting a <code>TypeError</code> after the delete.</li><li>Stopping at the first true statement.</li><li>Describing short polling or WebSockets instead.</li><li>Choosing the fixed-interval description, which is short polling.</li><li>Keeping <code>this</code> after copying a method into a variable.</li><li>Reading the names from the original <code>person</code>.</li><li>Printing the name from the object the function came from.</li><li>Saying <code>this</code> refers to the function itself.</li><li>Picking a statement that is true only sometimes.</li><li>Using the object&#39;s <code>num</code> after detaching the method.</li><li>Taking the value from the object the method was written in.</li><li>Using the 8 stored on the original object.</li><li>Treating <code>apply()</code> with no argument as keeping <code>firstObj</code>.</li><li>Sending the arrow&#39;s <code>this</code> to the global object although it sits inside a method.</li><li>Using the multiplier of the original object.</li><li>Printing the <code>x</code> of the original object.</li><li>Accepting statements that say <code>this</code> is always one thing.</li><li>Adding the breed to a method that never reads it.</li><li>Leaving <code>city</code> in the rest object.</li><li>Defining <code>this</code> by where a function is stored.</li><li>Giving a detached method its old object.</li></ul></section>
+<h2>Other MAD 2 End term topics</h2><ul><li><a href="../md2-js-basics/">JavaScript basics, types, arrays and scope</a></li><li><a href="../md2-async/">Event loop, callbacks, Promises and async/await</a></li><li><a href="../md2-dom-web/">DOM, events, browser storage and frontend tooling</a></li><li><a href="../md2-vue-core/">VueJS instances, reactivity, directives and lifecycle</a></li><li><a href="../md2-vue-api/">Fetch API, CORS and Vue with REST APIs</a></li><li><a href="../md2-vue-adv/">Vue components, props, slots and Vue Router</a></li><li><a href="../md2-vuex/">State management with Vuex</a></li><li><a href="../md2-auth-api/">Authentication, JWT, security and API design</a></li><li><a href="../md2-jobs-perf/">Async jobs, SSE, webhooks, caching and Git</a></li></ul>
+</main>
+<footer><p>IITM BS · End term · unofficial, not affiliated with IIT Madras.</p><p><a href="mailto:support@nerdhub.tech?subject=nerdhub%20feedback%3A%20mad2%2Fet%2Fstudy%2Fmd2-js-adv%2F">Report a mistake or ask for something</a> · <a href="/privacy.html">Privacy</a></p></footer>
+<script defer src="../../../../mlt/vendor/katex/katex.min.js"></script>
+<script defer src="../../../../mlt/vendor/katex/auto-render.min.js"></script>
+<script>addEventListener("DOMContentLoaded",function(){window.renderMathInElement&&renderMathInElement(document.body,{delimiters:[{left:"$$",right:"$$",display:true},{left:"$",right:"$",display:false}],ignoredClasses:["dollar"],throwOnError:false})})</script>
+<script defer src="/shared/analytics.js"></script>
+<script defer src="/shared/founding-pass.js"></script>
+</body>
+</html>

@@ -1,0 +1,129 @@
+{
+  "out": "mad2/et/js/data",
+  "manifest": {
+    "slug": "mad2",
+    "subject": "Modern Application Development II",
+    "short": "MAD 2",
+    "dataVersion": 1,
+    "defaultExam": "et",
+    "hubUrl": "../../",
+    "fullCourse": false,
+    "officialKeys": true,
+    "coming": []
+  },
+  "exams": {
+    "et": {
+      "label": "End term",
+      "status": "ready",
+      "weeks": []
+    }
+  },
+  "topics": [
+    {
+      "bankTitle": "JavaScript basics, types, arrays and scope",
+      "id": "md2-js-basics",
+      "name": "JavaScript basics, types, arrays and scope",
+      "short": "JS basics",
+      "why": "Trace array methods, coercion, equality, scope and loops the way the engine actually runs them.",
+      "sections": []
+    },
+    {
+      "bankTitle": "Objects, closures, prototypes, this and classes",
+      "id": "md2-js-adv",
+      "name": "Objects, closures, prototypes, this and classes",
+      "short": "Advanced JS",
+      "why": "Decide what this points to, follow prototypes and classes, and see what a closure keeps alive.",
+      "sections": []
+    },
+    {
+      "bankTitle": "Event loop, callbacks, Promises and async/await",
+      "id": "md2-async",
+      "name": "Event loop, callbacks, Promises and async/await",
+      "short": "Async & Promises",
+      "why": "Order the console output of synchronous code, microtasks and timers, and follow a Promise chain or an await.",
+      "sections": []
+    },
+    {
+      "bankTitle": "DOM, events, browser storage and frontend tooling",
+      "id": "md2-dom-web",
+      "name": "DOM, events, browser storage and frontend tooling",
+      "short": "DOM & browser",
+      "why": "Select and change elements, follow an event through the page, and tell the browser stores apart.",
+      "sections": []
+    },
+    {
+      "bankTitle": "VueJS instances, reactivity, directives and lifecycle",
+      "id": "md2-vue-core",
+      "name": "VueJS instances, reactivity, directives and lifecycle",
+      "short": "Vue core",
+      "why": "Follow data to the screen: directives, computed values, watchers and the hooks of a component’s life.",
+      "sections": []
+    },
+    {
+      "bankTitle": "Fetch API, CORS and Vue with REST APIs",
+      "id": "md2-vue-api",
+      "name": "Fetch API, CORS and Vue with REST APIs",
+      "short": "APIs & CORS",
+      "why": "Predict when the browser blocks a cross-origin call, and what fetch does with each response.",
+      "sections": []
+    },
+    {
+      "bankTitle": "Vue components, props, slots and Vue Router",
+      "id": "md2-vue-adv",
+      "name": "Vue components, props, slots and Vue Router",
+      "short": "Components & Router",
+      "why": "Pass data down with props and up with events, fill slots, and work out which route shows which component.",
+      "sections": []
+    },
+    {
+      "bankTitle": "State management with Vuex",
+      "id": "md2-vuex",
+      "name": "State management with Vuex",
+      "short": "Vuex state",
+      "why": "Keep one store honest: state, getters, mutations that commit and actions that dispatch.",
+      "sections": []
+    },
+    {
+      "bankTitle": "Authentication, JWT, security and API design",
+      "id": "md2-auth-api",
+      "name": "Authentication, JWT, security and API design",
+      "short": "Auth & security",
+      "why": "Read a token, pick the right status code and method, and name the attack and its defence.",
+      "sections": []
+    },
+    {
+      "bankTitle": "Async jobs, SSE, webhooks, caching and Git",
+      "id": "md2-jobs-perf",
+      "name": "Async jobs, SSE, webhooks, caching and Git",
+      "short": "Jobs, perf & Git",
+      "why": "Choose between Celery, SSE, webhooks, pub/sub and caching, and read a crontab line.",
+      "sections": []
+    }
+  ],
+  "syllabus": {
+    "source": "https://study.iitm.ac.in/ds/course_pages/BSCS2006.html",
+    "checked": "2026-12-27",
+    "weeks": [
+      "Basics of JavaScript",
+      "Advanced JavaScript",
+      "Introduction to Web Frontend",
+      "Introduction to VueJS",
+      "Vue with APIs",
+      "Advanced Vuejs",
+      "Advanced State Management",
+      "Authentication and Designing APIs",
+      "Asynchronous Jobs",
+      "Inter-Service Messaging and Webhooks",
+      "Performance",
+      "Project"
+    ]
+  },
+  "notation": {
+    "===": "Equal in type and value, with no conversion",
+    "this": "The object a function was called on, or the outer one inside an arrow function",
+    "CORS": "Cross-Origin Resource Sharing: the server saying which origins may read its reply",
+    "JWT": "JSON Web Token: header, payload and signature, joined by dots",
+    "SSE": "Server-Sent Events: one long reply that the server keeps writing to"
+  },
+  "outOfScope": []
+}

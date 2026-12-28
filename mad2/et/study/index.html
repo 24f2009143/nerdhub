@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en" data-level="programming" data-accent="aquamarine">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAD 2 End term notes, topic by topic · Modern Application Development II (IITM BS)</title>
+<meta name="description" content="Free MAD 2 End term study guide for IIT Madras BS Modern Application Development II: 29 lessons in 10 topics, from JS basics, Advanced JS, Async &amp; Promises…">
+<link rel="canonical" href="https://nerdhub.tech/mad2/et/study/">
+<meta property="og:type" content="article"><meta property="og:title" content="MAD 2 End term notes, topic by topic · Modern Application Development II (IITM BS)"><meta property="og:description" content="Free MAD 2 End term study guide for IIT Madras BS Modern Application Development II: 29 lessons in 10 topics, from JS basics, Advanced JS, Async &amp; Promises…"><meta property="og:url" content="https://nerdhub.tech/mad2/et/study/">
+<meta property="og:image" content="https://nerdhub.tech/assets/og/nerdhub-v2.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="nerdhub: IITM BS End Term. Past papers, solved. 100% free.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://nerdhub.tech/assets/og/nerdhub-v2.png">
+<link rel="stylesheet" href="../../../mlt/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../../study.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"MAD 2 End term study guide","description":"Free MAD 2 End term study guide for IIT Madras BS Modern Application Development II: 29 lessons in 10 topics, from JS basics, Advanced JS, Async & Promises…","url":"https://nerdhub.tech/mad2/et/study/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Course guide","about":"Modern Application Development II","educationalLevel":"Undergraduate"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"nerdhub","item":"https://nerdhub.tech/"},{"@type":"ListItem","position":2,"name":"MAD 2 End term notes","item":"https://nerdhub.tech/mad2/et/study/"}]}]}</script>
+</head>
+<body>
+<header><nav aria-label="Breadcrumb"><a href="/">nerdhub</a> / MAD 2 End term notes</nav><h1>MAD 2 End term study guide</h1></header>
+<main>
+<p>Modern Application Development II. The newest paper is kept for the timed paper. Questions whose official key is wrong are in the <a href="/key-ledger/">Key Ledger</a>.</p>
+<p><a class="btn" href="../">Open practice</a></p>
+<section class="topic"><h2><a href="md2-js-basics/">JavaScript basics, types, arrays and scope</a></h2><p>Trace array methods, coercion, equality, scope and loops the way the engine actually runs them.</p><p><a class="check" href="md2-js-basics/">Read the whole topic on one page</a></p><ul class="lessons"><li><a href="../#topic/md2-js-basics/lesson/md2-js-basics-1">What each array method returns</a> <span>map changes every item, filter keeps some, reduce folds them into one value.</span></li>
+<li><a href="../#topic/md2-js-basics/lesson/md2-js-basics-2">Types, coercion and scope</a> <span>+ joins when either side is text; the other arithmetic signs convert to numbers.</span></li></ul></section>
+<section class="topic"><h2><a href="md2-js-adv/">Objects, closures, prototypes, this and classes</a></h2><p>Decide what this points to, follow prototypes and classes, and see what a closure keeps alive.</p><p><a class="check" href="md2-js-adv/">Read the whole topic on one page</a></p><ul class="lessons"><li><a href="../#topic/md2-js-adv/lesson/md2-js-adv-1">Closures and copies</a> <span>A function keeps the variables around it; copying an object&#39;s name does not copy the object.</span></li>
+<li><a href="../#topic/md2-js-adv/lesson/md2-js-adv-2">Where <code>this</code> comes from</a> <span>A normal function takes <code>this</code> from the call; an arrow takes it from where it was written.</span></li>
+<li><a href="../#topic/md2-js-adv/lesson/md2-js-adv-3">Classes and the prototype chain</a> <span>A missing property is looked up on the prototype, then on its prototype.</span></li></ul></section>
+<section class="topic"><h2><a href="md2-async/">Event loop, callbacks, Promises and async/await</a></h2><p>Order the console output of synchronous code, microtasks and timers, and follow a Promise chain or an await.</p><p><a class="check" href="md2-async/">Read the whole topic on one page</a></p><ul class="lessons"><li><a href="../#topic/md2-async/lesson/md2-async-1">What runs first</a> <span>Straight code first, then promise callbacks, then timers.</span></li>
+<li><a href="../#topic/md2-async/lesson/md2-async-2">then, catch and finally</a> <span>A rejection skips to the next handler for it; a value returned from catch continues the chain.</span></li>
+<li><a href="../#topic/md2-async/lesson/md2-async-3">async and await</a> <span>An async function returns a promise, and await pauses only that function.</span></li></ul></section>
+<section class="topic"><h2><a href="md2-dom-web/">DOM, events, browser storage and frontend tooling</a></h2><p>Select and change elements, follow an event through the page, and tell the browser stores apart.</p><p><a class="check" href="md2-dom-web/">Read the whole topic on one page</a></p><ul class="lessons"><li><a href="../#topic/md2-dom-web/lesson/md2-dom-web-1">Events move through the tree</a> <span>An event is captured going down, then bubbles back up.</span></li>
+<li><a href="../#topic/md2-dom-web/lesson/md2-dom-web-2">Keeping data in the browser</a> <span>localStorage stays; sessionStorage ends with its tab.</span></li>
+<li><a href="../#topic/md2-dom-web/lesson/md2-dom-web-3">Loading code</a> <span>Modules keep their names to themselves and share them with export and import.</span></li></ul></section>
+<section class="topic"><h2><a href="md2-vue-core/">VueJS instances, reactivity, directives and lifecycle</a></h2><p>Follow data to the screen: directives, computed values, watchers and the hooks of a component’s life.</p><p><a class="check" href="md2-vue-core/">Read the whole topic on one page</a></p><ul class="lessons"><li><a href="../#topic/md2-vue-core/lesson/md2-vue-core-1">Directives</a> <span>v-if adds or removes; v-show only hides; v-model binds both ways.</span></li>
+<li><a href="../#topic/md2-vue-core/lesson/md2-vue-core-2">computed and watch</a> <span>A computed value is cached until something it read changes.</span></li>
+<li><a href="../#topic/md2-vue-core/lesson/md2-vue-core-3">Lifecycle hooks</a> <span>created has data but no page element; mounted has both.</span></li></ul></section>
+<section class="topic"><h2><a href="md2-vue-api/">Fetch API, CORS and Vue with REST APIs</a></h2><p>Predict when the browser blocks a cross-origin call, and what fetch does with each response.</p><p><a class="check" href="md2-vue-api/">Read the whole topic on one page</a></p><ul class="lessons"><li><a href="../#topic/md2-vue-api/lesson/md2-vue-api-1">Asking a server</a> <span>fetch resolves for any reply; check ok, then read the body.</span></li>
+<li><a href="../#topic/md2-vue-api/lesson/md2-vue-api-2">Origins and CORS</a> <span>An origin is scheme, host and port; other origins need the server&#39;s permission.</span></li></ul></section>
+<section class="topic"><h2><a href="md2-vue-adv/">Vue components, props, slots and Vue Router</a></h2><p>Pass data down with props and up with events, fill slots, and work out which route shows which component.</p><p><a class="check" href="md2-vue-adv/">Read the whole topic on one page</a></p><ul class="lessons"><li><a href="../#topic/md2-vue-adv/lesson/md2-vue-adv-1">Props down, events up</a> <span>A parent passes data in; a child reports back with an event.</span></li>
+<li><a href="../#topic/md2-vue-adv/lesson/md2-vue-adv-2">Routing</a> <span>The first route that fits the path wins, so the catch all goes last.</span></li>
+<li><a href="../#topic/md2-vue-adv/lesson/md2-vue-adv-3">Slots</a> <span>A slot is a hole the parent fills; unfilled, it shows its own fallback.</span></li></ul></section>
+<section class="topic"><h2><a href="md2-vuex/">State management with Vuex</a></h2><p>Keep one store honest: state, getters, mutations that commit and actions that dispatch.</p><p><a class="check" href="md2-vuex/">Read the whole topic on one page</a></p><ul class="lessons"><li><a href="../#topic/md2-vuex/lesson/md2-vuex-1">The store</a> <span>State is read through getters and changed only by mutations.</span></li>
+<li><a href="../#topic/md2-vuex/lesson/md2-vuex-2">Actions</a> <span>Actions may wait, then commit.</span></li>
+<li><a href="../#topic/md2-vuex/lesson/md2-vuex-3">Helpers</a> <span>The map helpers return objects that you spread into the component.</span></li></ul></section>
+<section class="topic"><h2><a href="md2-auth-api/">Authentication, JWT, security and API design</a></h2><p>Read a token, pick the right status code and method, and name the attack and its defence.</p><p><a class="check" href="md2-auth-api/">Read the whole topic on one page</a></p><ul class="lessons"><li><a href="../#topic/md2-auth-api/lesson/md2-auth-api-1">HTTP and REST</a> <span>GET reads, POST creates, PUT replaces, PATCH edits, DELETE removes.</span></li>
+<li><a href="../#topic/md2-auth-api/lesson/md2-auth-api-2">JSON Web Tokens</a> <span>A JWT is header.payload.signature, signed by the server and sent with each request.</span></li>
+<li><a href="../#topic/md2-auth-api/lesson/md2-auth-api-3">Cookies and attacks</a> <span>XSS runs your page&#39;s trust on an attacker&#39;s script; CSRF borrows your cookies for a forged request.</span></li></ul></section>
+<section class="topic"><h2><a href="md2-jobs-perf/">Async jobs, SSE, webhooks, caching and Git</a></h2><p>Choose between Celery, SSE, webhooks, pub/sub and caching, and read a crontab line.</p><p><a class="check" href="md2-jobs-perf/">Read the whole topic on one page</a></p><ul class="lessons"><li><a href="../#topic/md2-jobs-perf/lesson/md2-jobs-perf-1">Background tasks</a> <span>The web app queues a task, a broker holds it, a worker runs it.</span></li>
+<li><a href="../#topic/md2-jobs-perf/lesson/md2-jobs-perf-2">Caching and speed</a> <span>Keep an answer for a while so it is not worked out again.</span></li>
+<li><a href="../#topic/md2-jobs-perf/lesson/md2-jobs-perf-3">Pushing news</a> <span>SSE pushes server to browser; a web socket talks both ways; a webhook is server to server.</span></li>
+<li><a href="../#topic/md2-jobs-perf/lesson/md2-jobs-perf-4">Git branches</a> <span>git merge brings the named branch into the one you are on.</span></li></ul></section>
+</main>
+<footer><p>IITM BS · End term · unofficial, not affiliated with IIT Madras.</p><p><a href="mailto:support@nerdhub.tech?subject=nerdhub%20feedback%3A%20mad2%2Fet%2Fstudy%2F">Report a mistake or ask for something</a> · <a href="/privacy.html">Privacy</a></p></footer>
+<script defer src="../../../mlt/vendor/katex/katex.min.js"></script>
+<script defer src="../../../mlt/vendor/katex/auto-render.min.js"></script>
+<script>addEventListener("DOMContentLoaded",function(){window.renderMathInElement&&renderMathInElement(document.body,{delimiters:[{left:"$$",right:"$$",display:true},{left:"$",right:"$",display:false}],ignoredClasses:["dollar"],throwOnError:false})})</script>
+<script defer src="/shared/analytics.js"></script>
+<script defer src="/shared/founding-pass.js"></script>
+</body>
+</html>
