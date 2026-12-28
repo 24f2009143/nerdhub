@@ -12,7 +12,6 @@
     "dbms-et": {"short":2},
     "python-et": {"short":7},
     "tds-et": {"clones":27},
-    "sc-et": {"clones":20,"uncovered":45},
     "ba-et": {"clones":19,"short":2},
     "bdm-et": {"clones":20,"uncovered":19,"short":1},
     "english1-et": {"clones":10,"uncovered":24,"untwinned":10},
