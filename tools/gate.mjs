@@ -245,6 +245,8 @@ row("catalog and entries", async () => { const r = await sh(["tools/entries.js",
 row("question counts", () => (packs ? questionCounts() : skip(PRIVATE)));
 row("banks check", async () => { const r = await sh(["tools/banks/cli.js", "check"], { env }); return !packs && r.ok ? skip(PRIVATE) : { ...r, detail: r.ok ? catalog.exams.length + " banks" : "failed" }; });
 row("figures", () => { const r = require("./lib/svg-lint.js").checkFigures(packs); return problems(r.errors, r.checked + " follow the SVG rules, " + r.legacy + " older ones unchanged"); });
+row("teaching", () => { const r = require("./lib/teaching.js").checkTeaching(); return { ...problems(r.errors, r.detail), notes: r.notes }; });
+row("archive dates", () => { if (!packs) return skip(PRIVATE); const r = require("./lib/teaching.js").checkArchive(packs); return { ...problems(r.errors, r.detail), notes: r.notes }; });
 /* against what is published, not the last commit: several commits may wait for one push */
 row("service worker version", async () => { const published = spawnSync("git", ["rev-parse", "--verify", "-q", "origin/main"], { cwd: ROOT }).status === 0; const r = await sh(["tools/guards/check-sw-version.js", published ? "origin/main" : "HEAD"]); return { ...r, detail: r.ok ? "ok" : "failed" }; });
 row("tests: tools", () => all(inDir("tools/tests", ".test.js").concat(inDir("tools/tests", ".test.mjs")).map(f => tests([f], { env })), passed));
