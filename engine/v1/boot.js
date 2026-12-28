@@ -26,7 +26,7 @@
 (function (root) {
   "use strict";
   const NH = root.NHEngine = root.NHEngine || {};
-  const VERSION = "1.39.0";   /* bumped on every engine change (M-2.1 rule 4) */
+  const VERSION = "1.40.0";   /* bumped on every engine change (M-2.1 rule 4) */
   const SELF = typeof document !== "undefined" && document.currentScript ? document.currentScript.src : "";
   const CORE = ["adapt", "merge", "quiz", "router", "store", "bank", "render", "select", "data", "plugins", "theme", "exam", "momentum", "pacing", "session", "share", "reading", "report", "topicmap", "spine"];
   /* a route name -> the surface that draws it; the files each surface needs, in the order they must load */
@@ -143,6 +143,14 @@
     app.now = now;
     app.href = (name, params) => router.format(name, params);
     app.go = hash => { win.location.hash = hash; };
+    /* product events, to the page's own analytics where it has one (pwa.js): a failure never reaches the study page */
+    app.track = (name, props) => {
+      try {
+        const all = Object.assign({ engine_version: VERSION }, props);
+        if (win.nhTrack) win.nhTrack(name, all);
+        else if ((win.nhq || (win.nhq = [])).length < 300) win.nhq.push(["track", [name, all]]);   /* pwa.js may still be on its way */
+      } catch { /* the page goes on */ }
+    };
     /* a formula may name one of five idea colours, \htmlClass{nh-i1}{...}, and nothing else of KaTeX's HTML extension is trusted */
     const trust = c => c.command === "\\htmlClass" && /^nh-i[1-5]$/.test(c.class), strict = code => (code === "htmlExtension" ? "ignore" : "warn");
     app.math = el => { try { if (win.renderMathInElement) win.renderMathInElement(el, { trust, strict, delimiters: [{ left: "$$", right: "$$", display: true }, { left: "$", right: "$", display: false }], throwOnError: false, ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code", "option"] }); keepStops(el); } catch { /* maths stays as typed */ } };
@@ -165,7 +173,7 @@
       const key = topic + " " + data.glossary.length;
       if (glossKey !== key) { glossKey = key; gloss = R.glossary(data.glossary.map(g => (g.topic && g.topic !== topic ? {} : g))); gloss.list = data.glossary; }
       /* fetched when a picture first needs it; without it a step simply changes */
-      return { seen: {}, gloss, plugins, anime: () => { loader.load(ANIME).catch(() => {}); }, registry: [], guess: { get: () => app.pref("guessNext", false), set: v => app.setPref("guessNext", v) }, onMove: (id, ok) => { store.update(s => { s.moves[id] = ok ? 1 : 0; }); } };
+      return { seen: {}, gloss, plugins, anime: () => { loader.load(ANIME).catch(() => {}); }, registry: [], guess: { get: () => app.pref("guessNext", false), set: v => app.setPref("guessNext", v) }, onMove: (id, ok) => { store.update(s => { s.moves[id] = ok ? 1 : 0; }); }, observe: (name, props) => app.track(name, Object.assign({ topic: topic || null }, props)) };
     };
     const prefs = () => store.get().prefs;
     const setPref = (k, v) => { if (JSON.stringify(prefs()[k]) !== JSON.stringify(v)) store.update(s => { s.prefs[k] = v; }); };
@@ -331,6 +339,11 @@
       }
       const live = mount.querySelector("#nh-live");
       if (live) live.textContent = ok ? "Copied" : "Could not copy: select the text and copy it yourself";
+      if (/^https?:\/\/\S+$/.test(text)) {   /* an address copied is something shared; a code box is not */
+        const kind = text.includes("#share/") ? "study_link" : text.includes("#pyq/") ? "question" : "link";
+        app.track("share_clicked", { method: "copy", kind, url: text });
+        app.track("share_result", { method: "copy", kind, outcome: ok ? "copied" : "failed" });
+      }
       return ok;
     };
     /* reports from a question card: sent through window.NH_REPORT_SEND while a student is signed in (the page's sync sets it), else kept on this device */
@@ -704,6 +717,7 @@
         if (keepScroll) win.scrollTo(0, y); else { win.scrollTo(0, 0); if (inited) main.focus({ preventScroll: true }); }
       } catch (e) {
         if (no !== routeNo) return;
+        app.track("app_load_failed", { route: r.name, error: String((e && e.message) || e).slice(0, 200) });
         main.innerHTML = retryView("This page did not load", "Something it needs could not be fetched" + (e && e.message ? " (" + e.message + ")" : "") + ". Check your connection and try again.");
       } finally { if (no === routeNo) main.removeAttribute("aria-busy"); }
     }
@@ -799,6 +813,7 @@
     const handle = router.attach(win, r => { route(r, false).then(() => { if (!inited) { inited = true; first(app); } }); });
     app.stop = () => { handle.stop(); unwatch(); win.removeEventListener("online", paintOnline); win.removeEventListener("offline", paintOnline); };
     await app.ready;
+    app.track("app_ready", { load_ms: win.performance ? Math.round(win.performance.now()) : null });
     win.setTimeout(() => { topUpOffline().catch(() => {}); }, 8000);   /* after the page has what it needs itself */
     /* ?guide=1 opens the guide, then leaves the address, so a link shared from here does not force it on the next person */
     if (/[?&]guide=1(?![0-9])/.test((win.location && win.location.search) || "")) {

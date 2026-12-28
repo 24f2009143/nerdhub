@@ -122,7 +122,7 @@
     if (!box) return () => {};
     const win = app.win, steps = Array.from(box.querySelectorAll(".nh-fs")), go = Array.from(box.querySelectorAll("[data-go]")), last = steps.length - 1;
     const on = box.querySelector('[data-flow="on"]'), back = box.querySelector('[data-flow="back"]'), end = box.querySelector(".nh-flow-end");
-    let at = stepAt(app.pref("lessonStep", null), o.key, steps.length), all = box.dataset.view === "all", timer = 0;
+    let at = stepAt(app.pref("lessonStep", null), o.key, steps.length), all = box.dataset.view === "all", timer = 0, told = -1;
     const card = () => (all ? null : o.cards().find(c => steps[at].contains(c.host)) || null);
     /* a similar question opened under the first one is the one in hand; its own button answers it */
     const open = () => { const c = card(); return c && c.state.phase !== "done" ? c : null; };
@@ -139,6 +139,7 @@
       on.textContent = at < last ? "Continue" : "Next lesson";
       end.hidden = !all;
       if (app.questionBar) app.questionBar(all ? null : bar);
+      if (!all && at !== told) { told = at; if (o.step) { const h = steps[at].querySelector("h3"); o.step(at, steps.length, h ? h.textContent.trim().slice(0, 80) : null); } }
       if (!all && at === last) o.done();
     }
     /* the new step starts at the top, under the site's bar, and is read out by its title */
@@ -218,6 +219,8 @@
       marks.push(!!res.ok);
       const now = P.recallState(marks, o.qs.length);
       if (now === "ask") { next(); return; }
+      app.track?.("cold_recall_answered", { topic: o.topic, section: s.id, question_no: marks.length, questions_total: o.qs.length, is_correct: !!res.ok, state: now });
+      if (now === "pass" || now === "learn") app.track?.("cold_recall_completed", { topic: o.topic, section: s.id, outcome: now, rescued: now === "pass" && !marks.every(Boolean), right: marks.filter(Boolean).length, asked: marks.length });
       const slip = !res.ok && now !== "learn";   /* the idea is shown for a miss on the last question too */
       if (now !== "rescue") P.recallSave(app.store, o.topic, s.id, now === "pass", app.now());
       const idea = slip ? '<div class="nh-co nh-co-remember"><div class="nh-co-title">The idea in one screen</div><div class="nh-prose">' + (s.plain ? "<p>" + inline(s.plain, o.bctx) + "</p>" : "") + ((s.remember || []).length ? "<ul>" + s.remember.map(x => "<li>" + inline(x, o.bctx) + "</li>").join("") + "</ul>" : "") + "</div></div>" : "";

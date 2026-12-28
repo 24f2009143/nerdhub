@@ -8,7 +8,7 @@
   /* The same event the other nerdhub pages send, with only what privacy.html lists (analytics.js adds the subject).
    * nhTrack comes from pwa.js and does nothing away from the live site. */
   function onAnswer(uid, r) {
-    if (r.pyq && !r.unscored && window.nhTrack) window.nhTrack("pyq_answered", { topic: r.topic, qid: uid.slice(uid.indexOf(":") + 1), is_correct: !!r.ok });
+    if (r.pyq && !r.unscored && window.nhTrack) window.nhTrack("pyq_answered", { topic: r.topic, qid: uid.slice(uid.indexOf(":") + 1), is_correct: !!r.ok, concept: r.concept, confidence: r.conf, qtype: r.kind, marks: r.marks, response: r.resp });
   }
   var mark = document.currentScript.dataset.mark || undefined;
   APP.manifest.exams = Object.assign(JSON.parse(document.currentScript.dataset.siblings || "{}"), APP.manifest.exams);
