@@ -152,6 +152,14 @@
       "exams": { "et": { "tier": "A", "topicPages": true, "questions": 398, "reservedPaper": "13 Sep 2026 AN" } }
     },
     {
+      "id": "ba",
+      "short": "BA",
+      "title": "Business Analytics",
+      "level": "data-science",
+      "accent": "jade",
+      "exams": { "et": { "tier": "C", "topicPages": true, "questions": 616, "reservedPaper": "13 Sep 2026 AN" } }
+    },
+    {
       "id": "bdm",
       "short": "BDM",
       "title": "Business Data Management",

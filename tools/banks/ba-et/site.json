@@ -1,0 +1,136 @@
+{
+ "out": "ba/et/js/data",
+ "manifest": {
+  "slug": "ba",
+  "subject": "Business Analytics",
+  "short": "BA",
+  "dataVersion": 1,
+  "defaultExam": "et",
+  "hubUrl": "../../",
+  "fullCourse": false,
+  "officialKeys": true,
+  "coming": []
+ },
+ "exams": {
+  "et": {
+   "label": "End term",
+   "status": "ready",
+   "weeks": []
+  }
+ },
+ "syllabus": {
+  "source": "https://study.iitm.ac.in/ds/course_pages/BSMS2002.html",
+  "checked": "2026-12-27",
+  "weeks": [
+   "Data dashboarding — Insights from data summary",
+   "Can summarizing the data provide insights?",
+   "Do people in different cities prefer different brands?",
+   "Predicting stock returns — Regression basics",
+   "How do you pay a professor? — Regression diagnostics & path variables",
+   "Can I cure cancer? — Logistic regression & classification",
+   "Impact of repeatedly watching the same ad — Repeated measures ANOVA",
+   "When the data has a time axis — Time series modeling",
+   "Exam extension — Data envelopment analysis and peer benchmarks",
+   "Exam extension — Linear programs and duality",
+   "Exam extension — Pricing and demand elasticity",
+   "Exam extension — Conjoint analysis and product design"
+  ],
+  "note": "IIT Madras lists eight weeks. The four additional review units cover topics in earlier exams."
+ },
+ "notation": {
+  "OLS": "Ordinary least squares",
+  "LP": "Linear programming",
+  "KPI": "Key performance indicator"
+ },
+ "outOfScope": [],
+ "topics": [
+  {
+   "bankTitle": "Data summaries, charts and dashboards",
+   "id": "ba-dashboards",
+   "name": "Data summaries, charts and dashboards",
+   "short": "Dashboards & charts",
+   "why": "Use aligned bars to compare counts. A percentage chart hides differences in group size.",
+   "sections": []
+  },
+  {
+   "bankTitle": "Descriptive statistics, distributions and probability",
+   "id": "ba-eda",
+   "name": "Descriptive statistics, distributions and probability",
+   "short": "Stats & probability",
+   "why": "Weight the event rate in each group by its share, then divide one contribution by the total.",
+   "sections": []
+  },
+  {
+   "bankTitle": "Categorical data, chi-square and association",
+   "id": "ba-assoc",
+   "name": "Categorical data, chi-square and association",
+   "short": "Chi-square & assoc.",
+   "why": "For each bin compute (observed − expected)² / expected, then sum the contributions.",
+   "sections": []
+  },
+  {
+   "bankTitle": "Hypothesis testing and confidence intervals",
+   "id": "ba-hypothesis",
+   "name": "Hypothesis testing and confidence intervals",
+   "short": "Hypothesis testing",
+   "why": "Reject when the p-value is at most the chosen significance level.",
+   "sections": []
+  },
+  {
+   "bankTitle": "Simple linear regression, correlation and pricing",
+   "id": "ba-reg-basics",
+   "name": "Simple linear regression, correlation and pricing",
+   "short": "Regression & pricing",
+   "why": "For demand a − bp, the zero-price quantity is a and the zero-demand price is a/b.",
+   "sections": []
+  },
+  {
+   "bankTitle": "Multiple regression, ANOVA and diagnostics",
+   "id": "ba-reg-diag",
+   "name": "Multiple regression, ANOVA and diagnostics",
+   "short": "Multiple regression",
+   "why": "Split total variation into explained and residual sums of squares. Divide each sum by its degrees of freedom before taking the F ratio.",
+   "sections": []
+  },
+  {
+   "bankTitle": "Logistic regression, ROC and classification",
+   "id": "ba-logreg",
+   "name": "Logistic regression, ROC and classification",
+   "short": "Logistic & ROC",
+   "why": "Precision starts from predicted positives. Recall starts from actual positives.",
+   "sections": []
+  },
+  {
+   "bankTitle": "Time series modeling and forecasting",
+   "id": "ba-timeseries",
+   "name": "Time series modeling and forecasting",
+   "short": "Time series",
+   "why": "Use only observations available before the forecast date. A trailing mean gives each selected period equal weight.",
+   "sections": []
+  },
+  {
+   "bankTitle": "Data Envelopment Analysis (DEA) and efficiency",
+   "id": "ba-dea",
+   "name": "Data Envelopment Analysis (DEA) and efficiency",
+   "short": "DEA & efficiency",
+   "why": "Compare units on a common input basis. With one output, divide each productivity by the best observed productivity.",
+   "sections": []
+  },
+  {
+   "bankTitle": "Linear programming, solver and optimization",
+   "id": "ba-lp",
+   "name": "Linear programming, solver and optimization",
+   "short": "LP & optimization",
+   "why": "Multiply each activity by its resource use and compare the sum with capacity. Unused capacity is slack.",
+   "sections": []
+  },
+  {
+   "bankTitle": "Conjoint analysis and customer preference",
+   "id": "ba-conjoint",
+   "name": "Conjoint analysis and customer preference",
+   "short": "Conjoint analysis",
+   "why": "An attribute’s importance is its utility range divided by the sum of all attribute ranges.",
+   "sections": []
+  }
+ ]
+}
