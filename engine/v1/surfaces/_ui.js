@@ -116,6 +116,25 @@
     const all = [].concat((s && s.core) || [], (s && s.deep) || []);
     return all.find(b => b && b.t === "player" && b.frames && b.frames.length > 1) || all.find(b => b && b.t === "trace" && b.rows && b.rows.length > 1) || all.find(b => b && b.t === "fig" && b.interactive) || null;
   }
+  /** a search box's events: one per thing typed, not per keystroke, and the result picked from it */
+  function searchLog(app, where) {
+    let timer = 0, waiting = null, sent = "";
+    const flush = () => {
+      app.win.clearTimeout(timer);
+      const w = waiting; waiting = null;
+      if (w && w.query !== sent) { sent = w.query; app.track?.("search_performed", w); }
+    };
+    return {
+      flush,
+      typed(text, count) {
+        app.win.clearTimeout(timer);
+        const query = String(text || "").trim().slice(0, 200);
+        waiting = query.length > 1 ? { where, query, results_count: count } : null;
+        if (waiting) timer = app.win.setTimeout(flush, 800);
+      },
+      picked(kind, url, rank) { flush(); app.track?.("search_result_clicked", { where, query: sent, result_kind: kind, result_url: url, rank }); }
+    };
+  }
   /**
    * Put one question card into `host` with the store behind it: the first miss, a first right answer or a final answer is saved through
    * app.store.answer, and every draw runs KaTeX over it.
@@ -155,13 +174,26 @@
     const link = at && app.copy && q.exam && q.uid && !S.parseUid(q.uid) ? { url: at.origin + at.pathname + app.href("pyq", { id: q.uid }), copy: app.copy } : null;
     const topic = past && app.data.topics && app.data.topics[q.topic];
     const lesson = topic && lessonFor(topic.sections || [], q), lent = lesson && o.lend !== false && stepperOf(lesson);
+    /* what the student does with this card, for analytics: timed from when it first came on screen */
+    let seenAt = app.track ? app.now() : 0;
+    if (app.track && app.win && app.win.IntersectionObserver) {
+      const io = new app.win.IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { seenAt = app.now(); io.disconnect(); } });
+      io.observe(host);
+    }
+    const observe = app.track ? (type, what, detail) => {
+      const about = { qid: what.uid || what.id || null, topic: what.topic || q.topic || null, concept: what.concept || null, exam: what.exam || q.exam || null, mode, is_pyq: o.pyq != null ? !!o.pyq : !!q.exam, is_twist: what !== q, marks: +what.marks || 0 };
+      if (type === "attempt") {
+        const resp = typeof detail.response === "string" ? detail.response.slice(0, 80) : detail.response;
+        app.track("question_attempted", Object.assign(about, detail, { response: resp, seconds_since_shown: Math.round((app.now() - seenAt) / 1000) }));
+      } else app.track(type === "hint" ? "question_hint_shown" : "question_solution_shown", Object.assign(about, detail));
+    } : null;
     /* its strip wears the topic's colour, but never in a test or mixed practice, where the topic is part of what is asked */
     if (topic && (o.mode || "pyq") === "pyq" && host.classList) host.classList.add(hueClass(app.manifest, q.topic));
     return surf("qcard").mount(host, q, {
       lesson: lesson ? app.href("topic.lesson", { id: q.topic, section: lesson.id }) : "",
       lent: lent ? { blocks: [lent], title: lesson.title, href: app.href("topic.lesson", { id: q.topic, section: lesson.id }) } : null,
       view: app.pref ? { get: () => app.pref("solutionView", "split"), set: v => app.setPref("solutionView", v) } : null,
-      link, mode: o.mode || "pyq", secondTry: !!o.secondTry, seed: o.seed != null ? o.seed : app.seed(q), pyq: o.pyq != null ? o.pyq : !!q.exam, conceptName: concept, badges: app.plugins.badgesFor(q),
+      link, observe, mode: o.mode || "pyq", secondTry: !!o.secondTry, seed: o.seed != null ? o.seed : app.seed(q), pyq: o.pyq != null ? o.pyq : !!q.exam, conceptName: concept, badges: app.plugins.badgesFor(q),
       state: o.state, keyStatus: !!(app.manifest.officialKeys && q.exam && q.paper), readonly: o.readonly, bare: o.bare, calm: o.calm, onDraw: el => app.math(el), similar, park, tags, confidence: o.confidence,
       pinned: past && app.pins ? () => !!app.pins()[pinKey] : null,
       /* a device-only preference (prefs are never synced); the card itself leaves it out of mocks and tests */
@@ -293,5 +325,5 @@
     return String((t && (typeof t === "string" ? t : t.file)) || "");
   }
 
-  return { questionBar, submitLabel, notice, empty, link, head, tabs, practiceHead, examChips, examSeg, examHead, icon, hueClass, ring, scopePill, bindScope, meter, stats, learnFirst, topicHref, topicCard, lessonFor, prep, mountQuestion, mountAll, slot, teacherFile, dialog, trap, setInert, fmtClock };
+  return { searchLog, questionBar, submitLabel, notice, empty, link, head, tabs, practiceHead, examChips, examSeg, examHead, icon, hueClass, ring, scopePill, bindScope, meter, stats, learnFirst, topicHref, topicCard, lessonFor, prep, mountQuestion, mountAll, slot, teacherFile, dialog, trap, setInert, fmtClock };
 });

@@ -84,8 +84,10 @@
     U.setInert(app, true);
     const box = wrap.firstChild, input = box.querySelector("input"), out = box.querySelector('[data-r="out"]'), note = box.querySelector('[data-r="n"]');
     let ix = null, closed = false, release = null;
+    const log = U.searchLog(app, "palette");
     function close(back) {
       if (closed) return;
+      log.flush();
       closed = true; current = null; release(); U.setInert(app, false); wrap.remove();
       win.removeEventListener("hashchange", left);
       if (back && prev && prev.focus && doc.contains(prev)) prev.focus();
@@ -101,6 +103,7 @@
       note.textContent = said.length ? said.join(", ") + "." : "Nothing matches. Try fewer words.";
       out.innerHTML = resultsHtml(hits);
       app.math(out);
+      log.typed(input.value, hits.rules.length + hits.qs.length + hits.places.length);
     }
     input.addEventListener("input", run);
     box.addEventListener("keydown", e => {
@@ -111,6 +114,13 @@
       items[e.key === "ArrowUp" ? Math.max(0, at - 1) : Math.min(items.length - 1, at + 1)].focus();
     });
     wrap.addEventListener("click", e => {
+      /* a link followed, or a past question unfolded where it is */
+      const hit = e.target.closest && e.target.closest(".nh-cmdk-out a[href], .nh-cmdk-out summary");
+      if (hit) {
+        const item = hit.closest("li"), a = hit.matches("a") ? hit : item.querySelector("a[href]");
+        const kind = item.matches(".nh-cmdk-rule") ? "rule" : item.querySelector("details") ? (hit.matches("a") ? "pyq" : "pyq_preview") : "place";
+        log.picked(kind, a && a.getAttribute("href"), Array.from(out.querySelectorAll("li")).indexOf(item) + 1);
+      }
       if (e.target === wrap || (e.target.closest && e.target.closest('[data-pk="close"]'))) close(true);
       else if (e.target.closest && e.target.closest('a[href^="#"]')) close(false);
     });

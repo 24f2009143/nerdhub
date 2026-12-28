@@ -128,8 +128,8 @@
 
           /* ----- keeping the session ----- */
           const save = () => { if (sess) app.setPref("mockRun", clone(sess)); };
-          /* The two events every nerdhub timed paper sends, with only what privacy.html lists: started and finished, with score and time. One
-           * of each per run: resuming, leaving and reviewing send nothing. A failure here never reaches the paper. */
+          /* What a timed paper sends (privacy.html): started, left, resumed and finished, with score and time. Started and finished are sent once
+           * a run, reviewing sends nothing, and a failure here never reaches the paper. */
           const tell = (name, extra) => { try { if (win.nhTrack) win.nhTrack(name, Object.assign({ exam: sess.exam, run_id: sess.id, question_count: sess.uids.length, limit_sec: sess.limitSec }, extra)); } catch { /* the paper goes on */ } };
           function persistSoon() { sinceSave = 0; save(); }
 
@@ -253,7 +253,7 @@
           async function askLeave() {
             closePalette();
             const v = await U.dialog(app, { title: "Leave the paper?", body: "<p>Your answers are saved. <b>The clock keeps running</b> while you are away, and you can come back from Timed paper until time is up.</p>", actions: [{ value: "stay", label: "Stay in the paper", primary: true }, { value: "leave", label: "Leave" }], focus: "stay", cancel: "stay" });
-            if (v === "leave") { stopRun(); app.go(app.href("home")); }
+            if (v === "leave") { tell("mock_left", { answered_count: X.counts(sess).answered, left_sec: Math.round(X.leftMs(sess, now()) / 1000) }); stopRun(); app.go(app.href("home")); }
           }
           function stopRun() {
             if (timer) { win.clearInterval(timer); timer = null; }
@@ -342,7 +342,7 @@
             } else if (act === "resume") {
               const s = saved; if (!s) return;
               sess = s;
-              if (X.expired(s, now())) { qs = s.uids.map(u => app.findQuestion(u)).filter(Boolean); setup.hidden = true; resumeBox.innerHTML = ""; lastBox.hidden = true; run.hidden = false; finish(true); } else { X.resume(s, now()); startRun(s); }
+              if (X.expired(s, now())) { qs = s.uids.map(u => app.findQuestion(u)).filter(Boolean); setup.hidden = true; resumeBox.innerHTML = ""; lastBox.hidden = true; run.hidden = false; finish(true); } else { X.resume(s, now()); startRun(s); tell("mock_resumed", { answered_count: X.counts(s).answered, left_sec: Math.round(X.leftMs(s, now()) / 1000) }); }
             } else if (act === "discard") {
               U.dialog(app, { title: "Discard this paper?", body: "<p>The answers in it will not be saved, and this cannot be undone.</p>", actions: [{ value: "keep", label: "Keep it", primary: true }, { value: "discard", label: "Discard it" }], focus: "keep", cancel: "keep" })
                 .then(v => { if (v === "discard") { app.store.update(s => { delete s.prefs.mockRun; }); app.refresh(); } });

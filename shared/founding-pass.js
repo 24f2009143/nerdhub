@@ -149,10 +149,15 @@
   }
 
   function share(rel) {
-    var u = shareUrl(rel), kind = rel ? "question" : "page";
-    track("share_clicked", { method: navigator.share ? (rel ? "native_question" : "native") : "copy_" + kind });
-    if (navigator.share) navigator.share({ title: "NerdHub", url: u }).catch(function () {});
-    else copy(u, function (ok) { toast(ok ? "Link copied" : rel ? "Copy did not work here" : "Press and hold the address bar to copy"); });
+    var u = shareUrl(rel), kind = rel ? "question" : "page", code = st && st.inviteCode;
+    var what = { method: navigator.share ? (rel ? "native_question" : "native") : "copy_" + kind, kind: kind, has_invite: !!code, url: u };
+    function said(outcome) { track("share_result", Object.assign({ outcome: outcome }, what)); }
+    track("share_clicked", what);
+    if (navigator.share) {
+      var data = { title: "NerdHub", url: u };
+      if (code) data.text = inviteText(code);
+      navigator.share(data).then(function () { said("handoff"); }, function (e) { said(e && e.name === "AbortError" ? "cancel" : "failed"); });
+    } else copy(u, function (ok) { said(ok ? "copied" : "failed"); toast(ok ? "Link copied" : rel ? "Copy did not work here" : "Press and hold the address bar to copy"); });
   }
   /* each past-question card has its own Share (NHPyq.shareHTML); capture phase, so a card header never also opens or closes */
   function questionShare(e) {
@@ -284,7 +289,7 @@
     }).then(function (x) {
       if (invCode && (x.claimed || x.claimFailed)) clearPending();
       note = x.claimed ? { kind: "claimed" } : x.claimFailed ? { kind: "claimfail" } : { kind: "fresh" };
-      track("founding_pass_claimed", { via_invite: !!x.claimed });
+      track("founding_pass_claimed", { via_invite: !!x.claimed, claim_kind: "new" });
       if (x.claimed) openSoon();   /* show the share step right after the claim */
       return x.doc;
     });
@@ -311,7 +316,7 @@
     return attempt(true).catch(function (e) { if (denied(e)) return attempt(false); throw e; }).then(function (nd) {
       clearPending();
       note = nd ? { kind: "claimed" } : { kind: "claimfail" };
-      if (nd) { track("founding_pass_claimed", { via_invite: true }); openSoon(); }
+      if (nd) { track("founding_pass_claimed", { via_invite: true, claim_kind: "late" }); openSoon(); }
       return nd;
     }, function (e) {
       if (e && e.code === "permission-denied") { clearPending(); note = { kind: "claimfail" }; return null; }
@@ -331,6 +336,7 @@
       });
     }).then(function (nd) {
       var gained = before && nd.allAccessPasses > before.allAccessPasses;
+      track("pass_used", { pass_subject: sub, earned_all_access: !!gained });
       st = display(nd, month); writeCache(st); busy = false; paint();
       note = gained ? { kind: "allaccess" } : { kind: "used", sub: sub };
       render();
@@ -344,6 +350,7 @@
       return f.au.signInWithPopup(f.auth, p);
     }).catch(function (e) {
       var c = e && e.code;
+      track("pass_signin_failed", { error: String(c || (e && e.message) || "unknown").slice(0, 80) });
       if (c === "auth/popup-closed-by-user" || c === "auth/cancelled-popup-request" || c === "auth/user-cancelled") return;
       note = { kind: "err", text: c === "auth/popup-blocked"
         ? "Your browser blocked the sign-in window. Allow pop-ups for this site, then tap Sign in again."
@@ -370,8 +377,10 @@
     }
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(function () { done(true); }, fallback); else fallback();
   }
+  /* what a student sends a classmate, on WhatsApp and in the phone's share sheet */
+  function inviteText(code) { return "I'm using NerdHub for the IITM BS course material. Join with my code " + code + " using your IITM email and we both bank a Pass"; }
   function waLink(code) {
-    var msg = "I'm using NerdHub for the IITM BS course material. Join with my code " + code + " and we both bank a Pass: " + hubLink(code);
+    var msg = inviteText(code) + ": " + hubLink(code);
     return "https://wa.me/?text=" + encodeURIComponent(msg);
   }
 
@@ -388,7 +397,7 @@
     wrap = document.createElement("span"); wrap.className = "fp-wrap " + (host ? "fp-in-header" : "fp-foot");
     pill = document.createElement("button"); pill.type = "button"; pill.className = "fp-pill"; pill.setAttribute("aria-haspopup", "dialog");
     shareBtn = document.createElement("button"); shareBtn.type = "button"; shareBtn.className = "fp-share"; shareBtn.textContent = "Share"; shareBtn.setAttribute("aria-label", "Share this page");
-    pill.addEventListener("click", function () { open(); });
+    pill.addEventListener("click", function () { open("pill"); });
     shareBtn.addEventListener("click", function () { share(); });
     wrap.appendChild(pill); wrap.appendChild(shareBtn);
     (host || document.body).appendChild(wrap);
@@ -396,9 +405,10 @@
   }
 
   /* ---------- the modal ---------- */
-  function openSoon() { setTimeout(function () { open(); }, 50); }
-  function open() {
+  function openSoon() { setTimeout(function () { open("after_claim"); }, 50); }
+  function open(trigger) {
     if (overlay) return;
+    track("pass_opened", { trigger: typeof trigger === "string" ? trigger : "link", signed_in: !!user, has_pass: !!st });
     lastFocus = document.activeElement;
     overlay = document.createElement("div"); overlay.className = "fp-ov ph-no-capture";
     overlay.addEventListener("mousedown", function (e) { if (e.target === overlay) close(); });
@@ -478,11 +488,13 @@
       if (t.getAttribute("data-use")) return useOn(t.getAttribute("data-use"));
       var a = t.getAttribute("data-act");
       if (a === "close") close();
-      else if (a === "signin") signIn();
+      else if (a === "signin") { track("pass_signin_clicked", { in_app_browser: inApp() }); signIn(); }
       else if (a === "switch") switchAccount();
-      else if (a === "wa") track("share_clicked", { method: "whatsapp" });
-      else if (a === "copy") track("share_clicked", { method: "copy_invite" }), copy(hubLink(fresh(st).inviteCode), function (ok) { toast(ok ? "Link copied" : "Copy did not work here"); });
-      else if (a === "copylink") copy(fullLink(), function (ok) { var i = card.querySelector(".fp-url"); if (!ok && i) { i.focus(); i.select(); } toast(ok ? "Link copied. Paste it in Chrome or Safari." : "Press and hold the link above to copy it"); });
+      else if (a === "wa") track("share_clicked", { method: "whatsapp", kind: "invite", has_invite: true }), track("share_result", { method: "whatsapp", kind: "invite", outcome: "handoff" });
+      else if (a === "copy") {
+        track("share_clicked", { method: "copy_invite", kind: "invite", has_invite: true });
+        copy(hubLink(fresh(st).inviteCode), function (ok) { track("share_result", { method: "copy_invite", kind: "invite", outcome: ok ? "copied" : "failed" }); toast(ok ? "Link copied" : "Copy did not work here"); });
+      } else if (a === "copylink") copy(fullLink(), function (ok) { track("pass_link_copied", { outcome: ok ? "copied" : "failed" }); var i = card.querySelector(".fp-url"); if (!ok && i) { i.focus(); i.select(); } toast(ok ? "Link copied. Paste it in Chrome or Safari." : "Press and hold the link above to copy it"); });
     });
     if (first) { var f = card.querySelector("button[data-act='signin'],button[data-act='copy'],button"); (f || card).focus(); }
   }

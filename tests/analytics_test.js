@@ -1,11 +1,12 @@
 #!/usr/bin/env node
 /* Product analytics: the /e/ proxy, the wrapper, the service worker bypass and the public build in Node, then every
- * wired event in headless Chrome with the pages served AS https://nerdhub.tech from this folder. Nothing leaves the
+ * wired event (hub, older sites, study pages and the engine's lessons, cards, recall, trees and search) in headless Chrome with the pages served AS https://nerdhub.tech from this folder. Nothing leaves the
  * machine: Chrome cannot resolve any name, the PostHog SDK and Firebase are small stand-ins written below.
  * Usage: node tests/analytics_test.js     (needs Google Chrome or CHROME=/path; no npm packages) */
 "use strict";
 const fs = require("fs"), path = require("path"), vm = require("vm"), { execFileSync } = require("child_process");
 const HUB = path.resolve(__dirname, ".."), ROOT = HUB;
+let SERVED = HUB;   /* the browser gets the built site: with the packs beside this repository it holds the past questions the older mocks draw from */
 const { launchChrome, CHROME } = require("./chrome.js");
 const SITE = "https://nerdhub.tech", KEY = "phc_testkey123";
 const { pacer } = require("./pace.js");
@@ -69,11 +70,21 @@ function statics() {
   const out = tmpDir("nerdhub-an-build-");
   execFileSync("node", [path.join(ROOT, "tools/build-public.js")], { cwd: ROOT, env: { ...process.env, BUILD_PUBLIC_OUT: out } });
   for (const d of ["functions", "docs", "tools", "tests"]) ok(!fs.existsSync(path.join(out, d)), "the build holds " + d);
+  SERVED = tmpDir("nerdhub-an-site-");
+  execFileSync("node", [path.join(ROOT, "tools/assemble-build.mjs")], { cwd: ROOT, stdio: "pipe", env: { ...process.env, NERDHUB_BUILD_OUT: SERVED, NERDHUB_SKIP_DEPLOY_GATE: "1" } });
   const wrapper = read("shared/analytics.js");
   ok(/<script[^>]* src="\/?pwa\.js"/.test(read("index.html")) && read("pwa.js").includes('"/shared/analytics.js"'), "homepage loads the wrapper");
   const study = execFileSync("git", ["ls-files", "*/study/*.html"], { cwd: ROOT, encoding: "utf8" }).split("\n").filter(Boolean);
   ok(study.length > 50 && study.every(p => fs.readFileSync(path.join(out, p), "utf8").includes('src="/shared/analytics.js"')), "every study page loads the wrapper");
   for (const s of ["pdsa", "mlt", "mlf", "mad1", "java"]) ok(read(`${s}/js/sync.js`).includes("nhIdentify(u ? u.uid : null"), s + " identifies on sign-in");
+  for (const p of ["guide/index.html", "key-ledger/index.html", "oppe/index.html", "404.html"]) ok(read(p).includes('src="/shared/analytics.js"'), p + " loads the wrapper");
+  const scrubbed = new Function(wrapper.match(/\/\* scrub:start[\s\S]*?\/\* scrub:end \*\//)[0] + "\nreturn scrub;")();
+  const jwt = "eyJhbGciOiJSUzI1NiJ9.eyJzdWIiOiIxMjM0NSJ9.c2lnbmF0dXJlLXZhbHVl", share = "https://nerdhub.tech/mlt/endterm/?utm_source=share&inv=ABCDEFGH&sub=mlt&pyq=7#share/v1.eyJrIjoiZGF5In0";
+  ok(scrubbed(share, 0) === share, "campaign, invite and study-link addresses are kept: " + scrubbed(share, 0));
+  const out2 = scrubbed({ token: KEY, a: "https://x.test/?oobCode=abc123&apiKey=zzz&utm_source=mail#access_token=ya.secret&state=1", b: "Bearer abcdefghijklmnopqrstuvwx " + jwt, c: ["sk-ant-api03-abcdefghijklmnopqrstuvwxyz"], password: "hunter2", d: "me%40example.com" }, 0);
+  ok(out2.token === KEY, "the project token is what PostHog files events under");
+  ok(out2.a === "https://x.test/?oobCode=[redacted]&apiKey=[redacted]&utm_source=mail#access_token=[redacted]&state=1", "sign-in tokens leave the address: " + out2.a);
+  ok(!/abcdefghij|eyJ|hunter2|example\.com/.test(JSON.stringify(out2)), "no token, key, password or address: " + JSON.stringify(out2));
   const region = (wrapper.match(/var REGION = "(eu|us)";/) || [])[1];
   ok(read("privacy.html").includes(`its ${String(region).toUpperCase()} region`), "privacy page names the PostHog region in use");
   ok(/var KEY = "(<YOUR_PHC_KEY>|phc_[A-Za-z0-9]+)";/.test(wrapper), "only a public project key may be committed");
@@ -91,6 +102,91 @@ const FIREBASE = {
   "firebase-firestore.js": "const no=async()=>{throw Object.assign(new Error('offline'),{code:'unavailable'})};export const getFirestore=()=>({}),doc=()=>({}),collection=()=>({}),getDoc=no,setDoc=no,deleteDoc=no,runTransaction=no,serverTimestamp=()=>0,increment=()=>0;"
 };
 const TYPES = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".svg": "image/svg+xml", ".png": "image/png", ".woff2": "font/woff2", ".webmanifest": "application/manifest+json" };
+
+/* The engine's own events, on the two exams whose lessons and trees are public files, then the hub's search and the 404 page. */
+async function engine({ go, ev, until, events, clear, hash, settle, click }) {
+  const has = name => until(`JSON.parse(sessionStorage.getItem('__ph')||'[]').some(function(x){return x[0]==='capture'&&x[1].event===${JSON.stringify(name)}})`, name);
+  const first = async name => (await events(name))[0] || {};
+  /* answer a card: pick its first option (or type a number), then submit; a second submit confirms a single pick on a multiple-select */
+  const answer = sel => ev(`(function(){var c=document.querySelector(${JSON.stringify(sel)});if(!c)return false;var o=c.querySelector('.nh-opt input'),t=c.querySelector('.nh-input');if(o)o.click();else if(t){t.value='1';t.dispatchEvent(new Event('input',{bubbles:true}))}for(var i=0;i<2;i++){var f=c.querySelector('form');if(f)f.requestSubmit()}return true})()`);
+
+  where = "campaign landing";
+  await ev("localStorage.clear(),sessionStorage.clear(),true");
+  await go(`${SITE}/mlt/endterm/?utm_source=whatsapp&utm_campaign=iitm_bs_et_20270110`); await until("!!window.__cfg&&!!window.nhApp", "engine app");
+  await has("app_ready");
+  const land = await first("landing");
+  ok(land.channel === "campaign" && land.utm_source === "whatsapp" && land.first_utm_campaign === "iitm_bs_et_20270110" && land.first_visit === true && land.exam === "et" && land.subject === "mlt" && land.landing_path === "/mlt/endterm/", "landing " + JSON.stringify(land));
+  ok((await first("app_ready")).engine_version && (await first("app_ready")).entry_utm_source === "whatsapp", "attribution rides on later events");
+
+  where = "lesson";
+  const topic = "et-estimation";
+  const section = await ev(`nhApp.ensureTopic('${topic}').then(function(){return nhApp.data.topics['${topic}'].sections.find(function(s){return (s.flow||[]).some(function(f){return f.recall})}).id})`);
+  await ev(`(nhApp.markRead('${topic}','${section}'),true)`);
+  await clear(); await hash(`#topic/${topic}/lesson/${section}`); await has("lesson_started");
+  const began = await first("lesson_started");
+  ok(began.topic === topic && began.section === section && began.topic_id === topic && began.route_kind === "lesson" && began.already_read === true && began.has_cold_check === true && began.steps_total > 1 && began.lesson_no > 0, "lesson_started " + JSON.stringify(began));
+  ok((await first("lesson_step_viewed")).step === 1, "the first step is told");
+  ok(await answer("[data-recall] .nh-q"), "a cold recall question");
+  await has("cold_recall_answered");
+  const cold = await first("cold_recall_answered"), tried = await first("question_attempted");
+  ok(cold.topic === topic && cold.question_no === 1 && typeof cold.is_correct === "boolean" && ["ask", "rescue", "pass", "learn"].includes(cold.state), "cold_recall_answered " + JSON.stringify(cold));
+  ok(tried.topic === topic && tried.qid && typeof tried.is_correct === "boolean" && tried.attempt_no === 1 && tried.response !== undefined && tried.seconds_since_shown >= 0, "question_attempted " + JSON.stringify(tried));
+  for (let i = 1; i < began.steps_total; i++) await click('.nh-flow [data-flow="on"]');
+  await has("lesson_completed");
+  const read = await events("lesson_completed");
+  ok(read.length === 1 && read[0].section === section && read[0].duration_sec >= 0, "lesson_completed once " + JSON.stringify(read));
+  ok((await events("lesson_step_viewed")).length >= began.steps_total - 1, "each step is told");
+
+  where = "leaving a screen";
+  await sleep(1100); await clear(); await hash("#search"); await has("screen_left");
+  const left = await first("screen_left");
+  ok(left.route_kind === "lesson" && left.section_id === section && left.duration_sec >= 1 && left.max_scroll_pct >= 0 && left.reason === "navigate", "screen_left " + JSON.stringify(left));
+
+  where = "exam search";
+  await until("!!document.querySelector('[data-f=\"q\"]')", "the search box");
+  await ev(`(function(){var i=document.querySelector('[data-f="q"]');i.value='likelihood';i.dispatchEvent(new Event('input',{bubbles:true}));return true})()`);
+  await has("search_performed");
+  const asked = await first("search_performed");
+  ok(asked.where === "exam_search" && asked.query === "likelihood" && asked.results_count > 0, "search_performed " + JSON.stringify(asked));
+  await ev("nhApp.copy(nhApp.shareUrl('v1.abc')).then(function(){return true})");
+  const copied = await first("share_clicked"), outcome = await first("share_result");
+  ok(copied.method === "copy" && copied.kind === "study_link" && copied.url.endsWith("#share/v1.abc") && ["copied", "failed"].includes(outcome.outcome), "a copied study link " + JSON.stringify([copied, outcome]));
+  await click("#nh-results a"); await settle(300);
+  const picked = await first("search_result_clicked");
+  ok(picked.rank === 1 && picked.query === "likelihood" && picked.result_kind, "search_result_clicked " + JSON.stringify(picked));
+
+  where = "decision tree";
+  await go(`${SITE}/dbms/et/#topic/db-normal/lesson/nf-form`); await until("!!window.nhApp&&!!document.querySelector('[data-r=\"tree\"] [data-a=\"pick\"]')", "a tree");
+  await clear();
+  for (let i = 0; i < 6 && await click('[data-r="tree"] [data-a="pick"]'); i++) await settle(100);
+  await has("decision_tree_completed");
+  const way = await first("decision_tree_completed");
+  ok(way.tree && way.method && way.depth === way.path.length && way.path.every(s => s.includes(" → ")) && way.subject === "dbms", "decision_tree_completed " + JSON.stringify(way));
+  ok((await events("decision_tree_step")).length === way.depth, "each turn is told");
+
+  where = "404";
+  await clear(); await go(`${SITE}/no-such-page/`); await has("page_not_found");
+  ok((await first("page_not_found")).missing_path === "/no-such-page/", "page_not_found");
+
+  where = "hub search";
+  await clear(); await go(`${SITE}/`); await until("!!window.__cfg&&!!document.querySelector('.fp-pill')", "hub ready");
+  await click(".fp-pill"); await has("pass_opened");
+  ok((await first("pass_opened")).trigger === "pill", "pass_opened");
+  await click(".fp-x");
+  await click(".hub-find");
+  await ev(`(function(){var i=document.querySelector('.hub-search input');i.value='estimation';i.dispatchEvent(new Event('input',{bubbles:true}));return true})()`);
+  await until("!!document.querySelector('.hub-search ul a')", "hub results");
+  await has("search_performed");
+  ok((await first("search_performed")).where === "hub" && (await first("search_performed")).query === "estimation", "hub search_performed " + JSON.stringify(await first("search_performed")));
+  await click(".hub-search ul a"); await has("search_result_clicked");
+  const chosen = await first("search_result_clicked"), went = await first("course_selected");
+  ok(chosen.where === "hub" && chosen.result_url && went.placement === "search" && went.to_subject, "a hub result " + JSON.stringify([chosen, went]));
+  await clear(); await go(`${SITE}/`); await until("!!window.__cfg", "hub again");
+  await click('.card__go[href="/mlt/endterm/"]'); await has("course_selected");
+  const course = await first("course_selected");
+  ok(course.placement === "open" && course.to_subject === "mlt" && course.to_exam === "et" && course.to_surface === "app" && course.surface === "hub", "course_selected " + JSON.stringify(course));
+  await settle(500);
+}
 
 async function browser() {
   const { proc, ws: wsUrl, dir } = await launchChrome("nerdhub-an-", ["--host-resolver-rules=MAP * ~NOTFOUND"]);
@@ -112,11 +208,11 @@ async function browser() {
       if (u.host === "www.gstatic.com") return reply(FIREBASE[u.pathname.split("/").pop()] || "", "text/javascript");
       if (u.hostname !== "nerdhub.tech" && u.hostname !== "127.0.0.1") return send("Fetch.failRequest", { requestId: p.requestId, errorReason: "InternetDisconnected" }).catch(() => {});
       if (u.pathname === "/e/static/array.js") return reply(FAKE_SDK, "text/javascript");
-      let f = path.join(ROOT, decodeURIComponent(u.pathname));
+      let f = path.join(SERVED, decodeURIComponent(u.pathname));
       if (u.pathname.endsWith("/")) f = path.join(f, "index.html");
-      if (!f.startsWith(ROOT + path.sep) || !fs.existsSync(f)) return reply("not found", "text/plain", 404);
+      if (!f.startsWith(SERVED + path.sep) || !fs.existsSync(f)) return u.pathname.endsWith("/") ? reply(read("404.html"), "text/html", 404) : reply("not found", "text/plain", 404);
       let body = fs.readFileSync(f);
-      if (u.pathname === "/shared/analytics.js") body = body.toString().replace(/var KEY = "[^"]*";/, `var KEY = "${key}";`);
+      if (u.pathname === "/shared/analytics.js") body = body.toString().replace(/var KEY ?= ?"[^"]*";/, `var KEY="${key}";`);   /* the build strips the spaces */
       return reply(body, TYPES[path.extname(f)] || "application/octet-stream");
     }
     if (m.method === "Runtime.exceptionThrown") problems.push(where + ": page error " + (p.exceptionDetails.exception && p.exceptionDetails.exception.description || p.exceptionDetails.text));
@@ -149,9 +245,9 @@ async function browser() {
     where = s;
     await go(`${SITE}/${s}/`); await until("!!window.__cfg", "SDK configured");
     ok(await ev('__cfg.session_recording.blockSelector === ".nw-private"'), "private writing tools excluded from replay");
-    ok(await ev("__cfg.session_recording.sampleRate <= 0.1"), "replay is sampled");
+    ok(await ev("__cfg.session_recording.sampleRate === 1"), "every visit is recorded");
     const cfg = await ev("({h:__cfg.api_host,u:__cfg.ui_host,p:__cfg.person_profiles,m:__cfg.session_recording.maskAllInputs,s:__cfg.persistence,a:__cfg.autocapture,l:__cfg.capture_pageleave,c:__cfg.enable_recording_console_log,f:__cfg.capture_performance})");
-    ok(cfg.h === "/e" && /^https:\/\/(eu|us)\.posthog\.com$/.test(cfg.u) && cfg.p === "identified_only" && cfg.m === true && cfg.s === "localStorage+cookie" && cfg.a && cfg.l && cfg.c === false && cfg.f === false, "config " + JSON.stringify(cfg));
+    ok(cfg.h === "/e" && /^https:\/\/(eu|us)\.posthog\.com$/.test(cfg.u) && cfg.p === "identified_only" && cfg.m === true && cfg.s === "localStorage+cookie" && cfg.a && cfg.l && cfg.c === false && cfg.f.web_vitals === true && cfg.f.network_timing === false, "config " + JSON.stringify(cfg));
     await until("JSON.parse(sessionStorage.getItem('__ph')||'[]').some(function(x){return x[1].event==='subject_opened'})", "subject_opened");
     ok((await events("subject_opened"))[0]?.subject === s, "subject_opened names the subject");
     await clear(); await hash("#mock");
@@ -228,15 +324,20 @@ async function browser() {
   await go(`${SITE}/?inv=ABCDEFGH`); await until("!!window.__cfg&&!!document.querySelector('.fp-share')", "hub ready");
   await ev("navigator.share=undefined,document.querySelector('.fp-share').click(),true"); await settle(300);
   ok((await events("share_clicked"))[0]?.method === "copy_page", "share_clicked");
-  ok(!/ABCDEFGH/.test(JSON.stringify(await log())), "no invite code in any event");
+  const arrived = (await events("landing"))[0] || {};
+  ok(arrived.invite_code === "ABCDEFGH" && arrived.entry_invite_code === "ABCDEFGH" && arrived.first_channel === "invite", "an invite link is attributed: " + JSON.stringify(arrived));
   await clear();
   await ev("nhTrack('x',{a:'mail me@example.com',u:'https://nerdhub.tech/?sub=mlt&inv=ABCDEFGH#h',q:'Why?'}),true");
   const x = (await events("x"))[0] || {};
-  ok(x.a === "mail [email]" && x.u === "https://nerdhub.tech/?sub=mlt#h" || x.u === "https://nerdhub.tech/?sub=mlt&#h", "scrubbed " + JSON.stringify(x));
+  ok(x.a === "mail [email]" && x.u === "https://nerdhub.tech/?sub=mlt&inv=ABCDEFGH#h", "addresses kept, email removed " + JSON.stringify(x));
   ok(x.q === "Why?" && x.surface === "hub", "ordinary text untouched");
+  const masked = await ev("(function(){var f=__cfg.session_recording.maskTextFn,p=document.createElement('p');p.className='ph-no-capture';return [f('mail me@example.com',document.body),f('a b',p)]})()");
+  ok(masked[0] === "mail [email]" && masked[1] === "* *", "a replay loses addresses everywhere and everything in a private box " + JSON.stringify(masked));
   await ev("nhIdentify('uid-2',{email:'a@gmail.com',name:'A'}),true");
   const g = (await log()).find(v => v[0] === "identify");
   ok(g && JSON.stringify(g[1].t) === JSON.stringify({ is_iitm: false, has_founding_pass: false }), "only the allowed traits " + JSON.stringify(g));
+
+  await engine({ go, ev, until, events, clear, hash, settle, click });
 
   where = "notes"; await clear(); await go(`${SITE}/mlt/study/`); await until("!!window.__cfg", "study page configured");
   ok((await events("$pageview"))[0]?.surface === "notes", "study pageview");

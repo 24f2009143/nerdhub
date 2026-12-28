@@ -418,6 +418,8 @@
     host.dataset.uid = q.uid || q.id || "";
     let transferCtl = null;
     const present = () => Q.present(q, o.seed);
+    /* what the student did, for whoever is watching (surfaces/_ui.js); a watcher never disturbs the card */
+    const tell = (type, detail) => { if (o.observe) try { o.observe(type, q, detail); } catch { /* the card goes on */ } };
 
     /* the similar question lives in its own card under this one, with its own state, so a redraw here does not lose it */
     function openNext() {
@@ -453,7 +455,7 @@
         o.visuals(el, where === "lent" ? o.lent.blocks : visualsOf(q, where), figs[where] || (figs[where] = {}), where !== "stem" && where !== "sol");   /* a figure a student has moved stays moved when the card redraws */
       });
       const t = host.querySelector('[data-transfer="1"]');
-      if (t && q.sol && q.sol.transfer) transferCtl = mount(t, q.sol.transfer, { mode: "practice", secondTry: true, seed: (o.seed || 0) + "|t", readonly: false, onDraw: o.onDraw, state: st.twist || (st.twist = newState()) });
+      if (t && q.sol && q.sol.transfer) transferCtl = mount(t, q.sol.transfer, { mode: "practice", secondTry: true, seed: (o.seed || 0) + "|t", readonly: false, onDraw: o.onDraw, observe: o.observe, state: st.twist || (st.twist = newState()) });
       if (st.next) openNext();
       if (o.onDraw) o.onDraw(host);
       showUse();   /* after the maths is drawn: what is repeated under a step is copied from the question */
@@ -478,6 +480,7 @@
       const res = Q.grade(q, response(), { attempt: st.attempt, secondTry: !!o.secondTry });
       if (res.verdict === "unanswered") { st.nudge = isText ? "Type an answer first." : "Choose an answer first."; st.res = null; draw(true); return res; }
       st.nudge = ""; st.res = res; st.tried = true;
+      tell("attempt", { attempt_no: st.attempt, verdict: res.verdict, is_correct: res.verdict === "unscored" ? null : !!res.ok, confidence: st.conf, hints_used: st.hints, qtype: type, response: response() });
       if (res.verdict === "unscored") {
         st.phase = "done";
         if (o.record) o.record(Object.assign(payload(res), { unscored: true }));
@@ -562,8 +565,8 @@
       const b = e.target && e.target.closest && e.target.closest("[data-act]");
       if (!b || !host.contains(b) || inner(b)) return;
       const act = b.dataset.act;
-      if (act === "hint") { st.hints++; draw(false); const hs = host.querySelectorAll(".nh-hint"); if (hs.length) hs[hs.length - 1].setAttribute("tabindex", "-1"); }
-      else if (act === "show") { st.shown = true; if (st.phase !== "done") { st.phase = "done"; st.res = st.res || { verdict: "shown", ok: null }; if (o.onDone) o.onDone(st.res); } draw(false); host.querySelectorAll(".nh-sol").forEach(el => { if (!inner(el)) el.classList.add("nh-in"); }); }
+      if (act === "hint") { st.hints++; tell("hint", { hint_no: st.hints }); draw(false); const hs = host.querySelectorAll(".nh-hint"); if (hs.length) hs[hs.length - 1].setAttribute("tabindex", "-1"); }
+      else if (act === "show") { if (!st.shown) tell("solution", { after_attempts: !st.tried ? 0 : st.phase === "retry" ? 1 : st.attempt }); st.shown = true; if (st.phase !== "done") { st.phase = "done"; st.res = st.res || { verdict: "shown", ok: null }; if (o.onDone) o.onDone(st.res); } draw(false); host.querySelectorAll(".nh-sol").forEach(el => { if (!inner(el)) el.classList.add("nh-in"); }); }
       else if (act === "step" || act === "allsteps") {
         const open = () => Array.from(host.querySelectorAll(".nh-sol .nh-step:not([hidden])")).filter(li => !inner(li)), had = open().length;
         st.steps = act === "step" ? Math.max(1, st.steps) + 1 : 9999;

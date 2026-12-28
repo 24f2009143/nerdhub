@@ -39,13 +39,21 @@
         title: "Search", html,
         mount(root) {
           const q = root.querySelector('[data-f="q"]'), out = root.querySelector('[data-r="out"]'), n = root.querySelector('[data-r="n"]');
+          const log = U.searchLog(app, "exam_search");
+          let shown = [];
           const run = () => {
-            const hits = S.search(entries, q.value, 30);
+            const hits = shown = S.search(entries, q.value, 30);
+            log.typed(q.value, hits.length);
             n.textContent = q.value.trim() ? R.plural(hits.length, "result") + (hits.length === 30 ? " (the first 30)" : "") : "Type to search " + R.plural(entries.length, "entry", "entries") + ".";
             out.innerHTML = hits.map(e => '<li><a href="' + esc(e.href) + '"><b>' + esc(e.title) + '</b></a> <span class="nh-badge">' + esc(KINDS[e.kind]) + "</span>" + (e.text ? '<br><span class="nh-muted nh-small">' + esc(e.text.slice(0, 140)) + (e.text.length > 140 ? "…" : "") + "</span>" : "") + "</li>").join("");
           };
           q.addEventListener("input", run);
+          out.addEventListener("click", e => {
+            const a = e.target.closest("a[href]"), i = a ? Array.from(out.children).indexOf(a.closest("li")) : -1;
+            if (i >= 0 && shown[i]) log.picked(shown[i].kind, shown[i].href, i + 1);
+          });
           q.focus();
+          return log.flush;
         }
       };
     }

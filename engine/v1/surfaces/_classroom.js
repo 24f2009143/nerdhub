@@ -167,8 +167,9 @@
       };
       topic.onchange = update;
       action("copy").onclick = async () => {
-        try { await navigator.clipboard.writeText(link.value); status.textContent = "Class link copied."; }
-        catch { link.select(); status.textContent = "Copy the selected link."; }
+        const told = outcome => { app.track?.("share_clicked", { method: "copy", kind: "class", url: link.value }); app.track?.("share_result", { method: "copy", kind: "class", outcome }); };
+        try { await navigator.clipboard.writeText(link.value); status.textContent = "Class link copied."; told("copied"); }
+        catch { link.select(); status.textContent = "Copy the selected link."; told("failed"); }
       };
       action("qr").onclick = async () => {
         if (!canvas.hidden) { canvas.hidden = true; action("qr").textContent = "Show QR"; return; }
@@ -176,6 +177,7 @@
           if (!window.NHQRCode) await app.files(["../../shared/vendor/qr/qr"]);
           draw(canvas, link.value);
           canvas.hidden = false;
+          app.track?.("share_clicked", { method: "qr", kind: "class", url: link.value });
           action("qr").textContent = "Hide QR";
         } catch { status.textContent = "QR unavailable. Copy the link instead."; }
       };
