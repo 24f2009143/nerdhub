@@ -3,6 +3,7 @@
  *
  *   /* catalog:NAME * / ... /* end catalog:NAME * /        scripts and firestore.rules
  *   <!-- catalog:NAME --> ... <!-- end catalog:NAME -->   pages
+ *   # catalog:NAME ... # end catalog:NAME                    _redirects
  *
  * tools/entries.js writes them and fails its check when one is out of date. */
 const { imageTags, headTags, examShare, homeShare } = require("./share-meta");
@@ -17,7 +18,7 @@ const PASS_ROSTER = [
 ];
 
 function fill(source, name, body, file) {
-  for (const [open, close] of [["/* ", " */"], ["<!-- ", " -->"]]) {
+  for (const [open, close] of [["/* ", " */"], ["<!-- ", " -->"], ["# ", ""]]) {
     const a = open + "catalog:" + name + close, b = open + "end catalog:" + name + close;
     const from = source.indexOf(a), to = source.indexOf(b);
     if (from < 0 || to < from) continue;
@@ -37,12 +38,17 @@ function blocks(c) {
   const alt = c.subjectIds.join("|");
   const quoted = [...new Set([...PASS_ROSTER, ...live.map(s => s.id)])].map(id => "'" + id + "'").join(", ");
   const progress = c.ready.filter(e => e.progress).sort((a, b) => Number(b.legacy) - Number(a.legacy) || 0);
+  /* a subject's bare address goes to its End Term page, unless an older Quiz 2 site lives there. One rule for each spelling; no
+   * wildcard, so /<subject>/study/ and the files beside it are left alone */
+  const short = c.ready.filter(e => e.exam === "et" && !c.all.some(o => o.dir === e.subject))
+    .flatMap(e => ["/" + e.subject + " /" + e.dir + "/ 301", "/" + e.subject + "/ /" + e.dir + "/ 301"]);
   const head = tags => "\n" + tags + "\n";
   /* the pages with their own HTML take their sharing tags here; entries.js writes the other exams whole */
   const oppe = headTags({ title: "PDSA OPPE practice in Python, free", path: "oppe/",
     description: "PDSA OPPE practice for IIT Madras BS: original Python problems, coding drills, visual dry runs and timed mocks. Free. Unofficial." });
   const shares = c.ready.filter(e => e.legacy || e.pilot).map(e => [e.dir + "/index.html", "share", head(examShare(e))]);
   return [
+    ["_redirects", "redirects", "\n" + short.join("\n") + "\n"],
     ["index.html", "share", head(homeShare(c))],
     ...shares,
     ["oppe/index.html", "share", head(oppe)],
