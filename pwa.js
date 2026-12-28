@@ -31,9 +31,9 @@
   /* 4. Product analytics (shared/analytics.js: live site only). Calls made before it arrives wait in a short queue. */
   if (location.pathname.indexOf("/") === 0) {
     if (!window.nhTrack) {
-      window.nhq = [];
-      window.nhTrack = function () { if (window.nhq && window.nhq.length < 50) window.nhq.push(["track", arguments]); };
-      window.nhIdentify = function () { if (window.nhq && window.nhq.length < 50) window.nhq.push(["identify", arguments]); };
+      window.nhq = window.nhq || [];   /* a study page may have queued something already */
+      window.nhTrack = function () { if (window.nhq && window.nhq.length < 300) window.nhq.push(["track", arguments]); };
+      window.nhIdentify = function () { if (window.nhq && window.nhq.length < 300) window.nhq.push(["identify", arguments]); };
     }
     var an = document.createElement("script");
     an.src = "/shared/analytics.js"; an.defer = true;

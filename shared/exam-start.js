@@ -6,10 +6,10 @@
   const exams = { ...manifest.exams, ...JSON.parse(document.currentScript.dataset.siblings) };
   /* the page's own three faces are in assets/css/tokens.css; this one is the reading option in Settings, fetched only when chosen */
   const fonts = [["400", "normal", "400 500"], ["400", "italic", "400 500"], ["700", "normal", "600 700"]].map(f => ({ family: "Atkinson Hyperlegible", src: "../../assets/fonts/atkinson-hyperlegible-latin-" + f[0] + "-" + f[1] + ".woff2", weight: f[2], style: f[1] }));
-  /* The same event every other nerdhub page sends, with only what privacy.html lists (analytics.js adds the subject). nhTrack comes from
+  /* The same event every other nerdhub page sends, with only what privacy.html lists (analytics.js adds the subject and exam). nhTrack comes from
    * pwa.js and does nothing away from the live site; the engine keeps a failure here away from the student's answer. */
   const onAnswer = (uid, r) => {
-    if (r.pyq && !r.unscored && window.nhTrack) window.nhTrack("pyq_answered", { topic: r.topic, qid: uid.slice(uid.indexOf(":") + 1), is_correct: !!r.ok });
+    if (r.pyq && !r.unscored && window.nhTrack) window.nhTrack("pyq_answered", { topic: r.topic, qid: uid.slice(uid.indexOf(":") + 1), is_correct: !!r.ok, concept: r.concept, confidence: r.conf, qtype: r.kind, marks: r.marks, response: r.resp });
   };
   window.NHEngine.start({
     manifest: { ...manifest, exams, slug: manifest.slug + "-" + manifest.defaultExam },

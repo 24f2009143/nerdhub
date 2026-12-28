@@ -4,6 +4,7 @@
  * network, so it works in Cloudflare's shallow clone.
  *
  *   links      every internal href/src in every page points at a file that is in public/ (a folder needs an index.html)
+ *   hub anchors  a link to a place on the home page (/#w-mlt) names an id that page has, or an address its scripts read
  *   precache   every URL in sw.js PRECACHE is there: one missing file makes the worker's install fail, and then nothing is saved offline
  *   sitemap    every <loc> in sitemap.xml on this site is a page that is there
  *   headers    a page that can call an AI provider is not given a Content-Security-Policy connect-src that leaves one out
@@ -64,11 +65,25 @@ function target(value, from) {
   return url.pathname;
 }
 
+/* #hashes the home page's scripts read (dashboard.js, search.js), and the browser's own #top */
+const HUB_HASHES = new Set(["", "top", "hub", "search", "oppe"]);
+/** a home page link to a place that is not there opens the top of the page and says nothing, so no file check finds it */
+function checkHubAnchor(value, from, ids, errors) {
+  const at = value.indexOf("#");
+  if (at < 0 || /\{\{|\$\{/.test(value)) return;
+  if (at === 0 ? from !== "index.html" : !["/", "/index.html"].includes(target(value, from))) return;
+  const hash = value.slice(at + 1);
+  if (!HUB_HASHES.has(hash) && !ids.has(hash)) errors.push("hub anchors: " + from + ' links to "' + value + '" but index.html has no id="' + hash + '"');
+}
+
 function checkLinks(files, dir, errors) {
   let n = 0;
+  const hub = files.has("index.html") ? markup(fs.readFileSync(path.join(dir, "index.html"), "utf8")) : "";
+  const ids = new Set(Array.from(hub.matchAll(/\sid\s*=\s*["']([^"']+)["']/g), m => m[1]));
   for (const f of files) {
     if (!f.endsWith(".html")) continue;
     for (const r of references(fs.readFileSync(path.join(dir, f), "utf8"))) {
+      if (r.attr === "href") checkHubAnchor(r.value, f, ids, errors);
       const t = target(r.value, f);
       if (t === null) continue;
       n++;

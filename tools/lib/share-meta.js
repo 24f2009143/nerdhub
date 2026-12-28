@@ -50,4 +50,4 @@ function homeShare(c) {
   });
 }
 
-module.exports = { IMAGE, imageTags, headTags, examShare, homeShare };
+module.exports = { examName, IMAGE, imageTags, headTags, examShare, homeShare };

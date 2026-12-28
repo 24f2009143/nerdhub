@@ -491,6 +491,7 @@
           const key = typeof b.key === "number" ? b.key : chs.findIndex(c => String(c) === String(b.answer));
           if (picked && key >= 0) {
             const ok = +picked.value === key;
+            ctx.observe?.("predict_answered", { block: b.id || b.title || null, choice: +picked.value, is_correct: ok });
             fb.innerHTML = '<p class="nh-verdict" data-v="' + (ok ? "correct" : "incorrect") + '"><b><span class="nh-mark" aria-hidden="true">' + (ok ? "\u2713" : "\u2717") + "</span>" + (ok ? "Your prediction was right." : "Not what you predicted.") + "</b></p>";
           }
           w.querySelectorAll("input").forEach(i => { i.disabled = true; });
@@ -502,6 +503,7 @@
         w.addEventListener("click", e => {
           const a = e.target.closest('[data-a="move"]');
           if (!a) return;
+          ctx.observe?.("your_move_picked", { block: b.id || b.title || null, choice: +a.dataset.i, is_correct: +a.dataset.i === ki });
           const i = +a.dataset.i, why = Array.isArray(b.why) ? b.why[i] : i === ki ? b.why : (b.whyNot && b.whyNot[i]) || "Not this one. Think about what the code does next.";
           if (i === ki) { a.setAttribute("data-verdict", "key"); w.querySelectorAll('[data-a="move"]').forEach(x => { x.disabled = true; }); fb.innerHTML = '<p class="nh-verdict" data-v="correct"><b><span class="nh-mark" aria-hidden="true">\u2713</span>Yes.</b> ' + inline(why, rctx(ctx)) + "</p>"; if (ctx.onMove && b.id) ctx.onMove(b.id, true); }
           else { a.setAttribute("data-verdict", "wrong"); a.disabled = true; fb.innerHTML = '<p class="nh-verdict" data-v="incorrect"><b><span class="nh-mark" aria-hidden="true">\u2717</span>Not quite.</b> ' + inline(why, rctx(ctx)) + " Try another move.</p>"; }
@@ -519,7 +521,7 @@
         w.addEventListener("click", e => {
           const a = e.target.closest("[data-a]");
           if (!a) return;
-          if (a.dataset.a === "check") { let ok = 0; ins.forEach(i => { if (one(i)) ok++; }); score.textContent = ok + " of " + ins.length + " cells right"; }
+          if (a.dataset.a === "check") { let ok = 0; ins.forEach(i => { if (one(i)) ok++; }); score.textContent = ok + " of " + ins.length + " cells right"; ctx.observe?.("hand_trace_checked", { block: b.id || b.title || null, cells_right: ok, cells_total: ins.length }); }
           else if (a.dataset.a === "show") { ins.forEach(i => { if (i.getAttribute("data-ok") !== "true") { i.value = String((b.key || [])[+i.dataset.k]); i.readOnly = true; } }); score.textContent = "Answers shown."; }
         });
       } else if (kind === "tree") {
@@ -539,6 +541,11 @@
           const i = +a.dataset.i;
           picks = a.dataset.a === "pick" ? picks.concat(i) : a.dataset.a === "turn" ? picks.slice(0, i) : [];
           draw(true);
+          if (ctx.observe) {
+            const walk = treeWalk(b, picks), about = { tree: b.title || b.id || null, depth: picks.length, path: walk.path.map(x => (x.ask + " → " + x.say).slice(0, 120)) };
+            ctx.observe("decision_tree_step", Object.assign({ action: a.dataset.a }, about));
+            if (walk.node && walk.node.do) ctx.observe("decision_tree_completed", Object.assign({ method: String(walk.node.do).slice(0, 160) }, about));
+          }
         });
       } else if (kind === "tracestage") {
         mountTraceStage(w, b, ctx, kept, onDraw);

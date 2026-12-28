@@ -478,6 +478,20 @@
     return { html: '<p class="nh-crumbs"><a href="' + esc(app.href("home")) + '">Course</a> / Past question</p>' + U.head("Past question") + U.slot(0) + U.learnFirst(app.data.topicMeta(q.topic), true), qs: [q] };
   }
 
+  /** lesson_started as a lesson opens; returns what it calls when it counts as read: marks it, and says lesson_completed the first time */
+  function lessonEvents(app, m, section, format, steps, cold) {
+    const list = app.data.sectionsOf(m.id), t0 = app.now(), already = !!app.store.get().read[S.readKey(m.id, section.id)];
+    const about = { topic: m.id, section: section.id, lesson_no: list.findIndex(x => x.id === section.id) + 1, lessons_total: list.length, format, already_read: already };
+    app.track?.("lesson_started", Object.assign({ steps_total: steps || null, has_cold_check: cold }, about));
+    let done = false;
+    return () => {
+      app.markRead(m.id, section.id);
+      if (done) return;
+      done = true;
+      app.track?.("lesson_completed", Object.assign({ duration_sec: Math.round((app.now() - t0) / 1000) }, about));
+    };
+  }
+
   return {
     patternItems,
     routes: ["classroom", "topic", "topic.sub", "topic.lesson", "topic.teacher", "topic.pyqs", "topic.test", "topic.revise", "upsolve.topic", "pyq", "week"],
@@ -533,13 +547,15 @@
             mountScope(root);
             V.mount(root, app);
             L().mountRail(root, app);
+            const read = lessonEvents(app, m, r.section, r.flow ? "steps" : "page", root.querySelectorAll(".nh-flow .nh-fs").length, !!(r.cold && r.cold.length));
             if (r.flow) {
               B().mount(root, r.bctx, el => app.math(el));
               const cards = U.mountAll(app, root, r.checks, { mode: "practice", pyq: false, calm: true, lend: false }), end = L().mountGoal(root, app, r.goal, U.mountQuestion, { calm: true });
               app.rememberPlace(app.href("topic.lesson", { id: m.id, section: r.section.id }), R.plain(r.section.title));
               const papers = r.asks.map((q, k) => U.mountQuestion(app, root.querySelector('[data-paperq="' + k + '"]'), q, { mode: "pyq", calm: true, lend: false }));
               const cold = L().mountRecall(root, app, { topic: m.id, section: r.section, qs: r.cold, ask: U.mountQuestion, bctx: r.bctx, twist: r.jump.twist, start: r.jump.start });
-              return L().mountFlow(root, app, { key: m.id + "/" + r.section.id, next: r.next, cards: () => cold().concat(cards, papers, end || []), done: () => app.markRead(m.id, r.section.id) });
+              return L().mountFlow(root, app, { key: m.id + "/" + r.section.id, next: r.next, cards: () => cold().concat(cards, papers, end || []), done: read,
+                step: (i, of, title) => app.track?.("lesson_step_viewed", { topic: m.id, section: r.section.id, step: i + 1, steps_total: of, step_title: title }) });
             }
             L().mountGoal(root, app, r.goal, U.mountQuestion);
             if (r.goal && app.win.NHSolve) {
@@ -549,11 +565,11 @@
               }], "nh-btn nh-btn-sm");
             }
             B().mount(root, r.bctx, el => app.math(el));
-            U.mountAll(app, root, r.checks, { mode: "practice", secondTry: true, pyq: false, onRecord: () => app.markRead(m.id, r.section.id) });
+            U.mountAll(app, root, r.checks, { mode: "practice", secondTry: true, pyq: false, onRecord: read });
             app.rememberPlace(app.href("topic.lesson", { id: m.id, section: r.section.id }), R.plain(r.section.title));
             const end = root.querySelector('[data-end="1"]');
             let io = null;
-            if (end && typeof IntersectionObserver !== "undefined") { io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { app.markRead(m.id, r.section.id); io.disconnect(); } }); io.observe(end); }
+            if (end && typeof IntersectionObserver !== "undefined") { io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { read(); io.disconnect(); } }); io.observe(end); }
             return () => { if (io) io.disconnect(); };
           }
         };

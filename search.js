@@ -1,5 +1,6 @@
 /* The hub loads a small list of courses and topics when search opens, and the courses' own files as somebody types (tools/build-search.js
- * writes both). No queries leave this dialog. */
+ * writes both). What is searched for and picked here is counted by analytics
+ * (privacy.html); nothing else leaves this dialog. */
 (function () {
   "use strict";
   const trigger = document.querySelector(".hub-find");
@@ -10,6 +11,21 @@
   /* One entry per course. `rows` starts as what the router knows (the course, its topics and pattern names) and becomes everything in the
    * course's own file once that has loaded: 0 not asked for, 1 on its way, 2 here, 3 failed. */
   let courses, pending, count;
+  /* one event per thing typed, not per keystroke; `found` is how many the list holds by the time it is sent */
+  let found = 0, logged = "", typing = null, wait = 0;
+  const tell = (name, props) => { if (window.nhTrack) window.nhTrack(name, props); };
+  function flush() {
+    clearTimeout(wait);
+    const query = typing;
+    typing = null;
+    if (query && query !== logged) { logged = query; tell("search_performed", { where: "hub", query, results_count: found }); }
+  }
+  function typed() {
+    clearTimeout(wait);
+    const query = field.value.trim().slice(0, 200);
+    typing = query.length > 1 ? query : null;
+    if (typing) wait = setTimeout(flush, 800);
+  }
   const BUDGET = 1200000;   /* bytes of course files one visit reads by itself; the rest waits for "Search more courses" */
   const row = (c, kind, title, detail, at, more) => ({
     name: c.name, kind, title, url: c.url + at, key: normalize(title),
@@ -80,12 +96,14 @@
       return r.kind === "Subject" ? 3 : 4;
     };
     if (query) hits.sort((a, b) => rank(a) - rank(b));
+    found = hits.length;
     const top = arrived ? list.scrollTop : 0, held = arrived && list.contains(document.activeElement) ? document.activeElement.getAttribute("href") : null;
     list.replaceChildren();
     function append(from) {
       for (const r of hits.slice(from, count)) {
         const li = document.createElement("li"), a = document.createElement("a"), sub = document.createElement("small");
         a.href = "/" + r.url;
+        a.dataset.kind = r.kind;
         a.textContent = r.title;
         sub.textContent = r.name + " · " + r.kind;
         a.prepend(sub);
@@ -131,11 +149,18 @@
   trigger.onclick = open;
   trigger.onpointerenter = trigger.onfocus = () => { if (!courses) load(); };
   dialog.querySelector("button").onclick = () => dialog.close();
+  list.addEventListener("click", e => {
+    const a = e.target.closest("a[href]");
+    if (!a) return;
+    flush();
+    tell("search_result_clicked", { where: "hub", query: logged || null, result_kind: a.dataset.kind, result_url: a.getAttribute("href"), rank: [...list.querySelectorAll("a")].indexOf(a) + 1 });
+  });
   dialog.onclose = () => {
+    flush();
     if (location.hash === "#search") history.replaceState(null, "", location.pathname + location.search);
     trigger.focus({ preventScroll: true });
   };
-  field.oninput = () => run();
+  field.oninput = () => { run(); typed(); };
   dialog.onkeydown = e => {
     if (e.key === "Escape") {
       e.preventDefault();

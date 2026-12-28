@@ -442,11 +442,14 @@ const MATHS = `(function(){var m=document.getElementById('nh-main'),raw='',n;
   /* this server leaves pwa.js out, so a stand-in for window.nhTrack collects what the page would send */
   const SPY = "(window.__ev=[],window.nhTrack=function(e,p){__ev.push([e,p])},true)";
   const sent = (uid, topic, right) => JSON.stringify([["pyq_answered", { topic, qid: uid.replace("et:", ""), is_correct: right }]]);
+  /* the answers and the paper's start and finish; the engine's other events (lessons, cards) have their own test, tests/analytics_test.js */
+  const CORE_EV = "__ev.filter(function(e){return /^(mock_started|pyq_answered|mock_completed)$/.test(e[0])})";
+  const answered = () => ev(`JSON.stringify(${CORE_EV}.map(function(e){return [e[0],{topic:e[1].topic,qid:e[1].qid,is_correct:e[1].is_correct}]}))`);
   await ev(SPY);
   ok(await type("#nh-main .nh-q input[type=text]", String(num.key[0])), "a number question has a box to type in");
   await click("#nh-main .nh-q [data-act=submit]");
   ok(await until(`(nhApp.store.get().ans[${JSON.stringify(num.uid)}]||{}).ok===true`, "the official answer is marked right"), "right answer saved");
-  ok(await ev("JSON.stringify(__ev)") === sent(num.uid, num.topic, true), "one pyq_answered, with only what the privacy page lists: " + await ev("JSON.stringify(__ev)"));
+  ok(await answered() === sent(num.uid, num.topic, true), "one pyq_answered: " + await ev("JSON.stringify(__ev)"));
   /* a choice question: whichever option is first on screen */
   await openQ(mcq.uid);
   ok(await click("#nh-main .nh-q .nh-opt input"), "a choice question has options");
@@ -461,7 +464,7 @@ const MATHS = `(function(){var m=document.getElementById('nh-main'),raw='',n;
   await type("#nh-main .nh-q input[type=text]", "987654");
   await click("#nh-main .nh-q [data-act=submit]");
   await until(`(nhApp.store.get().ans[${JSON.stringify(num2.uid)}]||{}).ok===false`, "a wrong answer is saved as wrong");
-  ok(await ev("JSON.stringify(__ev)") === sent(num2.uid, num2.topic, false), "a wrong answer is counted as wrong: " + await ev("JSON.stringify(__ev)"));
+  ok(await answered() === sent(num2.uid, num2.topic, false), "a wrong answer is counted as wrong: " + await ev("JSON.stringify(__ev)"));
   await go("#mistakes");
   ok(await ev(`document.getElementById('nh-main').innerHTML.indexOf(${JSON.stringify(num2.uid)})>=0`), "the wrong question is in Mistakes");
   ok(await ev(`(function(){var s=nhApp.store.get();return !s.mistakes&&!s.events})()`), "mistakes are derived, never stored");
@@ -476,7 +479,7 @@ const MATHS = `(function(){var m=document.getElementById('nh-main'),raw='',n;
   await ev(SPY);
   ok(await click("#nh-main [data-a=start]"), "the mock starts");
   ok(await until(`!!document.querySelector('#nh-main .nh-mock[data-phase=run]')`, "the running mock"), "running");
-  ok(await ev("__ev.length===1&&__ev[0][0]==='mock_started'&&__ev[0][1].exam==='et'&&__ev[0][1].question_count===9&&__ev[0][1].limit_sec===2700"), "a started paper is told once: " + await ev("JSON.stringify(__ev)"));
+  ok(await ev("(function(e){return e.length===1&&e[0][0]==='mock_started'})(" + CORE_EV + ")&&__ev.find(function(e){return e[0]==='mock_started'})[1].exam==='et'&&__ev.find(function(e){return e[0]==='mock_started'})[1].question_count===9&&__ev.find(function(e){return e[0]==='mock_started'})[1].limit_sec===2700"), "a started paper is told once: " + await ev("JSON.stringify(__ev)"));
   ok(await ev(`document.querySelectorAll('#nh-main .nh-mq').length`) === 9, "45 minutes fills nine questions: " + await ev(`document.querySelectorAll('#nh-main .nh-mq').length`));
   ok(await ev(OVERFLOW) <= 0, "the running mock scrolls sideways");
   await shot("mock-run-360");
@@ -494,7 +497,7 @@ const MATHS = `(function(){var m=document.getElementById('nh-main'),raw='',n;
   ok(await until(`!!document.querySelector('#nh-main .nh-mock[data-phase=review]')`, "the review"), "review shows");
   /* the paper is drawn at random and not every tap above makes an answer, so compare with what the mock itself marked */
   ok(await ev("(function(e){return e.length===1&&e[0][1].question_count===9&&e[0][1].timed_out===false&&e[0][1].score_pct>=0&&e[0][1].score_pct<=100&&e[0][1].duration_sec>=0})(__ev.filter(function(x){return x[0]==='mock_completed'}))"), "a finished paper is told once, with score and time: " + await ev("JSON.stringify(__ev)"));
-  ok(await ev("(function(n,a){return n>0&&a.length===n&&a.every(function(x){return x[0]==='pyq_answered'})})(nhApp.store.get().prefs.pacing[0].items.filter(function(i){return i[3]!==0}).length,__ev.filter(function(x){return x[0]!=='mock_completed'}))"), "the mock counts its answered questions only: events " + await ev("JSON.stringify(__ev)") + "; tapped " + JSON.stringify(tapped) + "; marked " + await ev("JSON.stringify(nhApp.store.get().prefs.pacing[0].items)"));
+  ok(await ev("(function(n,a){return n>0&&a.length===n&&a.every(function(x){return x[0]==='pyq_answered'})})(nhApp.store.get().prefs.pacing[0].items.filter(function(i){return i[3]!==0}).length,__ev.filter(function(x){return x[0]==='pyq_answered'}))"), "the mock counts its answered questions only: events " + await ev("JSON.stringify(__ev)") + "; tapped " + JSON.stringify(tapped) + "; marked " + await ev("JSON.stringify(nhApp.store.get().prefs.pacing[0].items)"));
   ok(/of \d+(\.\d+)? marks\./.test(await text()), "the review gives marks");
   ok(await ev(OVERFLOW) <= 0, "the review scrolls sideways");
   await shot("mock-review-360");

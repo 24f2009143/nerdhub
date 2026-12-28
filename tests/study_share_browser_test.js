@@ -93,7 +93,7 @@ class CDP {
     await until("location.href!=='about:blank' && " + ready, "founding pass on " + url);
   }
   const wipe = () => send("Storage.clearDataForOrigin", { origin: ORIGIN, storageTypes: "all" });
-  const shared = () => ev(`(()=>{ let u=null; const t=[]; Object.defineProperty(navigator,'share',{configurable:true,value:d=>{u=d.url;return Promise.resolve()}}); window.nhTrack=(e,p)=>t.push([e,p]); document.querySelector('.fp-share').click(); return {u,t:JSON.stringify(t)} })()`);
+  const shared = () => ev(`(()=>{ let u=null; const t=[]; Object.defineProperty(navigator,'share',{configurable:true,value:d=>{u=d.url;return Promise.resolve()}}); window.nhTrack=(e,p)=>t.push([e,p]); document.querySelector('.fp-share').click(); return Promise.resolve().then(()=>({u,t:JSON.stringify(t)})) })()`);
 
   for (const [width, height, mobile] of [[1280, 800, false], [360, 800, true]]) {
     await send("Emulation.setDeviceMetricsOverride", { width, height, deviceScaleFactor: 1, mobile });
@@ -127,13 +127,14 @@ class CDP {
     ok(internal.some(h => /^\/\?/.test(h)) && internal.some(h => /^\/java\/\?[^#]*#topic\/cloning$/.test(h)), "hub and app links, hash kept");
     ok(links.filter(h => /^(#|mailto:)|privacy/.test(h)).every(h => !h.includes("inv=")), "jumps within the page, mail and privacy untouched");
     /* what analytics.js does to such a link before it leaves the browser */
-    const scrubSrc = fs.readFileSync(path.join(HUB, "shared/analytics.js"), "utf8").match(/var EMAIL = .*|function scrubText\(s\) \{[\s\S]*?\n  \}/g).join("\n");
+    const scrubSrc = fs.readFileSync(path.join(HUB, "shared/analytics.js"), "utf8").match(/\/\* scrub:start[\s\S]*?\/\* scrub:end \*\//)[0];
     const scrubText = new Function(scrubSrc + "\nreturn scrubText;")();
-    ok(internal.every(h => !scrubText(h).includes(CODE) && !scrubText('a:href="' + h + '"').includes(CODE)), "analytics strips the code from these links");
+    ok(internal.every(h => scrubText(h) === h), "analytics keeps these links whole: the code says which invite brought a student");
 
     const s = await shared(), u = new URL(s.u);
     ok(u.searchParams.get("utm_source") === "share" && !u.searchParams.has("inv") && !u.searchParams.has("sub") && u.pathname === page, "signed-out Share: " + s.u);
-    ok(s.t === '[["share_clicked",{"method":"native"}]]', "Share tracks only the method: " + s.t);
+    const what = { method: "native", kind: "page", has_invite: false, url: s.u };
+    ok(s.t === JSON.stringify([["share_clicked", what], ["share_result", Object.assign({ outcome: "handoff" }, what)]]), "Share is tracked with its outcome: " + s.t);
 
     /* storage emptied, so only the address can bring the code across: study page -> study page -> app */
     await ev("localStorage.clear()");

@@ -47,6 +47,7 @@
       if (!cur || !shown) return;
       const c = cur;
       app.store.update(s => { s.flash[c.id] = { box: S.nextBox(s.flash[c.id], ok), t: app.now() }; });
+      app.track?.("recall_card_graded", { topic: c.topic || null, card_id: c.id, knew: !!ok });
       queue.shift(); draw(); card.focus({ preventScroll: true });
     }
     const skip = () => { if (cur) { queue.push(queue.shift()); draw(); } };
