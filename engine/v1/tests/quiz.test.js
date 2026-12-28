@@ -163,6 +163,14 @@ test("a disputed key: shown, never counted, and the card is told whose answer it
   assert.equal(grade(none, []).verdict, "unanswered");
   assert.equal(grade(mcq({ sol: { keyNote: { official: "o", verified: "v" } } }), [2]).verdict, "correct", "a note on the wording alone still scores");
 });
+test("a question under review: shown, never counted, and no answer of ours is claimed", () => {
+  const held = { sol: { keyNote: { official: "o", verified: "v", hold: true } } };
+  for (const q of [mcq(held), num(held)]) {
+    assert.deepEqual([quiz.isHeld(q), quiz.isUnscored(q), quiz.isDisputed(q)], [true, true, false]);
+    const g = grade(q, q.key, { secondTry: true });
+    assert.deepEqual([g.verdict, g.ok, g.marks, g.final, g.logMiss, g.agrees], ["unscored", null, 0, true, false, undefined]);
+  }
+});
 test("shownLabel: after an attempt vs without one", () => {
   assert.equal(quiz.shownLabel(0), "Shown without an attempt");
   assert.equal(quiz.shownLabel(1), "Shown after one try");

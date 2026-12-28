@@ -32,8 +32,10 @@
   /** the official key is wrong, or leaves out an answer that is right too: `answer` is what the maths gives (choices by their place in the bank, or typed keys);
    *  an empty list says that no choice listed is right */
   const isDisputed = q => !!(q && q.sol && q.sol.keyNote && Array.isArray(q.sol.keyNote.answer));
-  /* shown, never counted: no key, or a key the maths does not support */
-  const isUnscored = q => isDisputed(q) || !!q && q.tag === "[FLAG]" && (q.key == null || q.key === "" || (Array.isArray(q.key) && !q.key.length));
+  /** under review: the question as set has no one answer to mark against, so ours is not claimed either */
+  const isHeld = q => !!(q && q.sol && q.sol.keyNote && q.sol.keyNote.hold === true);
+  /* shown, never counted: under review, no key, or a key the maths does not support */
+  const isUnscored = q => isDisputed(q) || isHeld(q) || !!q && q.tag === "[FLAG]" && (q.key == null || q.key === "" || (Array.isArray(q.key) && !q.key.length));
 
   /* ---------- seeded shuffle ---------- */
   function hash32(s) {   /* FNV-1a */
@@ -178,7 +180,7 @@
     const none = { verdict: "unanswered", ok: null, score: 0, marks: 0, matched: null, attempt, final: false, reveal: "none", logMiss: false, keepInMistakes: false };
     const isTyped = type === "NUM" || type === "SA", has = k => k != null && k !== "" && !(Array.isArray(k) && !k.length);
     const keyless = isTyped ? !(has(q.key) || has(q.accept) || has(q.range) || has(q.ranges)) : !keyIndices(q.key, optionList(q).length);
-    if (keyless) return Object.assign({}, none, { verdict: "unscored", final: true, reveal: "key" });   /* a flagged question with no valid key is never scored */
+    if (keyless || isHeld(q)) return Object.assign({}, none, { verdict: "unscored", final: true, reveal: "key" });   /* a held question, or a flagged one with no valid key, is never scored */
     const r = isTyped ? textVerdict(q, response) : choiceVerdict(q, response, type);
     if (!r) return none;
     if (isDisputed(q)) {   /* no mark either way; the card says whose answer the student's is */
@@ -203,5 +205,5 @@
   /** the label on a solution opened by choice: how many attempts the student made first */
   const shownLabel = attempts => (attempts > 0 ? SHOWN_AFTER_ONE_TRY : SHOWN_WITHOUT_ATTEMPT);
 
-  return { LETTERS, SHOWN_WITHOUT_ATTEMPT, SHOWN_AFTER_ONE_TRY, qType, isUnscored, isDisputed, present, grade, shownLabel, toNumber, shuffleOrder, keyIndices };
+  return { LETTERS, SHOWN_WITHOUT_ATTEMPT, SHOWN_AFTER_ONE_TRY, qType, isUnscored, isDisputed, isHeld, present, grade, shownLabel, toNumber, shuffleOrder, keyIndices };
 });

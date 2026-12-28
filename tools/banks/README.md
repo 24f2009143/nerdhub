@@ -226,6 +226,7 @@ shows the official key and says that its solution is not written yet.
   Add `"answer"` only when the key itself is wrong or leaves out a right answer: a list of letters in the bank's order (`["B"]`, every right choice; `[]` when no
   choice listed is right), or typed answers (`["0.5"]`, `["6.9 to 7"]`). The question is then shown with both answers and never counted, and left out of timed papers and scores. A misprint
   or loose wording under a key that still holds has no `answer`.
+  Add `"hold": true` instead of `answer` when the question as set has no one answer to mark against: it is shown as **Under review** and never counted.
 - After any change: `node tools/banks/cli.js emit mlt-et` (add `--from-packs` where the sources are not to hand), then `node --test tools/banks/tests/*.test.js`. `check` fails if the sidecar and
   the packs are out of step.
 - Recompute every number in the private `solutions.test.js` or a script of its own before adding it.

@@ -173,7 +173,7 @@
     if (r && r.verdict === "shown") return "";
     if (!r || (st.phase === "answering" && !st.nudge)) return st.nudge ? '<p class="nh-verdict" data-v="retry" tabindex="-1" role="status">' + mark("again") + esc(st.nudge) + "</p>" : "";
     if (Q.isDisputed(q)) return '<div class="nh-verdict" data-v="unscored" tabindex="-1" role="status"><b>' + mark("none") + "Not counted.</b> " + (q.sol.keyNote.answer.length ? AGREES : NONE_RIGHT)[r.agrees || "neither"] + "</div>";
-    if (r.verdict === "unscored") return '<div class="nh-verdict" data-v="unscored" tabindex="-1" role="status"><b>' + mark("none") + 'Not scored.</b> The key for this question is disputed or missing, so it is shown but not counted.</div>';
+    if (r.verdict === "unscored") return '<div class="nh-verdict" data-v="unscored" tabindex="-1" role="status"><b>' + mark("none") + "Not scored.</b> " + (Q.isHeld(q) ? "This question is under review, so it is shown but not counted." : "The key for this question is disputed or missing, so it is shown but not counted.") + "</div>";
     if (st.phase === "retry") {
       const p = Q.present(q, o.seed), chosen = (st.lastPick || []).map(i => p.options[i] && noteOf(q, p.options[i].index)).filter(Boolean);
       const why = chosen.map(n => n.why).filter(Boolean)[0], h = hintsOf(q)[0];
@@ -205,13 +205,13 @@
       a = p.options.filter(x => keys.indexOf(x.letter) >= 0).map(x => '<span class="nh-final-a"><b>' + x.letter + "</b>" + (R.isBlock(x.text) ? "" : " " + inline(x.text)) + "</span>").join("");
       if (disputed && !keys.length) a = "None of the choices listed";
     }
-    return a ? '<div class="nh-final"><span class="nh-micro">' + (disputed ? "What the maths gives" : "Final answer") + "</span>" + a + "</div>" : "";
+    return a ? '<div class="nh-final"><span class="nh-micro">' + (disputed ? "What the maths gives" : Q.isHeld(q) ? "Official key, under review" : "Final answer") + "</span>" + a + "</div>" : "";
   }
   /* where the official key and the maths disagree: both are said. A wrong key counts for nobody; under a note on wording or a misprint the key still marks */
   function keyNoteHtml(k) {
     if (!k || !k.official || !k.verified) return "";
-    return '<aside class="nh-keynote" role="note"><span class="nh-keynote-pill">Verified Math Note</span><dl><div><dt>The official key says</dt><dd>' + inline(k.official) + "</dd></div><div><dt>The maths gives</dt><dd>" + inline(k.verified) + "</dd></div></dl>"
-      + (k.why ? '<div class="nh-prose">' + rich(k.why) + "</div>" : "") + '<p class="nh-small nh-muted">' + (k.answer ? "This question is not counted, for you or against you." : "Marking here follows the official key.") + "</p></aside>";
+    return '<aside class="nh-keynote" role="note"><span class="nh-keynote-pill">Verified Math Note</span><dl><div><dt>The official key says</dt><dd>' + inline(k.official) + "</dd></div><div><dt>" + (k.hold ? "Our working" : "The maths gives") + "</dt><dd>" + inline(k.verified) + "</dd></div></dl>"
+      + (k.why ? '<div class="nh-prose">' + rich(k.why) + "</div>" : "") + '<p class="nh-small nh-muted">' + (k.answer || k.hold ? "This question is not counted, for you or against you." : "Marking here follows the official key.") + "</p></aside>";
   }
   /* the Report panel. With opts.report it is the form (state in st.report, so a redraw keeps what was typed); without, the id to copy */
   function reportHtml(q, st, o) {
@@ -310,6 +310,7 @@
   /* where a past question's answer comes from, said before it is answered: it names no option */
   function keyBadge(q) {
     if (Q.isDisputed(q)) return '<span class="nh-badge nh-badge-flag" data-key="disputed" title="Our working differs from the official key. Shown with both answers, never counted.">Key disputed</span>';
+    if (Q.isHeld(q)) return '<span class="nh-badge nh-badge-flag" data-key="held" title="No single answer can be marked yet. Shown with our working, never counted.">Under review</span>';
     if (Q.isUnscored(q)) return '<span class="nh-badge nh-badge-flag" data-key="unscored">Not scored</span>';
     if (q.sol && q.sol.keyNote) return '<span class="nh-badge nh-badge-flag" data-key="noted" title="The wording or the print has a problem: see the note after you answer. Marking follows the official key.">Read the note</span>';
     return '<span class="nh-badge" data-key="official" title="Marked against the official answer key">Official key</span>';

@@ -131,11 +131,12 @@ function readSolutions(data, bankId, blocks, keys) {
       sol.visual = s.visual;
     }
     if (s.keyNote !== undefined) {
-      const { official, verified, why, answer, ...rest } = s.keyNote || {};
+      const { official, verified, why, answer, hold, ...rest } = s.keyNote || {};
       if (!isText(official) || !isText(verified) || (why !== undefined && !isText(why)) || Object.keys(rest).length) {
-        fail('"keyNote" needs "official" (what the key says) and "verified" (what the maths gives) as text, and may add "why" and "answer"');
+        fail('"keyNote" needs "official" (what the key says) and "verified" (what the maths gives) as text, and may add "why" and "answer" or "hold"');
       }
-      sol.keyNote = { official, verified, ...(why ? { why } : {}) };
+      if (hold !== undefined && (hold !== true || answer !== undefined)) fail('"keyNote.hold" is true, for a question with no answer to give yet: leave "answer" out');
+      sol.keyNote = { official, verified, ...(why ? { why } : {}), ...(hold ? { hold } : {}) };
       if (answer !== undefined) {   // the key itself is wrong or incomplete: what the maths gives, and the question is no longer counted
         const n = (block.options || []).length, given = keys.get(id);
         if (!Array.isArray(answer) || (!answer.length && !n) || !answer.every(isText)) fail('"keyNote.answer" is a list: letters in the bank\'s order ([] when no choice is right), or typed answers ("0.5", "6.9 to 7")');
