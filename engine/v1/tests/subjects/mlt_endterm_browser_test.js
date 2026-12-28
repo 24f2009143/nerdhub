@@ -19,17 +19,16 @@
  * Run it on its own: it drives one Chrome. */
 "use strict";
 const solveJourney = require("../../../../tests/solve-journey.js");
-const http = require("http"), fs = require("fs"), path = require("path"), zlib = require("zlib"), { spawn } = require("child_process");
+const http = require("http"), fs = require("fs"), path = require("path"), zlib = require("zlib");
 const NERDHUB = path.resolve(__dirname, "../../../..");   /* served as the site root, so the install/offline script stays out */
 const AI_FILES = path.resolve(NERDHUB, "shared/ai");   /* the one folder the page needs from outside nerdhub/ */
 const AI_HOST = "https://generativelanguage.googleapis.com/";
 const PAGE = "/mlt/endterm/index.html";
 const arg = n => (process.argv.includes(n) ? process.argv[process.argv.indexOf(n) + 1] : null);
 const SHOTS = arg("--shots");
-const CHROME = process.env.CHROME || ["/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", "/usr/bin/google-chrome", "/usr/bin/chromium", "/usr/bin/chromium-browser"].find(p => fs.existsSync(p));
+const { launchChrome, CHROME } = require("../../../../tests/chrome.js");
 const TYPES = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".svg": "image/svg+xml", ".png": "image/png", ".woff2": "font/woff2", ".woff": "font/woff", ".ttf": "font/ttf", ".json": "application/json" };
 const { frames, sweep } = require("../../../../tests/pace.js");
-const { tmpDir } = require("../../../../tests/tmp.js");
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const problems = [];
 let checks = 0, where = "start";
@@ -60,16 +59,7 @@ function serve() {
   });
 }
 /* --disable-ipc-flooding-protection: Chrome otherwise ignores hash changes after about 200 in ten seconds, which this test makes */
-function launch() {
-  return new Promise((res, rej) => {
-    const dir = tmpDir("nerdhub-endterm-");
-    const p = spawn(CHROME, ["--headless=new", "--remote-debugging-port=0", "--user-data-dir=" + dir, "--no-first-run", "--no-default-browser-check", "--disable-extensions", "--disable-background-networking", "--hide-scrollbars", "--mute-audio", "--disable-ipc-flooding-protection", "about:blank"], { stdio: ["ignore", "ignore", "pipe"] });
-    let buf = "";
-    p.stderr.on("data", d => { buf += d; const m = buf.match(/DevTools listening on (ws:\/\/\S+)/); if (m) res({ proc: p, ws: m[1], dir }); });
-    p.on("exit", c => rej(new Error("chrome exited " + c + "\n" + buf)));
-    setTimeout(() => rej(new Error("chrome did not start\n" + buf)), 20000);
-  });
-}
+function launch() { return launchChrome("nerdhub-endterm-", ["--hide-scrollbars", "--mute-audio", "--disable-ipc-flooding-protection"]); }
 class CDP {
   constructor(url) { this.id = 0; this.wait = {}; this.handlers = []; this.ws = new WebSocket(url); }
   open() { return new Promise((r, j) => { this.ws.onopen = r; this.ws.onerror = j; this.ws.onmessage = e => this.msg(JSON.parse(e.data)); }); }
@@ -1189,7 +1179,7 @@ const MATHS = `(function(){var m=document.getElementById('nh-main'),raw='',n;
   await sleep(300);
   await until(`document.documentElement.hasAttribute('data-ready')&&${SETTLED}`, "reload");
   await go("#settings");
-  ok(/^Last saved \d/.test(await ev(`document.querySelector('[data-r=offline-msg]').textContent`)), "a later visit says when it was last saved: " + await ev(`document.querySelector('[data-r=offline-msg]').textContent`));
+  ok(/^Last saved (\d{1,2} \p{L}{3,}|\p{L}{3,} \d{1,2})\./u.test(await ev(`document.querySelector('[data-r=offline-msg]').textContent`)), "a later visit says when it was last saved: " + await ev(`document.querySelector('[data-r=offline-msg]').textContent`));
   await ev(`navigator.serviceWorker.getRegistrations().then(function(r){return Promise.all(r.map(function(x){return x.unregister()}))}).then(function(){return true})`);
 
   where = "a lesson in steps";

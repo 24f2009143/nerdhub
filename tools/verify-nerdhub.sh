@@ -11,7 +11,7 @@
 # Python: java mlf mlt pdsa use $NERDHUB_PY (default ~/dev/.venvs/nerdhub-checks, see tools/requirements-checks.txt); mad1 uses mad1/tests/.venv,
 # and where that was never made its suites are listed as NOT RUN with the command that makes it.
 # Question banks: $NERDHUB_BANKS (default ~/dev/nerdhub-sources/banks), $JAVA_BANK. A bank that is not here is listed as NOT RUN.
-# $VERIFY_LANES suites at once (default 3, two with 8 GB of memory), $STEP_TIMEOUT seconds each, logs in $VERIFY_LOGS.
+# $VERIFY_LANES suites at once (default: the slots of slotchrome, else up to 3), $STEP_TIMEOUT seconds each, logs in $VERIFY_LOGS.
 # Not here: Firestore rules tests (cd tools/rules-test && npm test) and the live video checks (check_videos.py).
 [ -d /opt/homebrew/bin ] && PATH="/opt/homebrew/bin:$PATH" && export PATH
 major=$(node -p 'process.versions.node.split(".")[0]' 2>/dev/null || echo 0)

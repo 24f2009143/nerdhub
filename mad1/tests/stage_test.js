@@ -5,20 +5,21 @@
  * reduced motion, arrow keys), and the two frontend traces proven against the browser's own cascade and event order.
  * Usage: node tests/stage_test.js [--shots DIR]     (needs Google Chrome or CHROME=/path; no npm packages) */
 "use strict";
-const http = require("http"), fs = require("fs"), path = require("path"), { spawn } = require("child_process");
+const http = require("http"), fs = require("fs"), path = require("path");
 const { loadData, ROOT } = require("./load_data");
 const SHOTS = process.argv.includes("--shots") ? process.argv[process.argv.indexOf("--shots") + 1] : null;
-const CHROME = process.env.CHROME || ["/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", "/usr/bin/google-chrome", "/usr/bin/chromium", "/usr/bin/chromium-browser"].find(p => fs.existsSync(p));
+const { launchChrome, CHROME } = require("../../tests/chrome.js");
 const TYPES = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".svg": "image/svg+xml", ".woff2": "font/woff2", ".woff": "font/woff", ".ttf": "font/ttf" };
-const { sweep, turn } = require("../../tests/pace");
-const { tmpDir } = require("../../tests/tmp.js");
+const { fastClock, sweep, turn } = require("../../tests/pace");
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 /* the site's optional sign-in sync (js/sync.js) asks for Firebase at boot; it is blocked here and counted apart */
 const SYNC_HOSTS = /^https:\/\/(www\.gstatic\.com\/firebasejs\/|[\w-]+\.googleapis\.com\/|[\w-]+\.firebaseapp\.com\/)/;
+const AT_ONCE = Number(process.env.STAGE_AT_ONCE) || 4;
 const sync = [];
 const problems = [], external = [], counts = { frames: 0, motion: 0, traces: 0 };
-let where = "start";
-const fail = (m) => problems.push(where + ": " + m);
+/* The passes run side by side, each in a tab of its own with its own storage: most of their time is waiting for motion. */
+const section = new (require("async_hooks").AsyncLocalStorage)(), here = () => (section.getStore() || { where: "start" }).where, at = w => { section.getStore().where = w; };
+const fail = (m) => problems.push(here() + ": " + m);
 
 const { APP } = loadData();
 const STAGES = [];
@@ -110,25 +111,29 @@ function leftovers(id) {
     rsp.writeHead(200, { "Content-Type": TYPES[path.extname(f)] || "application/octet-stream" }); fs.createReadStream(f).pipe(rsp);
   });
   await new Promise(r => srv.listen(0, "127.0.0.1", r));
-  const ORIGIN = "http://127.0.0.1:" + srv.address().port, dir = tmpDir("mad1-stage-");
-  const proc = spawn(CHROME, ["--headless=new", "--remote-debugging-port=0", "--user-data-dir=" + dir, "--no-first-run", "--no-default-browser-check", "--disable-extensions", "--disable-background-networking", "--disable-component-update", "--disable-sync", "about:blank"], { stdio: ["ignore", "ignore", "pipe"] });
-  const ws = await new Promise((res, rej) => { let buf = ""; proc.stderr.on("data", d => { buf += d; const m = buf.match(/DevTools listening on (ws:\/\/\S+)/); if (m) res(m[1]) }); setTimeout(() => rej(new Error("chrome did not start\n" + buf)), 20000) });
+  const ORIGIN = "http://127.0.0.1:" + srv.address().port;
+  const { proc, ws: ws, dir } = await launchChrome("mad1-stage-", ["--disable-component-update", "--disable-sync", "--disable-background-timer-throttling", "--disable-renderer-backgrounding", "--disable-backgrounding-occluded-windows"]);
   const cdp = new CDP(ws); await cdp.open();
-  const { targetId } = await cdp.send("Target.createTarget", { url: "about:blank" });
+  /* a tab with the site open at this width */
+  async function tab(width) {
+  const { browserContextId } = await cdp.send("Target.createBrowserContext");
+  const { targetId } = await cdp.send("Target.createTarget", { url: "about:blank", browserContextId });
   const { sessionId: S } = await cdp.send("Target.attachToTarget", { targetId, flatten: true });
-  const send = (m, p) => cdp.send(m, p, S);
+  const send = (m, p) => cdp.send(m, p, S), mine = section.getStore();
   cdp.handlers.push(m => {
     if (m.sessionId !== S) return; const p = m.params || {};
     if (m.method === "Fetch.requestPaused") {
       if (p.request.url.startsWith(ORIGIN) || p.request.url.startsWith("data:")) send("Fetch.continueRequest", { requestId: p.requestId }).catch(() => {});
       else { (SYNC_HOSTS.test(p.request.url) ? sync : external).push(p.request.url); send("Fetch.failRequest", { requestId: p.requestId, errorReason: "InternetDisconnected" }).catch(() => {}) }
     }
-    if (m.method === "Runtime.exceptionThrown") fail("page error " + (p.exceptionDetails.exception?.description || p.exceptionDetails.text));
-    if (m.method === "Runtime.consoleAPICalled" && ["error", "warning", "assert"].includes(p.type)) fail("console." + p.type + " " + p.args.map(a => a.value || a.description).join(" "));
-    if (m.method === "Log.entryAdded" && ["error", "warning"].includes(p.entry.level) && !(SYNC_HOSTS.test(p.entry.url || "") && /ERR_INTERNET_DISCONNECTED/.test(p.entry.text))) fail("log " + p.entry.text + " " + (p.entry.url || ""));
+    if (m.method === "Runtime.exceptionThrown") problems.push(mine.where + ": page error " + (p.exceptionDetails.exception?.description || p.exceptionDetails.text));
+    if (m.method === "Runtime.consoleAPICalled" && ["error", "warning", "assert"].includes(p.type)) problems.push(mine.where + ": console." + p.type + " " + p.args.map(a => a.value || a.description).join(" "));
+    if (m.method === "Log.entryAdded" && ["error", "warning"].includes(p.entry.level) && !(SYNC_HOSTS.test(p.entry.url || "") && /ERR_INTERNET_DISCONNECTED/.test(p.entry.text))) problems.push(mine.where + ": log " + p.entry.text + " " + (p.entry.url || ""));
   });
   await send("Fetch.enable", { patterns: [{ urlPattern: "*" }] });
   for (const m of ["Page.enable", "Runtime.enable", "Network.enable", "Log.enable"]) await send(m);
+  await send("Emulation.setFocusEmulationEnabled", { enabled: true });
+  await fastClock(send);
   async function ev(expr) {
     const r = await send("Runtime.evaluate", { expression: expr, awaitPromise: true, returnByValue: true });
     if (r.exceptionDetails) throw new Error(r.exceptionDetails.exception?.description || r.exceptionDetails.text);
@@ -150,19 +155,29 @@ function leftovers(id) {
   async function settled(id) { await sleep(300); for (let i = 0; i < 40 && await ev(`${q(id)}._motion.busy()`); i++) await sleep(50) }
   async function viewport(width) { await send("Emulation.setDeviceMetricsOverride", { width, height: width < 500 ? 760 : 900, deviceScaleFactor: width < 500 ? 2 : 1, mobile: width < 500 }) }
 
-  await viewport(1280);
+  await viewport(width);
   await send("Page.navigate", { url: ORIGIN + "/index.html" });
   for (let i = 0; i < 100; i++) { await sleep(100); try { if (await ev("document.documentElement.dataset.ready==='1'")) break } catch (e) {} }
+  return { send, ev, call, q, open, slide, click, index, settled, viewport };
+  }
+  const jobs = [];
+  if (SHOTS) fs.mkdirSync(SHOTS, { recursive: true });
+
+  jobs.push(async () => {
+  at("motion library");
+  const { ev } = await tab(1280);
   const lib = await ev(`({anime:typeof anime.animate,dur:VizMotion.duration})`);
   if (lib.anime !== "function" || lib.dur !== 280) fail("motion library " + JSON.stringify(lib));
   if (!/@version v4\.5\.0/.test(fs.readFileSync(path.join(ROOT, "vendor/anime/anime.umd.min.js"), "utf8").slice(0, 200))) fail("Anime.js is not 4.5.0");
-  if (SHOTS) fs.mkdirSync(SHOTS, { recursive: true });
+  });
 
   /* every frame of every stage, four ways */
-  for (const [width, dark] of sweep([1280, 360], [false, true])) {
+  for (const [width, dark] of sweep([1280, 360], [false, true])) jobs.push(async () => {
+    at(width + (dark ? " dark" : " light"));
+    const { send, ev, call, q, open, slide, viewport } = await tab(width);
     await viewport(width); await ev(`(APP.setTheme(${dark}),location.hash="#home",true)`); await sleep(100);
     for (const s of STAGES) {
-      where = s.b.id + " " + width + (dark ? " dark" : " light"); await open(s);
+      at(s.b.id + " " + width + (dark ? " dark" : " light")); await open(s);
       let first = null;
       for (let k = 0; k < s.b.frames.length; k++) {
         await slide(s.b.id, k);
@@ -179,13 +194,15 @@ function leftovers(id) {
         fs.writeFileSync(path.join(SHOTS, `${s.b.id}-${width}-${dark ? "dark" : "light"}.png`), Buffer.from(shot.data, "base64"));
       }
     }
-  }
+  });
 
   /* motion */
-  for (const [i, [width, dark]] of sweep([1280, 360], [false, true]).entries()) {
+  for (const [i, [width, dark]] of sweep([1280, 360], [false, true]).entries()) jobs.push(async () => {
+    at("motion " + width + (dark ? " dark" : " light"));
+    const { send, ev, call, q, open, slide, click, index, settled, viewport } = await tab(width);
     await viewport(width); await ev(`(APP.setTheme(${dark}),location.hash="#home",true)`); await sleep(100);
     for (const s of turn(STAGES, i, 2)) {
-      const id = s.b.id, n = s.b.frames.length; where = "motion " + id + " " + width + (dark ? " dark" : " light");
+      const id = s.b.id, n = s.b.frames.length; at("motion " + id + " " + width + (dark ? " dark" : " light"));
       const expect = (ok, m) => { counts.motion++; if (!ok) fail(m) };
       const clean = async m => { const l = await call(leftovers, id); expect(!l.length, m + ": " + l.slice(0, 3).join("; ")) };
       await open(s);
@@ -225,22 +242,29 @@ function leftovers(id) {
         await settled(id); await clean("after keys");
       }
     }
-  }
+  });
 
+  jobs.push(async () => {
+  at("reduced motion");
+  const { send, ev, call, open, click } = await tab(1280);
   /* reduced motion */
   await send("Emulation.setEmulatedMedia", { features: [{ name: "prefers-reduced-motion", value: "reduce" }] });
   await ev(`(location.hash="#home",true)`); await sleep(100);
   for (const s of STAGES) {
-    where = "reduced motion " + s.b.id; await open(s);
+    at("reduced motion " + s.b.id); await open(s);
     for (let k = 1; k < s.b.frames.length; k++) {
       counts.motion++; if (await click(s.b.id, "stg-next")) fail("animated at step " + (k + 1));
       (await call(leftovers, s.b.id)).forEach(fail);
     }
   }
   await send("Emulation.setEmulatedMedia", { features: [] });
+  });
 
+  jobs.push(async () => {
+  at("cascade trace");
+  const { ev } = await tab(1280);
   /* frontend traces against the browser itself */
-  where = "cascade trace";
+  at("cascade trace");
   const st = id => STAGES.find(s => s.b.id === id).b;
   const cascade = await ev(`(()=>{const f=document.createElement("iframe");document.body.appendChild(f);const d=f.contentDocument;
     const add=[["p","gray"],[".tip","green"],["p","orange"],[".warn","purple"],["#note","blue"],null,[".tip","teal !important"]];
@@ -261,7 +285,7 @@ function leftovers(id) {
     f.strip.rows.forEach(row => { counts.traces++; if (!known[row[0] + "|" + row[2]]) fail("unknown rule row " + row); if (row[0] !== ".tip !important" && row[1] !== spec(row[0])) fail("specificity of " + row[0] + " shown as " + row[1]) });
     eq(f.strip.rows[f.strip.mark[0]][2], r.colour, "highlighted row");
   });
-  where = "event trace";
+  at("event trace");
   const events = await ev(`(()=>{const f=document.createElement("iframe");document.body.appendChild(f);const d=f.contentDocument;
     d.body.innerHTML='<div id="shed"><ul id="tools"><li><button id="hose">Water</button></li></ul></div>';
     let log=[],stop=false;const on=(id,cap)=>d.getElementById(id).addEventListener("click",e=>{const phase=["","capture","target","bubble"][e.eventPhase];log.push({row:e.currentTarget.id+" "+phase+", target "+e.target.id,phase,cur:e.currentTarget.id});if(stop&&id==="hose")e.stopPropagation()},cap);
@@ -273,11 +297,15 @@ function leftovers(id) {
     if (f.metrics.map(m => m[1]).join() !== want.join()) fail("frame " + (k + 1) + " telemetry " + f.metrics.map(m => m[1]) + " but browser " + want);
     if (f.strip.rows.join("|") !== log.map(x => x.row).join("|")) fail("frame " + (k + 1) + " log differs: " + log.map(x => x.row).join("|"));
   });
+  });
+
+  const next = jobs[Symbol.iterator]();
+  await Promise.all(Array.from({ length: AT_ONCE }, async () => { for (const job of next) await section.run({ where: "start" }, job); }));
 
   proc.kill(); srv.close();
-  where = "offline"; external.forEach(u => fail("external request " + u));
+  section.enterWith({ where: "offline" }); external.forEach(u => fail("external request " + u));
   const uniq = [...new Set(problems)];
   console.log(`stage_test: ${STAGES.length} stages; ${counts.frames} frame renders checked (1280/360 px, light/dark); ${counts.motion} motion checks; ${counts.traces} browser trace comparisons; ${external.length} external requests (plus ${sync.length} blocked requests of the optional Firebase sync)`);
   if (uniq.length) { console.log(uniq.length + " problem(s):"); uniq.slice(0, 60).forEach(p => console.log("  - " + p)); process.exit(1) }
   console.log("PASS"); process.exit(0);
-})().catch(e => { console.error(where, e); process.exit(2) });
+})().catch(e => { console.error(here(), e); process.exit(2) });

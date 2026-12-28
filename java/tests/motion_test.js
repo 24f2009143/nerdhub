@@ -7,15 +7,14 @@
  * The page is offline and any request that leaves the local server is a failure.
  * Usage: node tests/motion_test.js      (CHROME=/path to override) */
 "use strict";
-const http = require("http"), fs = require("fs"), path = require("path"), { spawn } = require("child_process");
+const http = require("http"), fs = require("fs"), path = require("path");
 const ROOT = path.resolve(__dirname, "..");
-const CHROME = process.env.CHROME || ["/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", "/usr/bin/google-chrome", "/usr/bin/chromium", "/usr/bin/chromium-browser"].find(p => fs.existsSync(p));
+const { launchChrome, CHROME } = require("../../tests/chrome.js");
 const TYPES = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".svg": "image/svg+xml", ".woff2": "font/woff2", ".woff": "font/woff", ".ttf": "font/ttf" };
 const problems = [], external = [], requests = [];
 let checks = 0;
 const fail = (where, msg) => problems.push(where + ": " + msg);
 const { sweep } = require("../../tests/pace");
-const { tmpDir } = require("../../tests/tmp.js");
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 function serve() {
@@ -29,16 +28,7 @@ function serve() {
     srv.listen(0, "127.0.0.1", () => res(srv));
   });
 }
-function launch() {
-  return new Promise((res, rej) => {
-    const dir = tmpDir("motion-chrome-");
-    const p = spawn(CHROME, ["--headless=new", "--remote-debugging-port=0", "--user-data-dir=" + dir, "--no-first-run", "--no-default-browser-check", "--disable-extensions", "--disable-background-networking", "--disable-component-update", "--disable-sync", "--window-size=1280,900", "about:blank"], { stdio: ["ignore", "ignore", "pipe"] });
-    let buf = "";
-    p.stderr.on("data", d => { buf += d; const m = buf.match(/DevTools listening on (ws:\/\/\S+)/); if (m) { clearTimeout(slow); res({ proc: p, ws: m[1] }); } });
-    p.on("exit", c => rej(new Error("chrome exited " + c + "\n" + buf)));
-    const slow = setTimeout(() => { p.kill(); rej(new Error("chrome did not start\n" + buf)); }, 20000);
-  });
-}
+function launch() { return launchChrome("motion-chrome-", ["--disable-component-update", "--disable-sync", "--window-size=1280,900"]); }
 class CDP {
   constructor(url) { this.id = 0; this.wait = {}; this.handlers = []; this.ws = new WebSocket(url); }
   open() { return new Promise((r, j) => { this.ws.onopen = r; this.ws.onerror = j; this.ws.onmessage = e => this.msg(JSON.parse(e.data)); this.ws.onclose = () => Object.values(this.wait).forEach(w => w.j(new Error("lost the connection to Chrome"))); }); }

@@ -37,7 +37,7 @@ test("a change runs its own part, a core change the walk through the site", () =
 test("--full holds every browser suite there is, and each names a file that exists", () => {
   const all = plan.everything(), listed = new Set(all.map(s => path.posix.join(s.cwd, s.args[0])));
   for (const s of all) assert.ok(fs.existsSync(path.join(root, s.cwd, s.args[0])), s.name);
-  const drives = tracked(root).filter(f => /(^|\/)tests\/.*(_test|_check)\.js$/.test(f) && /remote-debugging-port|chrome\.js"\)/.test(fs.readFileSync(path.join(root, f), "utf8")));
+  const drives = tracked(root).filter(f => /(^|\/)tests\/.*(_test|_check)\.js$/.test(f) && /launchChrome|chrome\.js"\)/.test(fs.readFileSync(path.join(root, f), "utf8")));
   assert.deepEqual(drives.filter(f => !listed.has(f)), []);
 });
 

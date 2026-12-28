@@ -5,7 +5,7 @@
 "use strict";
 const fs = require("fs"), path = require("path"), { execFileSync } = require("child_process");
 const { tmpDir } = require("../../tests/tmp.js");
-const CHROME = process.env.CHROME || ["/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", "/usr/bin/google-chrome", "/usr/bin/chromium"].find(p => fs.existsSync(p));
+const { CHROME } = require("../../tests/chrome.js");
 const [file, expr] = process.argv.slice(2);
 const dir = tmpDir("mad1-render-");
 const html = fs.readFileSync(file, "utf8") + '\n<script>window.addEventListener("load",function(){var v;try{v=(' + expr + ')}catch(e){v="ERROR "+e.message}var p=document.createElement("pre");p.id="__out";p.textContent=JSON.stringify(v);document.body.appendChild(p)});</script>';

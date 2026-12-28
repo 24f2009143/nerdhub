@@ -42,6 +42,9 @@ Keep commands short: run independent ones side by side, and give anything that m
 - In a browser test: wait for a condition or `settle` (`tests/pace.js`), never for a guessed time; one Chrome for the whole file; cover each screen size and
   theme once, and leave every combination to `--full`. No loop over all pages where a few of each kind find the same fault.
 - `tools/verify.mjs` alone decides how many Chromes run at once. Do not start suites side by side yourself.
+- Start a browser only with `launchChrome` or `open` from `tests/chrome.js`: it goes through the machine's broker (`slotchrome`) where there is one,
+  and fails a suite at once when the browser dies or stops answering. A page full of transitions may call `fastClock` from `tests/pace.js`, never one whose checks time a response: computing counts several times over on that clock.
+- CI checks layout on the public build only (`tests/public_layout.js`). Never give a browser job the private packs: its logs are public.
 - A new page folder or shared script needs its rule in `tools/lib/verify-plan.js`; a gate test fails without one.
 
 ## Commands

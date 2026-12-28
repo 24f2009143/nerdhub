@@ -6,9 +6,14 @@
  *   await c.close()                          always call it: it ends Chrome, removes the profile and stops the server
  */
 "use strict";
-const http = require("node:http"), fs = require("node:fs"), path = require("node:path"), { spawn } = require("node:child_process");
+const http = require("node:http"), fs = require("node:fs"), os = require("node:os"), path = require("node:path"), { spawn } = require("node:child_process");
 const { tmpDir } = require("./tmp.js");
-const CHROME = process.env.CHROME || ["/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", "/usr/bin/google-chrome", "/usr/bin/chromium", "/usr/bin/chromium-browser"].find(p => fs.existsSync(p));
+/* The browser: $CHROME, else slotchrome (the machine's shared broker, which queues and cleans up: see README.md), else Chrome. */
+const BROKER = path.join(os.homedir(), ".local/bin/slotchrome");
+const CHROME = process.env.CHROME || [BROKER, "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", "/usr/bin/google-chrome", "/usr/bin/chromium", "/usr/bin/chromium-browser"].find(p => fs.existsSync(p));
+const COMMON = ["--headless=new", "--remote-debugging-port=0", "--no-first-run", "--no-default-browser-check", "--disable-extensions", "--disable-background-networking"];
+/* seconds one DevTools command may go unanswered; a suite whose single evaluation walks a whole page for longer sets it higher */
+const COMMAND_LIMIT = () => Number(process.env.NH_CDP_TIMEOUT) || 900;
 const TYPES = { ".html": "text/html", ".js": "text/javascript", ".mjs": "text/javascript", ".css": "text/css", ".svg": "image/svg+xml", ".png": "image/png", ".webp": "image/webp", ".ico": "image/x-icon", ".woff2": "font/woff2", ".json": "application/json", ".webmanifest": "application/manifest+json", ".wasm": "application/wasm" };
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
@@ -24,26 +29,84 @@ function serve(root) {
   return new Promise(r => srv.listen(0, "127.0.0.1", () => r(srv)));
 }
 
+let ending = false;
+/** a browser that died, hung or lost its renderer fails the suite at once, instead of leaving it waiting for its time limit */
+function fail(why) {
+  if (ending) return;
+  ending = true;
+  console.error("FAIL browser: " + why);
+  process.exit(2);
+}
+
+/** every DevTools socket of this process gets a time limit on each command and notices a crash, however the suite talks to it */
+let guarded = false;
+const browsers = new Map();   /* DevTools port → its process: a socket that closes after the suite ended that browser is no crash */
+function guard() {
+  if (guarded) return;
+  guarded = true;
+  const send = WebSocket.prototype.send, close = WebSocket.prototype.close, sockets = new WeakMap(), shut = new WeakSet();
+  WebSocket.prototype.close = function (...args) { shut.add(this); return close.apply(this, args); };
+  WebSocket.prototype.send = function (data) {
+    if (!this.url.includes("/devtools/")) return send.call(this, data);
+    let waiting = sockets.get(this);
+    if (!waiting) {
+      sockets.set(this, waiting = new Map());
+      this.addEventListener("message", e => {
+        if (e.data.startsWith('{"method":"Inspector.targetCrashed"')) fail("the page's renderer crashed");
+        const id = /^\{"id":(\d+)/.exec(e.data);
+        if (id) { clearTimeout(waiting.get(+id[1])); waiting.delete(+id[1]); }
+      });
+      this.addEventListener("close", () => { if (waiting.size && !shut.has(this) && !browsers.get(new URL(this.url).port)?.killed) setTimeout(() => fail("the connection to the browser closed with " + waiting.size + " command(s) unanswered"), 500).unref(); });
+    }
+    const m = JSON.parse(data), limit = COMMAND_LIMIT();
+    if (m.method === "Browser.close") ending = true;
+    waiting.set(m.id, setTimeout(() => fail(m.method + " had no answer in " + limit + " s: " + JSON.stringify(m.params || {}).slice(0, 200)), limit * 1000).unref());
+    return send.call(this, data);
+  };
+}
+
+/** a headless browser with its own empty profile. Resolves to {proc, ws, dir} once it listens; the caller ends it with proc.kill() */
+function launchChrome(prefix, flags = []) {
+  if (!CHROME) return Promise.reject(new Error("No Chrome found: set CHROME=/path/to/chrome"));
+  guard();
+  const dir = tmpDir(prefix);
+  const proc = spawn(CHROME, [...COMMON, "--user-data-dir=" + dir, ...flags, "about:blank"], { stdio: ["ignore", "ignore", "pipe"] });
+  return new Promise((ok, no) => {
+    let text = "", timer, listening = false;
+    const within = s => { clearTimeout(timer); timer = setTimeout(() => { proc.kill("SIGKILL"); no(new Error("Chrome did not start: " + text)); }, s * 1000); };
+    within(30);
+    proc.stderr.on("data", d => {
+      if (listening) return;
+      text += d;
+      /* queued behind other browsers is not a failure to start */
+      if (/slotchrome: waiting/.test(d)) { within(960); console.log("queued for a browser slot"); }
+      const slot = /slotchrome: slot .* after (\d+)s/.exec(d);
+      if (slot) { within(30); console.log("got a browser slot after " + slot[1] + "s"); }
+      const m = /DevTools listening on (ws:\S+)/.exec(text);
+      if (m) { listening = true; browsers.set(new URL(m[1]).port, proc); clearTimeout(timer); ok({ proc, ws: m[1], dir }); }
+    });
+    proc.on("error", no);
+    proc.once("exit", (code, signal) => {
+      clearTimeout(timer);
+      if (!listening) return no(new Error("Chrome ended (" + code + "): " + text));
+      /* ended by the suite (proc.kill, Browser.close) or by the runner: not a crash */
+      if (!proc.killed) setTimeout(() => fail("Chrome ended on its own (" + (signal || code) + ")"), 1000).unref();
+    });
+  });
+}
+
 async function open(root) {
-  if (!CHROME) throw new Error("No Chrome found: set CHROME=/path/to/chrome");
   root = path.resolve(root);
   const srv = await serve(root), origin = "http://127.0.0.1:" + srv.address().port;
-  const dir = tmpDir("nerdhub-chrome-");
-  const proc = spawn(CHROME, ["--headless=new", "--remote-debugging-port=0", "--user-data-dir=" + dir, "--no-first-run", "--no-default-browser-check", "--disable-extensions", "--disable-background-networking", "--hide-scrollbars", "--mute-audio", "about:blank"], { stdio: ["ignore", "ignore", "pipe"] });
+  const { proc, ws: url, dir } = await launchChrome("nerdhub-chrome-", ["--hide-scrollbars", "--mute-audio"]).catch(e => { srv.close(); throw e; });
   const stop = async () => {
-    const gone = new Promise(r => proc.once("exit", r));
+    const gone = proc.exitCode !== null || proc.signalCode !== null ? Promise.resolve() : new Promise(r => proc.once("exit", r));
     proc.kill("SIGTERM");
     await Promise.race([gone, sleep(4000).then(() => proc.kill("SIGKILL"))]);
     srv.closeAllConnections(); srv.close();
     fs.rmSync(dir, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 });
   };
   try {
-    const url = await new Promise((ok, no) => {
-      let text = "";
-      proc.stderr.on("data", d => { text += d; const m = /DevTools listening on (ws:\S+)/.exec(text); if (m) ok(m[1]); });
-      proc.once("exit", code => no(new Error("Chrome ended (" + code + "): " + text)));
-      setTimeout(() => no(new Error("Chrome did not start: " + text)), 20000).unref();
-    });
     const ws = new WebSocket(url), wait = new Map();
     await new Promise((ok, no) => { ws.onopen = ok; ws.onerror = no; });
     let id = 0, S, requests = new Map();
@@ -96,4 +159,4 @@ async function open(root) {
     return c;
   } catch (e) { await stop(); throw e; }
 }
-module.exports = { open, sleep };
+module.exports = { open, sleep, launchChrome, CHROME };

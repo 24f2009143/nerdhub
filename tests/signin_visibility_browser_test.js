@@ -11,10 +11,9 @@
  * Needs Google Chrome (or CHROME=/path). No npm packages. Usage: node tests/signin_visibility_browser_test.js [site]
  * SHOTS=/some/folder also saves a screenshot of every state. */
 "use strict";
-const fs = require("fs"), path = require("path"), http = require("http"), { spawn } = require("child_process");
-const { tmpDir } = require("./tmp.js");
+const fs = require("fs"), path = require("path"), http = require("http");
 const REPO = path.resolve(__dirname, "..");
-const CHROME = process.env.CHROME || ["/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", "/usr/bin/google-chrome", "/usr/bin/chromium"].find(p => fs.existsSync(p));
+const { launchChrome, CHROME } = require("./chrome.js");
 const SITES = ["java", "mad1", "mlf", "mlt", "pdsa"];
 const ONLY = process.argv[2];
 const TYPES = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".svg": "image/svg+xml", ".png": "image/png", ".woff2": "font/woff2", ".woff": "font/woff", ".ttf": "font/ttf", ".json": "application/json", ".webmanifest": "application/manifest+json" };
@@ -43,13 +42,7 @@ const serve = () => new Promise(res => {
   });
   srv.listen(0, "127.0.0.1", () => res(srv));
 });
-const launch = () => new Promise((res, rej) => {
-  const dir = tmpDir("nerdhub-signin-");
-  const p = spawn(CHROME, ["--headless=new", "--remote-debugging-port=0", "--user-data-dir=" + dir, "--no-first-run", "--no-default-browser-check", "--disable-extensions", "--disable-gpu", "--hide-scrollbars", "about:blank"], { stdio: ["ignore", "ignore", "pipe"] });
-  let buf = "";
-  p.stderr.on("data", d => { buf += d; const m = buf.match(/DevTools listening on (ws:\/\/\S+)/); if (m) res({ proc: p, ws: m[1], dir }); });
-  setTimeout(() => rej(new Error("chrome did not start\n" + buf)), 20000).unref();
-});
+const launch = () => launchChrome("nerdhub-signin-", ["--disable-gpu", "--hide-scrollbars"]);
 
 /* the button, as a tap would find it: where its visible box is, and what is on top at the centre of that box */
 const BUTTON = `(function(){var c=document.querySelector('#sync-chip,#btn-sync'),r=c.getBoundingClientRect(),

@@ -4,10 +4,10 @@
  * lookup links, filter, pills, Hide answers and the print layout.
  *     node tests/cheatsheet_browser_test.js            (SHOTS=/dir also writes screenshots and print.pdf; CHROME=/path) */
 "use strict";
-const http = require("http"), fs = require("fs"), path = require("path"), vm = require("vm"), { spawn } = require("child_process");
+const http = require("http"), fs = require("fs"), path = require("path"), vm = require("vm");
 const ROOT = path.resolve(__dirname, "..");
 const SHOTS = process.env.SHOTS || "";
-const CHROME = process.env.CHROME || ["/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", "/usr/bin/google-chrome", "/usr/bin/chromium", "/usr/bin/chromium-browser"].find(p => fs.existsSync(p));
+const { launchChrome, CHROME } = require("../../tests/chrome.js");
 const TYPES = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".svg": "image/svg+xml", ".woff2": "font/woff2", ".woff": "font/woff", ".ttf": "font/ttf", ".json": "application/json" };
 const DATA = {};
 vm.runInNewContext(fs.readFileSync(path.join(ROOT, "js/data/cheat-data.js"), "utf8"), { window: { APP: DATA } });
@@ -17,7 +17,6 @@ const problems = [];
 let checks = 0, where = "start";
 const ok = (cond, what) => { checks++; if (!cond) problems.push(where + ": " + what); };
 const { themesAt } = require("../../tests/pace");
-const { tmpDir } = require("../../tests/tmp.js");
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 function serve() {
@@ -31,15 +30,7 @@ function serve() {
     srv.listen(0, "127.0.0.1", () => res(srv));
   });
 }
-function launch() {
-  return new Promise((res, rej) => {
-    const dir = tmpDir("cheat-chrome-");
-    const p = spawn(CHROME, ["--headless=new", "--remote-debugging-port=0", "--user-data-dir=" + dir, "--no-first-run", "--no-default-browser-check", "--disable-extensions", "--disable-background-networking", "--disable-component-update", "--disable-sync", "about:blank"], { stdio: ["ignore", "ignore", "pipe"] });
-    let buf = "";
-    p.stderr.on("data", d => { buf += d; const m = buf.match(/DevTools listening on (ws:\/\/\S+)/); if (m) res({ proc: p, ws: m[1], dir }); });
-    setTimeout(() => rej(new Error("chrome did not start\n" + buf)), 20000);
-  });
-}
+function launch() { return launchChrome("cheat-chrome-", ["--disable-component-update", "--disable-sync"]); }
 
 /* runs in the page: everything that can be wrong with the layout at this size */
 const AUDIT = `(function(){

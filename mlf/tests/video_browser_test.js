@@ -5,10 +5,10 @@
  * Every non-local request is blocked here, so no clip is really played. Needs Google Chrome (or CHROME=/path).
  * Usage: node tests/video_browser_test.js [--shots <dir>] */
 "use strict";
-const http = require("http"), fs = require("fs"), path = require("path"), { spawn } = require("child_process");
+const http = require("http"), fs = require("fs"), path = require("path");
 const ROOT = path.resolve(__dirname, ".."), SUB = path.basename(ROOT), MLF = SUB === "mlf";
 const SHOTS = process.argv.includes("--shots") ? process.argv[process.argv.indexOf("--shots") + 1] : "";
-const CHROME = process.env.CHROME || ["/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", "/usr/bin/google-chrome", "/usr/bin/chromium"].find(p => fs.existsSync(p));
+const { launchChrome, CHROME } = require("../../tests/chrome.js");
 const TYPES = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".svg": "image/svg+xml", ".woff2": "font/woff2", ".woff": "font/woff", ".ttf": "font/ttf" };
 const SYNC = /^https:\/\/(www\.gstatic\.com\/firebasejs\/|[\w-]+\.googleapis\.com\/|[\w-]+\.firebaseapp\.com\/)/;
 const VIDEO = /youtube|youtu\.be|ytimg|googlevideo|ggpht/;
@@ -18,7 +18,6 @@ const problems = [], requests = [], external = [], failing = {};
 let checks = 0, where = "start", expecting = false, syncAsked = 0;
 const ok = (c, m) => { checks++; if (!c) problems.push(where + ": " + m); };
 const { sweep } = require("../../tests/pace");
-const { tmpDir } = require("../../tests/tmp.js");
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 const serve = () => new Promise(res => {
@@ -32,13 +31,7 @@ const serve = () => new Promise(res => {
   });
   srv.listen(0, "127.0.0.1", () => res(srv));
 });
-const launch = () => new Promise((res, rej) => {
-  const dir = tmpDir(SUB + "-panic-");
-  const p = spawn(CHROME, ["--headless=new", "--remote-debugging-port=0", "--user-data-dir=" + dir, "--no-first-run", "--no-default-browser-check", "--disable-extensions", "--disable-background-networking", "--disable-component-update", "--disable-sync", "--hide-scrollbars", "about:blank"], { stdio: ["ignore", "ignore", "pipe"] });
-  let buf = "";
-  p.stderr.on("data", d => { buf += d; const m = buf.match(/DevTools listening on (ws:\/\/\S+)/); if (m) res({ proc: p, ws: m[1], dir }); });
-  setTimeout(() => rej(new Error("chrome did not start\n" + buf)), 20000).unref();
-});
+const launch = () => launchChrome(SUB + "-panic-", ["--disable-component-update", "--disable-sync", "--hide-scrollbars"]);
 
 /* runs in the page: layout and text checks inside `sel` */
 function inspect(sel) {

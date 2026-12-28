@@ -38,3 +38,29 @@ jobs:
           NERDHUB_PACKS_REPO: krishnbhagat/nerdhub-packs
           NERDHUB_PACKS_TOKEN: ${{ secrets.NERDHUB_PACKS_TOKEN }}
         run: node tools/packs-lock.mjs release
+
+  # Browser checks on the public build only: this repository is public, so its runners cost nothing and its logs are read by anyone.
+  # The private packs are never fetched here. Every suite that needs them runs on the author's machine (tools/verify-nerdhub.sh).
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .node-version
+
+      - name: Build the public site
+        run: node tools/assemble-build.mjs
+        env:
+          NERDHUB_BUILD_OUT: ${{ runner.temp }}/public
+          NERDHUB_PACKS_DIR: ""
+          NERDHUB_SKIP_DEPLOY_GATE: "1"
+
+      - name: Every public page at 360 and 1280, light and dark
+        run: node tests/public_layout.js "$RUNNER_TEMP/public" --shard ${{ matrix.shard }}/4
