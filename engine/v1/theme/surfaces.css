@@ -443,6 +443,10 @@ html[data-quick="on"] .nh-deep, html[data-quick="on"] .nh-co-analogy, html[data-
 
 /* small layout helpers the surfaces use instead of inline styles */
 .nh-page { display: block; }
+/* what an exam page says before the engine has drawn it (tools/lib/exam-pages.js) */
+.nh-boot { max-width: 42rem; margin: 0 auto; padding: 32px 16px; color: var(--nh-ink); font-family: var(--nh-font-ui); }
+.nh-boot h1 { margin: 0 0 8px; font-size: var(--nh-t7); line-height: 1.2; }
+.nh-boot a { display: inline-block; min-height: 24px; color: var(--nh-accent); }
 .nh-first { margin-top: 0; }
 .nh-gap { margin-bottom: 1em; }
 .nh-gap-lg { margin-bottom: 1.4em; }
