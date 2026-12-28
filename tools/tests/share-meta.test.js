@@ -23,8 +23,9 @@ test("the home page and every exam page carry their tags, and the card exists", 
 
 test("the numbers follow the catalog", () => {
   const e = catalog.ready.find(x => x.exam === "et");
-  assert.match(examShare({ ...e, questions: 1234 }), /<title>[^<]* End Term: 1,234 past questions, free · nerdhub<\/title>/);
-  assert.doesNotMatch(content(examShare({ ...e, questions: null }), "og:title"), /\d past/);
+  assert.match(examShare({ ...e, questions: 1234 }), /<title>IITM BS [^<]* End Term PYQs &amp; Mock Test · nerdhub<\/title>/);
+  assert.match(content(examShare({ ...e, questions: 1234 }), "description"), /^1,234 past /);
+  assert.doesNotMatch(content(examShare({ ...e, questions: null }), "description"), /\d past/);
   const two = [{ ...e, questions: 1000 }, { ...e, questions: 5 }, { ...e, exam: "q1", questions: 900 }];
   assert.match(content(homeShare({ ready: two }), "description"), /^1,005 past End Term questions across 2 /);
 });

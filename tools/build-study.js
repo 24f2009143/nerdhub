@@ -310,7 +310,7 @@ function guide(source, sites, noPyqs) {
   const names = sites.map(({ e }) => e.short + (/ /.test(e.short) ? " (" + e.short.replace(/ /g, "") + ")" : "")), listed = names.slice(0, -1).join(", ") + " and " + names[names.length - 1];
   const stat = (value, label) => "<div><b>" + value + "</b>" + label + "</div>";
   const parts = {
-    description: '<meta name="description" content="' + esc("IIT Madras BS Quiz 2: " + listed + " past year questions (PYQ) with solutions, lessons from scratch, and how to study them with GPT.") + '"><meta property="og:description" content="' + esc(listed + ": what is inside and how to study with it.") + '">',
+    description: '<meta name="description" content="' + esc("IIT Madras BS Quiz 2: " + listed + " past year questions (PYQ) with solutions, lessons from scratch, and how to study them with GPT.") + '"><meta property="og:description" content="' + esc(listed + ": what is inside and how to study with it.") + '"><meta name="twitter:description" content="' + esc(listed + ": what is inside and how to study with it.") + '">',
     stats: stat(sites.length, "courses") + stat(n(sites.reduce((a, x) => a + x.e.questions, 0)), "Quiz 2 questions") + stat(sites.reduce((a, x) => a + x.data.topics.length, 0), "topics"),
     courses: "\n" + sites.map(course).join("\n") + "\n",
     exams: exams.map(e => link("/" + e.dir + "/", esc(e.short + " " + e.label)) + " (" + link("/" + e.dir + "/study/", "notes") + ")").join(", ")

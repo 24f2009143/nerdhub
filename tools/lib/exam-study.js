@@ -56,8 +56,8 @@ function examPages(e, tree, noPyqs) {
   const lessons = topics.reduce((n, x) => n + x.sections.length, 0);
   add("", [], { kind: "Course guide", h1: name + " study guide", title: name + " notes, topic by topic · " + e.title + " (IITM BS)",
     description: clip("Free " + name + " study guide for IIT Madras BS " + e.title + ": " + (lessons ? count(lessons, "lesson") + " in " : "") + count(topics.length, "topic") + ", from " + topics.slice(0, 3).map(x => x.m.short || x.m.name).join(", ") + " onwards.", 158),
-    body: `<p>${esc(e.title)}. The newest paper is kept for the timed paper. Questions whose official key is wrong are in the <a href="/key-ledger/">Key Ledger</a>.</p>
-<p>${btn("../", "Open practice")}${problems.length ? btn("upsolve/", count(problems.length, "unseen problem")) : ""}${forecast ? btn("forecast/", "Sealed forecast") : ""}</p>
+    body: `<p>${esc(e.title)}. The newest paper stays out of these examples. Timed practice uses older questions. Questions whose official key is wrong are in the <a href="/key-ledger/">Key Ledger</a>.</p>
+<p>${btn("../", "Open practice")}${e.exam === "et" && topics.some(x => x.qs.length) ? btn("../#mock", "Try a timed set") : ""}${problems.length ? btn("upsolve/", count(problems.length, "unseen problem")) : ""}${forecast ? btn("forecast/", "Sealed forecast") : ""}</p>
 ` + topics.map(x => {
       const items = x.sections.map(s => `<li><a href="../${x.at}/lesson/${esc(s.id)}">${L.inline(s.title)}</a> <span>${L.inline(s.plain || "")}</span></li>`);
       const asked = x.qs.map(q => `<li><span><b>${esc(q.paper)} · Q${esc(q.qno)}</b>${q.marks ? " · " + count(+q.marks, "mark") : ""} · ${L.inline(q.pattern)}</span> <a class="check" href="../#pyq/${esc(q.uid)}">Check answer</a></li>`);
@@ -75,12 +75,13 @@ function examPages(e, tree, noPyqs) {
     const after = [
       part("formulas", "Formulas to keep", formulas.length ? L.table(["Formula", "What it means"], formulas) : ""),
       part("mistakes", "The usual mistakes", L.list("ul", traps)),
-      part("papers", "Papers that asked it", papers.length ? "<p>" + count(qs.length, "question") + " worth " + count(marksOf(qs), "mark") + " in " + count(papers.length, "older paper") + ". The newest paper is kept for the timed paper, so it is not counted here.</p>"
+      part("papers", "Papers that asked it", papers.length ? "<p>" + count(qs.length, "question") + " worth " + count(marksOf(qs), "mark") + " in " + count(papers.length, "older paper") + ". The newest paper stays out of these examples, so it is not counted here.</p>"
         + '<ul class="asked">' + papers.map(([p, list]) => "<li><span><b>" + esc(p) + "</b> · " + count(marksOf(list), "mark") + "</span> <span>" + list.map(q => '<a class="check" href="../../#pyq/' + esc(q.uid) + '" aria-label="' + esc(p + ", question " + q.qno) + '">Q' + esc(q.qno) + "</a>").join(" ") + "</span></li>").join("") + "</ul>" : ""),
       part("unseen", "Unseen problems on this topic", L.list("ul", mine.map(p => '<a href="../upsolve/' + problemSlug(p.id) + '/">' + L.inline(p.title) + "</a>")))
     ].filter(Boolean);
+    const kept = [formulas.length && "formulas", traps.length && "common mistakes"].filter(Boolean).join(" and ");
     add(x.slug, [[m.short || m.name, x.slug]], { kind: "Lesson notes", h1: m.name, title: short + " notes · " + name + " (IITM BS)",
-      description: clip(short + " for the IIT Madras BS " + e.title + " " + e.label.toLowerCase() + ": " + count(sections.length, "worked lesson") + (traps.length ? ", formulas and the usual mistakes. " : " and the formulas to keep. ") + plain(m.why), 158),
+      description: clip(short + " for the IIT Madras BS " + e.title + " " + e.label.toLowerCase() + ": " + count(sections.length, "worked lesson") + (kept ? " with " + kept : "") + ". " + plain(m.why), 158),
       body: `<p>${L.inline(m.why || "")}</p>
 <p>${btn(app + "/lesson/" + sections[0].id, "Start lesson 1 in the app →")}${btn(app + "/pyqs", "Past questions")}</p>
 <p class="meta">${count(sections.length, "lesson")}. In the app each one goes a step at a time, with pictures that move and questions that mark themselves.</p>

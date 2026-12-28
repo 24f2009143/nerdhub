@@ -128,6 +128,9 @@
 
           /* ----- keeping the session ----- */
           const save = () => { if (sess) app.setPref("mockRun", clone(sess)); };
+          /* The two events every nerdhub timed paper sends, with only what privacy.html lists: started and finished, with score and time. One
+           * of each per run: resuming, leaving and reviewing send nothing. A failure here never reaches the paper. */
+          const tell = (name, extra) => { try { if (win.nhTrack) win.nhTrack(name, Object.assign({ exam: sess.exam, run_id: sess.id, question_count: sess.uids.length, limit_sec: sess.limitSec }, extra)); } catch { /* the paper goes on */ } };
           function persistSoon() { sinceSave = 0; save(); }
 
           /* ----- the running screen ----- */
@@ -279,6 +282,7 @@
             const log = { at: now(), exam: sess.exam, got, total, n: qs.length, usedMs: pace.usedMs, allowedMs: pace.allowedMs, callouts: pace.callouts.map(c => c.text), items: items.map(it => [it.no, it.marks, it.ms, it.ok === null ? 0 : it.ok ? 1 : -1]) };
             app.store.update(s => { delete s.prefs.mockRun; s.prefs.pacing = [log].concat((s.prefs.pacing || []).slice(0, KEEP_PACING - 1)); });
             running = false; app.chrome(""); delete run.parentElement.dataset.run;
+            tell("mock_completed", { answered_count: answered, score_pct: total > 0 ? Math.max(0, Math.min(100, Math.round(100 * got / total))) : 0, duration_sec: Math.max(0, Math.min(sess.limitSec, Math.floor((now() - sess.startedAt) / 1000))), timed_out: !!auto });
             showReview({ got, total, right, answered, wrong, auto, items, pace, receipt: M.receipt(items.filter(it => !it.unscored), { timedOut }) });
           }
 
@@ -332,7 +336,7 @@
               const list = filtered(); if (!list.length) return;
               const paper = S.sampleMock(list, sizeFor(list, mins, typical), seed);
               const s = X.create({ exam: ctx.exam, seed, uids: paper.map(q => q.uid), now: now(), limitSec: mins * 60, filters: { which: f.which, topics: f.topics.slice() } });
-              const begin = () => { sess = s; save(); startRun(s); };
+              const begin = () => { sess = s; save(); startRun(s); tell("mock_started"); };
               if (saved && !finished) U.dialog(app, { title: "Start a new paper?", body: "<p>A timed paper is already in progress. Starting a new one replaces it, and its answers are not saved.</p>", actions: [{ value: "keep", label: "Keep the old one", primary: true }, { value: "new", label: "Start the new one" }], focus: "keep", cancel: "keep" }).then(v => { if (v === "new") begin(); });
               else begin();
             } else if (act === "resume") {

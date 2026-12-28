@@ -27,6 +27,7 @@ function frame(o) {
 <link rel="canonical" href="${url}">
 <meta property="og:type" content="article"><meta property="og:title" content="${esc(o.title)}"><meta property="og:description" content="${esc(o.description)}"><meta property="og:url" content="${url}">
 ${imageTags()}
+<meta name="twitter:title" content="${esc(o.title)}"><meta name="twitter:description" content="${esc(o.description)}">
 <link rel="stylesheet" href="${katex}katex.min.css">
 <link rel="stylesheet" href="${root}assets/css/tokens.css">
 <link rel="stylesheet" href="${root}study.css">

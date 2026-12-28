@@ -1,3 +1,36 @@
 # Cloudflare Pages redirects (tools/lib/publish.js publishes this file). The MLT End term lives at /mlt/endterm/.
 /mlt/et /mlt/endterm/ 301
 /mlt/et/* /mlt/endterm/:splat 301
+# A subject's bare address opens its End Term page (tools/entries.js writes these from catalog.json).
+# catalog:redirects
+/math2 /math2/et/ 301
+/math2/ /math2/et/ 301
+/stats1 /stats1/et/ 301
+/stats1/ /stats1/et/ 301
+/math1 /math1/et/ 301
+/math1/ /math1/et/ 301
+/stats2 /stats2/et/ 301
+/stats2/ /stats2/et/ 301
+/ct /ct/et/ 301
+/ct/ /ct/et/ 301
+/dbms /dbms/et/ 301
+/dbms/ /dbms/et/ 301
+/python /python/et/ 301
+/python/ /python/et/ 301
+/tds /tds/et/ 301
+/tds/ /tds/et/ 301
+/sc /sc/et/ 301
+/sc/ /sc/et/ 301
+/ba /ba/et/ 301
+/ba/ /ba/et/ 301
+/bdm /bdm/et/ 301
+/bdm/ /bdm/et/ 301
+/english1 /english1/et/ 301
+/english1/ /english1/et/ 301
+/english2 /english2/et/ 301
+/english2/ /english2/et/ 301
+/mlp /mlp/et/ 301
+/mlp/ /mlp/et/ 301
+/mad2 /mad2/et/ 301
+/mad2/ /mad2/et/ 301
+# end catalog:redirects
