@@ -40,6 +40,10 @@
       async load(uid) { const s = await fs.getDoc(fs.doc(db, 'users', uid)); return s.exists() ? s.data() : null; },
       async save(uid, data) { await fs.setDoc(fs.doc(db, 'users', uid), data); },
       async remove(uid) { await fs.deleteDoc(fs.doc(db, 'users', uid)); },
+      async transact(uid, next) {
+        const ref = fs.doc(db, 'users', uid);
+        await fs.runTransaction(db, async tx => { const s = await tx.get(ref); tx.set(ref, next(s.exists() ? s.data() : null)); });
+      },
       async report(r) { const u = auth.currentUser; if (!u) throw new Error('signed out'); const body = Object.assign({}, r); delete body.id; await countedReport(fs, db, u.uid, fs.doc(db, 'reports', r.id), body); }
     };
   }
@@ -91,11 +95,17 @@
       window.dispatchEvent(new CustomEvent('nh-pins'));
       window.MLTQ.paintTheme();
     }
+    /* The record also holds the End term page's answers, which that page may have added since this one last read it: the record is read
+     * and written in one transaction, and they are carried over (js/merge.js, keepEndterm). */
     async function push() {
       if (!user) return;
-      let body = JSON.stringify(Store.s);
-      if (body.length > 850000) { Store.s.events = Store.s.events.slice(-2000); body = JSON.stringify(Store.s); }
-      await adapter.save(user.uid, { state: body, updatedAt: Date.now(), epoch: Store.s.epoch || 0, email: user.email });
+      const { uid, email } = user;
+      await adapter.transact(uid, doc => {
+        const cloud = doc ? JSON.parse(doc.state) : null;
+        let body = JSON.stringify(MERGE.keepEndterm(Store.s, cloud));
+        if (body.length > 850000) { Store.s.events = Store.s.events.slice(-2000); body = JSON.stringify(MERGE.keepEndterm(Store.s, cloud)); }
+        return { state: body, updatedAt: Date.now(), epoch: Store.s.epoch || 0, email };
+      });
       lastOk = Date.now(); paint();
     }
     /* The progress on this device belongs to the account that last synced it. When a different account signs in, that

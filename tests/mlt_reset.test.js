@@ -1,6 +1,7 @@
 "use strict";
-/* "Reset everything" on the MLT Quiz 2 site, run on the real mlt/js/sync.js and merge.js with a stand-in database: the cloud record is
- * deleted as privacy.html says, the End term answers saved in the same record are not lost, and nothing writes the old progress back. */
+/* The MLT Quiz 2 site's cloud record, run on the real mlt/js/sync.js and merge.js with a stand-in database. "Reset everything" deletes it
+ * as privacy.html says and nothing writes the old progress back; the End term answers saved in the same record are never lost, by a reset
+ * or by an ordinary save. */
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
@@ -24,23 +25,28 @@ async function page(cloud, o = {}) {
   const log = [], keep = new Map(Object.entries(o.keep || {})), db = { doc: cloud ? { state: JSON.stringify(cloud), epoch: cloud.epoch || 0 } : null };
   let state = o.local || studied(), signIn;
   const el = () => ({ hidden: true, textContent: "", title: "", classList: { add() {}, remove() {} }, addEventListener() {} });
-  const chip = el(), nav = { onLine: !o.offline };
+  const chip = el(), nav = { onLine: !o.offline }, on = {};
+  const listen = (type, fn) => { on[type] = fn; };
+  const doc = { getElementById: id => (id === "btn-sync" ? chip : null), addEventListener: listen, hidden: false };
   const Store = { get s() { return state; }, save() {}, resetAll() { state = fresh(); state.epoch = Date.now(); } };
   const win = {
-    MLTQ_FIREBASE: { enabled: true }, NHSync: N, MERGE, MLTQ: { Store, route() {}, paintTheme() {} }, confirm: () => true, addEventListener() {}, dispatchEvent() {},
+    MLTQ_FIREBASE: { enabled: true }, NHSync: N, MERGE, MLTQ: { Store, route() {}, paintTheme() {} }, confirm: () => true, addEventListener: listen, dispatchEvent() {},
     MLTQ_SYNC_ADAPTER: {
       init: async () => {}, onAuth: cb => { signIn = cb; }, signIn: async () => {}, signOut: async () => {},
-      load: async () => { log.push("load"); return db.doc; }, save: async (uid, d) => { log.push("save"); db.doc = d; }, remove: async () => { log.push("remove"); db.doc = null; }
+      load: async () => { log.push("load"); return db.doc; }, save: async (uid, d) => { log.push("save"); db.doc = d; }, remove: async () => { log.push("remove"); db.doc = null; },
+      transact: async (uid, fn) => { log.push("save"); db.doc = fn(db.doc); }
     }
   };
   const box = { window: win, navigator: nav, location: { hash: "#home" }, CustomEvent: class {}, setTimeout, clearTimeout, console, Date, JSON,
-    document: { getElementById: id => (id === "btn-sync" ? chip : null), addEventListener() {}, hidden: false },
+    document: doc,
     localStorage: { getItem: k => (keep.has(k) ? keep.get(k) : null), setItem: (k, v) => keep.set(k, String(v)), removeItem: k => keep.delete(k) } };
   vm.runInNewContext(SOURCE, box);
   await pause();
   const enter = async () => { signIn({ uid: "u1", email: "a@example.test", verified: true }); await pause(); };
   if (!o.signedOut) await enter();
-  return { log, db, keep, nav, Store, enter, wipe: () => win.MLTQ_SYNC.wipe(), cloud: () => (db.doc ? JSON.parse(db.doc.state) : null) };
+  /* the student leaves the tab, which sends at once whatever is unsent */
+  const leave = async () => { doc.hidden = true; on.visibilitychange(); await pause(); };
+  return { log, db, keep, nav, Store, enter, leave, wipe: () => win.MLTQ_SYNC.wipe(), cloud: () => (db.doc ? JSON.parse(db.doc.state) : null) };
 }
 const OWNED = { "nerdhub:mlt:sync-uid": "u1" };
 
@@ -82,6 +88,34 @@ test("signed out and never synced from here: there is nothing to delete, and not
   assert.equal(await p.wipe(), "none");
   assert.deepEqual(p.log, []);
   assert.equal(p.keep.size, 0);
+});
+const etRecords = state => Object.values(state.topics).flatMap(t => Object.entries(t.q || {}).filter(([id]) => id.startsWith("et:")));
+test("a Quiz 2 save keeps the End term answers that reached the record after this page read it", async () => {
+  const p = await page(studied(), { keep: OWNED });
+  p.db.doc = { state: JSON.stringify(withEt()), epoch: 0 };   /* the End term page, or another device, saves an answer */
+  p.Store.s.topics.knn.read.s2 = 1;
+  await p.leave();
+  assert.equal(p.cloud().topics.knn.read.s2, 1, "the Quiz 2 progress was saved");
+  assert.deepEqual(etRecords(p.cloud()), [["et:101", { tries: 2, right: 1, when: 5 }]]);
+});
+test("of two copies of one End term answer a Quiz 2 save keeps the one with more attempts, then the later one", async () => {
+  const copy = (tries, when) => { const s = withEt(); s.topics["et-svm"].q["et:101"] = { tries, right: 0, when }; return s; };
+  for (const [mine, theirs, kept] of [[copy(1, 9), copy(2, 5), 2], [copy(3, 1), copy(2, 5), 3]]) {
+    const p = await page(mine, { keep: OWNED, local: JSON.parse(JSON.stringify(mine)) });
+    p.db.doc = { state: JSON.stringify(theirs), epoch: 0 };
+    p.Store.s.topics.knn.read.s2 = 1;
+    await p.leave();
+    assert.equal(p.cloud().topics["et-svm"].q["et:101"].tries, kept);
+  }
+  const later = { topics: { "et-svm": { q: { "et:101": { tries: 2, when: 7 } } } } };
+  assert.equal(MERGE.keepEndterm(copy(2, 5), later).topics["et-svm"].q["et:101"].when, 7);
+});
+test("a reset made while signed out does not take the End term answers from the record at the next sign-in", async () => {
+  const p = await page(withEt(), { signedOut: true, keep: OWNED });
+  p.Store.resetAll();   /* no session, so nothing is deleted then; this reset is newer than the record */
+  await p.enter();
+  assert.equal(p.cloud().topics.knn, undefined, "the reset Quiz 2 progress is not brought back");
+  assert.deepEqual(etRecords(p.cloud()), [["et:101", { tries: 2, right: 1, when: 5 }]]);
 });
 test("afterReset leaves nothing when there are no End term answers", () => {
   assert.equal(MERGE.afterReset(studied(), 1), null);

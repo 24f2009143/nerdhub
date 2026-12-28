@@ -78,5 +78,21 @@
     });
     return Object.keys(topics).length ? { theme: 'light', large: false, topics, mistakes: [], meta: {}, events: [], epoch } : null;
   }
-  return { mergeStates, afterReset, CAP_EVENTS };
+  /**
+   * What an ordinary Quiz 2 save writes over the cloud record. The save replaces the whole record, so the End term answers in it that
+   * this device lacks, or has an older copy of (fewer attempts, or as many and earlier), are taken over first. Changes neither argument.
+   */
+  function keepEndterm(state, cloud) {
+    const topics = Object.assign({}, state.topics);
+    Object.entries(obj(obj(cloud).topics)).forEach(([t, rec]) => {
+      Object.entries(obj(obj(rec).q)).forEach(([id, there]) => {
+        const mine = obj(obj(topics[t]).q)[id];
+        if (id.indexOf('et:') !== 0 || !there || (mine && ((mine.tries || 0) - (there.tries || 0) || (mine.when || 0) - (there.when || 0)) >= 0)) return;
+        const base = topics[t] || { read: {}, q: {}, pyq: {}, check: {}, concept: {} };
+        topics[t] = Object.assign({}, base, { q: Object.assign({}, base.q, { [id]: there }) });
+      });
+    });
+    return Object.assign({}, state, { topics });
+  }
+  return { mergeStates, afterReset, keepEndterm, CAP_EVENTS };
 });
