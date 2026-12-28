@@ -5,17 +5,16 @@
  * Needs Node 22+ and Google Chrome (or CHROME=/path). No npm packages.
  * Usage: node tests/cheat_browser_test.js [--shots <dir>] [--cards <topic>] */
 "use strict";
-const http = require("http"), fs = require("fs"), path = require("path"), { spawn } = require("child_process");
+const http = require("http"), fs = require("fs"), path = require("path");
 const ROOT = path.resolve(__dirname, "..");
 const arg = k => process.argv.includes(k) ? process.argv[process.argv.indexOf(k) + 1] : "";
 const SHOTS = arg("--shots"), SHOT_TOPIC = arg("--cards") || "naive-bayes";
-const CHROME = process.env.CHROME || ["/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", "/usr/bin/google-chrome", "/usr/bin/chromium"].find(p => fs.existsSync(p));
+const { launchChrome, CHROME } = require("../../tests/chrome.js");
 const TYPES = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".svg": "image/svg+xml", ".woff2": "font/woff2", ".woff": "font/woff", ".ttf": "font/ttf" };
 const problems = [];
 let checks = 0, where = "start";
 const ok = (c, m) => { checks++; if (!c) problems.push(where + ": " + m); };
 const { sweep } = require("../../tests/pace");
-const { tmpDir } = require("../../tests/tmp.js");
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 /* runs in the page, with every topic and extra opened */
@@ -74,9 +73,7 @@ function inspect() {
     r.writeHead(200, { "Content-Type": TYPES[path.extname(f)] || "application/octet-stream" }); fs.createReadStream(f).pipe(r);
   });
   await new Promise(r => srv.listen(0, "127.0.0.1", r));
-  const dir = tmpDir("mlt-cheat-");
-  const chrome = spawn(CHROME, ["--headless=new", "--remote-debugging-port=0", "--user-data-dir=" + dir, "--no-first-run", "--no-default-browser-check", "--hide-scrollbars", "--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1", "about:blank"]);
-  const wsUrl = await new Promise((res, rej) => { let b = ""; chrome.stderr.on("data", d => { b += d; const m = b.match(/listening on (ws:\/\/\S+)/); if (m) res(m[1]); }); setTimeout(() => rej(new Error("chrome did not start")), 20000).unref(); });
+  const { proc: chrome, ws: wsUrl, dir } = await launchChrome("mlt-cheat-", ["--hide-scrollbars", "--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1"]);
   const ws = new WebSocket(wsUrl); await new Promise(r => { ws.onopen = r; });
   let id = 0; const wait = {};
   ws.onmessage = e => {

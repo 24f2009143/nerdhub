@@ -5,13 +5,12 @@
  * written topic sits on one card, hide-answers and the filter work, and print is two light columns without UI chrome.
  * Usage: node tests/cheatsheet_browser_test.js   (SHOTS=/dir saves screenshots and the print PDF; CHROME= to override) */
 "use strict";
-const http = require("http"), fs = require("fs"), path = require("path"), { spawn } = require("child_process");
+const http = require("http"), fs = require("fs"), path = require("path");
 const HUB = path.resolve(__dirname, "..", "..");
 const SHOTS = process.env.SHOTS || "";
-const CHROME = process.env.CHROME || ["/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", "/usr/bin/google-chrome", "/usr/bin/chromium", "/usr/bin/chromium-browser"].find(p => fs.existsSync(p));
+const { launchChrome, CHROME } = require("../../tests/chrome.js");
 const TYPES = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".svg": "image/svg+xml", ".woff2": "font/woff2", ".woff": "font/woff", ".ttf": "font/ttf", ".json": "application/json", ".png": "image/png" };
 const { sweep } = require("../../tests/pace");
-const { tmpDir } = require("../../tests/tmp.js");
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const problems = [];
 let checks = 0, where = "start";
@@ -29,16 +28,7 @@ function serve() {
     srv.listen(0, "127.0.0.1", () => res(srv));
   });
 }
-function launch() {
-  return new Promise((res, rej) => {
-    const dir = tmpDir("cheat-chrome-");
-    const p = spawn(CHROME, ["--headless=new", "--remote-debugging-port=0", "--user-data-dir=" + dir, "--no-first-run", "--no-default-browser-check", "--disable-extensions", "--disable-background-networking", "--hide-scrollbars", "about:blank"], { stdio: ["ignore", "ignore", "pipe"] });
-    let buf = "";
-    p.stderr.on("data", d => { buf += d; const m = buf.match(/DevTools listening on (ws:\/\/\S+)/); if (m) res({ proc: p, ws: m[1], dir }); });
-    p.on("exit", c => rej(new Error("chrome exited " + c + "\n" + buf)));
-    setTimeout(() => rej(new Error("chrome did not start\n" + buf)), 20000);
-  });
-}
+function launch() { return launchChrome("cheat-chrome-", ["--hide-scrollbars"]); }
 class CDP {
   constructor(url) { this.id = 0; this.wait = {}; this.handlers = []; this.ws = new WebSocket(url); }
   open() { return new Promise((r, j) => { this.ws.onopen = r; this.ws.onerror = j; this.ws.onmessage = e => this.msg(JSON.parse(e.data)); }); }

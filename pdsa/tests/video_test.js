@@ -5,20 +5,19 @@
  * 1280 and 360 px, light and dark. The frame itself is answered locally with an empty page: nothing leaves the machine.
  * Usage: node tests/video_test.js      (CHROME=/path to override, SHOTS=/dir to save screenshots) */
 "use strict";
-const http = require("http"), fs = require("fs"), path = require("path"), vm = require("vm"), { spawn } = require("child_process");
+const http = require("http"), fs = require("fs"), path = require("path"), vm = require("vm");
 const ROOT = path.resolve(__dirname, "..");
 const SITE = { name: "pdsa", ns: "PDSA", hash: id => "#topic-" + id, lesson: (t, l) => "#topic-" + t + "/" + l };
 const ctx = { window: {} }; vm.runInNewContext(fs.readFileSync(path.join(ROOT, "js/data/videos.js"), "utf8"), ctx);
 const VIDEOS = ctx.window.NERDHUB_VIDEOS, TOPICS = [...new Set(VIDEOS.map(v => v.topicId))];
 const SHOTS = process.env.SHOTS || "";
-const CHROME = process.env.CHROME || ["/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", "/usr/bin/google-chrome", "/usr/bin/chromium", "/usr/bin/chromium-browser"].find(p => fs.existsSync(p));
+const { launchChrome, CHROME } = require("../../tests/chrome.js");
 const TYPES = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".svg": "image/svg+xml", ".woff2": "font/woff2", ".woff": "font/woff", ".ttf": "font/ttf", ".json": "application/json", ".png": "image/png" };
 const problems = [], requests = [], external = [];
 let checks = 0, where = "start";
 const fail = msg => { problems.push(where + ": " + msg) };
 const check = (cond, msg) => { checks++; if (!cond) fail(msg) };
 const { sweep, turn } = require("../../tests/pace");
-const { tmpDir } = require("../../tests/tmp.js");
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 function serve() {
   return new Promise(res => {
@@ -31,16 +30,7 @@ function serve() {
     srv.listen(0, "127.0.0.1", () => res(srv));
   });
 }
-function launch() {
-  return new Promise((res, rej) => {
-    const dir = tmpDir("video-chrome-");
-    const p = spawn(CHROME, ["--headless=new", "--remote-debugging-port=0", "--user-data-dir=" + dir, "--no-first-run", "--no-default-browser-check", "--disable-extensions", "--disable-background-networking", "--disable-component-update", "--disable-sync", "--window-size=1280,900", "about:blank"], { stdio: ["ignore", "ignore", "pipe"] });
-    let buf = "";
-    p.stderr.on("data", d => { buf += d; const m = buf.match(/DevTools listening on (ws:\/\/\S+)/); if (m) res({ proc: p, ws: m[1], dir }); });
-    p.on("exit", c => rej(new Error("chrome exited " + c + "\n" + buf)));
-    setTimeout(() => rej(new Error("chrome did not start\n" + buf)), 20000);
-  });
-}
+function launch() { return launchChrome("video-chrome-", ["--disable-component-update", "--disable-sync", "--window-size=1280,900"]); }
 class CDP {
   constructor(url) { this.id = 0; this.wait = {}; this.handlers = []; this.ws = new WebSocket(url); }
   open() { return new Promise((r, j) => { this.ws.onopen = r; this.ws.onerror = j; this.ws.onmessage = e => this.msg(JSON.parse(e.data)); }); }

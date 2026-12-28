@@ -1,7 +1,7 @@
 "use strict";
 /* Which slow suites a change needs. tools/verify.mjs runs what this names; tools/tests/verify-plan.test.js holds it to every tracked file.
  *
- *   suite  {name, cwd, args}   cwd is inside the merged workspace. Also: dist (runs on the finished build instead), alone (times an animation),
+ *   suite  {name, cwd, args}   cwd is inside the merged workspace. Also: dist (runs on the finished build instead), alone (times an animation, or starts several browsers of its own),
  *          quick (no Chrome), py (a Python file, and whose interpreter), bank (needs the subject's question bank)
  *   scope  a subject (mlf: its Quiz 2 site and its exams), an exam (mlf-et), hub, engine or study */
 const fs = require("node:fs"), path = require("node:path");
@@ -18,8 +18,8 @@ const partOf = file => Object.keys(PARTS).find(p => new RegExp("^" + p + "(sheet
 
 /** the Chrome suites of one older subject: [{part, suite}]; part is undefined for the walk through the whole site */
 function subjectSuites(s) {
-  const out = files(s + "/tests").filter(f => /_test\.js$/.test(f) && /remote-debugging-port/.test(fs.readFileSync(path.join(ROOT, s, "tests", f), "utf8")))
-    .map(f => ({ part: partOf(f), suite: { ...node(s + "-" + f.slice(0, -3), s, "tests/" + f), alone: /motion|stage/.test(f) } }));
+  const out = files(s + "/tests").filter(f => /_test\.js$/.test(f) && /launchChrome/.test(fs.readFileSync(path.join(ROOT, s, "tests", f), "utf8")))
+    .map(f => ({ part: partOf(f), suite: { ...node(s + "-" + f.slice(0, -3), s, "tests/" + f), alone: /motion/.test(f) } }));
   if (s === "pdsa") out.push({ part: "motion", suite: { ...node("pdsa-motion_browser_test", "mlt", "tests/motion_browser_test.js", "pdsa"), alone: true } });
   for (const x of out) if (x.suite.name === "mlt-motion_browser_test") x.suite.args.push("mlt");
   if (has(s + "/tests/fixture") && has(s + "/tests/browser_test.js")) out.push({ part: "fixture", suite: node(s + "-browser_test-fixture", s, "tests/browser_test.js", "--fixture") });

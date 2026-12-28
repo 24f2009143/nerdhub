@@ -6,8 +6,8 @@
  * lists every topic; no top bar button leaves a 1001 or 1280 px screen, also with counts and a scrollbar. Nothing leaves the machine: any outside request is a failure.
  * Called by each subject's video browser test. Alone: node tests/video_discovery.js <mad1|java|pdsa|mlt|mlf> [--shots DIR] */
 "use strict";
-const http = require("http"), fs = require("fs"), path = require("path"), vm = require("vm"), { spawn } = require("child_process");
-const CHROME = process.env.CHROME || ["/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", "/usr/bin/google-chrome", "/usr/bin/chromium", "/usr/bin/chromium-browser"].find(p => fs.existsSync(p));
+const http = require("http"), fs = require("fs"), path = require("path"), vm = require("vm");
+const { launchChrome, CHROME } = require("./chrome.js");
 const TYPES = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".svg": "image/svg+xml", ".woff2": "font/woff2", ".woff": "font/woff", ".ttf": "font/ttf", ".json": "application/json", ".png": "image/png" };
 const SYNC = /^https:\/\/(www\.gstatic\.com\/firebasejs\/|[\w-]+\.googleapis\.com\/|[\w-]+\.firebaseapp\.com\/)/;
 const DELAY = 300;
@@ -21,7 +21,6 @@ const SITES = {
   mlt: Object.assign({ hash: t => "#t-" + t, views: [], sections: true, grid: true }, C)
 };
 const { turn } = require("./pace.js");
-const { tmpDir } = require("./tmp.js");
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 function clips(root) {
@@ -50,12 +49,7 @@ module.exports = async function discovery(name, shots) {
     s.listen(0, "127.0.0.1", () => res(s));
   });
   const ORIGIN = "http://127.0.0.1:" + srv.address().port;
-  const dir = tmpDir(name + "-discovery-");
-  const proc = spawn(CHROME, ["--headless=new", "--remote-debugging-port=0", "--user-data-dir=" + dir, "--no-first-run", "--no-default-browser-check", "--disable-extensions", "--disable-background-networking", "--disable-component-update", "--disable-sync", "--hide-scrollbars", "about:blank"], { stdio: ["ignore", "ignore", "pipe"] });
-  const url = await new Promise((res, rej) => {
-    let buf = ""; const t = setTimeout(() => rej(new Error("chrome did not start\n" + buf)), 20000);
-    proc.stderr.on("data", d => { buf += d; const m = buf.match(/DevTools listening on (ws:\/\/\S+)/); if (m) { clearTimeout(t); res(m[1]); } });
-  });
+  const { proc, ws: url, dir } = await launchChrome(name + "-discovery-", ["--disable-component-update", "--disable-sync", "--hide-scrollbars"]);
   const ws = new WebSocket(url), wait = {}; let id = 0, S;
   await new Promise((r, j) => { ws.onopen = r; ws.onerror = j; });
   const raw = (method, params, sessionId) => new Promise((r, j) => { const i = ++id; wait[i] = { r, j }; ws.send(JSON.stringify({ id: i, method, params: params || {}, sessionId })); });

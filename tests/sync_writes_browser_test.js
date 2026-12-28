@@ -8,10 +8,10 @@
  *  - the exam pages of catalog.json that keep their own progress (shared/exam-sync.js), found by their entry script
  * Needs Google Chrome (or CHROME=/path). No npm packages. Usage: node tests/sync_writes_browser_test.js [site, exam route such as mlf/et, or signed-out] */
 "use strict";
-const fs = require("fs"), path = require("path"), http = require("http"), { spawn } = require("child_process");
-const { tmpDir } = require("./tmp.js");
+const fs = require("fs"), path = require("path"), http = require("http");
+const { AsyncLocalStorage } = require("async_hooks");
 const REPO = path.resolve(__dirname, "..");
-const CHROME = process.env.CHROME || ["/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", "/usr/bin/google-chrome", "/usr/bin/chromium"].find(p => fs.existsSync(p));
+const { launchChrome, CHROME } = require("./chrome.js");
 const ONLY = process.argv[2];
 const SYNC = /^https:\/\/(www\.gstatic\.com\/firebasejs\/|apis\.google\.com\/|accounts\.google\.com\/|[\w-]+\.googleapis\.com\/|[\w-]+\.firebaseapp\.com\/)/;
 const TYPES = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".svg": "image/svg+xml", ".png": "image/png", ".woff2": "font/woff2", ".woff": "font/woff", ".ttf": "font/ttf", ".webmanifest": "application/manifest+json" };
@@ -56,9 +56,12 @@ const SITES = {
   }
 };
 
+/* The sections run side by side in one browser, each in its own profile: nearly all of their time is waiting for the writer's real timers. */
+const AT_ONCE = Number(process.env.SYNC_AT_ONCE) || 4;
+const section = new AsyncLocalStorage(), here = () => (section.getStore() || { where: "start" }).where, at = where => { section.getStore().where = where; };
 const problems = [];
-let checks = 0, where = "start";
-const ok = (c, m) => { checks++; if (!c) problems.push(where + ": " + m); if (process.env.TRACE) console.error((c ? "ok   " : "FAIL ") + where + ": " + m); };
+let checks = 0;
+const ok = (c, m) => { checks++; if (!c) problems.push(here() + ": " + m); if (process.env.TRACE) console.error((c ? "ok   " : "FAIL ") + here() + ": " + m); };
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 const serve = () => new Promise(res => {
@@ -66,18 +69,12 @@ const serve = () => new Promise(res => {
     let u = decodeURIComponent(req.url.split("?")[0]);
     if (u.endsWith("/")) u += "index.html";
     const f = path.join(REPO, u);
-    if (!f.startsWith(REPO + path.sep) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { if (u !== "/favicon.ico") problems.push(where + ": 404 " + u); rsp.writeHead(404); return rsp.end(); }
+    if (!f.startsWith(REPO + path.sep) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { if (u !== "/favicon.ico") problems.push(here() + ": 404 " + u); rsp.writeHead(404); return rsp.end(); }
     rsp.writeHead(200, { "Content-Type": TYPES[path.extname(f)] || "application/octet-stream" }); fs.createReadStream(f).pipe(rsp);
   });
   srv.listen(0, "127.0.0.1", () => res(srv));
 });
-const launch = () => new Promise((res, rej) => {
-  const dir = tmpDir("nerdhub-sync-");
-  const p = spawn(CHROME, ["--headless=new", "--remote-debugging-port=0", "--user-data-dir=" + dir, "--no-first-run", "--no-default-browser-check", "--disable-extensions", "--disable-background-networking", "--hide-scrollbars", "about:blank"], { stdio: ["ignore", "ignore", "pipe"] });
-  let buf = "";
-  p.stderr.on("data", d => { buf += d; const m = buf.match(/DevTools listening on (ws:\/\/\S+)/); if (m) res({ proc: p, ws: m[1], dir }); });
-  setTimeout(() => rej(new Error("chrome did not start\n" + buf)), 20000).unref();
-});
+const launch = () => launchChrome("nerdhub-sync-", ["--hide-scrollbars", "--disable-background-timer-throttling", "--disable-renderer-backgrounding", "--disable-backgrounding-occluded-windows"]);
 
 (async () => {
   if (!CHROME) { console.error("No Chrome found; set CHROME=/path/to/chrome"); process.exit(2); }
@@ -106,7 +103,7 @@ const launch = () => new Promise((res, rej) => {
     const { targetId } = await raw("Target.createTarget", { url: "about:blank", browserContextId });
     const { sessionId: S } = await raw("Target.attachToTarget", { targetId, flatten: true });
     const send = (m, p) => raw(m, p, S);
-    const t = { sync: [], dialogs: [] };
+    const t = { sync: [], dialogs: [] }, mine = section.getStore();
     handlers[S] = m => {
       const p = m.params || {};
       if (m.method === "Fetch.requestPaused") {
@@ -118,7 +115,7 @@ const launch = () => new Promise((res, rej) => {
         send("Fetch.failRequest", { requestId: p.requestId, errorReason: "InternetDisconnected" }).catch(() => {});
       }
       if (m.method === "Page.javascriptDialogOpening") { t.dialogs.push(p.message); send("Page.handleJavaScriptDialog", { accept: true }).catch(() => {}); }
-      if (m.method === "Runtime.exceptionThrown") problems.push(where + ": page error " + ((p.exceptionDetails.exception || {}).description || p.exceptionDetails.text));
+      if (m.method === "Runtime.exceptionThrown") problems.push(mine.where + ": page error " + ((p.exceptionDetails.exception || {}).description || p.exceptionDetails.text));
     };
     await send("Fetch.enable", { patterns: [{ urlPattern: "*" }] });
     for (const d of ["Page.enable", "Runtime.enable"]) await send(d);
@@ -146,14 +143,16 @@ const launch = () => new Promise((res, rej) => {
   const authDb = user => `new Promise(function(done,fail){var r=indexedDB.open('firebaseLocalStorageDb',1);r.onupgradeneeded=function(){r.result.createObjectStore('firebaseLocalStorage',{keyPath:'fbase_key'})};
     r.onsuccess=function(){var tx=r.result.transaction('firebaseLocalStorage','readwrite'),s=tx.objectStore('firebaseLocalStorage');s.clear();${user ? "s.put({fbase_key:'firebase:authUser:key:[DEFAULT]',value:{uid:'test-uid'}});" : ""}tx.oncomplete=function(){r.result.close();done(true)}};r.onerror=fail})`;
 
+  const jobs = [];
   /* ---------- signed out ---------- */
   for (const [label, opt] of [["desktop", {}], ["phone", { phone: true }], ["no databases()", { script: "window.__dbs=indexedDB.databases.bind(indexedDB);delete IDBFactory.prototype.databases;" }]]) {
     if (ONLY && ONLY !== "signed-out") break;
-    where = "signed out, " + label;
+    jobs.push(async () => {
+    at("signed out, " + label);
     const t = await profile(opt);
     await t.go("/", "!!document.querySelector('.fp-pill')"); await sleep(1500);
     for (const [name, site] of Object.entries(SITES)) {
-      where = "signed out, " + label + ", " + name;
+      at("signed out, " + label + ", " + name);
       await t.go("/" + name + "/", site.ready);
       await t.until("!!document.querySelector('#sync-chip,#btn-sync:not([hidden])')", "the sign-in button");
       ok(/Sign in/.test(await t.ev("document.querySelector('#sync-chip,#btn-sync').textContent")), "no Sign in button");
@@ -163,51 +162,54 @@ const launch = () => new Promise((res, rej) => {
       await sleep(1500);   /* longer than the writer's quiet time and Founding Pass's delay */
       ok(t.sync.length === 0, "requested " + t.sync.slice(0, 3).join(", "));
     }
-    where = "signed out, " + label + ", notes page";
+    at("signed out, " + label + ", notes page");
     await t.go("/mlt/study/", "!!document.querySelector('.fp-pill')"); await sleep(1500);
     ok(t.sync.length === 0, "requested " + t.sync.slice(0, 3).join(", "));
     ok(!(await t.ev(databases)).includes("firebaseLocalStorageDb"), "an auth database was created for a signed-out visitor");
     ok((await t.log()).length === 0, "the stand-in database was called");
 
     /* what a visitor from before this change has: the database, with nobody in it */
-    where = "signed out, " + label + ", leftover database";
+    at("signed out, " + label + ", leftover database");
     await t.ev(authDb(false));
     await t.go("/", "!!document.querySelector('.fp-pill')"); await sleep(1500);
     await t.go("/mlf/", SITES.mlf.ready); await sleep(800);
     ok(t.sync.length === 0, "an empty auth database was taken for a sign-in: " + t.sync[0]);
 
     /* and the other way round: a stored user is found, so someone already signed in keeps syncing */
-    where = "stored sign-in, " + label;
+    at("stored sign-in, " + label);
     await t.ev(authDb(true));
     await t.go("/mlf/", SITES.mlf.ready);
     for (let i = 0; i < 60 && !t.sync.length; i++) await sleep(50);
     ok(t.sync.some(u => u.endsWith("/firebase-auth.js")), "a stored sign-in did not load Firebase");
     await t.close();
+    });
   }
 
   /* ---------- signed in ---------- */
   for (const [name, site] of Object.entries(SITES)) {
     if (ONLY && ONLY !== name) continue;
+    jobs.push(async () => {
+    at(name);
     const url = "/" + name + "/", key = site.coll + "/test-uid";
     const t = await profile();
     const cloud = async () => { const d = JSON.parse(await t.ev("localStorage.getItem('__cloud')||'{}'"))[key]; return d ? JSON.parse(d.state) : null; };
     const open = async () => { await t.go(url, site.ready); await t.until("JSON.parse(localStorage.getItem('__log')||'[]').some(function(x){return x.op==='read'})", "the cloud copy was read"); await sleep(300); };
     const settle = () => sleep(TIMING.max + 400);
 
-    where = name + " first sign-in";
+    at(name + " first sign-in");
     await t.go(url, site.ready);
     await t.ev(`localStorage.setItem('${AUTH_KEY}','{}'),true`); await t.clear();
     await open(); await settle();
     ok((await t.log("write")).length === 1, "a new account should be written once, got " + (await t.log("write")).length);
 
-    where = name + " reload";
+    at(name + " reload");
     await t.clear();
     for (let i = 0; i < 3; i++) { await open(); await t.clear(); }
     await open(); await settle();
     ok((await t.log("write")).length === 0, "reloading with identical progress wrote " + (await t.log("write")).length);
     ok((await t.log("read")).length === 1, "one read per page load");
 
-    where = name + " navigation";
+    at(name + " navigation");
     const routes = await t.ev(site.routes);
     ok(routes.length > 2, "no routes to walk: " + routes);
     const walk = async () => { for (const h of routes) { await t.ev(`(location.hash=${JSON.stringify(h)},true)`); await sleep(250); } };
@@ -218,14 +220,14 @@ const launch = () => new Promise((res, rej) => {
     await settle();
     ok((await t.log("write")).length === 0, "saving unchanged progress wrote");
 
-    where = name + " tab return";
+    at(name + " tab return");
     await t.ev("(location.hash='#home',true)"); await settle(); await t.clear();
     await t.ev(comeBack); await t.ev(hideShow(true)); await t.ev(hideShow(false)); await sleep(500);
     ok((await t.log("read")).length === 1 && (await t.log("write")).length === 0, "a return after a while should read once and write nothing: " + JSON.stringify((await t.log()).map(x => x.op)));
     await t.clear(); await t.ev(hideShow(true)); await t.ev(hideShow(false)); await sleep(300);
     ok((await t.log()).length === 0, "a quick tab switch touched the database: " + JSON.stringify((await t.log()).map(x => x.op)));
 
-    where = name + " burst";
+    at(name + " burst");
     await t.clear();
     await t.ev(`new Promise(function(done){var i=0;(function next(){if(i===20)return done(true);var k='b'+i++;(0,eval)(${JSON.stringify(site.act("KEY"))}.split('KEY').join(k));setTimeout(next,50)})()})`);
     ok((await t.log("write")).length === 0, "wrote in the middle of a burst");
@@ -234,7 +236,7 @@ const launch = () => new Promise((res, rej) => {
     ok(w.length === 1, "20 rapid actions should be 1 write, got " + w.length);
     ok(w.length > 0 && Array.from({ length: 20 }, (_, i) => "b" + i).every(k => site.has(JSON.parse(w[w.length - 1].v), k)), "the write does not hold all 20 actions");
 
-    where = name + " steady work";
+    at(name + " steady work");
     await t.clear();
     for (let i = 0; i < 30; i++) { await t.ev(site.act("s" + i)); await sleep(200); }
     await settle();
@@ -242,20 +244,20 @@ const launch = () => new Promise((res, rej) => {
     ok(w.length >= 2 && w.length <= 4, "6 s of unbroken work with a " + TIMING.max + " ms cap should be 2 to 4 writes, got " + w.length);
     ok(w.length > 0 && site.has(JSON.parse(w[w.length - 1].v), "s29"), "the last action was not sent");
 
-    where = name + " hidden";
+    at(name + " hidden");
     await t.clear(); await t.ev(site.act("hidden")); await t.ev(hideShow(true)); await sleep(150);
     ok((await t.log("write")).length === 1, "hiding the tab did not send the waiting change at once");
     await t.ev(hideShow(false)); await settle();
     ok((await t.log("write")).length === 1, "the same change was sent twice");
 
-    where = name + " another device";
+    at(name + " another device");
     await t.ev(`(function(){var c=JSON.parse(localStorage.getItem('__cloud')),s=JSON.parse(c['${key}'].state);${name === "mlt" ? "s.topics.zz.read.elsewhere=1" : "s.read['zz/elsewhere']=1"};c['${key}'].state=JSON.stringify(s);localStorage.setItem('__cloud',JSON.stringify(c));return true})()`);
     await t.clear(); await t.ev(comeBack); await t.ev(hideShow(false)); await settle();
     ok(site.has(await t.ev(site.state), "elsewhere"), "the other device's progress was not taken");
     ok((await t.log("write")).length === 0, "taking another device's progress wrote it straight back");
 
     if (site.button) {
-      where = name + " reset";
+      at(name + " reset");
       const reset = async () => {
         await t.ev(site.reset); await t.until(`!!document.querySelector('${site.button}')`, "reset button");
         await t.ev(`(window.__alive=1,document.querySelector('${site.button}').click(),document.querySelector('${site.button}').click(),true)`);
@@ -268,7 +270,7 @@ const launch = () => new Promise((res, rej) => {
       ok(!after || (!site.has(after, "old") && !site.has(after, "b1")), "old progress came back in the cloud copy");
 
       /* a delete that fails (offline) is done before the copy is read again, never merged back */
-      where = name + " reset, delete refused";
+      at(name + " reset, delete refused");
       await t.ev(site.act("old2")); await settle();
       ok(site.has(await cloud(), "old2"), "setup: progress not in the cloud");
       await t.ev("localStorage.setItem('__nodelete','1'),true"); await t.clear(); await reset();
@@ -280,7 +282,7 @@ const launch = () => new Promise((res, rej) => {
       ok(!site.has(await t.ev(site.state), "old2") && !site.has((await cloud()) || {}, "old2"), "old progress came back after the retry");
     }
 
-    where = name + " sign out";
+    at(name + " sign out");
     await t.ev(site.act("last")); await t.clear(); t.dialogs.length = 0;
     await t.ev("(document.querySelector('#sync-chip,#btn-sync').click(),true)"); await sleep(400);
     ok(t.dialogs.length === 1 && /Sign out/.test(t.dialogs[0]), "no sign-out question");
@@ -289,7 +291,7 @@ const launch = () => new Promise((res, rej) => {
     await t.go(url, site.ready); await t.ev(site.act("after")); await settle();
     ok(t.sync.length === 0 && (await t.log()).length === 0, "after signing out, Firebase was still used: " + (t.sync[0] || JSON.stringify(await t.log())));
 
-    where = name + " sign in";
+    at(name + " sign in");
     await t.until("!!document.querySelector('#sync-chip,#btn-sync:not([hidden])')", "the sign-in button");
     t.dialogs.length = 0;
     await t.ev("(localStorage.setItem('__block','1'),document.querySelector('#sync-chip,#btn-sync').click(),true)");
@@ -301,12 +303,15 @@ const launch = () => new Promise((res, rej) => {
     await t.until("/test/.test(document.querySelector('#sync-chip,#btn-sync').textContent)", "signed in");
     await sleep(500);
     await t.close();
+    });
   }
 
   /* ---------- exam pages ---------- */
   for (const subject of require("../catalog.json").subjects) for (const [exam, e] of Object.entries(subject.exams)) {
     const route = e.route || subject.id + "/" + exam, page = path.join(REPO, route, "index.html");
     if ((ONLY && ONLY !== route) || !fs.existsSync(page) || !fs.readFileSync(page, "utf8").includes("exam-start.js")) continue;
+    jobs.push(async () => {
+    at(route);
     const url = "/" + route + "/", key = "progress/test-uid/exams/" + subject.id + "-" + exam, ready = "!!window.nhApp&&!!window.nhApp.account&&!!document.querySelector('#nh-main .nh-page')";
     const t = await profile(), settle = () => sleep(TIMING.max + 400);
     const act = k => `(nhApp.store.update(function(s){s.read['zz:${k}']=1}),true)`, has = (s, k) => !!(s && s.read && s.read["zz:" + k]);
@@ -314,12 +319,12 @@ const launch = () => new Promise((res, rej) => {
     const writes = async () => (await t.log("write")).length;
     const open = async () => { await t.go(url, ready); await t.until("JSON.parse(localStorage.getItem('__log')||'[]').some(function(x){return x.op==='read'})", "the cloud copy was read"); await sleep(300); };
 
-    where = route + " signed out";
+    at(route + " signed out");
     await t.go(url, ready); await sleep(500);
     ok(t.sync.length === 0, "requested " + t.sync[0]);
     ok(await t.ev("nhApp.account.label()") === "Sign in to sync", "no sign-in button");
 
-    where = route + " signed in";
+    at(route + " signed in");
     await t.ev(`localStorage.setItem('${AUTH_KEY}','{}'),true`); await open(); await settle();
     ok(await writes() === 0, "wrote for a student with no progress");
     for (let i = 0; i < 20; i++) await t.ev(act("b" + i));
@@ -329,29 +334,33 @@ const launch = () => new Promise((res, rej) => {
     await t.clear(); await open(); await settle();
     ok(await writes() === 0 && (await t.log("read")).length === 1, "a reload should read once and write nothing");
 
-    where = route + " hidden";
+    at(route + " hidden");
     await t.ev(act("hidden")); await t.ev(hideShow(true)); await sleep(150);
     ok(await writes() === 1 && has(await cloud(), "hidden"), "hiding the tab did not send the waiting change at once");
     await t.ev(hideShow(false)); await settle();
     ok(await writes() === 1, "the same change was sent twice");
 
-    where = route + " another device";
+    at(route + " another device");
     await t.ev(`(function(){var c=JSON.parse(localStorage.getItem('__cloud')),s=JSON.parse(c['${key}'].state);s.read['zz:elsewhere']=1;c['${key}'].state=JSON.stringify(s);localStorage.setItem('__cloud',JSON.stringify(c));return true})()`);
     await t.clear(); await t.ev(comeBack); await t.ev(hideShow(false)); await settle();
     ok(has(await t.ev("nhApp.store.get()"), "elsewhere"), "the other device's progress was not taken");
     ok(await writes() === 0, "taking another device's progress wrote it straight back");
 
-    where = route + " sign out";
+    at(route + " sign out");
     await t.ev(act("last")); await t.ev("(nhApp.account.signOut(),true)");
     await t.until("[].some.call(document.querySelectorAll('dialog button,[role=dialog] button'),function(b){if(b.textContent.trim()!=='Sign out')return false;b.click();return true})", "the sign-out question");
     await t.until("!nhApp.account.signedIn()", "signed out");
     ok(has(await cloud(), "last"), "signing out lost the waiting change");
     await t.close();
+    });
   }
+
+  const next = jobs[Symbol.iterator]();
+  await Promise.all(Array.from({ length: AT_ONCE }, async () => { for (const job of next) await section.run({ where: "start" }, job); }));
 
   ws.close(); ch.proc.kill(); srv.close();
   try { fs.rmSync(ch.dir, { recursive: true, force: true }); } catch (e) { void e; }
   for (const p of problems) console.log("FAIL " + p);
   console.log("sync_writes_browser_test: " + checks + " checks, " + problems.length + " problems");
   process.exit(problems.length ? 1 : 0);
-})().catch(e => { console.error(where + ": " + e.stack); process.exit(1); });
+})().catch(e => { console.error(here() + ": " + e.stack); process.exit(1); });

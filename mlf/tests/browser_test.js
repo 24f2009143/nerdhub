@@ -6,13 +6,12 @@
  * Needs Google Chrome (or CHROME=/path). No npm packages: Node's built-in WebSocket speaks the DevTools protocol.
  * Usage: node tests/browser_test.js [--fixture] [--quick] */
 "use strict";
-const http = require("http"), fs = require("fs"), path = require("path"), { spawn } = require("child_process");
-const { tmpDir } = require("../../tests/tmp.js");
+const http = require("http"), fs = require("fs"), path = require("path");
 const ROOT = path.resolve(__dirname, "..");
 const FIXTURE = process.argv.includes("--fixture"), QUICK = process.argv.includes("--quick");
 const ONLY = (process.argv[process.argv.indexOf("--only") + 1] || "").split(",").filter(x => process.argv.includes("--only") && x);
 const pick = r => !ONLY.length || r === "#home" || ONLY.some(o => r.indexOf(o) >= 0);
-const CHROME = process.env.CHROME || ["/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", "/usr/bin/google-chrome", "/usr/bin/chromium", "/usr/bin/chromium-browser"].find(p => fs.existsSync(p));
+const { launchChrome, CHROME } = require("../../tests/chrome.js");
 const TYPES = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".svg": "image/svg+xml", ".woff2": "font/woff2", ".woff": "font/woff", ".ttf": "font/ttf", ".json": "application/json", ".png": "image/png" };
 const problems = [], notFound = [], requests = [], failing = {};
 let expecting = false, checks = 0, boot = null, letters = null, followups = null;
@@ -34,16 +33,7 @@ function serve() {
     srv.listen(0, "127.0.0.1", () => res(srv));
   });
 }
-function launch() {
-  return new Promise((res, rej) => {
-    const dir = tmpDir("mlf-chrome-");
-    const p = spawn(CHROME, ["--headless=new", "--remote-debugging-port=0", "--user-data-dir=" + dir, "--no-first-run", "--no-default-browser-check", "--disable-extensions", "--disable-background-networking", "--disable-component-update", "--disable-sync", "--window-size=1280,900", "about:blank"], { stdio: ["ignore", "ignore", "pipe"] });
-    let buf = "";
-    p.stderr.on("data", d => { buf += d; const m = buf.match(/DevTools listening on (ws:\/\/\S+)/); if (m) res({ proc: p, ws: m[1], dir }); });
-    p.on("exit", c => rej(new Error("chrome exited " + c + "\n" + buf)));
-    setTimeout(() => rej(new Error("chrome did not start\n" + buf)), 20000);
-  });
-}
+function launch() { return launchChrome("mlf-chrome-", ["--disable-component-update", "--disable-sync", "--window-size=1280,900"]); }
 class CDP {
   constructor(url) { this.id = 0; this.wait = {}; this.handlers = []; this.ws = new WebSocket(url); }
   open() { return new Promise((r, j) => { this.ws.onopen = r; this.ws.onerror = j; this.ws.onmessage = e => this.msg(JSON.parse(e.data)); }); }

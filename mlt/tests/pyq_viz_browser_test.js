@@ -6,10 +6,10 @@
  * Needs Node 22+ (built-in WebSocket) and Google Chrome (or CHROME=/path). No npm packages.
  * Usage: node tests/pyq_viz_browser_test.js [--shots <dir>] */
 "use strict";
-const http = require("http"), fs = require("fs"), path = require("path"), vm = require("vm"), { spawn } = require("child_process");
+const http = require("http"), fs = require("fs"), path = require("path"), vm = require("vm");
 const ROOT = path.resolve(__dirname, "..");
 const SHOTS = process.argv.includes("--shots") ? process.argv[process.argv.indexOf("--shots") + 1] : "";
-const CHROME = process.env.CHROME || ["/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", "/usr/bin/google-chrome", "/usr/bin/chromium"].find(p => fs.existsSync(p));
+const { launchChrome, CHROME } = require("../../tests/chrome.js");
 const TYPES = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".svg": "image/svg+xml", ".woff2": "font/woff2", ".woff": "font/woff", ".ttf": "font/ttf" };
 const SYNC = /^https:\/\/(www\.gstatic\.com\/firebasejs\/|[\w-]+\.googleapis\.com\/|[\w-]+\.firebaseapp\.com\/)/;
 const box = { window: {} }; vm.createContext(box);
@@ -19,7 +19,6 @@ const problems = []; let checks = 0, where = "start";
 const fail = m => problems.push(where + ": " + m);
 const ok = (c, m) => { checks++; if (!c) fail(m); };
 const { FAST, turn } = require("../../tests/pace");
-const { tmpDir } = require("../../tests/tmp.js");
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 const serve = () => new Promise(res => {
@@ -30,13 +29,7 @@ const serve = () => new Promise(res => {
   });
   srv.listen(0, "127.0.0.1", () => res(srv));
 });
-const launch = () => new Promise((res, rej) => {
-  const dir = tmpDir("mlt-pyq-chrome-");
-  const p = spawn(CHROME, ["--headless=new", "--remote-debugging-port=0", "--user-data-dir=" + dir, "--no-first-run", "--no-default-browser-check", "--disable-extensions", "--disable-background-networking", "--disable-component-update", "--disable-sync", "--hide-scrollbars", "about:blank"], { stdio: ["ignore", "ignore", "pipe"] });
-  let buf = "";
-  p.stderr.on("data", d => { buf += d; const m = buf.match(/DevTools listening on (ws:\/\/\S+)/); if (m) res({ proc: p, ws: m[1], dir }); });
-  setTimeout(() => rej(new Error("chrome did not start\n" + buf)), 20000).unref();
-});
+const launch = () => launchChrome("mlt-pyq-chrome-", ["--disable-component-update", "--disable-sync", "--hide-scrollbars"]);
 
 /* runs in the page: static checks on one stage at its current step */
 function inspect(id) {

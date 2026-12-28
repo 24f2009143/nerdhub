@@ -33,4 +33,26 @@ const themesAt = (size, sizes, themes) => sweep(sizes, themes).filter(x => x[0] 
 /** the part of a list that round i of n takes: every item gets a turn in one round. All of it in each round outside fast mode */
 const turn = (list, i, n) => (FAST ? list.filter((_, j) => j % n === i % n) : list);
 
-module.exports = { FAST, frames, pacer, sweep, themesAt, turn };
+/* A faster clock for a page that is full of transitions. Every clock the page reads (performance.now, Date.now, timers, animation
+ * frames, CSS animations) runs `rate` times faster together, so a 280 ms transition still takes 280 ms as the page and the checks
+ * measure it. Computing does not speed up, so it counts `rate` times over: never use it on a page whose checks time a response.
+ * NH_CLOCK=1 runs in real time. Call before the first navigation. */
+const RATE = Number(process.env.NH_CLOCK) || 3;
+const CLOCK = `rate => {
+  const now = performance.now.bind(performance), day = Date.now.bind(Date), t0 = now(), d0 = day();
+  const later = window.setTimeout.bind(window), every = window.setInterval.bind(window), frame = window.requestAnimationFrame.bind(window);
+  const scaled = t => t0 + (t - t0) * rate;
+  performance.now = () => scaled(now());
+  Date.now = () => Math.floor(d0 + (day() - d0) * rate);
+  window.setTimeout = (f, ms, ...a) => later(f, (ms || 0) / rate, ...a);
+  window.setInterval = (f, ms, ...a) => every(f, (ms || 0) / rate, ...a);
+  window.requestAnimationFrame = f => frame(t => f(scaled(t)));
+}`;
+async function fastClock(send, rate = RATE) {
+  if (rate === 1) return;
+  await send("Page.addScriptToEvaluateOnNewDocument", { source: `(${CLOCK})(${rate})` });
+  await send("Animation.enable");
+  await send("Animation.setPlaybackRate", { playbackRate: rate });
+}
+
+module.exports = { FAST, fastClock, frames, pacer, sweep, themesAt, turn };
