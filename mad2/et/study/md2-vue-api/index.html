@@ -27,30 +27,36 @@
 <p class="meta">2 lessons. In the app each one goes a step at a time, with pictures that move and questions that mark themselves.</p>
 <h2>Contents</h2><ol><li><a href="#l1">Asking a server</a></li><li><a href="#l2">Origins and CORS</a></li><li><a href="#mistakes">The usual mistakes</a></li></ol>
 <section id="l1"><h2>1. Asking a server</h2>
-<p><em>fetch resolves for any reply; check ok, then read the body.</em></p>
 
-<p><code>fetch</code> rejects only when no reply arrives. A 404 or 500 resolves with <code>ok</code> false. <code>res.json()</code> is a second promise, and it rejects if the body is not JSON.</p>
+<h3>The idea</h3><p><em>fetch resolves for any reply; check ok, then read the body.</em></p><p><code>fetch</code> rejects only when no reply arrives. A 404 or 500 resolves with <code>ok</code> false. <code>res.json()</code> is a second promise, and it rejects if the body is not JSON.</p>
 <pre><code>async function load(res) {
   if (!res.ok) return res.status;
   return &#39;body&#39;;
 }
 load({ ok: false, status: 404 })
   .then(v =&gt; console.log(v));</code></pre>
-<div class="q"><p class="qline">Predict first · Asking a server</p><p>A server answers 500. <code>fetch</code> will</p><ol type="A"><li>reject</li><li>resolve</li><li>hang</li></ol><details class="fold"><summary>Answer</summary><div><p><b>resolve</b></p><p>A reply arrived, so it resolves.</p></div></details></div>
-<div class="co def"><b class="bt">Definition</b><p>Expecting <code>catch</code> to see a 404.</p></div>
+<h3>Predict first</h3><div class="q"><p class="qline">Predict first · Asking a server</p><p>A server answers 500. <code>fetch</code> will</p><ol type="A"><li>reject</li><li>resolve</li><li>hang</li></ol><details class="fold"><summary>Answer</summary><div><p><b>resolve</b></p><p>A reply arrived, so it resolves.</p></div></details></div>
+<h3>Watch for this</h3><div class="co def"><b class="bt">Definition</b><p>Expecting <code>catch</code> to see a 404.</p></div>
+<h3>Check yourself</h3><div class="q"><p class="qline">Check yourself</p><p>To send JSON with <code>fetch</code> you set</p><ol type="A"><li>only <code>body</code></li><li><code>method</code>, a JSON header and a string body</li><li><code>params</code></li></ol><p class="meta">One answer is right.</p><ul><li><b>Hint.</b> fetch resolves for any reply; check ok, then read the body.</li></ul><details class="fold"><summary>Worked answer</summary><div><p><b>B.</b> <code>method</code>, a JSON header and a string body</p><p><b>Idea.</b> fetch resolves for any reply; check ok, then read the body.</p><ol><li>fetch resolves for any reply; check ok, then read the body.</li><li>The body must be <code>JSON.stringify</code> output with its content type.</li></ol><div class="co warn"><b class="bt">The usual mistake</b><p>Expecting <code>catch</code> to see a 404.</p></div><p><b>If you got something else.</b></p><ul><li><b>A.</b> The method would stay GET.</li><li><b>C.</b> <code>fetch</code> has no <code>params</code> option.</li></ul></div></details></div>
+<h3>What to keep</h3><div class="co def"><b class="bt">Remember</b><ul><li>200s succeed, 400s are the client&#39;s fault, 500s the server&#39;s.</li><li><code>credentials: &#39;include&#39;</code> sends cookies across origins.</li></ul></div>
+<h3>Now a real one</h3><p>Now a real one: <a href="../../#topic/md2-vue-api/pyqs">solve past questions on this topic</a>.</p>
 
-<div class="co def"><b class="bt">Remember</b><ul><li>200s succeed, 400s are the client&#39;s fault, 500s the server&#39;s.</li><li><code>credentials: &#39;include&#39;</code> sends cookies across origins.</li></ul></div>
-<p>Now a real one: <a href="../../#topic/md2-vue-api/pyqs">solve past questions on this topic</a>.</p>
+
+
+
 <p><a class="check" href="../../#topic/md2-vue-api/lesson/md2-vue-api-1">Do this lesson in the app →</a></p></section>
 <section id="l2"><h2>2. Origins and CORS</h2>
-<p><em>An origin is scheme, host and port; other origins need the server&#39;s permission.</em></p>
 
-<p>The browser blocks a page from reading a reply from another origin unless it carries <code>Access-Control-Allow-Origin</code> for that page. The server sets it, for example with Flask-CORS.</p>
-<div class="q"><p class="qline">Predict first · Origins and CORS</p><p><code>http://a.com:80</code> and <code>http://a.com:3000</code> are</p><ol type="A"><li>one origin</li><li>two origins</li><li>the same site page</li></ol><details class="fold"><summary>Answer</summary><div><p><b>two origins</b></p><p>The ports differ.</p></div></details></div>
-<div class="co def"><b class="bt">Definition</b><p>Fixing CORS in the front end code.</p></div>
+<h3>The idea</h3><p><em>An origin is scheme, host and port; other origins need the server&#39;s permission.</em></p><p>The browser blocks a page from reading a reply from another origin unless it carries <code>Access-Control-Allow-Origin</code> for that page. The server sets it, for example with Flask-CORS.</p>
+<h3>Predict first</h3><div class="q"><p class="qline">Predict first · Origins and CORS</p><p><code>http://a.com:80</code> and <code>http://a.com:3000</code> are</p><ol type="A"><li>one origin</li><li>two origins</li><li>the same site page</li></ol><details class="fold"><summary>Answer</summary><div><p><b>two origins</b></p><p>The ports differ.</p></div></details></div>
+<h3>Watch for this</h3><div class="co def"><b class="bt">Definition</b><p>Fixing CORS in the front end code.</p></div>
+<h3>Check yourself</h3><div class="q"><p class="qline">Check yourself</p><p>Who enforces CORS?</p><ol type="A"><li>the database</li><li>the browser</li><li>the router</li></ol><p class="meta">One answer is right.</p><ul><li><b>Hint.</b> An origin is scheme, host and port; other origins need the server&#39;s permission.</li></ul><details class="fold"><summary>Worked answer</summary><div><p><b>B.</b> the browser</p><p><b>Idea.</b> An origin is scheme, host and port; other origins need the server&#39;s permission.</p><ol><li>An origin is scheme, host and port; other origins need the server&#39;s permission.</li><li>The browser checks the reply&#39;s headers.</li></ol><div class="co warn"><b class="bt">The usual mistake</b><p>Fixing CORS in the front end code.</p></div><p><b>If you got something else.</b></p><ul><li><b>A.</b> It takes no part.</li><li><b>C.</b> The front end router does not see headers.</li></ul></div></details></div>
+<h3>What to keep</h3><div class="co def"><b class="bt">Remember</b><ul><li>The server grants, the browser enforces.</li><li>CORS is not a defence against CSRF.</li></ul></div>
+<h3>Now a real one</h3><p>Now a real one: <a href="../../#topic/md2-vue-api/pyqs">solve past questions on this topic</a>.</p>
 
-<div class="co def"><b class="bt">Remember</b><ul><li>The server grants, the browser enforces.</li><li>CORS is not a defence against CSRF.</li></ul></div>
-<p>Now a real one: <a href="../../#topic/md2-vue-api/pyqs">solve past questions on this topic</a>.</p>
+
+
+
 <p><a class="check" href="../../#topic/md2-vue-api/lesson/md2-vue-api-2">Do this lesson in the app →</a></p></section>
 <section id="mistakes"><h2>The usual mistakes</h2><ul><li>Treating a subdomain or another site as the same origin.</li><li>Treating a subdomain as the same origin.</li><li>Expecting <code>ok</code> to be true for every resolved response.</li><li>Counting a different path as a different origin.</li><li>Mixing up denial of service with script injection.</li><li>Treating a look-alike domain or subdomain as the same.</li><li>Adding up items that were never put in the cart.</li><li>Using the old count stored at the time of the click.</li><li>Choosing the message by its meaning instead of by the block that runs.</li><li>Summing all items instead of the cart.</li><li>Increasing the count by 1.</li><li>Treating <code>fetch</code> as blocking.</li><li>Ignoring the scheme or the port.</li><li>Counting the change made in <code>beforeCreate</code>.</li><li>Thinking any CORS setup allows every localhost port.</li><li>Assuming requests always run in parallel.</li><li>Applying the sleep times to routes that do not have them.</li><li>Thinking a missing <code>await</code> before <code>return</code> leaves the result pending.</li><li>Treating CORS as authentication.</li><li>Letting the later reassignment change the original.</li><li>Adding the two sleep times.</li><li>Following the order in which the hooks are written.</li></ul></section>
 <h2>Other MAD 2 End term topics</h2><ul><li><a href="../md2-js-basics/">JavaScript basics, types, arrays and scope</a></li><li><a href="../md2-js-adv/">Objects, closures, prototypes, this and classes</a></li><li><a href="../md2-async/">Event loop, callbacks, Promises and async/await</a></li><li><a href="../md2-dom-web/">DOM, events, browser storage and frontend tooling</a></li><li><a href="../md2-vue-core/">VueJS instances, reactivity, directives and lifecycle</a></li><li><a href="../md2-vue-adv/">Vue components, props, slots and Vue Router</a></li><li><a href="../md2-vuex/">State management with Vuex</a></li><li><a href="../md2-auth-api/">Authentication, JWT, security and API design</a></li><li><a href="../md2-jobs-perf/">Async jobs, SSE, webhooks, caching and Git</a></li></ul>

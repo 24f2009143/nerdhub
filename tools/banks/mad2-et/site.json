@@ -1,5 +1,6 @@
 {
   "out": "mad2/et/js/data",
+  "steps": "auto",
   "manifest": {
     "slug": "mad2",
     "subject": "Modern Application Development II",

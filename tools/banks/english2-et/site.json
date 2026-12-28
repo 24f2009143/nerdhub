@@ -1,5 +1,6 @@
 {
   "out": "english2/et/js/data",
+  "steps": "auto",
   "manifest": {
     "slug": "english2",
     "subject": "English II",

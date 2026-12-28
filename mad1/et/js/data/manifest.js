@@ -320,6 +320,392 @@ APP.manifest = {
    "packs": {}
   }
  ],
+ "spine": {
+  "views": [
+   {
+    "exam": "q2",
+    "keys": [
+     "nerdhub:mad1:v1"
+    ],
+    "owner": "nerdhub:mad1:sync-uid",
+    "links": [
+     {
+      "from": [
+       "web-arch:cycle",
+       "web-arch:state"
+      ],
+      "to": [
+       "md-web:web-roles"
+      ],
+      "learnt": [
+       "web-arch:http-methods",
+       "web-arch:cookies-stateless"
+      ],
+      "teaches": [
+       "md-web:clients-servers-and-network-styles"
+      ]
+     },
+     {
+      "from": [
+       "web-arch:cycle"
+      ],
+      "to": [
+       "md-web:web-http"
+      ],
+      "learnt": [
+       "web-arch:http-methods"
+      ],
+      "teaches": [
+       "md-web:http-messages-methods-and-status-codes"
+      ]
+     },
+     {
+      "from": [
+       "sys-perf:units",
+       "sys-perf:encoding"
+      ],
+      "to": [
+       "md-perf:perf-enc"
+      ],
+      "learnt": [
+       "sys-perf:server-capacity",
+       "sys-perf:bit-encoding"
+      ],
+      "teaches": [
+       "md-perf:bits-number-bases-and-text-encodings"
+      ]
+     },
+     {
+      "from": [
+       "sys-perf:latency"
+      ],
+      "to": [
+       "md-perf:perf-speed"
+      ],
+      "learnt": [
+       "sys-perf:propagation-delay"
+      ],
+      "teaches": [
+       "md-perf:transfer-time-bandwidth-and-latency"
+      ]
+     },
+     {
+      "from": [
+       "sys-perf:capacity",
+       "web-arch:scale"
+      ],
+      "to": [
+       "md-perf:perf-load"
+      ],
+      "learnt": [
+       "sys-perf:server-capacity",
+       "web-arch:cloud-models",
+       "web-arch:scaling",
+       "web-arch:redundancy-replication"
+      ],
+      "teaches": [
+       "md-perf:requests-per-second-and-round-trips",
+       "md-perf:caching-replication-and-scaling"
+      ]
+     },
+     {
+      "from": [
+       "sys-perf:hierarchy",
+       "sys-perf:dram"
+      ],
+      "to": [
+       "md-perf:perf-store"
+      ],
+      "learnt": [
+       "sys-perf:memory-hierarchy",
+       "sys-perf:disk-rotation",
+       "sys-perf:dram-bandwidth"
+      ],
+      "teaches": [
+       "md-perf:storage-devices-and-the-memory-hierarchy"
+      ]
+     },
+     {
+      "from": [
+       "frontend:html"
+      ],
+      "to": [
+       "md-frontend:fe-html"
+      ],
+      "learnt": [
+       "frontend:html-structure"
+      ],
+      "teaches": [
+       "md-frontend:html-elements-attributes-and-forms"
+      ]
+     },
+     {
+      "from": [
+       "frontend:cascade",
+       "frontend:attr"
+      ],
+      "to": [
+       "md-frontend:fe-css"
+      ],
+      "learnt": [
+       "frontend:css-cascade",
+       "frontend:attr-selectors"
+      ],
+      "teaches": [
+       "md-frontend:css-selectors-the-box-and-layout"
+      ]
+     },
+     {
+      "from": [
+       "frontend:validity",
+       "frontend:html5",
+       "frontend:jsout",
+       "frontend:dom"
+      ],
+      "to": [
+       "md-frontend:fe-js"
+      ],
+      "learnt": [
+       "frontend:form-validation",
+       "frontend:js-output",
+       "frontend:dom-live",
+       "frontend:ajax"
+      ],
+      "teaches": [
+       "md-frontend:javascript-and-the-document",
+       "md-frontend:form-validation-in-the-browser"
+      ]
+     },
+     {
+      "from": [
+       "python-fund:logging"
+      ],
+      "to": [
+       "md-python:py-argv"
+      ],
+      "learnt": [
+       "python-fund:log-levels",
+       "python-fund:log-format-argv"
+      ],
+      "teaches": [
+       "md-python:command-line-arguments-and-program-flow"
+      ]
+     },
+     {
+      "from": [
+       "flask-core:routes",
+       "flask-core:converters"
+      ],
+      "to": [
+       "md-flask:fl-routes"
+      ],
+      "learnt": [
+       "flask-core:route-match",
+       "flask-core:trailing-slash",
+       "flask-core:dynamic-segment",
+       "flask-core:converters"
+      ],
+      "teaches": [
+       "md-flask:routes-and-url-variables"
+      ]
+     },
+     {
+      "from": [
+       "flask-core:request-data"
+      ],
+      "to": [
+       "md-flask:fl-request"
+      ],
+      "learnt": [
+       "flask-core:query-vs-path",
+       "flask-core:args-missing",
+       "flask-core:methods-body"
+      ],
+      "teaches": [
+       "md-flask:reading-the-request"
+      ]
+     },
+     {
+      "from": [
+       "flask-core:returns",
+       "flask-core:redirects",
+       "flask-core:errors"
+      ],
+      "to": [
+       "md-flask:fl-response"
+      ],
+      "learnt": [
+       "flask-core:view-return",
+       "flask-core:redirect-flow",
+       "flask-core:abort-status",
+       "flask-core:errorhandler-status"
+      ],
+      "teaches": [
+       "md-flask:responses-errors-and-redirects"
+      ]
+     },
+     {
+      "from": [
+       "flask-core:url-for"
+      ],
+      "to": [
+       "md-flask:fl-urlfor"
+      ],
+      "learnt": [
+       "flask-core:url-for"
+      ],
+      "teaches": [
+       "md-flask:building-addresses-with-url-for"
+      ]
+     },
+     {
+      "from": [
+       "templating:stringtemplate",
+       "templating:jinja"
+      ],
+      "to": [
+       "md-template:tp-render"
+      ],
+      "learnt": [
+       "templating:template-substitute",
+       "templating:jinja-loops"
+      ],
+      "teaches": [
+       "md-template:what-a-template-renders"
+      ]
+     },
+     {
+      "from": [
+       "templating:jinja",
+       "templating:scope"
+      ],
+      "to": [
+       "md-template:tp-control"
+      ],
+      "learnt": [
+       "templating:jinja-loops",
+       "templating:jinja-scope"
+      ],
+      "teaches": [
+       "md-template:loops-conditions-and-filters-in-templates"
+      ]
+     },
+     {
+      "from": [
+       "templating:inherit",
+       "templating:folders"
+      ],
+      "to": [
+       "md-template:tp-flask"
+      ],
+      "learnt": [
+       "templating:jinja-inherit",
+       "templating:template-folder"
+      ],
+      "teaches": [
+       "md-template:render-template-folders-and-static-files"
+      ]
+     },
+     {
+      "from": [
+       "rest-api:concepts",
+       "rest-api:curl"
+      ],
+      "to": [
+       "md-rest:re-style"
+      ],
+      "learnt": [
+       "rest-api:api-concepts",
+       "rest-api:curl-methods"
+      ],
+      "teaches": [
+       "md-rest:rest-constraints-and-resource-design",
+       "md-rest:api-documentation-with-openapi"
+      ]
+     },
+     {
+      "from": [
+       "rest-api:resource",
+       "rest-api:urls"
+      ],
+      "to": [
+       "md-rest:re-resource"
+      ],
+      "learnt": [
+       "rest-api:resource-methods",
+       "rest-api:resource-urls"
+      ],
+      "teaches": [
+       "md-rest:flask-restful-resources-and-routes"
+      ]
+     },
+     {
+      "from": [
+       "rest-api:reqparse"
+      ],
+      "to": [
+       "md-rest:re-parse"
+      ],
+      "learnt": [
+       "rest-api:reqparse-marshal"
+      ],
+      "teaches": [
+       "md-rest:parsing-request-arguments"
+      ]
+     },
+     {
+      "from": [
+       "db-sql:sql"
+      ],
+      "to": [
+       "md-db:db-sql"
+      ],
+      "learnt": [
+       "db-sql:sql-aggregate"
+      ],
+      "teaches": [
+       "md-db:sql-queries"
+      ]
+     },
+     {
+      "from": [
+       "db-sql:models",
+       "db-sql:cardinality",
+       "db-sql:relationship"
+      ],
+      "to": [
+       "md-db:db-model"
+      ],
+      "learnt": [
+       "db-sql:models-columns",
+       "db-sql:cardinality",
+       "db-sql:relationship-attrs"
+      ],
+      "teaches": [
+       "md-db:models-keys-and-relationships"
+      ]
+     },
+     {
+      "from": [
+       "db-sql:session",
+       "db-sql:queries"
+      ],
+      "to": [
+       "md-db:db-query"
+      ],
+      "learnt": [
+       "db-sql:session-crud",
+       "db-sql:query-filter",
+       "db-sql:aggregates-dates"
+      ],
+      "teaches": [
+       "md-db:querying-and-changing-rows-with-sqlalchemy"
+      ]
+     }
+    ]
+   }
+  ]
+ },
  "teacher": {
   "file": "js/data/teacher.js",
   "topics": [
