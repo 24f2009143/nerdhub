@@ -95,6 +95,19 @@
   };
   /* which figure a topic has. An exam's own prefix (et-, q1-) is taken off first */
   const OF = {
+    "mp-text": "mpText",
+    "mp-cluster": "mpCluster",
+    "mp-neural": "mpNeural",
+    "mp-ensembles": "mpEnsembles",
+    "mp-trees": "mpTrees",
+    "mp-knn": "mpKnn",
+    "mp-metrics": "mpMetrics",
+    "mp-linclass": "mpLinclass",
+    "mp-tune": "mpTune",
+    "mp-eval": "mpEval",
+    "mp-linear": "mpLinear",
+    "mp-prep": "mpPrep",
+    "mp-data": "mpData",
     "td-dev": "tdDev", "td-deploy": "tdDeploy", "td-llm": "tdLlm", "td-source": "tdSource", "td-prep": "tdPrep", "td-analysis": "tdAnalysis", "td-geo": "tdGeo", "td-visual": "tdVisual",
     "py-values": "pyValues", "py-flow": "pyFlow", "py-strings": "pyStrings", "py-lists": "pyLists", "py-dicts": "pyDicts", "py-functions": "pyFunctions", "py-recursion": "pyRecursion", "py-errors": "pyErrors", "py-files": "pyFiles", "py-oop": "pyOop",
     "md-web": "web", "md-perf": "speed", "md-frontend": "page", "md-python": "wrap", "md-flask": "flask", "md-template": "template", "md-rest": "rest", "md-db": "store", "md-security": "guard", "md-testing": "checks",

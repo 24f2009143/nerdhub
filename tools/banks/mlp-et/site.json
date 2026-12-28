@@ -1,0 +1,154 @@
+{
+  "out": "mlp/et/js/data",
+  "manifest": {
+    "slug": "mlp",
+    "subject": "Machine Learning Practice",
+    "short": "MLP",
+    "dataVersion": 1,
+    "defaultExam": "et",
+    "hubUrl": "../../",
+    "fullCourse": false,
+    "officialKeys": true,
+    "coming": []
+  },
+  "exams": {
+    "et": {
+      "label": "End term",
+      "status": "ready",
+      "weeks": [],
+      "examDate": "2027-01-10"
+    }
+  },
+  "syllabus": {
+    "source": "https://study.iitm.ac.in/ds/course_pages/BSCS2008.html",
+    "checked": "2026-12-27",
+    "weeks": [
+      "End-to-end machine learning project on scikit-learn",
+      "Graph Theory(VOL 3)",
+      "Regression on scikit-learn - Linear regression Gradient descent - batch and stochastic.",
+      "Polynomial regression, Regularized models",
+      "Logistic regression",
+      "Classification on scikit-learn - Binary classifier",
+      "Classification on scikit-learn - Multiclass classifier",
+      "Support Vector Machines using scikit-learn",
+      "Decision Trees, Ensemble Learning and Random Forests",
+      "Decision Trees, Ensemble Learning and Random Forests (Continued)",
+      "Neural networks models in scikit-learn",
+      "Unsupervised learning"
+    ]
+  },
+  "notation": {
+    "X, y": "the feature matrix (rows are samples, columns are features) and the target",
+    "name_": "an attribute with a trailing underscore exists only after fit",
+    "step__param": "two underscores reach a parameter of a step inside a pipeline or an ensemble",
+    "alpha and C": "alpha is the strength of the penalty; C is its inverse, so a small C means a strong penalty",
+    "cv=5": "five folds, so five fits for each setting that is tried"
+  },
+  "outOfScope": [],
+  "topics": [
+    {
+      "bankTitle": "Topic 1: Loading and exploring data",
+      "id": "mp-data",
+      "name": "Loading and exploring data",
+      "short": "Data",
+      "why": "Say what a pandas line returns, which rows survive a filter, and what each scikit-learn dataset loader hands back.",
+      "sections": []
+    },
+    {
+      "bankTitle": "Topic 2: Preprocessing and features",
+      "id": "mp-prep",
+      "name": "Preprocessing and features",
+      "short": "Preprocessing",
+      "why": "Work out by hand what a scaler, an encoder or an imputer does to a small column.",
+      "sections": []
+    },
+    {
+      "bankTitle": "Topic 3: Linear regression and regularization",
+      "id": "mp-linear",
+      "name": "Linear regression and regularization",
+      "short": "Regression",
+      "why": "Read coefficients, choose the right SGDRegressor settings, and know what alpha does to the weights.",
+      "sections": []
+    },
+    {
+      "bankTitle": "Topic 4: Evaluation and cross-validation",
+      "id": "mp-eval",
+      "name": "Evaluation and cross-validation",
+      "short": "Evaluation",
+      "why": "Compute R squared and mean errors, count the splits, and pick a scoring name that exists.",
+      "sections": []
+    },
+    {
+      "bankTitle": "Topic 5: Pipelines and tuning",
+      "id": "mp-tune",
+      "name": "Pipelines and tuning",
+      "short": "Pipelines",
+      "why": "Put the steps in the right order, name their parameters, and count every model a grid search fits.",
+      "sections": []
+    },
+    {
+      "bankTitle": "Topic 6: Linear classifiers and SVM",
+      "id": "mp-linclass",
+      "name": "Linear classifiers and SVM",
+      "short": "Classifiers",
+      "why": "Tell which model a loss makes, and what C, gamma and the kernel do to the boundary.",
+      "sections": []
+    },
+    {
+      "bankTitle": "Topic 7: Classification metrics",
+      "id": "mp-metrics",
+      "name": "Classification metrics",
+      "short": "Metrics",
+      "why": "Turn a confusion matrix into precision, recall and F1, and choose the one the story needs.",
+      "sections": []
+    },
+    {
+      "bankTitle": "Topic 8: Nearest neighbours and naive Bayes",
+      "id": "mp-knn",
+      "name": "Nearest neighbours and naive Bayes",
+      "short": "KNN and Bayes",
+      "why": "Find the nearest points and let them vote, and pick the naive Bayes that fits the features.",
+      "sections": []
+    },
+    {
+      "bankTitle": "Topic 9: Decision trees",
+      "id": "mp-trees",
+      "name": "Decision trees",
+      "short": "Trees",
+      "why": "Decide whether a node may split, and which setting stops a tree from learning by heart.",
+      "sections": []
+    },
+    {
+      "bankTitle": "Topic 10: Ensembles and random forests",
+      "id": "mp-ensembles",
+      "name": "Ensembles and random forests",
+      "short": "Ensembles",
+      "why": "Know what bagging, boosting and voting each do with many weak models.",
+      "sections": []
+    },
+    {
+      "bankTitle": "Topic 11: Neural networks",
+      "id": "mp-neural",
+      "name": "Neural networks",
+      "short": "Neural nets",
+      "why": "Read hidden_layer_sizes, count the weights, and know which settings hold the network back.",
+      "sections": []
+    },
+    {
+      "bankTitle": "Topic 12: Clustering",
+      "id": "mp-cluster",
+      "name": "Clustering",
+      "short": "Clustering",
+      "why": "Group points without labels, choose how many groups, and read an elbow or a dendrogram.",
+      "sections": []
+    },
+    {
+      "bankTitle": "Topic 13: Text, recommenders and time series",
+      "id": "mp-text",
+      "name": "Text, recommenders and time series",
+      "short": "Text and more",
+      "why": "Count words, compare two users by angle, and test whether a series is steady. Newer papers keep asking these.",
+      "sections": []
+    }
+  ]
+}
