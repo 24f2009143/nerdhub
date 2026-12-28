@@ -35,9 +35,20 @@ const BLOCKS = {
   player: { frames: [list(object), 'a list of frames'] },
   contrast: { left: [object, 'one side'], right: [object, 'one side'] },
   code: { src: [any, 'code'] },
+  tree: { root: [object, 'a question with its choices'] },
   fig: {}, flow: {}, order: {}, compare: {},
 };
-const STEP = { title: [text, 'text'], core: [list(Number.isInteger), 'a list of positions in core'], check: [text, 'a quiz id'], plain: [(x) => typeof x === 'boolean', 'true or false'], remember: [(x) => typeof x === 'boolean', 'true or false'], goal: [(x) => typeof x === 'boolean', 'true or false'] };
+const STEP = { title: [text, 'text'], core: [list(Number.isInteger), 'a list of positions in core'], check: [text, 'a quiz id'], pyq: [text, 'the id of a past question'], recall: [(x) => object(x) && texts(x.ask) && x.ask.length > 0 && x.ask.length < 4, '{"ask": [one to three quiz ids]}'], plain: [(x) => typeof x === 'boolean', 'true or false'], remember: [(x) => typeof x === 'boolean', 'true or false'], goal: [(x) => typeof x === 'boolean', 'true or false'] };
+
+/** a decision tree: every question has two to five choices, every way ends in what to do, and no way is longer than four answers */
+function treeProblems(node, at, depth = 0) {
+  if (!object(node)) return [`${at} must be a question or an ending`];
+  if (node.opts === undefined) return [...(text(node.do) ? [] : [`${at} ends without "do"`]), ...['use', 'why'].filter((k) => node[k] !== undefined && !text(node[k])).map((k) => `${at}.${k} must be text`)];
+  if (!text(node.ask)) return [`${at} needs "ask"`];
+  if (depth > 3) return [`${at} is more than four answers deep`];
+  if (!Array.isArray(node.opts) || node.opts.length < 2 || node.opts.length > 5) return [`${at} needs two to five choices`];
+  return node.opts.flatMap((o, i) => (object(o) && text(o.say) ? treeProblems(o.then, `${at}.opts[${i}]`, depth + 1) : [`${at}.opts[${i}] needs "say"`]));
+}
 
 /** what is wrong with one section, as sentences; [] when a page can draw it */
 function sectionProblems(s) {
@@ -56,9 +67,11 @@ function sectionProblems(s) {
       const spec = Object.hasOwn(BLOCKS, b.t) ? BLOCKS[b.t] : null;
       if (!spec) bad.push(`${part}[${i}] has no known block type: ${b.t}`);
       else fields(b, spec, `${part}[${i}] (${b.t}) `, true);
+      if (b.t === 'tree' && object(b.root)) bad.push(...treeProblems(b.root, `${part}[${i}] (tree) root`), ...(b.root.opts ? [] : [`${part}[${i}] (tree) root needs choices`]));
     });
   }
-  const asked = new Set((Array.isArray(s.quiz) ? s.quiz : []).map((q) => q && q.id));
+  const checks = [s.diagnostic, ...(Array.isArray(s.quiz) ? s.quiz : [])].filter(object);
+  const asked = new Set((Array.isArray(s.quiz) ? s.quiz : []).map((q) => q && q.id)), cold = new Set(checks.flatMap((q) => [q.id, q.again && q.again.id]));
   (Array.isArray(s.flow) ? s.flow : []).forEach((f, i) => {
     if (!object(f)) return;
     const at = `flow[${i}] `;
@@ -66,6 +79,7 @@ function sectionProblems(s) {
     fields(f, STEP, at, false);
     for (const k of Array.isArray(f.core) ? f.core : []) if (Number.isInteger(k) && !(Array.isArray(s.core) && s.core[k])) bad.push(`${at}core names block ${k}, which is not there`);
     if (text(f.check) && !asked.has(f.check)) bad.push(`${at}check names ${f.check}, which is not in quiz`);
+    if (f.recall && Array.isArray(f.recall.ask)) for (const id of f.recall.ask) if (!cold.has(id)) bad.push(`${at}recall names ${id}, which is not a check of this section`);
   });
   return bad;
 }

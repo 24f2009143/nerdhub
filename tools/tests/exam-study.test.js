@@ -73,8 +73,9 @@ test("a page is whole without JavaScript: no hole, no script of a picture, no id
   for (const [file, html] of [...open, ...full]) {
     const main = html.slice(html.indexOf("<main>"), html.indexOf("</main>"));
     const said = written.get(file) || "";
-    assert.doesNotMatch(main, /\[object Object\]|needs a viewer|<script|<img|<input|<button|<[a-z][^<>]* on[a-z]+=/, file);
-    for (const word of ["undefined", "null"]) if (!said.includes(word)) assert.doesNotMatch(main, word === "null" ? />null</ : /undefined/, file);
+    assert.doesNotMatch(main, /needs a viewer|<script|<img|<input|<button|<[a-z][^<>]* on[a-z]+=/, file);
+    /* unless the lesson itself is about that word */
+    for (const [word, hole] of [["undefined", /undefined/], ["null", />null</], ["[object Object]", /\[object Object\]/]]) if (!said.includes(word)) assert.doesNotMatch(main, hole, file);
     assert.doesNotMatch(main, /(?:fill|stroke|color)[:=]"?#[0-9a-f]{3}/i, file);
     assert.doesNotMatch(main, /class="nh-(?:dollar|tw|table|badge)/, file);
     const ids = [...html.matchAll(/\sid="([^"]+)"/g)].map(m => m[1]);
@@ -89,7 +90,8 @@ test("every block type of the engine has a still form, and one it does not know 
     p: { text: "SEEN" }, co: { kind: "warn", text: "SEEN" }, table: { head: ["a"], rows: [["SEEN"]] }, compare: { cols: ["a"], rows: [["SEEN"]] }, code: { code: "SEEN" }, trace: { cols: ["a"], rows: [["SEEN"]], notes: ["n"] },
     ex: { problem: "SEEN", steps: ["s"], answer: "1" }, fig: { svg: "<svg><text>SEEN</text></svg>" }, flow: { alt: "SEEN", nodes: [{ id: "a", text: "x", x: 80, y: 40 }], edges: [] },
     player: { frames: [{ el: [{ t: "pt", p: [0, 0] }], say: "SEEN", math: [["m", "1"]] }] }, yourMove: { prompt: "SEEN", choices: ["x", "y"], key: 1, why: ["no", "yes"] }, handTrace: { prompt: "SEEN", cols: ["a", "b"], given: [["r", ""]], blanks: [[0, 1]], key: ["7"] },
-    whatIf: { base: "SEEN", twists: [{ change: "c", predict: "p", answer: "a", why: "w" }] }, contrast: { left: { label: "l", body: "SEEN" }, right: { label: "r", body: "b" }, diff: "d", rule: "r" }, predict: { prompt: "SEEN", choices: ["x"], answer: "x", why: "w" }, order: { items: [{ title: "SEEN" }] }
+    whatIf: { base: "SEEN", twists: [{ change: "c", predict: "p", answer: "a", why: "w" }] }, contrast: { left: { label: "l", body: "SEEN" }, right: { label: "r", body: "b" }, diff: "d", rule: "r" }, predict: { prompt: "SEEN", choices: ["x"], answer: "x", why: "w" }, order: { items: [{ title: "SEEN" }] },
+    tree: { root: { ask: "a?", opts: [{ say: "x", then: { do: "SEEN" } }, { say: "y", then: { do: "z", why: "w" } }] } }
   };
   for (const t of TYPES) { assert.ok(samples[t], "write a still form and a sample for the block type " + t); assert.match(L.block({ t, ...samples[t] }), /SEEN/, t); }
   assert.match(L.block({ t: "yourMove", ...samples.yourMove }), /<summary>Answer<\/summary><div><p><b>B<\/b>/);

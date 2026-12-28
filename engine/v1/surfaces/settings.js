@@ -118,7 +118,7 @@
           const reset = root.querySelector('[data-a="reset"]');
           reset.addEventListener("click", () => {
             if (!armed) { armed = app.win.setTimeout(() => { armed = null; reset.textContent = "Erase progress on this device"; }, 6000); reset.textContent = "Click again to erase it for good"; return; }
-            app.win.clearTimeout(armed); armed = null; app.store.reset(); reset.textContent = "Erase progress on this device"; msg.textContent = "Progress erased on this device.";
+            app.win.clearTimeout(armed); armed = null; core("spine").reset(app.store, app.now()); reset.textContent = "Erase progress on this device"; msg.textContent = "Progress erased on this device.";
           });
           return () => { leaving = true; if (armed) app.win.clearTimeout(armed); };
         }

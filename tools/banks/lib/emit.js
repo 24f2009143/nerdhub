@@ -6,6 +6,8 @@ const { sha256 } = require('./hash');
 const { readSolutions } = require('./solutions');
 const { courseFields, refresherIds } = require('./course');
 const { readUpsolve } = require('./upsolve');
+const { placePyqs, textKey } = require('./inline-pyqs');
+const { withRecall } = require('./spine');
 const { unescapeMinus } = require('./text');
 
 const CHOICE = new Set(['MCQ', 'MSQ']);
@@ -195,6 +197,7 @@ function emitSite({ bank, built, sidecarRows, site, solutions, typed, recordOf }
   const manifestTopics = [];
   const refreshers = refresherIds(site.refreshers);
   const boards = {};
+  const asked = new Set();
   const totalMarks = m.questions.reduce((a, q) => a + q.marks, 0);
   let emitted = 0;
 
@@ -242,13 +245,20 @@ function emitSite({ bank, built, sidecarRows, site, solutions, typed, recordOf }
     countTopics[t.id] = cs;
     const study = records.filter(r => !reserved.includes(r.paper));
     studyTopics[t.id] = { pyqs: study.length, marks: study.reduce((sum, q) => sum + q.marks, 0) };
+    const met = (id) => !!site.spine && site.spine.before.includes(`${t.id}:${id}`);
+    const cold = new Set();
     const sections = (t.sections || []).map(({ id, title, plain, concepts: tags }) => {
       if (!id || !title || !tags.length || tags.some(tag => !concepts[tag])) throw new Error('Invalid lesson in ' + t.id);
       return { id, title, plain, concepts: tags };
     });
     const course = courseFields(t, study, concepts, refreshers);
+    /* a question that also stands in the paper kept unseen is never put in a student's way */
+    for (const r of records) if (reserved.includes(r.paper)) asked.add(textKey(r));
+    const lessons = placePyqs({ sections: t.sections || [], study, concepts, used: asked, steps: site.steps }).map((s) => (met(s.id) ? withRecall(s) : s));
+    for (const s of lessons) if ((s.flow || []).some((f) => f.recall)) cold.add(s.id);
     if (t.teacher) boards[t.id] = t.teacher;
-    toc[t.id] = { sections, concepts };
+    /* a lesson with a cold check says so, and Today can bring it back */
+    toc[t.id] = { sections: sections.map((s) => (cold.has(s.id) ? { ...s, recall: true } : s)), concepts };
     emitted += records.length;
 
     const related = t.relatedLessons || [];
@@ -262,7 +272,7 @@ function emitSite({ bank, built, sidecarRows, site, solutions, typed, recordOf }
       subs: subs.map((s) => ({ id: subIds.get(s.index), name: s.title })),
       packs: { [exam]: [`${t.id}.js`] },
     });
-    files[`topic-${t.id}.js`] = head + (sections.length ? '' : '/* Lessons are not written yet: no sections. The engine says so on the topic page. */\n') + `APP.registerTopic(${js(t.id)}, ${js({ ...topicNotes(t, study), ...course })});\n`;
+    files[`topic-${t.id}.js`] = head + (sections.length ? '' : '/* Lessons are not written yet: no sections. The engine says so on the topic page. */\n') + `APP.registerTopic(${js(t.id)}, ${js({ ...topicNotes({ ...t, sections: lessons }, study), ...course })});\n`;
     files[`pyqs/${exam}/${t.id}.js`] = `${head}APP.registerPack(${js(exam)}, ${js(t.id)}, {"pyqs": [\n${records.map(js).join(',\n')}\n]});\n`;
   }
   if (emitted !== m.counts.graded) throw new Error(`${emitted} questions emitted but the bank has ${m.counts.graded} graded ones`);
@@ -274,6 +284,7 @@ function emitSite({ bank, built, sidecarRows, site, solutions, typed, recordOf }
   exams[exam].papers = papers;
 
   const manifest = { ...site.manifest, exams, topics: manifestTopics };
+  if (site.spine && site.spine.views.length) manifest.spine = { views: site.spine.views };
   if (Object.keys(boards).length) {
     manifest.teacher = { file: 'js/data/teacher.js', topics: Object.keys(boards) };
     files['teacher.js'] = head + 'APP.teacher = ' + js(boards) + ';\n';

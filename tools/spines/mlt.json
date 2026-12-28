@@ -1,0 +1,30 @@
+{
+  "_": "One row for each lesson that more than one exam page of the course teaches, named by the topic and section ids of each page. See Spines in tools/banks/README.md.",
+  "views": {
+    "q1": {},
+    "q2": {"keys":["mltq2.v1"],"owner":"nerdhub:mlt:sync-uid"},
+    "et": {"keys":["nerdhub:mlt:v1"],"owner":"nerdhub:mlt:et-sync-uid"}
+  },
+  "lessons": [
+    {"id":"principal-directions","q1":["q1-t1:directions","q1-t1:variance","q1-t1:error"],"et":["et-pca:spread"]},
+    {"id":"kernel-pca","q1":["q1-t2:maps","q1-t2:valid","q1-t2:kpca"],"et":["et-pca:similar"]},
+    {"id":"kernel-regression","q2":["kernel-regression:kdef","kernel-regression:kpred"],"et":["et-pca:extras"]},
+    {"id":"k-means","q1":["q1-t3:assign","q1-t3:update","q1-t3:run"],"et":["et-clustering:rounds"]},
+    {"id":"mixtures","q1":["q1-t4:estep"],"et":["et-clustering:soft"]},
+    {"id":"k-means-properties","q1":["q1-t3:assign","q1-t3:properties","q1-t3:kpp"],"et":["et-clustering:extras"]},
+    {"id":"maximum-likelihood","q1":["q1-t4:likelihood","q1-t4:mle"],"et":["et-estimation:likely"]},
+    {"id":"bayesian-estimation","q1":["q1-t4:bayes"],"et":["et-estimation:belief"]},
+    {"id":"least-squares","q2":["linear-regression:setup","linear-regression:normal","linear-regression:geom"],"et":["et-regression:fit"]},
+    {"id":"gradient-descent","q2":["linear-regression:gd"],"et":["et-regression:descent"]},
+    {"id":"regularisation","q2":["ridge-lasso-map:ridge","ridge-lasso-map:lasso","ridge-lasso-map:map"],"et":["et-regression:shrink"]},
+    {"id":"validation","q2":["cross-validation:tune","cross-validation:cvproc","cross-validation:loolr"],"et":["et-regression:choose"]},
+    {"id":"naive-bayes","q2":["naive-bayes:nbmodel","naive-bayes:params","naive-bayes:est"],"et":["et-naive-bayes:assume"]},
+    {"id":"naive-bayes-prediction","q2":["naive-bayes:bayes","naive-bayes:pred"],"et":["et-naive-bayes:posterior"]},
+    {"id":"entropy","q2":["decision-trees:entropy","decision-trees:ig"],"et":["et-trees-knn:entropy"]},
+    {"id":"tree-regions","q2":["decision-trees:thresh","decision-trees:struct"],"et":["et-trees-knn:cuts"]},
+    {"id":"nearest-neighbours","q2":["knn:algo","knn:kfit"],"et":["et-trees-knn:nearest"]},
+    {"id":"logistic-regression","q2":["legacy:logi"],"et":["et-linear-classifiers:odds"]},
+    {"id":"margins","q2":["legacy:hm"],"et":["et-svm:width"]},
+    {"id":"slack","q2":["legacy:sm"],"et":["et-svm:slack"]}
+  ]
+}

@@ -1,5 +1,5 @@
 /* Lesson blocks (core[] and deep[] of a section, M-2.3): p, co, table, code, fig, flow, trace, ex, whatIf, contrast, compare, yourMove,
- * handTrace, player, order. predict (a prompt, an optional choice, then a Reveal) is the predict-first block; html(block, ctx) is a pure string (Node can test it); mount(root, ctx) wires the live ones.
+ * handTrace, player, order, tree. predict (a prompt, an optional choice, then a Reveal) is the predict-first block; html(block, ctx) is a pure string (Node can test it); mount(root, ctx) wires the live ones.
  *
  * A player frame carries one of: canvas (an SVG or a plug-in picture), state (a program's code, table, variables and output), or el
  * (points, lines and arrows on axes, with readings in tel, the story in say and the formula's values in math).
@@ -15,7 +15,7 @@
   "use strict";
   const R = dep("render"), Q = dep("quiz");
   const { esc, inline, rich } = R;
-  const TYPES = ["p", "table", "co", "ex", "fig", "code", "trace", "player", "yourMove", "handTrace", "compare", "flow", "whatIf", "contrast", "predict", "order"];
+  const TYPES = ["p", "table", "co", "ex", "fig", "code", "trace", "player", "yourMove", "handTrace", "compare", "flow", "whatIf", "contrast", "predict", "order", "tree"];
   const CO = { def: "Definition", formula: "Formula", example: "Example", warn: "Trap", analogy: "Analogy", remember: "Remember", notice: "Notice that", tip: "Exam cue", extra: "Extra, not asked in past papers", breaks: "When this breaks" };
   const LEVEL = { foundation: "Foundation", simple: "Foundation", exam: "Exam level", mid: "Exam level", tricky: "Tricky", hard: "Tricky" };
   const SYNC_ENDS = { stack: "bottom to top", queue: "front to back" };
@@ -185,6 +185,33 @@
     const h = '<div class="nh-row"><span class="nh-badge">Contrast</span><b>' + inline(b.title || "Spot the difference", rctx(ctx)) + '</b></div><div class="nh-twins">' + side(b.left || {}) + side(b.right || {}) + "</div>"
       + '<button type="button" class="nh-btn nh-btn-sm" data-a="reveal" aria-expanded="false">Show the difference</button><div data-r="a" hidden><p><b>The difference:</b> ' + inline(b.diff, rctx(ctx)) + "</p><p><b>Rule:</b> " + inline(b.rule, rctx(ctx)) + "</p></div>";
     return live("", ctx, b, h, ' data-kind="reveal"');
+  }
+  /* ---------- a decision tree: which method does this question ask for? ---------- */
+  /** where a list of choices leads: {node, path: [{ask, say}]}; a choice that is not there ends the walk */
+  function treeWalk(b, picks) {
+    let node = b.root || {};
+    const path = [];
+    for (const i of picks || []) {
+      const o = (node.opts || [])[i];
+      if (!o || !o.then) break;
+      path.push({ ask: node.ask, say: o.say });
+      node = o.then;
+    }
+    return { node, path };
+  }
+  /** the way here, each turning a button that goes back to it, then the next question or the method it ends in */
+  function treeStage(b, picks, ctx) {
+    const { node, path } = treeWalk(b, picks), c = rctx(ctx);
+    const way = path.length ? '<ol class="nh-tree-way" aria-label="Your answers so far">' + path.map((p, i) => '<li><button type="button" data-a="turn" data-i="' + i + '"><span class="nh-sr">Change: </span><span class="nh-tree-was">' + inline(p.ask, c) + "</span> <b>" + inline(p.say, c) + "</b></button></li>").join("") + "</ol>" : "";
+    if (node.opts) return way + '<p class="nh-tree-ask" tabindex="-1">' + inline(node.ask, c) + '</p><div class="nh-tree-opts" role="group" aria-label="Choose one">'
+      + node.opts.map((o, i) => '<button type="button" class="nh-tree-opt" data-a="pick" data-i="' + i + '">' + inline(o.say, c) + "</button>").join("") + "</div>";
+    return way + '<div class="nh-tree-end"><p class="nh-tree-do" tabindex="-1"><span class="nh-micro">Use this</span> <b>' + inline(node.do, c) + "</b></p>" + prose(node.use, ctx) + (node.why ? '<div class="nh-tree-why">' + prose(node.why, ctx) + "</div>" : "")
+      + '<button type="button" class="nh-btn nh-btn-sm" data-a="again">Start again</button></div>';
+  }
+  /** all of it at once, for paper */
+  const treeList = (node, c) => (node.opts ? "<p>" + inline(node.ask, c) + "</p><ul>" + node.opts.map(o => "<li><b>" + inline(o.say, c) + "</b>" + treeList(o.then || {}, c) + "</li>").join("") + "</ul>" : "<p>" + inline(node.do, c) + (node.use ? ": " + inline(node.use, c) : "") + "</p>");
+  function tree(b, ctx) {
+    return live("nh-tree", ctx, b, '<div class="nh-row"><span class="nh-badge">Which method</span><b>' + inline(b.title || "What does the question give you?", rctx(ctx)) + '</b></div><div data-r="tree" aria-live="polite">' + treeStage(b, [], ctx) + '</div><div class="nh-tree-paper">' + treeList(b.root || {}, rctx(ctx)) + "</div>", ' data-kind="tree"');
   }
   function compare(b, ctx) { return '<div class="nh-block">' + (b.title ? "<h4>" + inline(b.title) + "</h4>" : "") + R.table(b.cols, b.rows, "", rctx(ctx)) + "</div>"; }
   function stateHtml(s, ctx) {
@@ -386,6 +413,7 @@
       case "whatIf": return whatIf(b, ctx);
       case "contrast": return contrast(b, ctx);
       case "predict": return predict(b, ctx);
+      case "tree": return tree(b, ctx);
       default: {
         const viaPlugin = ctx.plugins ? ctx.plugins.block(b.t, b, { esc, inline, rich, code: R.code, seen: ctx.seen }) : null;
         return viaPlugin != null ? '<div class="nh-block">' + viaPlugin + "</div>" : notice("This part needs a viewer that is not loaded here.");
@@ -493,6 +521,24 @@
           if (!a) return;
           if (a.dataset.a === "check") { let ok = 0; ins.forEach(i => { if (one(i)) ok++; }); score.textContent = ok + " of " + ins.length + " cells right"; }
           else if (a.dataset.a === "show") { ins.forEach(i => { if (i.getAttribute("data-ok") !== "true") { i.value = String((b.key || [])[+i.dataset.k]); i.readOnly = true; } }); score.textContent = "Answers shown."; }
+        });
+      } else if (kind === "tree") {
+        const stage = w.querySelector('[data-r="tree"]');
+        let picks = kept.picks || [];
+        const draw = focus => {
+          kept.picks = picks;
+          stage.innerHTML = treeStage(b, picks, ctx);
+          if (onDraw) onDraw(stage);
+          const at = focus && stage.querySelector("[tabindex]");
+          if (at) at.focus({ preventScroll: true });
+        };
+        if (picks.length) draw(false);
+        w.addEventListener("click", e => {
+          const a = e.target.closest("[data-a]");
+          if (!a) return;
+          const i = +a.dataset.i;
+          picks = a.dataset.a === "pick" ? picks.concat(i) : a.dataset.a === "turn" ? picks.slice(0, i) : [];
+          draw(true);
         });
       } else if (kind === "tracestage") {
         mountTraceStage(w, b, ctx, kept, onDraw);
@@ -638,5 +684,5 @@
     ["pointerup", "pointercancel"].forEach(t => w.addEventListener(t, () => { drag = null; }));
     go(from || 0, true);
   }
-  return { html, list, mount, TYPES, flowSvg, plotSvg, frameKeys, svgSafe, CO };
+  return { html, list, mount, treeWalk, TYPES, flowSvg, plotSvg, frameKeys, svgSafe, CO };
 });

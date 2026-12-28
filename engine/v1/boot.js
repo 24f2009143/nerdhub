@@ -26,9 +26,9 @@
 (function (root) {
   "use strict";
   const NH = root.NHEngine = root.NHEngine || {};
-  const VERSION = "1.38.0";   /* bumped on every engine change (M-2.1 rule 4) */
+  const VERSION = "1.39.0";   /* bumped on every engine change (M-2.1 rule 4) */
   const SELF = typeof document !== "undefined" && document.currentScript ? document.currentScript.src : "";
-  const CORE = ["adapt", "merge", "quiz", "router", "store", "bank", "render", "select", "data", "plugins", "theme", "exam", "momentum", "pacing", "session", "share", "reading", "report", "topicmap"];
+  const CORE = ["adapt", "merge", "quiz", "router", "store", "bank", "render", "select", "data", "plugins", "theme", "exam", "momentum", "pacing", "session", "share", "reading", "report", "topicmap", "spine"];
   /* a route name -> the surface that draws it; the files each surface needs, in the order they must load */
   const OWNER = {
     home: "home", exam: "home",
@@ -120,6 +120,8 @@
     const data = NH.data.shared.configure({ siteBase, load: (url, n) => loader.load(url, n) });
     data.manifest = manifest;
     const store = NH.store.createStore({ slug: manifest.slug, dataVersion: manifest.dataVersion || 1, legacyStorageKeys: manifest.legacyStorageKeys || [], engineVersion: VERSION, storage: o.storage, migrations: o.migrations, now });
+    /* what the student has already shown on the course's other exam pages, before anything is drawn (core/spine.js) */
+    if (manifest.spine) try { NH.spine.pull(store, manifest.spine, o.storage || win.localStorage, o.ownerKey || "nerdhub:" + manifest.slug + ":sync-uid"); } catch { /* blocked storage: this page keeps to itself */ }
     if (o.onAnswer) {   /* wrapped here, before any surface can answer; a watcher that throws never costs the student anything */
       const save = store.answer;
       store.answer = (uid, r) => { const out = save(uid, r); try { o.onAnswer(uid, r); } catch { /* already saved */ } return out; };
@@ -129,7 +131,7 @@
     const hasUpsolve = !!(manifest.upsolve && manifest.upsolve.file);
     const bank = NH.bank.createBank({ manifest, load: (file, n, info) => loader.load(data.packUrl(data.topicMeta(info.topic), info.exam, file), n) });
     data.registerPack = (exam, topicId, pack) => bank.registerPack(exam, topicId, pack);
-    const plugins = NH.plugins.createPlugins({ reserved: { blocks: ["p", "table", "co", "ex", "fig", "code", "trace", "player", "yourMove", "handTrace", "compare", "flow", "whatIf", "contrast", "predict"], canvases: ["svg"] } });
+    const plugins = NH.plugins.createPlugins({ reserved: { blocks: ["p", "table", "co", "ex", "fig", "code", "trace", "player", "yourMove", "handTrace", "compare", "flow", "whatIf", "contrast", "predict", "order", "tree"], canvases: ["svg"] } });
     NH.plugin = p => plugins.register(p);
     const S = NH.select, R = NH.render;
 
@@ -265,7 +267,7 @@
         const t = data.topics[p.topic];
         if (!t) return null;
         const lists = [t.practice || [], t.test || []].concat((t.sections || []).map(s => (s.quiz || []).concat(s.diagnostic ? [s.diagnostic] : [])));
-        for (const l of lists) { const q = l.find(x => String(x.id) === p.id); if (q) return S.prep(q, p.topic, p.prefix); }
+        for (const l of lists) { const q = l.concat(l.map(x => x.again).filter(x => x && typeof x === "object")).find(x => String(x.id) === p.id); if (q) return S.prep(q, p.topic, p.prefix); }
         return null;
       }
       return bank.pyqs({ exam: "all" }).find(q => q.uid === key || String(q.id) === String(key)) || null;

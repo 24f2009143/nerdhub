@@ -81,6 +81,10 @@ const FORMS = {
     const rows = filled => (b.given || []).map((r, ri) => r.map((c, ci) => (at.has(ri + "," + ci) ? (filled ? "<b>" + esc(at.get(ri + "," + ci)) + "</b>" : "?") : esc(c))));
     return ask("Fill in the table", b.title, rich(b.prompt) + cells(b.cols || b.head, rows(false)) + fold("The filled table", cells(b.cols || b.head, rows(true)) + rich(b.hint)));
   },
+  tree(b) {
+    const walk = n => (n.opts ? "<p>" + inline(n.ask) + "</p>" + list("ul", n.opts.map(o => "<b>" + inline(o.say) + "</b>" + walk(o.then || {}))) : "<p><b>Use:</b> " + inline(n.do) + "</p>" + (n.use ? rich(n.use) : "") + (n.why ? rich(n.why) : ""));
+    return head(b.title || "Which method") + walk(b.root || {});
+  },
   order(b) {
     const tiers = Array.isArray(b.tiers) ? b.tiers : (b.items || []).map(x => ({ label: x.link, items: [x] }));
     return head(b.title) + list("ol", tiers.map(t => (t.label ? inline(t.label) + ": " : "") + (t.items || []).map(x => "<b>" + inline(x.title) + "</b>" + (x.note ? " (" + inline(x.note) + ")" : "")).join(", ")));
@@ -118,7 +122,8 @@ function lesson(s, goal = "") {
   const flow = Array.isArray(s.flow) ? s.flow : [];
   if (!flow.length) return [lead, words(s), core.map(block).join("\n"), deep, remember(s), goal].join("\n");
   const used = new Set(flow.flatMap(f => f.core || [])), has = k => flow.some(f => f[k]);
-  const steps = flow.map(f => {
+  /* a cold check belongs to somebody coming back, and a past question on the way to the app: neither has a still form */
+  const steps = flow.filter(f => !f.recall && !f.pyq).map(f => {
     const q = f.check && (s.quiz || []).find(x => x.id === f.check);
     return "<h3>" + inline(f.title) + "</h3>" + (f.plain ? lead : "") + (f.core || []).map(i => block(core[i])).join("\n") + (q ? check(q) : "") + (f.remember ? remember(s) : "") + (f.goal ? goal : "");
   });

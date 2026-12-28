@@ -1,0 +1,24 @@
+{
+  "_": "One row for each lesson that more than one exam page of the course teaches, named by the topic and section ids of each page. See Spines in tools/banks/README.md.",
+  "views": {
+    "q2": {"keys":["pdsa-q2-v1"],"owner":"nerdhub:pdsa:sync-uid"},
+    "et": {}
+  },
+  "lessons": [
+    {"id":"recurrences","q2":["divide-conquer:write","divide-conquer:tree","divide-conquer:master"],"et":["pd-analysis:an-rec"]},
+    {"id":"graph-search","q2":["graphs:rep","graphs:bfs"],"et":["pd-graphs:gr-bfs"]},
+    {"id":"depth-first","q2":["graphs:dfs"],"et":["pd-graphs:gr-dfs"]},
+    {"id":"topological-order","q2":["graphs:dag"],"et":["pd-graphs:gr-dag"]},
+    {"id":"dijkstra","q2":["graphs:idea","graphs:dij"],"et":["pd-paths:sp-dij"]},
+    {"id":"negative-edges","q2":["graphs:bf"],"et":["pd-paths:sp-neg"]},
+    {"id":"spanning-trees","q2":["graphs:mst","graphs:dsu"],"et":["pd-mst:ms-build"]},
+    {"id":"heap-shape","q2":["heaps:struct"],"et":["pd-heaps:hp-shape"]},
+    {"id":"heap-operations","q2":["heaps:ins","heaps:del","heaps:sort"],"et":["pd-heaps:hp-ops"]},
+    {"id":"search-trees","q2":["trees:bst","trees:trav"],"et":["pd-trees:tr-bst"]},
+    {"id":"balance","q2":["trees:avlb","trees:avli"],"et":["pd-trees:tr-avl"]},
+    {"id":"scheduling","q2":["greedy:idea","greedy:ivl","greedy:late"],"et":["pd-greedy:gd-sched"]},
+    {"id":"huffman","q2":["greedy:huff"],"et":["pd-greedy:gd-huff"]},
+    {"id":"inversions","q2":["divide-conquer:idea","divide-conquer:inv"],"et":["pd-divide:dc-inv"]},
+    {"id":"selection","q2":["divide-conquer:qs","divide-conquer:mom"],"et":["pd-divide:dc-select"]}
+  ]
+}
