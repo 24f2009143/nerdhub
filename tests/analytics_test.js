@@ -115,7 +115,7 @@ async function engine({ go, ev, until, events, clear, hash, settle, click }) {
   await go(`${SITE}/mlt/endterm/?utm_source=whatsapp&utm_campaign=iitm_bs_et_20270110`); await until("!!window.__cfg&&!!window.nhApp", "engine app");
   await has("app_ready");
   const land = await first("landing");
-  ok(land.entry_kind === "campaign" && land.utm_source === "whatsapp" && land.first_utm_campaign === "iitm_bs_et_20270110" && land.first_visit === true && land.exam === "et" && land.subject === "mlt" && land.landing_path === "/mlt/endterm/", "landing " + JSON.stringify(land));
+  ok(land.channel === "campaign" && land.utm_source === "whatsapp" && land.first_utm_campaign === "iitm_bs_et_20270110" && land.first_visit === true && land.exam === "et" && land.subject === "mlt" && land.landing_path === "/mlt/endterm/", "landing " + JSON.stringify(land));
   ok((await first("app_ready")).engine_version && (await first("app_ready")).entry_utm_source === "whatsapp", "attribution rides on later events");
 
   where = "lesson";
@@ -325,7 +325,7 @@ async function browser() {
   await ev("navigator.share=undefined,document.querySelector('.fp-share').click(),true"); await settle(300);
   ok((await events("share_clicked"))[0]?.method === "copy_page", "share_clicked");
   const arrived = (await events("landing"))[0] || {};
-  ok(arrived.invite_code === "ABCDEFGH" && arrived.entry_invite_code === "ABCDEFGH" && arrived.first_entry_kind === "invite", "an invite link is attributed: " + JSON.stringify(arrived));
+  ok(arrived.invite_code === "ABCDEFGH" && arrived.entry_invite_code === "ABCDEFGH" && arrived.first_channel === "invite", "an invite link is attributed: " + JSON.stringify(arrived));
   await clear();
   await ev("nhTrack('x',{a:'mail me@example.com',u:'https://nerdhub.tech/?sub=mlt&inv=ABCDEFGH#h',q:'Why?'}),true");
   const x = (await events("x"))[0] || {};

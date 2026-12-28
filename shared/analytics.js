@@ -124,17 +124,17 @@
     if (host === location.hostname) host = ref = "";   /* a step inside the site is not an arrival */
     t.referrer = ref || "$direct";
     t.referring_domain = host || "$direct";
-    t.entry_kind = t.invite_code ? "invite" : t.utm_source === "share" || t.utm_medium === "peer" ? "share" : t.utm_source ? "campaign"
+    t.channel = t.invite_code ? "invite" : t.utm_source === "share" || t.utm_medium === "peer" ? "share" : t.utm_source ? "campaign"
       : SEARCH.test(host) ? "search" : host ? "referral" : "direct";
     return t;
   }
-  var sign = function (t) { return [t.entry_kind, t.utm_source, t.utm_medium, t.utm_campaign, t.utm_content, t.invite_code, t.referring_domain].join("|"); };
+  var sign = function (t) { return [t.channel, t.utm_source, t.utm_medium, t.utm_campaign, t.utm_content, t.invite_code, t.referring_domain].join("|"); };
   var touch = null, fresh = false;
   try {
     var kept = JSON.parse(store(TOUCH) || "null"), now = Date.now(), here = arrival();
     here.at = new Date(now).toISOString();
     /* a new visit: the first one, after a quiet half hour, or through another outside link than the one this visit began with */
-    fresh = !kept || !kept.entry || now - kept.seen > IDLE || (here.entry_kind !== "direct" && sign(here) !== sign(kept.entry));
+    fresh = !kept || !kept.entry || now - kept.seen > IDLE || (here.channel !== "direct" && sign(here) !== sign(kept.entry));
     touch = fresh ? { first: (kept && kept.first) || here, entry: here, seen: now } : kept;
     touch.seen = now;
     store(TOUCH, JSON.stringify(touch));
