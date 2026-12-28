@@ -7,7 +7,7 @@ window.HOMEX = function (host, X) {
   const ekey = e => { const m = /([A-Za-z]{3})\w* (\d{4})/.exec(e); return m ? +m[2] * 100 + (mon[m[1]] || 0) : 0; };
   const elabel = e => { const m = /([A-Za-z]{3})\w* (\d{4})/.exec(e); return m ? m[1] + ' ' + m[2] : e; };
   const rows = []; all.forEach(t => t.pyqs.forEach(p => rows.push({ t: t.id, tn: short(t), m: +p.marks || 0, type: p.type, ex: elabel(p.exam), k: ekey(p.exam), concept: p.concept, cname: ((t.concepts || {})[p.concept] || {}).name || p.concept, sub: p.sub })));
-  const total = rows.reduce((s, r) => s + r.m, 0), n = rows.length;
+  const total = rows.reduce((s, r) => s + r.m, 0), n = rows.length; if (!n) return; /* a public build has no past questions to chart */
   const group = (key) => { const g = {}; rows.forEach(r => { const k = key(r); g[k] = g[k] || { m: 0, n: 0 }; g[k].m += r.m; g[k].n++; }); return g; };
   const pct = v => (total ? Math.round(1000 * v / total) / 10 : 0);
   const bars = (entries, max) => '<div class="hbars">' + entries.map(e => '<div class="hbar"><span class="hbl">' + esc(e[0]) + '</span><span class="hbt"><i style="width:' + Math.max(2, Math.round(100 * e[1] / max)) + '%"></i></span><span class="hbv">' + e[2] + '</span></div>').join('') + '</div>';
