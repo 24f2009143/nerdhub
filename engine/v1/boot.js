@@ -207,7 +207,7 @@
     app.setExamDate = (exam, iso) => store.update(s => { const m = Object.assign({}, s.prefs.examDates); if (validDay(iso)) m[exam] = iso; else delete m[exam]; s.prefs.examDates = m; });
     app.examClock = exam => NH.exam.clock(app.examDate(exam == null ? app.exam() : exam), now(), app.tz());
     app.online = () => !(win.navigator && win.navigator.onLine === false);
-    app.shareUrl = token => { const l = win.location; return l.origin + l.pathname + l.search + "#share/" + token; };
+    app.shareUrl = token => win.location.origin + win.location.pathname + "#share/" + token;   /* never the sender's ?inv= or ?utm_* */
     /* "mock": the top bar, rail, bottom bar and footer step aside so a test looks like a test; the surface that asks resets it when it leaves */
     app.chrome = mode => { if (mode) mount.setAttribute("data-chrome", mode); else mount.removeAttribute("data-chrome"); };
     app.say = text => { const live = mount.querySelector("#nh-live"); if (live) live.textContent = text; };

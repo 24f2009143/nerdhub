@@ -135,11 +135,16 @@
   }
   /* the dialog's links go to the hub, so a pass is never tied to the subject the sender happened to be on */
   function hubLink(code) { return HUB + "?inv=" + code; }
-  /* no argument: the screen you are on. rel: one question on this site ("#pyq/<id>"), without the current query or hash */
+  /* A link is rebuilt from what addresses a page: its path, ?pyq= (a shared MLT question) and the #hash. Nothing else in the
+   * sender's address (?inv=, ?sub=, ?utm_*, a click id) travels on. No argument: the screen you are on. rel: one question
+   * on this site ("#pyq/<id>", "?pyq=<id>#t-<topic>"). */
   function shareUrl(rel) {
-    var u = new URL(rel ? new URL(rel, location.origin + location.pathname) : location.href), c = st && st.inviteCode;
-    if (c) { u.searchParams.set("inv", c); u.searchParams.delete("utm_source"); u.searchParams.delete("sub"); }   /* this page, its #hash and your code; a pass is never tied to a subject */
-    else { u.searchParams.delete("inv"); u.searchParams.delete("sub"); u.searchParams.set("utm_source", "share"); }   /* marks the link as shared; no account data */
+    var from = rel ? new URL(rel, location.origin + location.pathname) : new URL(location.href);
+    var u = new URL(from.origin + from.pathname), q = from.searchParams.get("pyq"), c = st && st.inviteCode;
+    if (q && /^[\w.-]+$/.test(q)) u.searchParams.set("pyq", q);
+    u.hash = from.hash;
+    if (c) u.searchParams.set("inv", c);   /* your code; a pass is never tied to a subject */
+    else u.searchParams.set("utm_source", "share");   /* marks the link as shared; no account data */
     return u.toString();
   }
 
@@ -151,7 +156,8 @@
   }
   /* each past-question card has its own Share (NHPyq.shareHTML); capture phase, so a card header never also opens or closes */
   function questionShare(e) {
-    var b = e.target.closest && e.target.closest("[data-share]");
+    /* only that button: the study planner and Mistakes have their own data-share buttons, which answer for themselves */
+    var b = e.target.closest && e.target.closest("button.nh-qshare[data-share]");
     if (!b) return;
     e.preventDefault(); e.stopPropagation();
     share(b.getAttribute("data-share"));
