@@ -64,6 +64,14 @@ test("links: a folder needs an index.html, x may be x.html, a query or #fragment
   const bad = run({ "mlt/index.html": '<a href="/assets/">a</a><a href="/Privacy.html">b</a><a href="/app.CSS">c</a>' });
   assert.equal(bad.errors.length, 3, bad.errors.join("\n"));
 });
+test("hub anchors: a link to a place on the home page must name an id there, or an address the page's scripts read", () => {
+  const hub = '<h2 id="w-demo">d</h2><a href="#w-demo">1</a><a href="#hub">2</a><a href="#search">3</a><a href="#oppe">4</a><a href="/#top">5</a><a href="https://other.dev/#kb-001">6</a>';
+  const ok = run({ "index.html": hub, "sub/index.html": '<a href="../#w-demo">a</a><a href="/#search">b</a><a href="#kb-001">this page\'s own</a><a href="../mlt/#kb-001">another page</a>' });
+  assert.deepEqual(ok.errors, []);
+  const bad = run({ "index.html": hub + '<a href="/#kb-001">gone</a>', "sub/index.html": '<a href="../#w-old">a</a><a href="/index.html#nope">b</a>' });
+  assert.deepEqual(kinds(bad), ["hub anchors", "hub anchors", "hub anchors"], bad.errors.join("\n"));
+  assert.ok(bad.errors.some(e => e === 'hub anchors: index.html links to "/#kb-001" but index.html has no id="kb-001"'), bad.errors.join("\n"));
+});
 test("links: other sites, mailto:, data:, javascript:, #fragments, protocol-relative and template slots are not ours to check", () => {
   const r = run({ "index.html": '<a href="https://x.dev/a">1</a><a href="//cdn.test/a.js">2</a><a href="data:text/plain,hi">3</a><a href="javascript:void 0">4</a><a href="tel:1">5</a><a href="">6</a><a href="{{url}}">7</a><a href="#">8</a>' });
   assert.deepEqual(r.errors, []);
