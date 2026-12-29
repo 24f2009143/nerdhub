@@ -322,6 +322,7 @@ const emitRecord = (bankFp, files, solutionsText, site, typed) => ({
 // Final emission after joining the pinned halves. A public lesson never carries a test bank.
 // Protect reprints even when they sit in another topic. Pick a spread of concepts before repeats.
 function topicTests(packs, counts) {
+  if (!counts || typeof counts !== 'object') throw Error('Missing exam counts for topic tests');
   const held = new Set(counts.reservedPapers || [counts.reservedPaper]);
   const all = Object.values(packs).flat();
   for (const q of all) assertExam('et', q);

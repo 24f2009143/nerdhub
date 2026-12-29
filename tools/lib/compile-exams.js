@@ -49,6 +49,7 @@ function compileExam(entry, tree, live) {
   const data = readExam(entry, tree), { APP, topics } = data, m = APP.manifest;
   const { id, exam } = entry, dir = entry.dir + '/js/data/';
   if (entry.engine !== 'v1' || entry.status !== 'ready' || m.exams[exam]?.status !== 'ready') throw Error(id + ': planned or legacy route');
+  if (live) assertLive(entry, m, Object.values(data.packs).flat().length);
   const selected = scope(id, exam, m.topics);
   if (selected.length !== m.topics.length) throw Error(id + ': topic lost during compilation');
   Object.assign(m.exams[exam], windows[exam]);
