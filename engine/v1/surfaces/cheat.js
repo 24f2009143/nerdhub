@@ -80,6 +80,161 @@
     return h || '<p class="nh-muted">No cards for this topic yet.</p>';
   }
 
+  /* ---------- unified Revision Studio (Cards + Quick slides merged by sec/concept) ---------- */
+  const norm = x => String(x || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+  const TONES = ["a", "b", "ok", "bad"];
+  function contrastTable(c) {
+    const head = (c && Array.isArray(c.head)) ? c.head : [], rows = (c && Array.isArray(c.rows)) ? c.rows : [];
+    if (!head.length || !rows.length) return "";
+    const ts = Array.isArray(c.tone) ? c.tone : [];
+    const tn = k => (TONES.indexOf(ts[k]) >= 0 ? ts[k] : k ? "b" : "a");
+    return '<table class="nh-vs" data-n="' + head.length + '" role="table"><thead role="rowgroup"><tr role="row"><td class="nh-vs-corner" role="cell"></td>'
+      + head.map((h, k) => '<th scope="col" role="columnheader" data-tone="' + tn(k) + '">' + inline(String(h)) + "</th>").join("") + '</tr></thead><tbody role="rowgroup">'
+      + rows.map(r => '<tr role="row"><th scope="row" role="rowheader">' + inline(String(r[0])) + "</th>" + head.map((_, k) => '<td role="cell" data-tone="' + tn(k) + '"><span class="nh-vs-k" aria-hidden="true">' + inline(String(r[0])) + "</span>" + inline(String(r[k + 1] == null ? "" : r[k + 1])) + "</td>").join("") + "</tr>").join("")
+      + "</tbody></table>";
+  }
+  /** join cheat-data cards with matching teacher board slides without dropping either */
+  function mergeSlides(cards, board, topic) {
+    const listC = Array.isArray(cards) ? cards : [], listB = Array.isArray(board) ? board : [];
+    const secs = (topic && Array.isArray(topic.sections)) ? topic.sections : [];
+    const secById = new Map(secs.map(s => [s.id, s]));
+    const used = new Set();
+    const findSlide = c => {
+      const cConcepts = Array.isArray(c.concept) ? c.concept : c.concept ? [c.concept] : [];
+      const ct = norm(c.title || c.id);
+      let hit = listB.findIndex((s, i) => !used.has(i) && s.sec && secById.has(s.sec) && (secById.get(s.sec).concepts || []).some(k => cConcepts.includes(k)));
+      if (hit < 0 && ct) hit = listB.findIndex((s, i) => !used.has(i) && (norm(s.title || s.t) === ct));
+      if (hit >= 0) { used.add(hit); return listB[hit]; }
+      return null;
+    };
+    const out = listC.map((c, idx) => {
+      const slide = findSlide(c), sec = slide && slide.sec && secById.get(slide.sec);
+      return { id: c.id || ("c-" + idx), card: c, slide, sec };
+    });
+    listB.forEach((s, i) => {
+      if (used.has(i)) return;
+      const sec = s.sec && secById.get(s.sec);
+      out.push({ id: "slide-" + (s.sec || i), card: null, slide: s, sec });
+    });
+    return out;
+  }
+  function unifiedCard(app, m, entry, ref, drills, pin, open) {
+    const c = entry.card, s = entry.slide, sec = entry.sec;
+    const title = (c && (c.title || c.id)) || (s && (s.title || s.t)) || entry.id;
+    const key = "cheat:" + m.id + ":card:" + entry.id;
+    const plain = (s && s.plain) || "", idea = (c && c.idea) || "";
+    const ask = (s && s.ask) || "";
+    const spot = (c && Array.isArray(c.spot)) ? c.spot : [];
+    const cue = s && s.cue ? (Array.isArray(s.cue) ? s.cue : [s.cue]) : [];
+    const chain = (s && Array.isArray(s.chain)) ? s.chain : [];
+    const vs = s && (s.contrast || s.vs);
+    const trap = (c && c.trap) || (s && s.trap) || "";
+    const trick = (c && c.trick) || "";
+    const t = c ? tone(c.tone) : 1;
+    let h = '<article class="nh-bc nh-uc" data-card="' + esc(ref) + '" data-tone="' + t + '"' + (open ? ' data-open="1"' : "") + '>'
+      + '<div class="nh-bc-head"><h3>' + inline(title) + "</h3>" + (pin || "") + "</div>";
+    if (ask) h += '<p class="nh-uc-ask"><b>Exam question:</b> ' + inline(ask) + "</p>";
+    if (plain) h += '<p class="nh-uc-plain" data-ans="1"><b>In plain words:</b> ' + inline(plain) + "</p>";
+    if (idea && norm(idea) !== norm(plain)) h += '<div class="nh-prose">' + rich(idea) + "</div>";
+    if (spot.length || cue.length) {
+      h += '<div class="nh-spot"><b>Spot it</b><ul>'
+        + spot.map(x => "<li>" + inline(x) + "</li>").join("")
+        + (cue.length ? "<li>" + (cue.length === 2 ? "<b>If:</b> " + inline(cue[0]) + " → <b>check:</b> " + inline(cue[1]) : inline(cue[0])) + "</li>" : "")
+        + "</ul></div>";
+    }
+    const hasFormula = c && (c.formula || (c.parts && c.parts.length));
+    const hasRule = s && (s.rule || s.syntax);
+    if (hasFormula || hasRule || (c && c.tiny)) {
+      h += '<div class="nh-bc-grid"><div>';
+      if (c && c.formula) h += '<div class="nh-bc-formula">' + rich("$$" + c.formula + "$$") + "</div>";
+      else if (s && s.rule) h += '<div class="nh-bc-formula">' + R.flow(s.rule) + "</div>";
+      if (s && s.syntax) h += R.code(s.syntax, s.lang || (app.manifest.teacher && app.manifest.teacher.lang) || "", { compact: true });
+      if (c && c.parts && c.parts.length) h += '<ul class="nh-parts">' + c.parts.map(p => '<li data-tone="' + tone(p[2]) + '"><span class="nh-part-sym">' + inline(p[0]) + "</span><span>" + inline(p[1]) + "</span></li>").join("") + "</ul>";
+      h += "</div>";
+      if (c && c.tiny) h += '<div class="nh-bc-ex"><h4>Tiny example</h4><div class="nh-prose">' + rich(c.tiny.ask) + '</div><div class="nh-prose" data-ans="1">' + rich(c.tiny.answer) + "</div></div>";
+      h += "</div>";
+    }
+    if (vs) h += '<div class="nh-uc-vs">' + contrastTable(vs) + "</div>";
+    if (chain.length) h += '<ol class="nh-chain nh-uc-chain">' + chain.map(x => "<li>" + inline(String(x)) + "</li>").join("") + "</ol>";
+    if (c) h += reference(c);
+    if (trick || trap) {
+      h += '<div class="nh-bc-notes">';
+      if (trick) h += '<aside class="nh-bc-note" data-kind="trick"><b>Exam trick</b><div class="nh-prose">' + rich(trick) + "</div></aside>";
+      if (trap) h += '<aside class="nh-bc-note" data-kind="trap" data-ans="1"><b>Trap to avoid</b><div class="nh-prose">' + rich(trap) + "</div></aside>";
+      h += "</div>";
+    }
+    const acts = [];
+    if (c && drills) acts.push(drillLink(ref, drills));
+    else if (c) acts.push('<span class="nh-small nh-muted">No matching study question yet.</span>');
+    if (sec) acts.push('<a class="nh-btn nh-btn-sm nh-btn-quiet" href="' + esc(app.href("topic.lesson", { id: m.id, section: sec.id })) + '">Open lesson: ' + esc(R.plain(sec.title)) + " →</a>");
+    if (acts.length) h += '<div class="nh-uc-foot nh-no-print">' + acts.join("") + "</div>";
+    return item(m.id, key, h + "</article>", ' data-pinned="' + ((app.pins && app.pins()[key]) ? 1 : 0) + '"');
+  }
+  function studioHtml(app, m, exam, pins, board, mode) {
+    const cards = (((app.data.cheat || {})[m.id] || {}).cards) || [];
+    const merged = mergeSlides(cards, board, app.data.topics[m.id]);
+    if (!merged.length) return "";
+    const renderOne = (entry, i) => {
+      const ref = m.id + ":" + entry.id;
+      const key = "cheat:" + m.id + ":card:" + entry.id;
+      const title = (entry.card && (entry.card.title || entry.card.id)) || (entry.slide && (entry.slide.title || entry.slide.t)) || entry.id;
+      const pin = entry.card ? pinBtn(key, title, pins[key]) : "";
+      const drills = entry.card ? drillOf(app, m.id, exam, entry.card).length : 0;
+      return unifiedCard(app, m, entry, ref, drills, pin, i === 0);
+    };
+    if (mode === "slide") {
+      return '<section class="nh-deck nh-studio-deck" data-studio="slide" aria-label="Revision slides">'
+        + '<div class="nh-deck-nav"><button type="button" class="nh-btn" data-a="prev"><span aria-hidden="true">←</span> Back</button>'
+        + '<span class="nh-deck-where"><b data-r="count" aria-live="polite">1 / ' + merged.length + '</b><span class="nh-small nh-muted"><span class="nh-wide-only">Arrow keys work too</span><span class="nh-narrow-only">or swipe</span></span></span>'
+        + '<button type="button" class="nh-btn nh-btn-primary" data-a="next">Next <span aria-hidden="true">→</span></button>'
+        + '<a class="nh-btn nh-btn-primary" data-r="end" href="' + esc(app.href("topic.pyqs", { id: m.id })) + '" hidden>Practice PYQs →</a></div>'
+        + '<ul class="nh-lookup nh-cards nh-studio-slides">' + merged.map((e, i) => renderOne(e, i)).join("") + "</ul>"
+        + '<div class="nh-deck-strip" role="group" aria-label="Jump to an idea">' + merged.map((e, i) => '<button type="button" data-go="' + i + '"' + (i === 0 ? ' aria-current="true"' : "") + '>' + (i + 1) + "</button>").join("") + "</div></section>";
+    }
+    return '<ul class="nh-lookup nh-cards nh-studio-list" data-studio="list">' + merged.map((e, i) => renderOne(e, i)).join("") + "</ul>";
+  }
+  function mountStudio(root, app, m, mode) {
+    const page = root.closest(".nh-main") || root;
+    const hideBtn = root.querySelector('[data-a="hide"]');
+    if (hideBtn) hideBtn.addEventListener("click", () => {
+      const on = hideBtn.getAttribute("aria-pressed") !== "true";
+      hideBtn.setAttribute("aria-pressed", String(on));
+      hideBtn.textContent = on ? "Show answers" : "Hide answers";
+      page.classList.toggle("nh-hide-ans", on);
+    });
+    if (mode !== "slide") return null;
+    const deck = root.querySelector(".nh-studio-deck");
+    if (!deck) return null;
+    const items = Array.from(deck.querySelectorAll(".nh-studio-slides > li"));
+    const dots = Array.from(deck.querySelectorAll("[data-go]"));
+    const count = deck.querySelector('[data-r="count"]'), prev = deck.querySelector('[data-a="prev"]'), next = deck.querySelector('[data-a="next"]'), end = deck.querySelector('[data-r="end"]');
+    const n = items.length;
+    let i = 0;
+    const show = k => {
+      i = Math.max(0, Math.min(n - 1, k));
+      items.forEach((el, idx) => { el.hidden = idx !== i; });
+      dots.forEach((b, idx) => { if (idx === i) b.setAttribute("aria-current", "true"); else b.removeAttribute("aria-current"); });
+      count.textContent = (i + 1) + " / " + n;
+      prev.disabled = i === 0;
+      next.hidden = i === n - 1;
+      end.hidden = i !== n - 1;
+      app.math(items[i]);
+    };
+    prev.addEventListener("click", () => show(i - 1));
+    next.addEventListener("click", () => show(i + 1));
+    dots.forEach((b, idx) => b.addEventListener("click", () => show(idx)));
+    const onKey = e => {
+      if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || (e.key !== "ArrowLeft" && e.key !== "ArrowRight")) return;
+      if (e.target && e.target.closest && e.target.closest("input,textarea,select,pre,.nh-q,[role=dialog]")) return;
+      e.preventDefault();
+      show(i + (e.key === "ArrowRight" ? 1 : -1));
+    };
+    const doc = deck.ownerDocument;
+    doc.addEventListener("keydown", onKey);
+    show(0);
+    return () => doc.removeEventListener("keydown", onKey);
+  }
+
   /* the pins map also holds pinned past questions ("q:..."); this page counts only its own rows and cards */
   const ownPins = pins => Object.keys(pins).filter(k => k.indexOf("q:") !== 0).length;
   const pinBtn = (key, label, on) => '<button type="button" class="nh-pin" data-pin="' + esc(key) + '" aria-pressed="' + !!on + '" aria-label="Pin: ' + esc(R.plain(label).slice(0, 80)) + '">' + (on ? "Pinned" : "Pin") + "</button>";
@@ -152,7 +307,7 @@
   }
 
   return {
-    routes: ["cheat"], pinItems, lookupRows, topicCards, hasCards, wire,
+    routes: ["cheat"], pinItems, lookupRows, topicCards, hasCards, wire, mergeSlides, studioHtml, mountStudio,
     need: ctx => Promise.all([ctx.app.ensureExam(ctx.exam), (ctx.app.manifest.coming || []).includes("cheat") ? null : ctx.app.loadData("js/data/cheat-data.js")]),
     render(ctx) {
       const app = ctx.app, DATA = app.data.cheat || {}, topics = S.examTopics(app.manifest, ctx.exam).filter(m => S.isReady(m) && app.data.topics[m.id]);

@@ -100,13 +100,13 @@ test("the line over a problem says its number and the exam it grew from, leaving
   assert.equal(s.provenance({}, 1), "");
 });
 
-test("Upsolve lives under Practice and topic links keep the four topic tabs", async () => {
+test("Upsolve lives under Practice and topic links keep the three topic tabs", async () => {
   const { app, loads } = withUpsolve(), s = surface("topic");
   const draw = async hash => { await s.need(ctxOf(app, hash)); return s.render(ctxOf(app, hash)); };
   const tabs = html => [...(/<nav class="nh-tabs"[\s\S]*?<\/nav>/.exec(html) || [""])[0].matchAll(/data-tab="(\w+)"/g)].map(m => m[1]);
   const pyqs = await draw("#topic/t1/pyqs");
   assert.deepEqual(loads, [], "the problems are not fetched for the past questions");
-  assert.deepEqual(tabs(pyqs.html), ["learn", "pyqs", "test", "revise"]);
+  assert.deepEqual(tabs(pyqs.html), ["learn", "pyqs", "revise"]);
   const practice = surface("upsolve").render(ctxOf(app, "#upsolve")).html;
   assert.match(practice, /Next question.*My mistakes.*Timed paper.*aria-current="page">Upsolve/);
   const tab = await draw("#upsolve/t1");

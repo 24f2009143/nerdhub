@@ -26,19 +26,19 @@
 (function (root) {
   "use strict";
   const NH = root.NHEngine = root.NHEngine || {};
-  const VERSION = "1.48.0";   /* bumped on every engine change (M-2.1 rule 4) */
+  const VERSION = "1.49.0";   /* bumped on every engine change (M-2.1 rule 4) */
   const SELF = typeof document !== "undefined" && document.currentScript ? document.currentScript.src : "";
   const CORE = ["adapt", "merge", "quiz", "router", "store", "bank", "render", "select", "data", "plugins", "theme", "exam", "momentum", "pacing", "session", "share", "reading", "report", "topicmap", "spine"];
   /* a route name -> the surface that draws it; the files each surface needs, in the order they must load */
   const OWNER = {
     home: "home", exam: "home",
     classroom: "topic", topic: "topic", "topic.sub": "topic", "topic.lesson": "topic", "topic.recall": "topic", "topic.flashcards": "topic", "topic.teacher": "topic", "topic.pyqs": "topic", "topic.test": "topic", "topic.recap": "topic", "topic.revise": "topic", pyq: "topic", week: "topic",
-    practice: "practice", mock: "mock", mistakes: "mistakes", panic: "panic", proof: "proof", pinned: "pinned", cheat: "cheat", glossary: "glossary", search: "search", settings: "settings",
+    practice: "practice", mock: "mock", mistakes: "mistakes", panic: "panic", proof: "proof", analysis: "analysis", pinned: "pinned", cheat: "cheat", glossary: "glossary", search: "search", settings: "settings",
     upsolve: "upsolve", "upsolve.topic": "topic",
     today: "today", share: "share", pack: "share", paper: "run", "paper.topic": "run", sprint: "run", tonight: "run"
   };
   /* pages that became part of another one: an old link or bookmark lands where the content is now */
-  const MOVED = { cards: "practice", board: "cheat", sheet: "cheat" };
+  const MOVED = { cards: "practice", board: "cheat", sheet: "cheat", plan: "today", things: "cheat", traps: "panic", coverage: "analysis", examday: "panic" };
   const cardFiles = ["_recipes", "_qcard"];
   const FILES = {
     diagrams: ["_ink", "_matching", "_geometry", "_systems", "_arrays", "_graphs", "_ml"],
@@ -46,7 +46,7 @@
     diagramsData: ["_relational", "_business"],
     diagramsCode: ["_traces"],
     home: ["_ui", "_charts", "_nudge", "home"], topic: ["_ui", "_charts", ...cardFiles, "_overview", "_videos", "topic"], practice: ["_ui", ...cardFiles, "practice"], run: ["_ui", ...cardFiles, "_nudge", "run"], mock: ["_ui", ...cardFiles, "mock"], mistakes: ["_ui", ...cardFiles, "mistakes"],
-    panic: ["_ui", ...cardFiles, "panic"], proof: ["_ui", ...cardFiles, "proof"], pinned: ["_ui", ...cardFiles, "_interactive", "_blocks", "cheat", "pinned"], cheat: ["_ui", ...cardFiles, "_interactive", "_blocks", "cheat"], glossary: ["_ui", "glossary"], guide: ["_ui", "guide"], search: ["_ui", "search"], settings: ["_ui", "settings"], stub: ["_ui", "stub"],
+    panic: ["_ui", ...cardFiles, "panic"], proof: ["_ui", ...cardFiles, "proof"], analysis: ["_ui", "_charts", "analysis"], pinned: ["_ui", ...cardFiles, "_interactive", "_blocks", "cheat", "pinned"], cheat: ["_ui", ...cardFiles, "_interactive", "_blocks", "cheat"], glossary: ["_ui", "glossary"], guide: ["_ui", "guide"], search: ["_ui", "search"], settings: ["_ui", "settings"], stub: ["_ui", "stub"],
     upsolve: ["_ui", ...cardFiles, "upsolve"],
     today: ["_ui", ...cardFiles, "_nudge", "today"], palette: ["_ui", "_palette"], share: ["_ui", ...cardFiles, "share"],
     lesson: ["_interactive", "_motion", "_blocks", "_teacher", "_lesson", "_recall"],   /* not a page: what the topic page adds for a lesson, Quick slides and Cheat sheet */
@@ -54,13 +54,14 @@
   };
   const NAV = [["home", "Learn"], ["practice", "Practice"], ["cheat", "Cheat sheet"], ["panic", "24h Panic"], ["today", "Today"]];
   const BOTTOM = [["home", "Learn", "map"], ["today", "Today", "day"], ["practice", "Practice", "check"], ["cheat", "Cheat sheet", "sheet"]];
-  const MORE = [["panic", "24h Panic", "The night before: marks, traps, newest papers", "bolt"], ["pinned", "Pinned", "The questions and cards you starred", "pin"]];
+  const MORE = [["panic", "24h Panic", "The night before: marks, traps, newest papers", "bolt"], ["analysis", "PYQ Analysis", "Where marks sit across topics and papers", "bars"], ["proof", "PYQ Proof", "How earlier papers matched the newest one", "proof"], ["pinned", "Pinned", "The questions and cards you starred", "pin"]];
   /* line icons, drawn with the text colour */
   const PATHS = {
     menu: "M4 7h16M4 12h16M4 17h16", search: "M11 4a7 7 0 1 1 0 14 7 7 0 0 1 0-14zM16 16l4 4", more: "M5 12h.01M12 12h.01M19 12h.01",
     moon: "M20 14.5A8 8 0 0 1 9.500 4 8 8 0 1 0 20 14.500z", sun: "M12 8a4 4 0 1 1 0 8 4 4 0 0 1 0-8zM12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M19 5l-1.5 1.5M6.500 17.500L5 19",
     map: "M12 3l3 5H9zM6 15a3 3 0 1 1 0 6 3 3 0 0 1 0-6zM18 15a3 3 0 1 1 0 6 3 3 0 0 1 0-6zM10.500 8l-3.500 7M13.500 8l3.500 7", day: "M5 6h14v14H5zM5 10h14M9 3v4M15 3v4",
     check: "M5 12.5l4.5 4.5L19 7.500", sheet: "M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6", pin: "M7 4h10v16l-5-4-5 4z", bolt: "M13 3L5 13.500h6L10 21l8-10.500h-6z",
+    bars: "M4 20h16M7 16v-5M12 16V6M17 16v-8", proof: "M4 12l5 5 11-11",
     pen: "M4 20l1-4L16 5l3 3L8 19zM14 7l3 3", focus: "M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5", gear: "M4 8h9M17 8h3M4 16h3M11 16h9M13 6v4h4V6zM7 14v4h4v-4z", grid: "M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z", read: "M3 18l5-12 5 12M5 14h6M15 18l3-7 3 7M16 16h4"
   };
   const icon = n => '<svg class="nh-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="' + PATHS[n] + '"/></svg>';
@@ -123,7 +124,7 @@
     }
     const router = NH.router.createRouter({ aliases: o.aliases || manifest.aliases || [], exams: Object.keys(manifest.exams || {}) });
     const hasQuestionPacks = (manifest.topics || []).some(t => t && t.packs && Object.values(t.packs).some(a => Array.isArray(a) && a.length > 0));
-    const filterNav = items => items.filter(([name]) => hasQuestionPacks || (name !== "practice" && name !== "panic"));
+    const filterNav = items => items.filter(([name]) => hasQuestionPacks || (name !== "practice" && name !== "panic" && name !== "analysis" && name !== "proof"));
     const bank = NH.bank.createBank({ manifest, load: (file, n, info) => loader.load(data.packUrl(data.topicMeta(info.topic), info.exam, file), n) });
     data.registerPack = (exam, topicId, pack) => bank.registerPack(exam, topicId, pack);
     const plugins = NH.plugins.createPlugins({ reserved: { blocks: ["p", "table", "co", "ex", "fig", "code", "trace", "player", "yourMove", "handTrace", "compare", "flow", "whatIf", "contrast", "predict", "order", "tree"], canvases: ["svg"] } });
@@ -361,7 +362,6 @@
     /* a line in a menu: an icon, the name, and one line that says what is behind it */
     const line = (tag, attrs, ic, name, say, cls) => "<" + tag + " " + attrs + (cls ? ' class="' + cls + '"' : "") + ">" + icon(ic) + '<span class="nh-line"><b>' + esc(name) + "</b><small>" + esc(say) + "</small></span></" + tag + ">";
     const navLine = (n, cls) => line("a", 'href="' + esc(app.href(n[0])) + '" data-nav="' + n[0] + '"', n[3], n[1], n[2], cls);
-    const navGroup = n => '<details class="nh-dd" data-group="' + n[1].map(x => x[0]).join(" ") + '"><summary>' + esc(n[0]) + icon("chevron") + '</summary><div class="nh-dd-list">' + n[1].map(x => navLine(x)).join("") + "</div></details>";
     mount.classList.add("nh-app");
     mount.innerHTML = '<a class="nh-skip" href="#nh-main">Skip to content</a>'
       + '<header class="nh-top" id="nh-top"><button type="button" class="nh-keep nh-iconbtn nh-burger" data-drawer aria-expanded="false" aria-controls="nh-rail" aria-label="Topics and exams">' + icon("menu") + "</button>"
@@ -500,7 +500,7 @@
       if (rail.dataset.h !== h) { rail.innerHTML = h; rail.dataset.h = h; }
     }
     function paintNav(r) {
-      const key = r.name === "exam" || r.name === "week" || r.name.indexOf("topic") === 0 || r.name === "pyq" || r.name === "proof" ? "home" : r.name === "upsolve" || r.name === "upsolve.topic" || r.name === "mistakes" || r.name === "mock" ? "practice" : r.name === "glossary" ? "cheat" : r.name;
+      const key = r.name === "exam" || r.name === "week" || r.name.indexOf("topic") === 0 || r.name === "pyq" ? "home" : r.name === "upsolve" || r.name === "upsolve.topic" || r.name === "mistakes" || r.name === "mock" ? "practice" : r.name === "glossary" || r.name === "proof" || r.name === "analysis" ? "cheat" : r.name;
       mount.querySelectorAll("[data-nav]").forEach(a => { if (a.dataset.nav === key) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
     }
     function paintReading() {
@@ -664,10 +664,11 @@
     app.files = files => loadFiles(typeof files === "string" ? FILES[files] : files);   /* a list, or the name of one in FILES */
     /* the site's drawings: only the pages that show a cover or topic cards wait for them, and without them those pages still open */
     const artUrls = mount.dataset && mount.dataset.art ? ["topic-art", "art/" + mount.dataset.art].map(f => engineBase + "../../shared/" + f + ".js") : [];
-    let art = null;
+    let art = null, graphsP = null;
     /* the drawings are filed under the subject's folder ("math2"), which its short name ("Maths 2") does not always spell */
     app.artName = () => (mount.dataset && mount.dataset.art) || String(manifest.short || "").toLowerCase();
     app.art = () => art || (art = Promise.all(artUrls.map(u => loader.load(u))).catch(() => { art = null; }));
+    app.graphs = () => graphsP || (graphsP = (manifest.conceptMap && manifest.conceptMap.wide ? Promise.resolve(true) : loader.load(engineBase + "../../shared/topic-graphs.js").catch(() => { graphsP = null; })));
     /* the AI follow-up on one question (ai/doubtDrawer.js): asked for by its button on a card, never opened by the page */
     app.askDoubt = (q, at) => loadFiles(FILES.doubt).then(() => NH.doubtDrawer.open(app, q, at), () => toast("Could not load the AI helper"));
     async function loadSurface(name) {
@@ -724,6 +725,7 @@
       const board = typeof manifest.teacher === "string" ? manifest.teacher : manifest.teacher?.file;
       if (board) add(siteBase + board);
       if (manifest.upsolve?.file) add(siteBase + manifest.upsolve.file);
+      add(engineBase + "../../shared/topic-graphs.js");
       add(ANIME);
       artUrls.forEach(add);
       if (NH.bundle) { add(NH.bundle.own); Object.keys(packed).forEach(f => add(packed[f])); }

@@ -57,8 +57,17 @@
       const head = narrow ? 11 : 13, s = Math.max(RING + 6, clear(from, ux, uy)), t = Math.max(RING + 3, clear(to, -ux, -uy)) + head;
       if (d <= s + t) return;
       const x1 = a[0] + ux * s, y1 = a[1] + uy * s, x2 = b[0] - ux * t, y2 = b[1] - uy * t, say = String(e[2] || "");
-      edges += '<line x1="' + x1.toFixed(1) + '" y1="' + y1.toFixed(1) + '" x2="' + x2.toFixed(1) + '" y2="' + y2.toFixed(1) + '" stroke="' + tint(from) + '" marker-end="url(#' + id + "-" + esc(from.id) + ')"><title>' + esc(from.name + " to " + to.name + (say ? ": " + say : "")) + "</title></line>";
-      if (!narrow && say) words += '<text x="' + (steep ? x1 - 10 : (x1 + x2) / 2).toFixed(0) + '" y="' + ((y1 + y2) / 2 + (steep ? 4 : -8)).toFixed(0) + '" text-anchor="' + (steep ? "end" : "middle") + '">' + esc(say) + "</text>";
+      const attrs = ' data-from="' + esc(from.id) + '" data-to="' + esc(to.id) + '" stroke="' + tint(from) + '" marker-end="url(#' + id + "-" + esc(from.id) + ')"';
+      if (o.curved) {
+        const mx = (x1 + x2) / 2, my = (y1 + y2) / 2;
+        const c1x = narrow ? x1 : x1 + (x2 - x1) * 0.48, c1y = narrow ? y1 + (y2 - y1) * 0.48 : y1;
+        const c2x = narrow ? x2 : x1 + (x2 - x1) * 0.52, c2y = narrow ? y1 + (y2 - y1) * 0.52 : y2;
+        edges += '<path' + attrs + ' d="M' + x1.toFixed(1) + " " + y1.toFixed(1) + "C" + c1x.toFixed(1) + " " + c1y.toFixed(1) + " " + c2x.toFixed(1) + " " + c2y.toFixed(1) + " " + x2.toFixed(1) + " " + y2.toFixed(1) + '"><title>' + esc(from.name + " to " + to.name + (say ? ": " + say : "")) + "</title></path>";
+        if (!narrow && say) words += '<text data-from="' + esc(from.id) + '" data-to="' + esc(to.id) + '" x="' + mx.toFixed(0) + '" y="' + (my - 7).toFixed(0) + '" text-anchor="middle">' + esc(say) + "</text>";
+      } else {
+        edges += '<line x1="' + x1.toFixed(1) + '" y1="' + y1.toFixed(1) + '" x2="' + x2.toFixed(1) + '" y2="' + y2.toFixed(1) + '"' + attrs + '><title>' + esc(from.name + " to " + to.name + (say ? ": " + say : "")) + "</title></line>";
+        if (!narrow && say) words += '<text data-from="' + esc(from.id) + '" data-to="' + esc(to.id) + '" x="' + (steep ? x1 - 10 : (x1 + x2) / 2).toFixed(0) + '" y="' + ((y1 + y2) / 2 + (steep ? 4 : -8)).toFixed(0) + '" text-anchor="' + (steep ? "end" : "middle") + '">' + esc(say) + "</text>";
+      }
     });
     o.nodes.forEach(n => {
       if (!by[n.id]) return;
@@ -85,12 +94,78 @@
     return '<g class="nh-map-flag"><rect x="' + (x - w / 2).toFixed(1) + '" y="' + (y - 17) + '" width="' + w.toFixed(1) + '" height="19" rx="6" fill="var(--tc)"/><text x="' + x + '" y="' + (y - 3.5) + '" text-anchor="middle" font-size="11" font-weight="700" fill="var(--nh-canvas)">' + esc(text) + "</text></g>";
   }
 
+  /** deterministic layered DAG layout: zero hand-placed pixels. Columns on wide, rows on narrow (360px phone). */
+  function autoLayout(nodes, edges, narrow) {
+    const ids = nodes.map(n => n.id), idx = new Map(ids.map((id, i) => [id, i]));
+    const ins = new Map(ids.map(id => [id, []])), outs = new Map(ids.map(id => [id, []]));
+    edges.forEach(e => {
+      if (!idx.has(e[0]) || !idx.has(e[1]) || e[0] === e[1]) return;
+      if (idx.get(e[0]) > idx.get(e[1])) return; /* break back-edges by manifest order */
+      outs.get(e[0]).push(e[1]);
+      ins.get(e[1]).push(e[0]);
+    });
+    const depth = new Map(ids.map(id => [id, 0]));
+    for (let pass = 0; pass < ids.length; pass++) {
+      let changed = false;
+      for (const id of ids) {
+        const d = ins.get(id).reduce((mx, p) => Math.max(mx, depth.get(p) + 1), 0);
+        if (d > depth.get(id)) { depth.set(id, d); changed = true; }
+      }
+      if (!changed) break;
+    }
+    const layers = [];
+    ids.forEach(id => { const d = depth.get(id); (layers[d] = layers[d] || []).push(id); });
+    const cols = layers.filter(Boolean);
+    /* 2-pass barycenter sweep to reduce crossings */
+    const pos = id => { for (const L of cols) { const k = L.indexOf(id); if (k >= 0) return k; } return 0; };
+    for (let r = 0; r < 2; r++) {
+      for (let i = 1; i < cols.length; i++) cols[i].sort((a, b) => {
+        const pa = ins.get(a), pb = ins.get(b);
+        const avg = xs => xs.length ? xs.reduce((s, x) => s + pos(x), 0) / xs.length : idx.get(a);
+        return avg(pa) - avg(pb) || idx.get(a) - idx.get(b);
+      });
+    }
+    const at = {};
+    if (narrow) {
+      const W = 340, padX = 62, rowGap = 126, colsMax = 3;
+      let y = 52;
+      cols.forEach(L => {
+        for (let off = 0; off < L.length; off += colsMax) {
+          const chunk = L.slice(off, off + colsMax);
+          chunk.forEach((id, j) => {
+            const x = chunk.length === 1 ? W / 2 : padX + j * ((W - padX * 2) / (chunk.length - 1));
+            at[id] = [Math.round(x), Math.round(y)];
+          });
+          y += rowGap;
+        }
+      });
+      return { w: W, h: Math.max(220, y - 16), at };
+    }
+    const maxPerCol = Math.max.apply(null, cols.map(L => L.length));
+    const colGap = cols.length <= 4 ? 225 : cols.length === 5 ? 190 : 162;
+    const rowGap = maxPerCol >= 5 ? 130 : 146;
+    const W = Math.max(760, 160 + (cols.length - 1) * colGap);
+    const H = Math.max(300, 110 + (maxPerCol - 1) * rowGap + 56);
+    cols.forEach((L, c) => {
+      const x = cols.length === 1 ? W / 2 : 80 + c * ((W - 160) / (cols.length - 1));
+      const span = (L.length - 1) * rowGap;
+      const y0 = (H - 42 - span) / 2 + 12;
+      L.forEach((id, r) => { at[id] = [Math.round(x), Math.round(y0 + r * rowGap)]; });
+    });
+    return { w: W, h: Math.round(H), at };
+  }
+
   /** both drawings, or "" when fewer than two topics have a place */
   function draw(o) {
-    const wide = o.wide && o.wide.at ? o.wide : null;
-    if (!wide || o.nodes.filter(n => own(wide.at, n.id) && point(wide.at[n.id])).length < 2) return "";
     const opts = { ...o, edges: (o.edges || []).filter(e => Array.isArray(e)) };
-    return svg(opts, wide, false) + svg(opts, o.tall && o.tall.at ? o.tall : wide, true);
+    const wide = o.wide && o.wide.at ? o.wide : null;
+    if (wide) {
+      if (o.nodes.filter(n => own(wide.at, n.id) && point(wide.at[n.id])).length < 2) return "";
+      return svg(opts, wide, false) + svg(opts, o.tall && o.tall.at ? o.tall : wide, true);
+    }
+    if ((o.nodes || []).length < 2 || !opts.edges.length) return "";
+    const auto = { ...opts, curved: true, keepAll: false };
+    return svg(auto, autoLayout(o.nodes, opts.edges, false), false) + svg(auto, autoLayout(o.nodes, opts.edges, true), true);
   }
 
   /**
@@ -187,5 +262,5 @@
     return "<h1>" + esc(title) + (here ? ' <span class="nh-h-exam">' + esc(here.label) + "</span>" : "") + "</h1>"
       + (list.length > 1 ? '<nav class="nh-exams noprint nh-no-print" aria-label="' + esc(title) + ' for another exam">' + list.map(e => (e.url ? '<a href="' + esc(e.url + page) + '">' : '<a href="' + esc(page) + '" aria-current="page">') + esc(e.label) + "</a>").join("") + "</nav>" : "");
   }
-  return { draw, reach, direct, lines, scale, slots, battery, card, cover, lessonList, panel, examHead };
+  return { draw, autoLayout, reach, direct, lines, scale, slots, battery, card, cover, lessonList, panel, examHead };
 });

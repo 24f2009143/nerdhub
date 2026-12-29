@@ -22,6 +22,18 @@ test("data cannot write markup, and one topic alone is no map", () => {
   assert.equal(M.draw({ nodes: [node("a"), node("b")], edges: [] }), "");
 });
 
+test("autoLayout places edge-only graphs cleanly on both wide and narrow viewports", () => {
+  const nodes = ["a", "b", "c", "d", "e"].map(id => node(id));
+  const edges = [["a", "b", "leads"], ["a", "c"], ["b", "d"], ["c", "d"], ["d", "e"]];
+  const html = M.draw({ nodes, edges, next: "a", flag: "Start here" });
+  assert.ok(html.includes('class="nh-map nh-map-wide"') && html.includes('class="nh-map nh-map-tall"'));
+  assert.ok(html.includes('data-from="a" data-to="b"'));
+  assert.ok(html.includes("<path"));
+  const wide = M.autoLayout(nodes, edges, false), narrow = M.autoLayout(nodes, edges, true);
+  assert.ok(wide.at.a[0] < wide.at.b[0] && wide.at.b[0] < wide.at.d[0] && wide.at.d[0] < wide.at.e[0], "columns advance left-to-right");
+  assert.ok(narrow.at.a[1] < narrow.at.b[1] && narrow.at.b[1] < narrow.at.d[1] && narrow.at.d[1] < narrow.at.e[1], "rows advance top-to-bottom on phone");
+});
+
 test("the battery: any start lights a cell, the last one waits for the end", () => {
   const lit = p => (/width:(?:calc\()?(\d+)%/.exec(M.battery(p)) || [0, 0])[1] | 0;
   assert.deepEqual([0, 1, 7, 50, 99, 100].map(lit), [0, 5, 5, 50, 95, 100]);

@@ -84,25 +84,35 @@
   }
 
   /* ---------- the topic map ---------- */
-  /** the "How the topics connect" panel, or "" when the manifest has no usable conceptMap for this exam's topics */
-  function conceptMap(app, state, exam) {
+  function graphOf(app) {
     const cm = app.manifest.conceptMap;
-    if (!cm || !cm.wide || !cm.wide.at) return "";
+    if (cm && cm.wide && cm.wide.at) return { ...cm, auto: false };
+    const ext = typeof self !== "undefined" && self.NHGraphs;
+    const key = app.artName ? app.artName() : app.manifest.slug;
+    const edges = (cm && Array.isArray(cm.edges) && cm.edges.length) ? cm.edges : (ext && (ext[key] || ext[app.manifest.slug])) || null;
+    return edges && edges.length ? { edges, nodes: (cm && cm.nodes) || {}, auto: true } : null;
+  }
+  /** the "How the topics connect" panel, or "" when neither manifest.conceptMap nor NHGraphs has edges for this course */
+  function conceptMap(app, state, exam) {
+    const cm = graphOf(app);
+    if (!cm) return "";
     const names = cm.nodes || {}, all = app.manifest.topics || [], next = S.examTopics(app.manifest, exam);
-    const nodes = weights(app.manifest, app.data.counts, exam).filter(t => own(cm.wide.at, t.id)).map(t => ({
+    const nodes = weights(app.manifest, app.data.counts, exam).filter(t => cm.auto || own(cm.wide.at, t.id)).map(t => ({
       id: t.id, num: next.findIndex(m => m.id === t.id) + 1, name: (names[t.id] && names[t.id][1]) || t.short, marks: t.marks, href: U.topicHref(app, t.id),
       color: "var(--nh-topic-" + (Math.max(0, all.findIndex(m => m.id === t.id)) % 13 + 1) + ")", pct: S.topicProgress(state, t.id, { toc: app.data.toc, counts: app.data.counts, exam }).pct }));
     const up = next.map(m => nodes.find(n => n.id === m.id)).find(n => n && n.pct < 100);
-    const map = T.draw({ nodes, edges: cm.edges, wide: cm.wide, tall: cm.tall, next: up && up.id, flag: nodes.some(n => n.pct > 0) ? "Next" : "Start here" });
-    return map && '<section class="nh-panel nh-mapbox"><h2>How the topics connect</h2><p class="nh-small nh-muted">An arrow points to the topic that builds on it. The ring fills as you learn. Tap a circle to see what to learn first.</p>'
+    const map = T.draw({ nodes, edges: cm.edges, wide: cm.auto ? null : cm.wide, tall: cm.auto ? null : cm.tall, next: up && up.id, flag: nodes.some(n => n.pct > 0) ? "Next" : "Start here" });
+    return map && '<section class="nh-panel nh-mapbox"' + (cm.auto ? ' data-auto-map="1"' : "") + '><h2>How the topics connect</h2><p class="nh-small nh-muted">An arrow points to the topic that builds on it. The ring fills as you learn. Tap a circle to highlight its path and see what to learn first.</p>'
       + map + '<div class="nh-mapinfo" data-r="mapinfo" aria-live="polite" hidden></div></section>';
   }
   /** what a tap on a map circle says: the topics to learn before it, in order, where to start inside it, and the way in */
   function learnPanel(app, state, exam, id) {
     const m = app.data.topicMeta(id);
     if (!m) return "";
+    const cm = graphOf(app);
     const mine = new Set(S.examTopics(app.manifest, exam).filter(S.isReady).map(t => t.id));
-    const first = M.learnOrder(app.manifest, id).filter(t => mine.has(t));
+    const man = cm && cm.auto ? { ...app.manifest, conceptMap: { edges: cm.edges } } : app.manifest;
+    const first = M.learnOrder(man, id).filter(t => mine.has(t));
     const pct = t => S.topicProgress(state, t, { toc: app.data.toc, counts: app.data.counts, exam }).pct;
     const nameOf = t => { const x = app.data.topicMeta(t); return x.short || x.name; };
     const concepts = ((app.data.toc || {})[id] || {}).concepts || {};
@@ -116,20 +126,52 @@
     if (top) h += '<p class="nh-small">Inside it, start with <b>' + R.inline(top.name) + "</b>, worth " + R.fmt(top.marks) + " past marks.</p>";
     return h + U.learnFirst(m) + '<div class="nh-row"><a class="nh-btn nh-btn-primary nh-btn-sm" href="' + esc(U.topicHref(app, id)) + '">Open ' + esc(nameOf(id)) + "</a></div>";
   }
-  /** a plain tap on a circle shows the panel under the map; with a modifier key, or without this script, it is still a link */
+  /** a plain tap on a circle highlights its connected path and shows the panel under the map; with a modifier key it is still a link */
   function bindMap(root, app, exam) {
     const box = root.querySelector(".nh-mapbox");
     if (!box) return;
+    function focus(id) {
+      if (!id) {
+        box.removeAttribute("data-focus");
+        box.querySelectorAll("[data-rel],[data-chosen]").forEach(x => { x.removeAttribute("data-rel"); x.removeAttribute("data-chosen"); });
+        return;
+      }
+      box.setAttribute("data-focus", id);
+      const keep = new Set([id]);
+      box.querySelectorAll(".nh-map-e [data-from]").forEach(e => {
+        const hit = e.dataset.from === id ? "out" : e.dataset.to === id ? "in" : "";
+        if (hit) { e.setAttribute("data-rel", hit); keep.add(e.dataset.from); keep.add(e.dataset.to); }
+        else e.removeAttribute("data-rel");
+      });
+      box.querySelectorAll(".nh-map-l [data-from]").forEach(t => {
+        if (t.dataset.from === id || t.dataset.to === id) t.setAttribute("data-rel", "on");
+        else t.removeAttribute("data-rel");
+      });
+      box.querySelectorAll("[data-map]").forEach(x => {
+        const mid = x.getAttribute("data-map");
+        x.setAttribute("data-chosen", String(mid === id));
+        if (keep.has(mid)) x.setAttribute("data-rel", mid === id ? "self" : "near");
+        else x.removeAttribute("data-rel");
+      });
+    }
     box.addEventListener("click", e => {
       const a = e.target.closest && e.target.closest("[data-map]");
       if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
       e.preventDefault();
-      const out = box.querySelector('[data-r="mapinfo"]');
-      out.innerHTML = learnPanel(app, app.store.get(), exam, a.getAttribute("data-map"));
+      const id = a.getAttribute("data-map"), out = box.querySelector('[data-r="mapinfo"]');
+      if (box.getAttribute("data-focus") === id) { focus(""); out.hidden = true; return; }
+      focus(id);
+      out.innerHTML = learnPanel(app, app.store.get(), exam, id);
       out.hidden = false;
-      box.querySelectorAll("[data-map]").forEach(x => x.setAttribute("data-chosen", String(x.getAttribute("data-map") === a.getAttribute("data-map"))));
       app.math(out);
       if (out.scrollIntoView) out.scrollIntoView({ block: "nearest" });
+    });
+    box.addEventListener("keydown", e => {
+      if (e.key === "Escape" && box.hasAttribute("data-focus")) {
+        focus("");
+        const out = box.querySelector('[data-r="mapinfo"]');
+        if (out) out.hidden = true;
+      }
     });
   }
 
