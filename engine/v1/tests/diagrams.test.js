@@ -56,3 +56,15 @@ test("a tilted quadratic uses the fresh gradient at each step, with no rounded i
   assert.equal(p.frames[4].tel[0][1], "(0.13, -0.25)");
   assert.equal(p.frames[4].tel[1][1], "0.06");
 });
+
+test("new modular array, graph, ml, and systems families compute exact deterministic telemetry", () => {
+  assert.equal(player({ kind: "inversions", values: [1, 5, 4, 2, 6, 3], factor: 1, inclusive: false, showPairs: true }).frames.at(-1).tel[0][1], 6);
+  assert.equal(player({ kind: "hashing", size: 8, keys: [25, 11, 84, 26, 46, 50], query: 50 }).frames.at(-1).tel[0][1], 5);
+  assert.equal(player({ kind: "mcm", dims: [10, 5, 20, 10, 15] }).frames.at(-1).tel[0][1], 2500);
+  assert.equal(player({ kind: "lcs", a: "babcc", b: "abacbca", substring: false, distinct: true }).frames.at(-1).tel[1][1], 3);
+  assert.equal(player({ kind: "gridpaths", gx: 4, gy: 5, stepX: 1, stepY: 1, blocked: [[2, 3]] }).frames.at(-1).tel[1][1], 66);
+  assert.equal(player({ kind: "bstbounds", mode: "avl", h: null, n: 72, n1: null, n2: null, leaves: null }).frames.at(-1).tel[1][1], 7);
+  assert.equal(player({ kind: "beta", a: 10, b: 40, k: 60, n: 100 }).frames.at(-1).tel[1][1], "0.47");
+  assert.equal(player({ kind: "bases", mode: "ipv4comp", bits: "", octets: [95, 24, 123, 45] }).frames.at(-1).tel[0][1], "160.231.132.210");
+  assert.equal(player({ kind: "boxmodel", mt: 5, ml: 10, b: 3, pt: 8, pl: 4, w: 200, h: 20 }).frames.at(-1).tel[0][1], "234×52");
+});

@@ -25,7 +25,7 @@
   });
   const pen = { fmt, key, label, box, dot, path, line, row, frame };
   function player(model) {
-    const draw = moduleFor("matching")[model.kind] || moduleFor("geometry")[model.kind] || moduleFor("systems")[model.kind];
+    const draw = ["matching", "geometry", "systems", "arrays", "graphs", "ml"].map(n => moduleFor(n)?.[model.kind]).find(Boolean);
     return { t: "player", exact: model.kind, ...draw(model, pen) };
   }
   return { player };

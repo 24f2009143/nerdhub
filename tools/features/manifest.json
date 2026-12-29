@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "engine": "1.46.0",
+  "engine": "1.47.0",
   "registry": {
     "entry": {"unit":"route","probe":"entry","owner":"platform","spec":"engine/v1/README.md#starting-a-page","depends":[],"policy":"required"},
     "resume": {"unit":"route","probe":"resume","owner":"platform","spec":"engine/v1/README.md#starting-a-page","depends":[],"policy":"required"},
@@ -433,7 +433,7 @@
         "slips": {"state":"live","reason":"Numeric slip records is supported by this entry.","owner":"assessment","review":"2027-03-31","surface":"enabled"},
         "step-uses": {"state":"planned","reason":"undefined covers only the available units.","owner":"assessment","review":"2027-03-31","surface":"limited","ticket":"review-step-uses","due":"2027-04-30"},
         "verify": {"state":"exempt","reason":"Solution check-it field is omitted for this course.","owner":"assessment","review":"2027-03-31","surface":"hidden","approval":"optional-content"},
-        "visual": {"state":"live","reason":"String matching and selected heap operations have computed solution diagrams.","owner":"assessment","review":"2027-03-31","surface":"enabled"},
+        "visual": {"state":"live","reason":"String matching, arrays, hashing, DP tables, trees, heaps and graph algorithms have computed solution diagrams.","owner":"assessment","review":"2027-03-31","surface":"enabled"},
         "question-figure": {"state":"live","reason":"Question or option figures is supported by this entry.","owner":"assessment","review":"2027-03-31","surface":"enabled"},
         "ledger": {"state":"live","reason":"Key Ledger proof reconciliation is supported by this entry.","owner":"assessment","review":"2027-03-31","surface":"enabled"},
         "grading": {"state":"live","reason":"Dispute and hold grading is supported by this entry.","owner":"assessment","review":"2027-03-31","surface":"enabled"},
@@ -1426,7 +1426,7 @@
         "slips": {"state":"live","reason":"Numeric slip records is supported by this entry.","owner":"assessment","review":"2027-03-31","surface":"enabled"},
         "step-uses": {"state":"planned","reason":"undefined covers only the available units.","owner":"assessment","review":"2027-03-31","surface":"limited","ticket":"review-step-uses","due":"2027-04-30"},
         "verify": {"state":"exempt","reason":"Solution check-it field is omitted for this course.","owner":"assessment","review":"2027-03-31","surface":"hidden","approval":"optional-content"},
-        "visual": {"state":"live","reason":"Selected bandwidth problems have computed solution diagrams.","owner":"assessment","review":"2027-03-31","surface":"enabled"},
+        "visual": {"state":"live","reason":"Selected bandwidth, throughput, base-conversion and box-model problems have computed solution diagrams.","owner":"assessment","review":"2027-03-31","surface":"enabled"},
         "question-figure": {"state":"live","reason":"Question or option figures is supported by this entry.","owner":"assessment","review":"2027-03-31","surface":"enabled"},
         "ledger": {"state":"live","reason":"Key Ledger proof reconciliation is supported by this entry.","owner":"assessment","review":"2027-03-31","surface":"enabled"},
         "grading": {"state":"live","reason":"Dispute and hold grading is supported by this entry.","owner":"assessment","review":"2027-03-31","surface":"enabled"},
