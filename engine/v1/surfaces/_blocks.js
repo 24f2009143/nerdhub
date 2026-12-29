@@ -252,9 +252,9 @@
     else body = "<ol>" + items.map(it => y.kind === "pairs" ? "<li" + attr(it) + ">" + inline(String(it.key)) + " maps to " + inline(String(it.value)) + "</li>" : "<li" + attr(it) + ">" + inline(String(it.value)) + (it.label != null ? " <span class=\"nh-small\">" + esc(it.label) + "</span>" : "") + "</li>").join("") + "</ol>";
     return "<p><b>" + inline(y.title || "") + "</b>" + (SYNC_ENDS[y.kind] ? ' <span class="nh-small nh-muted">' + SYNC_ENDS[y.kind] + "</span>" : "") + "</p>" + (items.length ? body : '<p class="nh-muted">empty</p>');
   }
-  function canvasHtml(c, f, ctx) {
+  function canvasHtml(c, f, ctx, exact) {
     if (!c) return notice("No picture for this step.");
-    if (c.kind === "svg") return '<svg viewBox="' + esc(c.viewBox || "0 0 360 200") + '" role="img" aria-label="' + esc(f.caption ? plain(f.caption) : "diagram") + '">' + svgSafe(c.svg) + "</svg>";
+    if (c.kind === "svg") return '<svg' + (exact ? ' class="nh-plot"' : "") + ' viewBox="' + esc(c.viewBox || "0 0 360 200") + '" role="img" aria-label="' + esc(f.caption ? plain(f.caption) : "diagram") + '">' + svgSafe(c.svg) + "</svg>";
     const p = ctx.plugins && ctx.plugins.canvas(c.kind);
     if (!p) return notice("The picture for this step needs a viewer that is not loaded here. The text below still tells the story.");
     try { return '<svg viewBox="0 0 360 240" role="img" aria-label="' + esc(f.caption ? plain(f.caption) : "diagram") + '">' + p.draw(c, f.active || [], f.actionEdge || null) + "</svg>"; } catch { return notice("This picture could not be drawn."); }
@@ -368,7 +368,7 @@
     const picture = plot ? '<div class="nh-fig" data-r="canvas">' + plotSvg(f.ax || b.ax, f.el, (b.title ? plain(b.title) + ". " : "") + plain(says), ctx.keys && ctx.keys[i]) + "</div>"
         + (b.key ? '<ul class="nh-pl-key">' + b.key.map(k => '<li><i class="nh-pl-' + (ROLES.indexOf(k[0]) >= 0 ? k[0] : "ink") + '" aria-hidden="true"></i>' + esc(k[1]) + "</li>").join("") + "</ul>" : "")
       : !f.canvas && f.state != null ? '<div class="nh-state" data-r="canvas">' + programHtml(f.state, ctx) + "</div>"
-        : '<div class="nh-fig" data-r="canvas">' + canvasHtml(f.canvas, f, ctx) + "</div>";
+        : '<div class="nh-fig" data-r="canvas">' + canvasHtml(f.canvas, f, ctx, b.exact) + "</div>";
     const readings = f.metrics || (f.tel || []).map(t => ({ label: t[0], value: t[1] }));
     return '<div class="nh-row"><span class="nh-badge" data-r="pill">Step ' + (i + 1) + " of " + n + "</span></div>" + picture
       + '<ul class="nh-stats nh-metrics" data-r="metrics">' + readings.map(m => "<li><b>" + inline(String(m.value)) + "</b><span>" + inline(String(m.label)) + "</span></li>").join("") + "</ul>"
@@ -391,7 +391,7 @@
     const paper = b.printAll ? '<div class="nh-player-print">' + b.frames.map((f, i) => playerFrame(b, i, ctx)).join("") + "</div>" : "";
     const h = (ctx.stage ? stageHead(title, n, "Step") + data + stage + stageBar(n, "step", ctx)
       : head + (plot ? controls + '<p class="nh-small nh-muted nh-player-how">Drag the slider, or drag across the graph.</p>' + stage : stage + controls)) + paper;
-    return live((plot ? "nh-plotter" : "") + (paper ? " nh-player-all" : "") + (ctx.stage ? " nh-stage" : ""), ctx, b, h, ' data-kind="player" data-i="0" tabindex="0" role="group" aria-label="' + esc(title) + '. Left and right arrow keys move between steps."');
+    return live((b.exact ? "nh-plotter nh-exact" : plot ? "nh-plotter" : "") + (paper ? " nh-player-all" : "") + (ctx.stage ? " nh-stage" : ""), ctx, b, h, ' data-kind="player" data-i="0" tabindex="0" role="group" aria-label="' + esc(title) + '. Left and right arrow keys move between steps."');
   }
 
   /** @returns {string} html for one block */
@@ -637,8 +637,9 @@
   }
   function mountPlayer(w, b, ctx, onDraw, from) {
     const view = w.ownerDocument.defaultView, M = view && view.NHEngine && view.NHEngine.motion;
-    if (M && Array.isArray(b.frames[0].el)) {
-      w.__motion = M.create(view); w.__keys = frameKeys(b.frames);
+    if (M && (b.exact || Array.isArray(b.frames[0].el))) {
+      w.__motion = M.create(view);
+      if (!b.exact) w.__keys = frameKeys(b.frames);
       if (ctx.anime) ctx.anime();
     }
     /* a step may carry its own question (ask) */

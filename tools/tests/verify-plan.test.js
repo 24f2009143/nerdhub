@@ -30,6 +30,7 @@ test("a change runs its own part, a core change the walk through the site", () =
   assert.deepEqual(chrome("study.css"), ["hub-study_share_browser_test"]);
   assert.deepEqual(chrome("tests/hub_pwa_test.js"), ["hub-hub_pwa_test"]);
   assert.ok(chrome("engine/v1/core/render.js").includes("engine-mlt_endterm_browser_test"));
+  assert.equal(plan.planFor(["engine/v1/surfaces/_recipes.js"]).suites.find(s => s.name === "engine-exact_browser_test").dist, true);
   for (const f of ["README.md", "catalog.json", "tools/gate.mjs", "tools/banks/README.md"]) assert.deepEqual(names(f), [], f);
   assert.ok(names("shared/sync-core.js", "java/js/sync.js").every(n => !n.endsWith("-java")), "one suite over all subjects, not that and one of its parts");
 });

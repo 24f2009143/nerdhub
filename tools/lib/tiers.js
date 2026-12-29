@@ -11,6 +11,7 @@
  * The tier in catalog.json is the aim. An unfinished part is a gap, which never blocks: the page says "coming" for it, or hides it.
  * What blocks is an empty shell: a tab the page offers with nothing behind it. `coming` in site.json is how a tab is marked unfinished. */
 const vm = require("node:vm");
+const recipes = require("../../engine/v1/surfaces/_recipes");
 const NAMES = { A: "past questions, keys, patterns", B: "A + solutions, cheat sheet", C: "B + lessons" };
 
 /** everything an exam's data files register */
@@ -31,7 +32,7 @@ const some = (n, what, names) => n + " " + what + (n === 1 ? "" : "s") + (names 
 /** a lesson block a student can step through, drag or watch */
 const moves = b => !!b && ((b.t === "player" && (b.frames || []).length > 1) || (b.t === "trace" && (b.rows || []).length > 1) || (b.t === "fig" && !!b.interactive));
 /** a question whose solution shows something of its own */
-const pictured = q => !!q.sol && [q.sol.visual, q.sol.figure].some(filled);
+const pictured = q => !!q.sol && ([q.sol.visual, q.sol.figure].some(filled) || !!recipes.match(q));
 
 /** @returns {{errors: string[], gaps: string[], facts: string, still: string[], pictures: string}} still: the topics with lessons and nothing that moves */
 function checkTier(entry, tree) {
@@ -82,4 +83,4 @@ function checkTier(entry, tree) {
   return { errors, gaps, still, pictures, facts: all.length + " questions, " + (shown.length - unsolved) + "/" + shown.length + " solved, " + (m.topics.length - unread.length) + "/" + m.topics.length + " topics with lessons, " + pictures + " solutions with a picture of their own" };
 }
 
-module.exports = { readExam, checkTier, NAMES };
+module.exports = { readExam, checkTier, pictured, NAMES };

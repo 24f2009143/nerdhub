@@ -105,3 +105,11 @@ At 30 days since the newest dated read or answer for that topic, the overview le
 ## End Term topic tests
 
 The final [emitter](../../tools/banks/lib/emit.js) groups eligible study questions by concept and takes up to five in rounds, newest first within each concept. It excludes every sitting on the reserved day, reprints across topics, disputed keys and unaskable items. Only the hybrid build writes exam-qualified references and a test count in the topic index. The [Test tab](surfaces/topic.js) resolves the whole list against the same topic and exam even after a mock reveal. Attempts keep the existing paper UID and the best completed score uses the existing topic test key. See [consumer checks](tests/topic-test.test.js).
+
+## Solution diagrams
+
+The solution slot belongs to the question card. Authored `sol.visual` and `sol.figure` take priority. Once the solution opens, an End Term card with neither can compute a player from its own inputs. The card skips reserved papers even after personal reveal, flagged questions and solutions with key notes. If no reader recognises the inputs, the existing labelled lesson example or text remains. Choices can be shuffled, so diagrams name values and patterns, never option letters.
+
+To extend coverage across courses, add a concept reader in [the recipe registry](surfaces/_recipes.js). Extract bounded inputs from the stem, shared passage or original options. Return nothing on incomplete or ambiguous data. Leave the question, key, storage and packs alone. Add a drawing function in a module loaded by `FILES.diagrams`. [The pen](surfaces/_ink.js) escapes labels, materialises SVG on demand and gives stable identities to moving objects. Give every frame a description and keep calculation precision until display. [The player](surfaces/_blocks.js) owns the timeline, drag, keys, prediction, motion preference and redraw position. The diagram bundle loads on the first matching reveal.
+
+The feature probe counts routes with their own pictures. The tier report counts individual study questions and excludes reserved sittings. Test a reader with [invented inputs](tests/diagrams.test.js), then check real bindings in [the hybrid suite](tests/subjects/diagrams.test.js) and run `node engine/v1/tests/subjects/exact_browser_test.js` on the hybrid build.

@@ -76,7 +76,7 @@
     const want = wanted(app, exam);
     if (host && (want.parked || want.night || want.back)) {
       // Home only needs the question renderer when a returning student can answer here.
-      const card = want.parked || want.back ? app.files(["_qcard"]) : null;
+      const card = want.parked || want.back ? app.files(["_recipes", "_qcard"]) : null;
       Promise.all([app.ensureExam(exam), card]).then(() => { if (alive) draw(); }, () => { /* prompts are optional offline */ });
     }
     function onClick(e) {

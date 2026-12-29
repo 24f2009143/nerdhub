@@ -2422,3 +2422,19 @@ html .nh-parts li { background: var(--nh-part); }
 .nh-recap [hidden] { display: none; }
 .nh-recap :is(ol, ul) { padding-inline-start: 1.4em; }
 .nh-recap-links nav { padding-block: .5em; }
+
+/* A computed picture is the first part of the split solution on a narrow card. */
+@container (max-width: 639px) {
+  .nh-solx-vis:has([data-visual=exact]) { order: -1; }
+}
+.nh-exact .nh-fig { margin: 0; }
+.nh-exact .nh-plot { font-family: var(--nh-font-mono); font-weight: 600; }
+.nh-exact .nh-metrics:empty { display: none; }
+.nh-exact .nh-metrics { justify-content: space-evenly; text-align: center; }
+.nh-exact .nh-metrics li { padding: 4px; }
+.nh-exact .nh-metrics b { font-family: var(--nh-font-mono); color: var(--nh-example); }
+.nh-exact [data-r=caption] { min-height: 4.65em; }
+.nh-exact [data-r=caption] p { margin: 8px 0 0; }
+.nh-exact .nh-stage-bar, .nh-exact .nh-stage-head { gap: 6px; }
+.nh-exact .nh-stage-bar [data-a=next] { min-width: 68px; }
+.nh-exact .nh-stage-bar input, .nh-exact button { min-height: 44px; min-width: 44px; }

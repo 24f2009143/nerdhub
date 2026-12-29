@@ -44,13 +44,14 @@ test("every engine script strips once and for all, and stays a script", () => {
 });
 
 test("every file a page can ask for is in exactly one bundle", () => {
-  const p = plan(read("engine/v1/boot.js")), all = [...p.engine, ...p.topic, ...p.more, ...p.upsolve, ...p.lesson];
+  const p = plan(read("engine/v1/boot.js")), all = [...p.engine, ...p.topic, ...p.more, ...p.upsolve, ...p.lesson, ...p.diagrams];
   assert.equal(new Set(all).size, all.length);
   const box = vm.createContext({});
   vm.runInContext(read("engine/v1/boot.js"), box);
   assert.deepEqual([...new Set(Object.values(box.NHEngine.FILES).flat())].filter(f => !all.includes(f)), []);
   for (const f of all) assert.ok(fs.existsSync(path.join(root, p.at(f))), f);
   assert.ok(!p.engine.includes("_qcard") && p.topic.includes("_qcard"), "a fresh Home loads no question renderer");
+  assert.ok(p.diagrams.includes("_ink") && p.topic.includes("_recipes"));
   assert.equal(p.core[0], "engine/v1/core/data.js", "the data files register into it");
 });
 

@@ -54,7 +54,7 @@ const onDist = f => ({ ...node(path.basename(f, ".js"), "", f), dist: true });
 const design = () => onDist("tests/design_browser_check.js");
 const smokes = e => (has(`tests/${e.id}_smoke_browser_check.js`) ? [onDist(`tests/${e.id}_smoke_browser_check.js`)] : []);
 const ownSuite = e => { const f = `engine/v1/tests/subjects/${e.dir.replaceAll("/", "_")}_browser_test.js`; return has(f) ? [node("engine-" + path.basename(f, ".js"), "", f)] : []; };
-const engineSuites = () => [...files("engine/v1/tests/subjects").filter(f => f.endsWith("_browser_test.js")).map(f => ({ ...node("engine-" + f.slice(0, -3), "", "engine/v1/tests/subjects/" + f), ...(f.startsWith("spine_") && { dist: true }) })), ...EXAMS.flatMap(smokes), design()];   /* the longest first */
+const engineSuites = () => [...files("engine/v1/tests/subjects").filter(f => f.endsWith("_browser_test.js")).map(f => ({ ...node("engine-" + f.slice(0, -3), "", "engine/v1/tests/subjects/" + f), ...((f.startsWith("spine_") || f === "exact_browser_test.js") && { dist: true }) })), ...EXAMS.flatMap(smokes), design()];   /* the longest first */
 
 /* ---------- a scope by name ---------- */
 const SCOPES = [...SUBJECTS, ...EXAMS.map(e => e.id), "hub", "engine", "study"];
