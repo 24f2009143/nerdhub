@@ -50,6 +50,8 @@ function compileExam(entry, tree, live) {
   Object.assign(m.exams[exam], windows[exam]);
   m.weekMap = courses[id].weekMap;
   m.topics = selected;
+  const files = new Map();
+  if (exam === 'et') require('../banks/lib/et-dates').applyDates(id, data, files);
   const tests = live && exam === 'et' ? topicTests(data.packs, APP.counts.exams.et) : null;
   for (const meta of selected) {
     const t = topics[meta.id];
@@ -62,7 +64,7 @@ function compileExam(entry, tree, live) {
     meta.recap = true;
   }
   checkView(entry, data, live);
-  const files = new Map([['manifest.js', manifestText('', m, APP.refreshers)]]);
+  files.set('manifest.js', manifestText('', m, APP.refreshers));
   for (const { id: topic } of selected) {
     files.set('topic-' + topic + '.js', 'APP.registerTopic(' + JSON.stringify(topic) + ', ' + JSON.stringify(topics[topic]) + ');\n');
   }

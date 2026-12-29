@@ -16,5 +16,5 @@
     "english1-et": {"short":1},
     "english2-et": {"short":1,"uncovered":2,"untwinned":1}
   },
-  "archive": ["english1: 16 Jul 2023","mlt: 18 Dec 2025","mlt: 06 May 2026"]
+  "archive": []
 }

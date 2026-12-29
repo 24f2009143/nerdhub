@@ -23,8 +23,12 @@
   const missing = (app, title, text) => ({ title, html: crumbs(app, title) + U.head(title) + U.notice(text) + back(app) });
 
   /* ---------- one paper ---------- */
+  function paperName(ctx) {
+    const name = ctx.route.params.paper, aliases = ctx.app.manifest.exams?.[ctx.exam]?.paperAliases;
+    return aliases && Object.prototype.hasOwnProperty.call(aliases, name) ? aliases[name] : name;
+  }
   function paper(ctx) {
-    const app = ctx.app, name = ctx.route.params.paper, all = app.pyqsFor(null, ctx.exam);
+    const app = ctx.app, name = paperName(ctx), all = app.pyqsFor(null, ctx.exam);
     const scores = M.paperScores(all, ctx.state), p = scores.find(x => x.paper === name);
     if (!p) return missing(app, "Paper not found", "There is no paper called " + esc(name) + " in this exam.");
     const title = "The " + p.paper + " paper";
@@ -66,7 +70,7 @@
 
   /* ---------- one square of the topics x paper table ---------- */
   function paperTopic(ctx) {
-    const app = ctx.app, name = ctx.route.params.paper, id = ctx.route.params.id;
+    const app = ctx.app, name = paperName(ctx), id = ctx.route.params.id;
     if (app.protectedPapers && app.protectedPapers(ctx.exam).includes(name)) return paper(ctx);
     const qs = app.pyqsFor(id, ctx.exam).filter(q => q.paper === name).sort((a, b) => (parseFloat(a.qno) || 0) - (parseFloat(b.qno) || 0)).map(prep);
     if (!qs.length) return missing(app, "No questions here", "The " + esc(name) + " paper has no question on that topic in this exam.");

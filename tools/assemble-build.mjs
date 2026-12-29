@@ -276,16 +276,15 @@ function main() {
     try {
       const stats = overlayPacks(dir);
       console.log(`assemble-build [hybrid]: overlaid ${stats.pyqCopied} question and data files`);
-      execFileSync(process.execPath, [path.join(REPO, "tools/build-search.js"), "--root", OUT], { stdio: "inherit", env: childEnvWithoutToken() });
     } finally {
       cleanup();
     }
-  } else {
-    execFileSync(process.execPath, [path.join(REPO, "tools/build-search.js"), "--root", OUT, "--public-only"], { stdio: "inherit", env: childEnvWithoutToken() });
   }
 
   const tree = require("./lib/compile-exams").compileTree(require("./lib/tree").openTree(OUT), mode === "hybrid");
   for (const [rel, make] of tree.overlay) fs.writeFileSync(safeJoin(OUT, rel), make());
+  execFileSync(process.execPath, [path.join(REPO, "tools/build-search.js"), "--root", OUT, ...(mode === "oss" ? ["--public-only"] : [])],
+    { stdio: "inherit", env: childEnvWithoutToken() });
   writeStudyPages(mode === "oss");
   const packed = bundle(OUT);
   console.log(`assemble-build [${mode}]: bundled the engine for ${packed.entries.length} entry pages into ${Object.keys(packed.files).length} files`);

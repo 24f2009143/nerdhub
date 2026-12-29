@@ -132,3 +132,23 @@ test('a substituted reserved or foreign test fails the assembled view audit', { 
     assert.throws(() => checkView(e, data, true), /reserved topic test/);
   }
 });
+
+test('compiled ET calendar and archive keep the index, papers and old links in agreement', () => {
+  for (const id of ['english1', 'english2', 'sc', 'bdm', 'mad2', 'ba']) {
+    const { APP } = compileExam(entry(id + '-et'), openTree(REPO), false);
+    assert.equal(APP.manifest.exams.et.examDate, '2027-01-10');
+  }
+  const e = entry('mlt-et'), view = openTree(REPO, tree.packs);
+  compileExam(e, view, !!tree.packs);
+  const { APP, packs } = readExam(e, view), exam = APP.manifest.exams.et;
+  for (const [old, label, date, n] of [['18 Dec 2025', '21 Dec 2025', '2025-12-21', 17], ['06 May 2026', '10 May 2026', '2026-05-10', 16]]) {
+    assert.equal(exam.paperAliases[old], label);
+    assert.ok(exam.papers.includes(label) && !exam.papers.includes(old));
+    if (!tree.packs) continue;
+    const counts = APP.counts.exams.et, rows = Object.values(packs).flat().filter(q => q.paper === label);
+    assert.equal(rows.length, n);
+    assert.ok(rows.every(q => q.date === date));
+    assert.equal(counts.paperMarks[label], rows.reduce((a, q) => a + q.marks, 0));
+    assert.equal(Object.values(counts.topics).reduce((a, t) => a + (t.papers[label] || 0), 0), n);
+  }
+});

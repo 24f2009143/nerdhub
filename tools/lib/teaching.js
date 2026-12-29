@@ -111,7 +111,10 @@ function archive(papers) {
     /* one scan can hold several courses' papers ("combined"), but only one exam */
     const file = p.source && /__([a-z0-9]+)-([a-z0-9]+)__/.exec(p.source);
     if (file && ((file[1] !== p.course && file[1] !== "combined") || file[2] !== p.exam)) no("its file belongs to " + file[1] + "-" + file[2]);
-    if (p.date.length === 10 && exams.get(p.exam).size > 3 && held.get(p.exam + " " + p.date).size < 2) no("no other course sat this exam on " + p.date);
+    // The combined QPF4 cover explicitly dates this sitting. Its English section spans pages 25–46.
+    const confirmed = p.course === "english1" && p.exam === "et" && p.paper === "16 Jul 2023" && p.date === "2023-07-16"
+      && (!p.source || p.source === "undated__combined-et__set-b98d818be22253c3.pdf");
+    if (!confirmed && p.date.length === 10 && exams.get(p.exam).size > 3 && held.get(p.exam + " " + p.date).size < 2) no("no other course sat this exam on " + p.date);
   }
   return out;
 }
@@ -171,7 +174,7 @@ function checkArchive(packs) {
     const from = new Map(fs.existsSync(keys) ? JSON.parse(fs.readFileSync(keys, "utf8")).map(k => [String(k.id), k.source_pdf]) : []), seen = new Map();
     if (from.size) sourced++;
     for (const q of JSON.parse(fs.readFileSync(file, "utf8")).questions) seen.set(q.paper + "|" + from.get(q.id), { course: bank.slice(0, at), exam: bank.slice(at + 1), paper: q.paper, date: q.paperDate, source: from.get(q.id) });
-    papers.push(...seen.values());
+    papers.push(...Array.from(seen.values(), require("../banks/lib/et-dates").archiveDate));
   }
   const odd = archive(papers).map(x => ({ key: x.course + ": " + x.paper, say: x.course + ": " + x.paper + ": " + x.why })), found = new Set(odd.map(x => x.key));
   return {
