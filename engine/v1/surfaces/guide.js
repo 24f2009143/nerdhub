@@ -23,14 +23,14 @@
       name: man.short || man.subject || man.slug, exam: info ? info.label : "", date: app.examDate(exam), first: topics[0] || null,
       clips: !!man.videos || topics.some(m => m.clips),
       teacher: !!t && (!Array.isArray(t.topics) || topics.some(m => t.topics.includes(m.id))),
-      proof: !coming.includes("proof"), account: !!app.account
+      upsolve: !!man.upsolve?.file, proof: !coming.includes("proof") && topics.some(m => Object.values(m.packs || {}).some(a => a.length)), account: !!app.account
     };
   }
 
   function study(f) {
     return '<div class="nh-guide-plans"><section><h3>First time <small>3+ days left</small></h3>' + steps([
       f.clips && ["Watch a short clip", "<i>Watch just enough</i> on a topic page. Nothing loads until you press Play."],
-      ["Learn it", "Read the lessons" + (f.teacher ? ", or take <i>Teacher mode</i> for a short guided class." : ".")],
+      ["Learn it", "Read the lessons" + (f.teacher ? ", or open <i>Quick slides</i> in the topic’s Cheat sheet for a short class." : ".")],
       ["Solve its past questions", "Try each one before opening the worked method."],
       ["Fix and test", "Redo <i>My mistakes</i>, then sit one <i>Timed paper</i>, both on the Practice page."]
     ]) + (f.first ? '<button type="button" class="nh-btn nh-btn-primary" data-value="start">Start with ' + esc(f.first.short || f.first.name) + "</button>" : "") + "</section>"
@@ -42,17 +42,18 @@
   }
   function map(f) {
     return "<h3>Menus</h3>" + terms([
-      ["Learn", "The course home: every topic and your progress."],
-      ["Practice", "One page: the next question picked for you, your mistakes, and a timed paper."],
-      ["Revise", "Cheat sheet" + (f.proof ? ", PYQ Proof" : "") + " and Pinned."],
+      ["Learn", "Every topic and your progress." + (f.proof ? " Find PYQ Proof below Marks by topic or in the footer." : "")],
+      ["Practice", "Next question, My mistakes and Timed paper." + (f.upsolve ? " Try Upsolve for harder problems." : "")],
+      ["Cheat sheet", "Find formulas, traps and methods across topics."],
+      ["More", "Open Pinned for questions and cards you saved."],
       ["24h Panic", "The night-before page."],
       ["Today", "A short plan for the day."],
       ["Search", "Notes, past questions and terms. Ctrl or \u2318 + K, or press /."]
     ]) + '<p class="nh-small nh-muted">On a phone, the bottom bar and <b>More</b> hold these.</p><h3>Inside a topic</h3>' + terms([
-      ["Lessons", "Short notes built for the exam: the idea first, then worked examples and traps."],
-      f.teacher && ["Teacher mode", "A guided class, one idea per screen. Only some topics have it."],
-      ["Past questions", "Real exam questions with worked methods."],
-      ["Topic test and Revise", "A quick check, then the topic\u2019s own cheat sheet and recall cards."]
+      ["Lessons", "Start with the idea. Returning from a quiz? Try the optional recall check. Recap appears after 30 days away."],
+      ["PYQs", "Past exam questions with worked methods."],
+      ["Test", "Check your understanding of this topic."],
+      ["Cheat sheet", "Browse Cards" + (f.teacher ? ", follow Quick slides where available," : "") + " or practise with Flashcards."]
     ]);
   }
   function save(f) {

@@ -74,7 +74,11 @@
       app.math(host);
     }
     const want = wanted(app, exam);
-    if (host && (want.parked || want.night || want.back)) app.ensureExam(exam).then(() => { if (alive) draw(); }, () => { /* a prompt is extra: without the questions the page is still whole */ });
+    if (host && (want.parked || want.night || want.back)) {
+      // Home only needs the question renderer when a returning student can answer here.
+      const card = want.parked || want.back ? app.files(["_qcard"]) : null;
+      Promise.all([app.ensureExam(exam), card]).then(() => { if (alive) draw(); }, () => { /* prompts are optional offline */ });
+    }
     function onClick(e) {
       const b = e.target.closest && e.target.closest("[data-ask-a]");
       if (!b) return;
@@ -115,13 +119,13 @@
     return rest.length ? rest : all;
   }
   function progressLine(p) {
-    return "Covered " + p.attempted + " of " + p.qs.length + " questions · Demonstrated " + R.fmt(p.got) + " marks · Needs revision " + p.wrong;
+    return "Covered " + p.attempted + " of " + p.qs.length + " questions · Solved " + R.fmt(p.got) + " marks · Needs revision " + p.wrong;
   }
   function scoreboard(app, exam) {
     const scores = M.paperScores(app.pyqsFor(null, exam), app.store.get());
     if (scores.length < 2) return "";
     const keep = keptPapers(app, exam, scores), f = M.featuredPaper(scores, keep), n = f ? f.next.length : 0;
-    let h = '<section class="nh-score" aria-labelledby="nh-score-h"><h2 id="nh-score-h">Paper scoreboard</h2><p class="nh-sub">Questions attempted per paper. Demonstrated marks count your latest correct answers.</p>';
+    let h = '<section class="nh-score" aria-labelledby="nh-score-h"><h2 id="nh-score-h">Paper scoreboard</h2><p class="nh-sub">Questions attempted per paper. Solved marks come from your latest correct answers.</p>';
     if (f && !keep.includes(f.paper)) {
       h += '<div class="nh-score-lead"><p><b>' + esc(f.paper) + "</b> · " + progressLine(f) + "</p>"
         + '<a class="nh-btn nh-btn-primary" href="' + esc(paperHref(app, f.paper)) + '">Solve ' + R.plural(n, "question") + "</a></div>";

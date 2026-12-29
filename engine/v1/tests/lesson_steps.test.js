@@ -4,7 +4,7 @@ const test = require("node:test");
 const assert = require("node:assert/strict");
 const { makeApp, surface, NOW, EVIL } = require("./surface_app.js");
 const B = surface("_blocks"), L = surface("_lesson");
-const lesson = app => surface("topic").render({ app, route: app.router.parse("#topic/t1/lesson/s1"), exam: "e1", state: app.store.get(), now: NOW }).html;
+const lesson = (app, hash = "#topic/t1/lesson/s1") => surface("topic").render({ app, route: app.router.parse(hash), exam: "e1", state: app.store.get(), now: NOW }).html;
 const clean = html => assert.ok(!/<img|<script|<[^>]+ on\w+=/i.test(html.replace(/="[^"]*"/g, '=""')), "raw data reached the page");
 
 const check = (id, again) => ({ id, type: "MCQ", stem: "Pick " + EVIL, options: ["a", "b"], key: "B", hints: ["h"], sol: { steps: ["one", "two"] }, ...(again ? { again: check(again) } : {}) });
@@ -49,11 +49,23 @@ test("a first visit teaches before new words, asks nothing cold, and keeps the p
 test("left part way through a first visit, a lesson keeps that order although its last step has counted it read", () => {
   const a = read(app(LONG)), leftIn = k => (a.setPref("lessonStep", { k, i: 4, first: true }), titles(lesson(a))[0]);
   assert.equal(leftIn("t1/s1"), "In plain words");
-  assert.equal(leftIn("t1/another"), "Still remember it?");
+  assert.equal(leftIn("t1/another"), "In plain words");
 });
 
-test("a lesson already read opens on its cold check, in the order it was written, and the plain sentence waits for the lesson itself", () => {
-  const html = lesson(read(app(LONG)));
+test("direct lessons always teach first and only the optional check starts cold", () => {
+  const a = app(LONG);
+  assert.doesNotMatch(lesson(a, "#topic/t1"), /data-recall-offer/);
+  read(a);
+  assert.doesNotMatch(lesson(a, "#topic/t1"), /data-recall-offer/, "local checks alone do not imply a prior quiz");
+  a.manifest.spine = { views: [{ exam: "q2", links: [{ from: ["prior:unit"], to: ["t1:s1"] }] }] };
+  assert.match(lesson(a, "#topic/t1"), /Still remember it.*lesson\/s1\/recall.*Test out in 2 questions/);
+  a.setPref("dismissRecall:t1", true);
+  assert.doesNotMatch(lesson(a, "#topic/t1"), /data-recall-offer/);
+  assert.deepEqual(titles(lesson(a)), ["In plain words", "The idea", "More of it", "Past question", "Real"]);
+  assert.doesNotMatch(lesson(a), /data-recall/);
+  const html = lesson(a, "#topic/t1/lesson/s1/recall");
+  assert.match(html, /data-jump="1">Skip to lesson/);
+  assert.doesNotMatch(html, /Press Continue/);
   assert.deepEqual(titles(html), ["Still remember it?", "The idea", "Past question", "More of it", "Real"]);
   assert.match(html, /data-recall/);
   assert.match(html, /Get 2 right, cold/);

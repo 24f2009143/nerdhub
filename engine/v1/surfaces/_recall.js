@@ -1,4 +1,4 @@
-/* Quick recall: the last thing on a topic's Revise tab. One card at a time, asked and answered from memory. A card you knew comes back
+/* Quick recall: the Flashcards view of a topic's Cheat sheet. One card at a time, asked and answered from memory. A card you knew comes back
  * later, one you did not comes back sooner (core/select.js nextBox), and the boxes are kept with the rest of the progress. */
 (function (root, factory) {
   "use strict";
@@ -25,7 +25,8 @@
   /** the panel, or "" for a topic with nothing to recall */
   function html(app, topicId) {
     const n = cardsOf(app, topicId).length;
-    return n ? '<section class="nh-recall" data-r="recall"><h2>Quick recall</h2><p class="nh-sub">' + R.plural(n, "card") + ". Say the answer first, then look. What you knew comes back later, what you did not comes back sooner.</p>"
+    const label = written(topicId, app.data.topics[topicId]).length ? "Flashcards" : "Formula flashcards";
+    return n ? '<section class="nh-recall" data-r="recall"><h2>' + label + " (" + n + ')</h2><p class="nh-sub">' + "Say the answer first, then look. What you knew comes back later, what you did not comes back sooner.</p>"
       + '<div class="nh-card nh-card-flash" data-r="card" tabindex="0" role="group" aria-label="Recall card"></div><div class="nh-row"><button type="button" class="nh-btn nh-btn-primary" data-rc="flip">Show the answer</button><button type="button" class="nh-btn" data-rc="no" hidden>Not yet</button><button type="button" class="nh-btn" data-rc="yes" hidden>I knew it</button><button type="button" class="nh-btn nh-btn-quiet" data-rc="skip">Skip</button><span class="nh-small nh-muted" data-r="left" aria-live="polite"></span></div></section>' : "";
   }
   function mount(root, app, topicId) {

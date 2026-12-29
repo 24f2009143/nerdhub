@@ -26,13 +26,13 @@
 (function (root) {
   "use strict";
   const NH = root.NHEngine = root.NHEngine || {};
-  const VERSION = "1.43.0";   /* bumped on every engine change (M-2.1 rule 4) */
+  const VERSION = "1.44.0";   /* bumped on every engine change (M-2.1 rule 4) */
   const SELF = typeof document !== "undefined" && document.currentScript ? document.currentScript.src : "";
   const CORE = ["adapt", "merge", "quiz", "router", "store", "bank", "render", "select", "data", "plugins", "theme", "exam", "momentum", "pacing", "session", "share", "reading", "report", "topicmap", "spine"];
   /* a route name -> the surface that draws it; the files each surface needs, in the order they must load */
   const OWNER = {
     home: "home", exam: "home",
-    classroom: "topic", topic: "topic", "topic.sub": "topic", "topic.lesson": "topic", "topic.teacher": "topic", "topic.pyqs": "topic", "topic.test": "topic", "topic.recap": "topic", "topic.revise": "topic", pyq: "topic", week: "topic",
+    classroom: "topic", topic: "topic", "topic.sub": "topic", "topic.lesson": "topic", "topic.recall": "topic", "topic.flashcards": "topic", "topic.teacher": "topic", "topic.pyqs": "topic", "topic.test": "topic", "topic.recap": "topic", "topic.revise": "topic", pyq: "topic", week: "topic",
     practice: "practice", mock: "mock", mistakes: "mistakes", panic: "panic", proof: "proof", pinned: "pinned", cheat: "cheat", glossary: "glossary", search: "search", settings: "settings",
     upsolve: "upsolve", "upsolve.topic": "topic",
     today: "today", share: "share", pack: "share", paper: "run", "paper.topic": "run", sprint: "run", tonight: "run"
@@ -40,33 +40,23 @@
   /* pages that became part of another one: an old link or bookmark lands where the content is now */
   const MOVED = { cards: "practice", board: "cheat", sheet: "cheat" };
   const FILES = {
-    home: ["_ui", "_charts", "_qcard", "_nudge", "home"], topic: ["_ui", "_charts", "_qcard", "_overview", "_videos", "topic"], practice: ["_ui", "_qcard", "practice"], run: ["_ui", "_qcard", "_nudge", "run"], mock: ["_ui", "_qcard", "mock"], mistakes: ["_ui", "_qcard", "mistakes"],
+    home: ["_ui", "_charts", "_nudge", "home"], topic: ["_ui", "_charts", "_qcard", "_overview", "_videos", "topic"], practice: ["_ui", "_qcard", "practice"], run: ["_ui", "_qcard", "_nudge", "run"], mock: ["_ui", "_qcard", "mock"], mistakes: ["_ui", "_qcard", "mistakes"],
     panic: ["_ui", "_qcard", "panic"], proof: ["_ui", "_qcard", "proof"], pinned: ["_ui", "_qcard", "_interactive", "_blocks", "cheat", "pinned"], cheat: ["_ui", "_qcard", "_interactive", "_blocks", "cheat"], glossary: ["_ui", "glossary"], guide: ["_ui", "guide"], search: ["_ui", "search"], settings: ["_ui", "settings"], stub: ["_ui", "stub"],
     upsolve: ["_ui", "_qcard", "upsolve"],
     today: ["_ui", "_qcard", "_nudge", "today"], palette: ["_ui", "_palette"], share: ["_ui", "_qcard", "share"],
-    lesson: ["_interactive", "_motion", "_blocks", "_teacher", "_lesson", "_recall"],   /* not a page: what the topic page adds for a lesson, Teacher mode and Revise */
+    lesson: ["_interactive", "_motion", "_blocks", "_teacher", "_lesson", "_recall"],   /* not a page: what the topic page adds for a lesson, Quick slides and Cheat sheet */
     doubt: ["_ui", "ai/tutorPrompt", "ai/doubtDrawer"]   /* not a page: the AI follow-up, fetched when its button is pressed */
   };
-  /* the top bar: a link, or a group that opens ([name, items]). The phone gets the bottom bar and the menu instead. */
-  const PYQ_ONLY_ROUTES = new Set(["practice", "mock", "mistakes", "proof", "panic"]);
-  /* a page the course has nothing for is left out of every menu */
-  const filterNav = (items, showPyq, upsolve) => {
-    const no = name => (!showPyq && PYQ_ONLY_ROUTES.has(name)) || (!upsolve && name === "upsolve");
-    return items.map(n => (Array.isArray(n[1]) ? [n[0], n[1].filter(x => !no(x[0])), n[2]] : n)).filter(n => !no(n[0]) && (!Array.isArray(n[1]) || n[1].length));
-  };
-  const NAV = [["home", "Learn"], ["practice", "Practice"],
-    ["Revise", [["cheat", "Cheat sheet", "Formulas, traps and methods, topic by topic", "sheet"], ["upsolve", "Upsolve", "Unseen problems, harder than the past papers", "peak"], ["proof", "PYQ Proof", "How much of the newest paper had been asked before", "proof"], ["pinned", "Pinned", "The questions and cards you starred", "pin"]]],
-    ["panic", "24h Panic"], ["today", "Today"]];
-  const BOTTOM = [["home", "Learn", "map"], ["today", "Today", "day"], ["practice", "Practice", "check"], ["cheat", "Revise", "sheet"]];
-  /* what the phone's bottom bar has no room for; on a wide screen the bar at the top already shows all of it */
-  const MORE = [["panic", "24h Panic", "The night before: marks, traps, newest papers", "bolt"]].concat(NAV[2][1].slice(1));
+  const NAV = [["home", "Learn"], ["practice", "Practice"], ["cheat", "Cheat sheet"], ["panic", "24h Panic"], ["today", "Today"]];
+  const BOTTOM = [["home", "Learn", "map"], ["today", "Today", "day"], ["practice", "Practice", "check"], ["cheat", "Cheat sheet", "sheet"]];
+  const MORE = [["panic", "24h Panic", "The night before: marks, traps, newest papers", "bolt"], ["pinned", "Pinned", "The questions and cards you starred", "pin"]];
   /* line icons, drawn with the text colour */
   const PATHS = {
-    menu: "M4 7h16M4 12h16M4 17h16", search: "M11 4a7 7 0 1 1 0 14 7 7 0 0 1 0-14zM16 16l4 4", more: "M5 12h.01M12 12h.01M19 12h.01", chevron: "M7 10l5 5 5-5",
+    menu: "M4 7h16M4 12h16M4 17h16", search: "M11 4a7 7 0 1 1 0 14 7 7 0 0 1 0-14zM16 16l4 4", more: "M5 12h.01M12 12h.01M19 12h.01",
     moon: "M20 14.5A8 8 0 0 1 9.500 4 8 8 0 1 0 20 14.500z", sun: "M12 8a4 4 0 1 1 0 8 4 4 0 0 1 0-8zM12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M19 5l-1.5 1.5M6.500 17.500L5 19",
     map: "M12 3l3 5H9zM6 15a3 3 0 1 1 0 6 3 3 0 0 1 0-6zM18 15a3 3 0 1 1 0 6 3 3 0 0 1 0-6zM10.500 8l-3.500 7M13.500 8l3.500 7", day: "M5 6h14v14H5zM5 10h14M9 3v4M15 3v4",
-    check: "M5 12.5l4.5 4.5L19 7.500", sheet: "M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6", proof: "M4 20h16M7 16v-5M12 16V5M17 16V9", pin: "M7 4h10v16l-5-4-5 4z", bolt: "M13 3L5 13.500h6L10 21l8-10.500h-6z",
-    peak: "M3 19l6.5-11 4 6.500 2.500-3.500 5 8z", pen: "M4 20l1-4L16 5l3 3L8 19zM14 7l3 3", focus: "M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5", gear: "M4 8h9M17 8h3M4 16h3M11 16h9M13 6v4h4V6zM7 14v4h4v-4z", grid: "M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z", read: "M3 18l5-12 5 12M5 14h6M15 18l3-7 3 7M16 16h4"
+    check: "M5 12.5l4.5 4.5L19 7.500", sheet: "M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6", pin: "M7 4h10v16l-5-4-5 4z", bolt: "M13 3L5 13.500h6L10 21l8-10.500h-6z",
+    pen: "M4 20l1-4L16 5l3 3L8 19zM14 7l3 3", focus: "M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5", gear: "M4 8h9M17 8h3M4 16h3M11 16h9M13 6v4h4V6zM7 14v4h4v-4z", grid: "M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z", read: "M3 18l5-12 5 12M5 14h6M15 18l3-7 3 7M16 16h4"
   };
   const icon = n => '<svg class="nh-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="' + PATHS[n] + '"/></svg>';
   const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
@@ -128,7 +118,7 @@
     }
     const router = NH.router.createRouter({ aliases: o.aliases || manifest.aliases || [], exams: Object.keys(manifest.exams || {}) });
     const hasQuestionPacks = (manifest.topics || []).some(t => t && t.packs && Object.values(t.packs).some(a => Array.isArray(a) && a.length > 0));
-    const hasUpsolve = !!(manifest.upsolve && manifest.upsolve.file);
+    const filterNav = items => items.filter(([name]) => hasQuestionPacks || (name !== "practice" && name !== "panic"));
     const bank = NH.bank.createBank({ manifest, load: (file, n, info) => loader.load(data.packUrl(data.topicMeta(info.topic), info.exam, file), n) });
     data.registerPack = (exam, topicId, pack) => bank.registerPack(exam, topicId, pack);
     const plugins = NH.plugins.createPlugins({ reserved: { blocks: ["p", "table", "co", "ex", "fig", "code", "trace", "player", "yourMove", "handTrace", "compare", "flow", "whatIf", "contrast", "predict", "order", "tree"], canvases: ["svg"] } });
@@ -371,7 +361,7 @@
     mount.innerHTML = '<a class="nh-skip" href="#nh-main">Skip to content</a>'
       + '<header class="nh-top" id="nh-top"><button type="button" class="nh-keep nh-iconbtn nh-burger" data-drawer aria-expanded="false" aria-controls="nh-rail" aria-label="Topics and exams">' + icon("menu") + "</button>"
       + '<a class="nh-brand nh-keep" href="' + esc(app.href("home")) + '">' + (theme.logo || '<span class="nh-logo" aria-hidden="true">N</span>') + '<span class="nh-brand-name">' + esc(short) + "</span></a>"
-      + '<nav class="nh-nav" aria-label="Main">' + filterNav(NAV, hasQuestionPacks, hasUpsolve).map(n => (Array.isArray(n[1]) ? navGroup(n) : navLink(n))).join("") + "</nav>"
+      + '<nav class="nh-nav" aria-label="Main">' + filterNav(NAV).map(n => navLink(n)).join("") + "</nav>"
       + '<a class="nh-keep nh-search" href="' + esc(app.href("search")) + '" data-nav="search" aria-label="Search notes, past questions and terms">' + icon("search") + '<span>Search notes, PYQs, terms</span><kbd aria-hidden="true">\u2318K</kbd></a>'
       + '<div class="nh-tools"><button type="button" class="nh-keep nh-account" data-tool="account" hidden></button>'
       + '<button type="button" class="nh-keep nh-iconbtn nh-guidebtn" data-tool="guide" aria-haspopup="dialog" aria-label="Guide: how to use this course">?<span class="nh-wide-only">\u00a0Guide</span></button>'
@@ -380,7 +370,7 @@
       + '<button type="button" class="nh-keep nh-iconbtn nh-roomy" data-tool="theme"></button>'
       + '<button type="button" class="nh-keep nh-iconbtn nh-morebtn" data-menu aria-expanded="false" aria-controls="nh-menu" aria-label="More">' + icon("more") + "</button></div>"
       + '<a class="nh-keep nh-cta" data-r="cta" href="' + esc(app.href("home")) + '">Start learning</a>'
-      + '<div class="nh-pace" id="nh-pace" hidden><span class="nh-pace-bar nh-meter" role="progressbar" aria-label="Past-paper marks demonstrated" aria-valuemin="0" aria-valuemax="100"><i></i></span><span class="nh-pace-text"></span><span class="nh-pace-plus" role="status" hidden></span></div></header>'
+      + '<div class="nh-pace" id="nh-pace" hidden><span class="nh-pace-bar nh-meter" role="progressbar" aria-label="Past-paper marks solved" aria-valuemin="0" aria-valuemax="100"><i></i></span><span class="nh-pace-text"></span><span class="nh-pace-plus" role="status" hidden></span></div></header>'
       + '<div class="nh-reading" id="nh-reading" role="group" aria-label="Reading and focus" hidden>'
       + '<div class="nh-chips" role="group" aria-label="Text size">' + NH.reading.SIZES.map(z => '<button type="button" class="nh-chip" data-read="size:' + z + '" aria-pressed="false">' + NH.reading.LABELS[z] + "</button>").join("") + '<button type="button" class="nh-chip" data-tool="large" aria-pressed="false">Larger text</button></div>'
       + '<div class="nh-chips" role="group" aria-label="Page tone"><button type="button" class="nh-chip" data-read="tone:none" aria-pressed="false">Plain page</button><button type="button" class="nh-chip" data-read="tone:paper" aria-pressed="false">Soft paper</button></div>'
@@ -388,16 +378,16 @@
       + '<div class="nh-row"><button type="button" class="nh-btn nh-btn-sm" data-read="focus:toggle" aria-pressed="false">Focus mode</button><span class="nh-small nh-muted">Hides the menus and leaves the reading column. Press Escape to bring them back.</span></div></div>'
       + '<div class="nh-bar" id="nh-bar" hidden></div><p class="nh-offline" id="nh-offline" role="status" hidden>You are offline. Pages you have already opened still work, and your progress is saved on this device.</p>'
       + '<button type="button" class="nh-focus-exit" data-tool="focus-off">Exit focus</button>'
-      + '<div class="nh-menu" id="nh-menu" hidden><div class="nh-menu-nav">' + filterNav(BOTTOM, hasQuestionPacks, hasUpsolve).map(n => navLink(n)).join("") + "</div>" + filterNav(MORE, hasQuestionPacks, hasUpsolve).map(n => navLine(n, "nh-phone")).join("")
+      + '<div class="nh-menu" id="nh-menu" hidden><div class="nh-menu-nav">' + filterNav(BOTTOM).map(n => navLink(n)).join("") + "</div>" + filterNav(MORE).map(n => navLine(n, n[0] === "panic" ? "nh-phone" : "")).join("")
       + (win.NHWriting ? line("button", 'type="button" data-write="draw"', "pen", "Draw on the page", "A pen and an eraser, on this page", "nh-phone") + line("button", 'type="button" data-write="focus"', "focus", "Focus on the question", "Hides everything around it") : "")
       + line("button", 'type="button" data-open="reading"', "read", "Reading options", "Text size, soft paper, another font", "nh-phone") + line("button", 'type="button" data-open="theme"', "moon", "Light or dark", "Changes the whole site", "nh-phone")
       + line("a", 'href="' + esc(app.href("settings")) + '" data-nav="settings"', "gear", "Settings", "Exam date, sync, offline, your data")
       + line("a", 'href="' + esc(manifest.hubUrl || "../") + '"', "grid", "All subjects", "Back to the front page") + "</div>"
       + '<div class="nh-scrim" data-drawer-close hidden></div>'
       + '<div class="nh-shell"><aside class="nh-rail" id="nh-rail" aria-label="Exams, topics and lessons" tabindex="-1"><div class="nh-rail-body"></div><div class="nh-rail-end"><a class="nh-back" href="' + esc(manifest.hubUrl || "../") + '">All subjects</a><div data-dock="rail"></div></div></aside><main id="nh-main" class="nh-main" tabindex="-1" aria-live="off"></main></div><div class="nh-sr" id="nh-live" role="status"></div>'
-      + '<footer class="nh-foot"><div data-dock="foot"></div><a href="/privacy.html">Privacy</a> · Unofficial study site</footer>'
+      + '<footer class="nh-foot"><div data-dock="foot"></div>' + (hasQuestionPacks && !(manifest.coming || []).includes("proof") ? '<a href="' + esc(app.href("proof")) + '">PYQ Proof</a> · ' : "") + '<a href="/privacy.html">Privacy</a> · Unofficial study site</footer>'
       + '<p class="nh-toast" id="nh-toast" role="status" hidden></p>'
-      + '<nav class="nh-bottom" aria-label="Quick">' + filterNav(BOTTOM, hasQuestionPacks, hasUpsolve).map(n => navLink(n, icon(n[2]))).join("") + '<button type="button" data-menu aria-expanded="false" aria-controls="nh-menu">' + icon("more") + "More</button></nav>"
+      + '<nav class="nh-bottom" aria-label="Quick">' + filterNav(BOTTOM).map(n => navLink(n, icon(n[2]))).join("") + '<button type="button" data-menu aria-expanded="false" aria-controls="nh-menu">' + icon("more") + "More</button></nav>"
       /* on a phone a page of questions swaps the bar above for this one: the only thing that stays on screen */
       + '<div class="nh-qnav" role="group" aria-label="This question"><button type="button" data-qnav-to="prev">Previous</button><button type="button" data-qnav-to="submit">Submit</button><button type="button" data-qnav-to="next">Next</button><button type="button" data-menu aria-expanded="false" aria-controls="nh-menu" aria-label="More">' + icon("more") + "</button></div>";
     const main = mount.querySelector("#nh-main"), menu = mount.querySelector("#nh-menu");
@@ -453,10 +443,10 @@
       const p = NH.momentum.pace(store.get(), { exam, marks, pyqs, days: app.examClock(exam).days, now: now(), tz: app.tz() });
       const bar = el.querySelector(".nh-pace-bar"), text = el.querySelector(".nh-pace-text");
       bar.setAttribute("aria-valuenow", String(p.pct));
-      bar.setAttribute("aria-valuetext", R.fmt(p.covered) + " of " + R.fmt(p.total) + " marks demonstrated");
+      bar.setAttribute("aria-valuetext", "Solved " + R.fmt(p.covered) + " of " + R.fmt(p.total) + " past-paper marks");
       bar.firstChild.style.width = (p.covered > 0 ? Math.max(1, p.covered / p.total * 100) : 0) + "%";
       el.setAttribute("data-hit", String(p.hit));
-      const h = '<span><span class="nh-pace-word">Demonstrated </span><b>' + R.fmt(p.covered) + "</b> of " + R.fmt(p.total) + " marks</span>" + (p.target ? ' <span class="nh-pace-day"><b>' + p.done + "</b> of " + p.target + " today</span>" : "");
+      const h = '<span>Solved <b>' + R.fmt(p.covered) + "</b> of " + R.fmt(p.total) + ' <span class="nh-pace-word">past-paper </span>marks</span>' + (p.target ? ' <span class="nh-pace-day"><b>' + p.done + "</b> of " + p.target + " PYQs today</span>" : "");
       if (text.dataset.h !== h) { text.innerHTML = h; text.dataset.h = h; }
     }
     /* quiet feedback for an answer: marks newly won pulse beside the bar, a mistake put right gets one pill and the badge ticks down */
@@ -495,7 +485,7 @@
         return '<li class="' + U.hueClass(manifest, m.id) + '"><a href="' + esc(U.topicHref(app, m.id)) + '"' + cur + ">" + U.ring(p.pct) + '<span class="nh-rt">' + (i + 1) + ". " + esc(m.short || m.name) + '</span><span class="nh-pc">' + p.pct + "%" + NH.topicmap.battery(p.pct) + "</span></a></li>";
       }).join("") + "</ul>";
       /* a lesson page carries its own lesson list (surfaces/_lesson.js), so the rail does not repeat it */
-      const secs = open && r.name !== "topic.lesson" ? data.sectionsOf(open) : [];
+      const secs = open && r.name !== "topic.lesson" && r.name !== "topic.recall" ? data.sectionsOf(open) : [];
       if (secs.length) {
         h += '<h2 class="nh-micro">Lessons</h2><ul>' + secs.map((s, i) => {
           const read = Object.prototype.hasOwnProperty.call(st.read || {}, S.readKey(open, s.id)), cur = r.name === "topic.lesson" && r.params.section === s.id ? ' aria-current="page"' : "";
@@ -505,9 +495,8 @@
       if (rail.dataset.h !== h) { rail.innerHTML = h; rail.dataset.h = h; }
     }
     function paintNav(r) {
-      const key = r.name === "exam" || r.name === "week" || r.name.indexOf("topic") === 0 || r.name === "pyq" || r.name === "upsolve.topic" ? "home" : r.name === "mistakes" || r.name === "mock" ? "practice" : r.name === "glossary" ? "cheat" : r.name;
+      const key = r.name === "exam" || r.name === "week" || r.name.indexOf("topic") === 0 || r.name === "pyq" || r.name === "proof" ? "home" : r.name === "upsolve" || r.name === "upsolve.topic" || r.name === "mistakes" || r.name === "mock" ? "practice" : r.name === "glossary" ? "cheat" : r.name;
       mount.querySelectorAll("[data-nav]").forEach(a => { if (a.dataset.nav === key) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
-      mount.querySelectorAll(".nh-dd").forEach(d => { if (d.dataset.group.split(" ").indexOf(key) >= 0) d.setAttribute("data-current", "true"); else d.removeAttribute("data-current"); });
     }
     function paintReading() {
       const r = app.reading(), on = { size: r.size, tone: r.tone, font: r.font };
@@ -525,7 +514,6 @@
     }
     const paintOnline = () => { const el = mount.querySelector("#nh-offline"); if (el) el.hidden = app.online(); };
     const closeMenu = () => { menu.hidden = true; mount.querySelectorAll("[data-menu]").forEach(b => b.setAttribute("aria-expanded", "false")); };
-    const closeGroups = except => mount.querySelectorAll(".nh-dd[open]").forEach(d => { if (d !== except) d.removeAttribute("open"); });
     /* below the wide layout the rail is a drawer over the page: Tab stays inside it, Escape or a tap outside closes it */
     let untrap = null;
     const roomy = () => win.matchMedia && win.matchMedia("(min-width: 1100px)").matches;
@@ -564,11 +552,11 @@
     let opening = null;
     function openSearch() {
       if (mount.getAttribute("data-chrome") === "mock" || mount.querySelector(".nh-modal:not(.nh-cmdk)")) return;
-      closeMenu(); closeGroups(); closePop();
+      closeMenu(); closePop();
       if (!opening) opening = loadFiles(FILES.palette).then(() => { opening = null; NH.palette.open(app); }, () => { opening = null; app.go(app.href("search")); });
     }
     function openGuide() {
-      closeMenu(); closeGroups(); closePop();
+      closeMenu(); closePop();
       loadFiles(FILES.guide).then(() => NH.guide.open(app), () => toast("Could not load the guide"));
     }
     mount.addEventListener("click", e => {
@@ -586,9 +574,6 @@
         app.copy(text).then(ok => { cp.textContent = ok ? "Copied" : "Not copied"; win.setTimeout(() => { cp.textContent = label; }, 1600); });
         return;
       }
-      const dd = t.closest && t.closest(".nh-dd");
-      closeGroups(dd);
-      if (dd && t.closest(".nh-dd-list a")) dd.removeAttribute("open");
       if (t.closest && t.closest("[data-drawer]") && roomy()) { const off = !mount.hasAttribute("data-rail"); foldRail(off); setPref("railOff", off); return; }
       if (t.closest && t.closest("[data-drawer]")) { setDrawer(!mount.hasAttribute("data-drawer-open")); return; }
       if (t.closest && (t.closest("[data-drawer-close]") || t.closest("#nh-rail a"))) setDrawer(false);
@@ -634,9 +619,6 @@
       if (e.key !== "Escape") return;
       const panel = mount.querySelector("#nh-reading"), typing = /^(input|textarea|select)$/i.test((e.target && e.target.tagName) || "");
       closeMenu(); closePop();
-      const group = e.target && e.target.closest && e.target.closest(".nh-dd[open]");
-      if (group) { group.removeAttribute("open"); group.querySelector("summary").focus(); return; }
-      closeGroups();
       if (panel && !panel.hidden) { panel.hidden = true; mount.querySelector('[data-tool="reading"]').setAttribute("aria-expanded", "false"); }
       else if (app.reading().focus && !typing && !mount.querySelector("[role=dialog]")) { app.setReading({ focus: false }); mount.querySelector('[data-tool="reading"]').focus(); }
     });
@@ -696,7 +678,7 @@
       if (moved) { r = app.router.parse(app.href(moved)); try { win.history.replaceState(win.history.state, "", app.href(moved)); } catch { /* the page is right even if the address stays old */ } }
       current = r;
       if (unmount) { try { unmount(); } catch { /* a page's cleanup must not block the next page */ } unmount = null; }
-      closeMenu(); closeGroups(); setDrawer(false); closePop(); app.chrome(""); app.questionBar(null);
+      closeMenu(); setDrawer(false); closePop(); app.chrome(""); app.questionBar(null);
       if (r.name === "exam") app.setExam(r.params.exam);
       const name = OWNER[r.name] || "stub";
       main.setAttribute("aria-busy", "true");
@@ -736,7 +718,7 @@
       add(win.location.href);
       const board = typeof manifest.teacher === "string" ? manifest.teacher : manifest.teacher?.file;
       if (board) add(siteBase + board);
-      if (hasUpsolve) add(siteBase + manifest.upsolve.file);
+      if (manifest.upsolve?.file) add(siteBase + manifest.upsolve.file);
       add(ANIME);
       artUrls.forEach(add);
       if (NH.bundle) { add(NH.bundle.own); Object.keys(packed).forEach(f => add(packed[f])); }

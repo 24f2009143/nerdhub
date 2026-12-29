@@ -201,3 +201,14 @@ test("a solution opens in the view the student chose last, and an unknown one fa
   assert.match(card({ sol }, done([0]), view("nonsense")), /data-view="split"/);
   assert.match(card({ sol }, Object.assign(done([0]), { view: "visual" }), view("steps")), /data-view="visual"/);
 });
+
+test("typed hints describe the input without printing an accepted answer", () => {
+  const num = card({ type: "NUM", key: 892, tolerance: 0.01 });
+  assert.match(num, /placeholder="e.g. 3.5".*inputmode="decimal".*Tolerance ±0.01/);
+  assert.doesNotMatch(num, /892/);
+  const list = card({ type: "SA", key: ["(73, 82)"], tolerance: 0.1 });
+  assert.match(list, /placeholder="e.g. \[2, 5\]".*commas.*±0.1 per number/);
+  assert.doesNotMatch(list, /73, 82/);
+  assert.doesNotMatch(card({ type: "SA", key: ["yes", "ok"] }), /commas|Tolerance/);
+  assert.doesNotMatch(card({ type: "NUM", key: 1, tolerance: 0 }), /Tolerance/);
+});

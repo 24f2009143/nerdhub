@@ -2,8 +2,8 @@
 /* Packs the engine for the finished site: node tools/bundle.mjs <build folder>. tools/assemble-build.mjs runs it on every build; the
  * repository itself keeps working from the separate files, so there is nothing to build while developing.
  *
- *   assets/app/engine.<hash>.js   what every engine page needs: core, the shared writing tools, home, the question card, boot
- *   assets/app/topic.<hash>.js    the topic page's own parts, fetched the first time one opens
+ *   assets/app/engine.<hash>.js   what every engine page needs: core, the shared writing tools, home, boot
+ *   assets/app/topic.<hash>.js    topic pages and question cards, loaded when needed
  *   assets/app/more.<hash>.js     every other page: practice, mock, mistakes, search, settings ...
  *   assets/app/upsolve.<hash>.js  the Upsolve page alone
  *   assets/app/lesson.<hash>.js   lesson blocks, movable figures, Teacher mode: for a lesson, or a card with a picture to show

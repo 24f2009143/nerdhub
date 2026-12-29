@@ -533,8 +533,11 @@ const VISIBLE_MQ = `[].filter.call(document.querySelectorAll('.nh-mq'),function(
     await send("Emulation.setTouchEmulationEnabled", { enabled: width < 700 });
     await mode("light");
     await go("#topic/" + T0);
-    ok(await ev(`!!document.querySelector('.nh-tabs a[href="#topic/${T0}/teacher"]')`), "the topic has a Teacher mode tab");
+    ok(await ev(`[...document.querySelectorAll('.nh-tabs a')].map(a=>a.textContent).join('|')==='Lessons|PYQs|Test|Cheat sheet'`), "four topic tabs");
+    await go("#topic/" + T0 + "/revise");
+    ok(await ev(`!!document.querySelector('.nh-chips a[href="#topic/${T0}/teacher"]')`), "Quick slides is a Cheat sheet view");
     await go("#topic/" + T0 + "/teacher");
+    ok(await ev(`document.querySelectorAll('.nh-tabs').length===1 && document.querySelector('.nh-sheet-views [aria-current]').textContent==='Quick slides'`), "old teacher link selects Quick slides");
     const n = await ev(`document.querySelectorAll('.nh-deck [data-go]').length`);
     ok(n >= 4 && await ev(COUNT) === "1 / " + n, "opens on the first of " + n + " ideas");
     ok(await ev(`document.querySelector('.nh-deck [data-a="prev"]').disabled`) && !await ev(seen(".nh-deck [data-r=\"end\"]")), "no way back from the first, no end link yet");

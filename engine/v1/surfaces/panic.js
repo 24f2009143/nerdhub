@@ -143,7 +143,7 @@
     return '<li class="nh-card nh-byhue ' + U.hueClass(app.manifest, r.id) + '" data-topic="' + esc(r.id) + '"><h3>' + (i + 1) + ". " + '<a href="' + esc(app.href("topic", { id: r.id })) + '">' + esc(r.m.name) + "</a> <span class=\"nh-muted\">" + pc(r.marks, total) + "%</span></h3>" + split(r)
       + '<p class="nh-facts">' + R.fmt(r.marks) + " marks in " + R.plural(r.pyqs, "past question") + " · running total " + pc(before, total) + "% to " + pc(before + r.marks, total) + "%</p>" + (ideas ? "<ol>" + ideas + "</ol>" : "")
       + '<label class="nh-row nh-doneline"><input type="checkbox" data-done="' + esc(r.id) + '" data-marks="' + r.marks + '"' + (doneSet.indexOf(r.id) >= 0 ? " checked" : "") + "><span>Revised</span></label>"
-      + '<p class="nh-small"><a href="' + esc(app.href("topic.pyqs", { id: r.id })) + '">Past questions</a> · <a href="' + esc(app.href("topic.revise", { id: r.id })) + '">Revise</a></p></li>';
+      + '<p class="nh-small"><a href="' + esc(app.href("topic.pyqs", { id: r.id })) + '">Past questions</a> · <a href="' + esc(app.href("topic.revise", { id: r.id })) + '">Cheat sheet</a></p></li>';
   }
   const qnum = q => parseFloat(String(q.qno).replace(/[^\d.]/g, "")) || 0;
   const paperQuestions = (app, exam, paper) => app.pyqsFor(null, exam).filter(q => q.paper === paper).sort((a, b) => qnum(a) - qnum(b)).map(q => Object.assign({}, q));

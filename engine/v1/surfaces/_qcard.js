@@ -361,7 +361,18 @@
     h += '<div class="nh-q-stem nh-prose">' + withFigure(q.stem, drawn ? null : q.figureNote, q.figureAfter, marks) + "</div>";
     if (drawn) h += '<div class="nh-q-visual" data-visual="stem"></div>';
     h += '<div class="nh-split-main"><form class="nh-q-form" novalidate>';
-    if (p.isText) h += '<label class="nh-field"><span>Your answer</span><input class="nh-input" type="text" name="' + id + '" value="' + esc(st.text) + '" autocomplete="off" autocapitalize="off" spellcheck="false" inputmode="' + (type === "NUM" ? "decimal" : "text") + '"' + (done || o.readonly ? " disabled" : "") + "></label>";
+    if (p.isText) {
+      // An array of keys holds alternatives. A bracketed key describes one list answer.
+      const key = Array.isArray(q.key) ? q.key[0] : q.key;
+      const list = type === "SA" && typeof key === "string" && /^[[(][^,]+,.+[\])]$/.test(key.trim());
+      const placeholder = list ? "e.g. [2, 5]" : type === "NUM" ? "e.g. 3.5" : "Short answer";
+      const tolerance = Number(q.tolerance);
+      const hint = [list ? "Separate values with commas inside brackets." : "",
+        (type === "NUM" || list) && Number.isFinite(tolerance) && tolerance > 0 ? "Tolerance ±" + tolerance + (list ? " per number" : "") : ""].filter(Boolean).join(" ");
+      h += '<label class="nh-field"><span>Your answer</span><input class="nh-input" type="text" name="' + id + '" value="' + esc(st.text) + '" placeholder="' + placeholder
+        + '" autocomplete="off" autocapitalize="off" spellcheck="false" inputmode="' + (type === "NUM" ? "decimal" : "text") + '"' + (done || o.readonly ? " disabled" : "") + ">"
+        + (hint ? '<small class="nh-muted">' + esc(hint) + "</small>" : "") + "</label>";
+    }
     else if (canCover(q, st, o)) {
       const on = isCovered(q, st, o);
       h += '<div class="nh-veil" data-covered="' + on + '">' + optionsHtml(q, p, st, o, id)
