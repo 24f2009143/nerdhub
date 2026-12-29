@@ -966,7 +966,7 @@
     "answer": "2NF."
    },
    "trick": "Find every candidate key before judging.",
-   "trap": "A one-column key makes 2NF automatic.",
+   "trap": "2NF is automatic when every candidate key has one column. One single-column key among several is not enough.",
    "drill": [
     "640653903789",
     "640653903785",

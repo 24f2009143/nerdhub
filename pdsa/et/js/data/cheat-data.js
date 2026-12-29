@@ -791,7 +791,7 @@
     ],
     [
      "$\\text{cycle}$",
-     "A closed walk exists.",
+     "A closed route that reuses no edge.",
      2
     ]
    ],
@@ -1697,7 +1697,7 @@
    "parts": [
     [
      "$\\text{lateness}$",
-     "Negative means early.",
+     "Use 0 if the job is early; never negative.",
      1
     ],
     [

@@ -1807,7 +1807,7 @@
     "ask": "`y` has 6 classes. How many columns has `LinearSVC().fit(X, y).decision_function(X)`?",
     "answer": "6, one per class"
    },
-   "trick": "Support vectors: take the closest pair of points from opposite classes. Hard margin: separable data only, then every training point is right.",
+   "trick": "Support vectors: try the closest pair from opposite classes, then check that no other point lies inside or on the edge of their gap. Hard margin: separable data only, then every training point is right.",
    "trap": "`support_` is row numbers, `support_vectors_` is points, `n_support_` is counts. A hard margin is not robust to outliers.",
    "drill": [
     "640653903956",
@@ -2741,7 +2741,7 @@
     "ask": "A tree has 4 splits and 5 leaves. `tree_.node_count`?",
     "answer": "9"
    },
-   "trick": "Cut every statement in two. Strike it if the second half says “always” or “guarantees”.",
+   "trick": "Cut every statement in two and test each half. “Always” and “guarantees” are warning signs, not proof: “a split always makes 2 children” is true.",
    "trap": "`tree_.impurity` is a list, one value per node. Large leaves are allowed: a pure node is never split.",
    "drill": [
     "640653815226",
@@ -3945,4 +3945,4 @@
   }
  ]
 };
-}());
+})();

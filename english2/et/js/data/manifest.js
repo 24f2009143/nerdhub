@@ -8,10 +8,6 @@ APP.manifest = {
  "hubUrl": "../../",
  "fullCourse": false,
  "officialKeys": true,
- "coming": [
-  "proof",
-  "cheat"
- ],
  "exams": {
   "et": {
    "label": "End term",
@@ -41,7 +37,7 @@ APP.manifest = {
    "id": "e2-sentences",
    "name": "Sentence patterns, clauses and types",
    "short": "Sentence patterns",
-   "why": "Identify clauses and sentence patterns, and rewrite sentences.",
+   "why": "The exam gives short sentences and asks you to name a clause and its job, label the objects, name the sentence type, or choose the correct passive, reported or conditional form, with most marks on rewriting and clauses.",
    "status": "ready",
    "weeks": [],
    "subs": [
@@ -68,7 +64,7 @@ APP.manifest = {
    "id": "e2-grammar",
    "name": "Functional grammar, tenses and agreement",
    "short": "Grammar",
-   "why": "Find and fix errors in tense, agreement and function words.",
+   "why": "Short fill-in and identify questions fill this topic: grammatical accuracy carries 248 of the 301 marks listed and verb forms carry 46.",
    "status": "ready",
    "weeks": [],
    "subs": [
@@ -95,7 +91,7 @@ APP.manifest = {
    "id": "e2-punctuation",
    "name": "Punctuation, mechanics and editing",
    "short": "Punctuation",
-   "why": "Place commas, colons, apostrophes and dashes correctly.",
+   "why": "The exam gives you a gap, an unpunctuated line or a dialogue blank and asks for the one mark, form or reply that fits.",
    "status": "ready",
    "weeks": [],
    "subs": [
@@ -118,7 +114,7 @@ APP.manifest = {
    "id": "e2-vocab",
    "name": "Vocabulary, roots, affixes and usage",
    "short": "Vocabulary",
-   "why": "Use roots, prefixes and suffixes to work out meaning.",
+   "why": "The exam mostly asks you to match affixes and roots, then to label or complete words and modals, and then to pick the sentence that suits a listener.",
    "status": "ready",
    "weeks": [],
    "subs": [
@@ -141,7 +137,7 @@ APP.manifest = {
    "id": "e2-idioms",
    "name": "Idioms, phrasal verbs and collocations",
    "short": "Idioms & phrases",
-   "why": "Recognise figures of speech and use phrasal verbs.",
+   "why": "The exam gives one short line and asks for its figure of speech, or gives a practical instruction and asks for the verb, phrasal verb or adverb that fits.",
    "status": "ready",
    "weeks": [],
    "subs": [
@@ -160,7 +156,7 @@ APP.manifest = {
    "id": "e2-speaking",
    "name": "Speaking, listening theory and dialogues",
    "short": "Speaking & listening",
-   "why": "Complete dialogues and judge presentations, pronunciation and listening.",
+   "why": "The exam puts most of this topic's marks on dialogues, where you fill the missing reply or answer from what was said, and the rest on small grammar and sound choices set in speaking contexts.",
    "status": "ready",
    "weeks": [],
    "subs": [
@@ -187,7 +183,7 @@ APP.manifest = {
    "id": "e2-reading",
    "name": "Reading comprehension and passage analysis",
    "short": "Reading",
-   "why": "Draw inferences from prose and poetry.",
+   "why": "The exam gives a passage, poem or set of short items and tests word meanings, facts, reasons, tenses, passage blanks, loan words and polite requests, mostly with one right choice each.",
    "status": "ready",
    "weeks": [],
    "subs": [
@@ -233,7 +229,7 @@ APP.manifest = {
    "id": "e2-social",
    "name": "Social, interview and workplace skills",
    "short": "Social & interviews",
-   "why": "Handle interviews, etiquette and workplace conversations.",
+   "why": "Most marks here come from questions set on an interview dialogue, a smaller share from choosing the polite request, and a stray mark from meeting language such as contrast markers.",
    "status": "ready",
    "weeks": [],
    "subs": [
@@ -252,5 +248,18 @@ APP.manifest = {
    ],
    "packs": {}
   }
- ]
+ ],
+ "teacher": {
+  "file": "js/data/teacher.js",
+  "topics": [
+   "e2-sentences",
+   "e2-grammar",
+   "e2-punctuation",
+   "e2-vocab",
+   "e2-idioms",
+   "e2-speaking",
+   "e2-reading",
+   "e2-social"
+  ]
+ }
 };

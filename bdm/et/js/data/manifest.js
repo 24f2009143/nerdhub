@@ -47,7 +47,7 @@ APP.manifest = {
    "id": "bd-econ",
    "name": "Economics, demand, supply and cost curves",
    "short": "Economics",
-   "why": "Read demand/supply shifts, elasticity and price controls, cost curves (ATC/AVC/MC), and macro indicators.",
+   "why": "Most marks come from reading supply and demand shifts and computing elasticities, followed by matching cost curves to a table and placing payments or indicators in the economy.",
    "status": "ready",
    "weeks": [],
    "subs": [
@@ -78,7 +78,7 @@ APP.manifest = {
    "id": "bd-data",
    "name": "Business data sources, quality and visualization",
    "short": "Data & charts",
-   "why": "Distinguish survey and census sources, spot data quality and join bias, and interpret charts and Pareto plots.",
+   "why": "The exam gives a chart, table or short business case and asks for the right chart, source, inference or data fault, with chart selection and dashboard reading carrying the most marks.",
    "status": "ready",
    "weeks": [],
    "subs": [
@@ -105,7 +105,7 @@ APP.manifest = {
    "id": "bd-excel",
    "name": "Spreadsheets, formulas and PivotTables",
    "short": "Spreadsheets",
-   "why": "Trace cell references, lookup/text/SUBTOTAL formulas, and PivotTable aggregations accurately.",
+   "why": "The exam asks you to pick the right function, trace what a formula returns, find the fault in a VLOOKUP, or say what a PivotTable shows.",
    "status": "ready",
    "weeks": [],
    "subs": [
@@ -132,7 +132,7 @@ APP.manifest = {
    "id": "bd-acct",
    "name": "Accounting, cost sheets and financial statements",
    "short": "Accounting",
-   "why": "Map transactions across income statements, balance sheets and cash flows, and build cost sheets.",
+   "why": "The marks come mostly from reading a company table for gross margin, net profit and current ratio, then from knowing which statement items move when sales volume rises.",
    "status": "ready",
    "weeks": [],
    "subs": [
@@ -159,7 +159,7 @@ APP.manifest = {
    "id": "bd-credit",
    "name": "Financial ratios, credit risk and FinTech",
    "short": "Ratios & credit",
-   "why": "Compute liquidity, solvency and margin ratios, score loan applicants, and evaluate digital lending metrics.",
+   "why": "The exam mostly asks for a FinTech firm's profit from fees, interest and defaults, and for credit decisions based on score or loan size, with short questions on current ratio, quick ratio and net margin.",
    "status": "ready",
    "weeks": [],
    "subs": [
@@ -186,7 +186,7 @@ APP.manifest = {
    "id": "bd-ops",
    "name": "Manufacturing operations and OEE",
    "short": "Operations & OEE",
-   "why": "Decompose OEE into availability, performance and quality, trace downtime/scrap, and compare orders vs output.",
+   "why": "Most marks here come from computing OEE or one of its three ratios from a data sheet, with a few for scrap, plan order, charts and ERP benefits.",
    "status": "ready",
    "weeks": [],
    "subs": [
@@ -209,7 +209,7 @@ APP.manifest = {
    "id": "bd-inv",
    "name": "Inventory, warehouse and retail stock analytics",
    "short": "Inventory",
-   "why": "Calculate days of inventory, closing stock and stockouts, and prioritize SKUs with ABC and placement rules.",
+   "why": "The exam gives a small stock or sales table and asks for one number or one SKU, then adds short concept questions on what days of inventory, ABC and reorder points mean.",
    "status": "ready",
    "weeks": [],
    "subs": [
@@ -236,7 +236,7 @@ APP.manifest = {
    "id": "bd-sales",
    "name": "Marketing, B2B selling and revenue analytics",
    "short": "Sales & marketing",
-   "why": "Apply the B2B selling steps, estimate market size and revenue growth, and analyze retention and service recovery.",
+   "why": "Most marks come from revenue and trend questions on a sales table and from market size and share sums, with a few on churn and customer value.",
    "status": "ready",
    "weeks": [],
    "subs": [
@@ -263,7 +263,7 @@ APP.manifest = {
    "id": "bd-exp",
    "name": "Experimentation, funnels and behavioral nudges",
    "short": "A/B & funnels",
-   "why": "Interpret A/B tests, catch funnel conversion and Simpson paradox biases, and evaluate nudges and basket lift.",
+   "why": "Most marks here come from A/B test questions on purpose, control group, timing and reading a results table, with smaller shares for naming nudges and for reading lift or funnel numbers.",
    "status": "ready",
    "weeks": [],
    "subs": [
@@ -286,7 +286,7 @@ APP.manifest = {
    "id": "bd-hr",
    "name": "HR analytics and people management",
    "short": "HR analytics",
-   "why": "Evaluate recruitment channels, candidate screening funnels, attrition, appraisals and SMART workforce metrics.",
+   "why": "The exam hands you a small hiring table and asks for one ratio or ranking, then adds one-line questions on HR terms.",
    "status": "ready",
    "weeks": [],
    "subs": [

@@ -42,7 +42,7 @@ APP.manifest = {
    "id": "md2-js-basics",
    "name": "JavaScript basics, types, arrays and scope",
    "short": "JS basics",
-   "why": "Trace array methods, coercion, equality, scope and loops the way the engine actually runs them.",
+   "why": "The exam shows short snippets and asks for the exact console output, and it adds true-or-false statements on web basics such as WebSocket, GraphQL and CDN.",
    "status": "ready",
    "weeks": [],
    "subs": [
@@ -61,7 +61,7 @@ APP.manifest = {
    "id": "md2-js-adv",
    "name": "Objects, closures, prototypes, this and classes",
    "short": "Advanced JS",
-   "why": "Decide what this points to, follow prototypes and classes, and see what a closure keeps alive.",
+   "why": "The exam mostly prints a short program and asks for its output, and more marks ride on what `this` is than on prototypes, closures and copying.",
    "status": "ready",
    "weeks": [],
    "subs": [
@@ -84,7 +84,7 @@ APP.manifest = {
    "id": "md2-async",
    "name": "Event loop, callbacks, Promises and async/await",
    "short": "Async & Promises",
-   "why": "Order the console output of synchronous code, microtasks and timers, and follow a Promise chain or an await.",
+   "why": "The exam shows short snippets and asks for the exact console output, with most marks on promise chains, then on log order with timers, then on async functions.",
    "status": "ready",
    "weeks": [],
    "subs": [
@@ -107,7 +107,7 @@ APP.manifest = {
    "id": "md2-dom-web",
    "name": "DOM, events, browser storage and frontend tooling",
    "short": "DOM & browser",
-   "why": "Select and change elements, follow an event through the page, and tell the browser stores apart.",
+   "why": "Most of the marks ask for the exact console output of a page script, with smaller questions on browser storage after refreshes, import lines and blocked scripts.",
    "status": "ready",
    "weeks": [],
    "subs": [
@@ -130,7 +130,7 @@ APP.manifest = {
    "id": "md2-vue-core",
    "name": "VueJS instances, reactivity, directives and lifecycle",
    "short": "Vue core",
-   "why": "Follow data to the screen: directives, computed values, watchers and the hooks of a component’s life.",
+   "why": "The exam gives you a short Vue app and asks what the page or console shows after a load, a click, some typing or a refresh.",
    "status": "ready",
    "weeks": [],
    "subs": [
@@ -153,7 +153,7 @@ APP.manifest = {
    "id": "md2-vue-api",
    "name": "Fetch API, CORS and Vue with REST APIs",
    "short": "APIs & CORS",
-   "why": "Predict when the browser blocks a cross-origin call, and what fetch does with each response.",
+   "why": "The exam gives short fetch, Flask or Vue code and asks for the exact output, the blocked call or the logging time.",
    "status": "ready",
    "weeks": [],
    "subs": [
@@ -172,7 +172,7 @@ APP.manifest = {
    "id": "md2-vue-adv",
    "name": "Vue components, props, slots and Vue Router",
    "short": "Components & Router",
-   "why": "Pass data down with props and up with events, fill slots, and work out which route shows which component.",
+   "why": "The exam gives short Vue 2 code and asks what appears on screen after a URL, a click or a data change, and routing carries more than half of the topic's marks.",
    "status": "ready",
    "weeks": [],
    "subs": [
@@ -195,7 +195,7 @@ APP.manifest = {
    "id": "md2-vuex",
    "name": "State management with Vuex",
    "short": "Vuex state",
-   "why": "Keep one store honest: state, getters, mutations that commit and actions that dispatch.",
+   "why": "The exam gives you a small Vuex store and asks which part does a job, what state holds at a given moment after a dispatch, or how a component maps the store.",
    "status": "ready",
    "weeks": [],
    "subs": [
@@ -218,7 +218,7 @@ APP.manifest = {
    "id": "md2-auth-api",
    "name": "Authentication, JWT, security and API design",
    "short": "Auth & security",
-   "why": "Read a token, pick the right status code and method, and name the attack and its defence.",
+   "why": "The exam asks for the one outcome of a short snippet, request or attack story: which line runs, which status comes back, which flag or defence fits.",
    "status": "ready",
    "weeks": [],
    "subs": [
@@ -241,7 +241,7 @@ APP.manifest = {
    "id": "md2-jobs-perf",
    "name": "Async jobs, SSE, webhooks, caching and Git",
    "short": "Jobs, perf & Git",
-   "why": "Choose between Celery, SSE, webhooks, pub/sub and caching, and read a crontab line.",
+   "why": "The exam asks which tool fits a job, true or false lines on Celery, Redis, SSE and webhooks, and short code where you count cache hits, runs or printed lines.",
    "status": "ready",
    "weeks": [],
    "subs": [
@@ -264,5 +264,20 @@ APP.manifest = {
    ],
    "packs": {}
   }
- ]
+ ],
+ "teacher": {
+  "file": "js/data/teacher.js",
+  "topics": [
+   "md2-js-basics",
+   "md2-js-adv",
+   "md2-async",
+   "md2-dom-web",
+   "md2-vue-core",
+   "md2-vue-api",
+   "md2-vue-adv",
+   "md2-vuex",
+   "md2-auth-api",
+   "md2-jobs-perf"
+  ]
+ }
 };
