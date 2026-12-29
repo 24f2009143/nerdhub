@@ -120,6 +120,7 @@ const BAD = `(()=>{const r=document.querySelector("#nh-main"),bad=[...r.querySel
             await c.run(`(${T}.querySelector(".nh-tree-way button").click(),true)`);
             ok(await c.run(`${T}.querySelectorAll(".nh-tree-way button").length`) === 0, "the first answer cannot be changed");
           }
+          await c.run(`Promise.all(${T}.closest(".nh-fs").getAnimations().map(a=>a.finished))`);
           const small = await c.run(`[...${T}.querySelectorAll("button")].filter(b=>b.offsetParent&&b.getBoundingClientRect().height<44).length`);
           ok(!small, small + " buttons lower than 44px");
           await shot("tree-" + e.id + "-" + id + "-" + w + (dark ? "-dark" : "-light"));
