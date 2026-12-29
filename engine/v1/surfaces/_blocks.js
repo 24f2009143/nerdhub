@@ -202,16 +202,18 @@
   /** the way here, each turning a button that goes back to it, then the next question or the method it ends in */
   function treeStage(b, picks, ctx) {
     const { node, path } = treeWalk(b, picks), c = rctx(ctx);
-    const way = path.length ? '<ol class="nh-tree-way" aria-label="Your answers so far">' + path.map((p, i) => '<li><button type="button" data-a="turn" data-i="' + i + '"><span class="nh-sr">Change: </span><span class="nh-tree-was">' + inline(p.ask, c) + "</span> <b>" + inline(p.say, c) + "</b></button></li>").join("") + "</ol>" : "";
+    // Answer buttons cannot contain another button.
+    const label = { ...c, gloss: null };
+    const way = path.length ? '<ol class="nh-tree-way" aria-label="Your answers so far">' + path.map((p, i) => '<li><button type="button" data-a="turn" data-i="' + i + '"><span class="nh-sr">Change: </span><span class="nh-tree-was">' + inline(p.ask, label) + "</span> <b>" + inline(p.say, label) + "</b></button></li>").join("") + "</ol>" : "";
     if (node.opts) return way + '<p class="nh-tree-ask" tabindex="-1">' + inline(node.ask, c) + '</p><div class="nh-tree-opts" role="group" aria-label="Choose one">'
-      + node.opts.map((o, i) => '<button type="button" class="nh-tree-opt" data-a="pick" data-i="' + i + '">' + inline(o.say, c) + "</button>").join("") + "</div>";
+      + node.opts.map((o, i) => '<button type="button" class="nh-tree-opt" data-a="pick" data-i="' + i + '">' + inline(o.say, label) + "</button>").join("") + "</div>";
     return way + '<div class="nh-tree-end"><p class="nh-tree-do" tabindex="-1"><span class="nh-micro">Use this</span> <b>' + inline(node.do, c) + "</b></p>" + prose(node.use, ctx) + (node.why ? '<div class="nh-tree-why">' + prose(node.why, ctx) + "</div>" : "")
       + '<button type="button" class="nh-btn nh-btn-sm" data-a="again">Start again</button></div>';
   }
   /** all of it at once, for paper */
   const treeList = (node, c) => (node.opts ? "<p>" + inline(node.ask, c) + "</p><ul>" + node.opts.map(o => "<li><b>" + inline(o.say, c) + "</b>" + treeList(o.then || {}, c) + "</li>").join("") + "</ul>" : "<p>" + inline(node.do, c) + (node.use ? ": " + inline(node.use, c) : "") + "</p>");
   function tree(b, ctx) {
-    return live("nh-tree", ctx, b, '<div class="nh-row"><span class="nh-badge">Which method</span><b>' + inline(b.title || "What does the question give you?", rctx(ctx)) + '</b></div><div data-r="tree" aria-live="polite">' + treeStage(b, [], ctx) + '</div><div class="nh-tree-paper">' + treeList(b.root || {}, rctx(ctx)) + "</div>", ' data-kind="tree"');
+    return live("nh-tree", ctx, b, '<div class="nh-row"><span class="nh-badge">Which method</span><b>' + inline(b.title || "What does the question give you?", rctx(ctx)) + '</b></div><div data-r="tree" aria-live="polite">' + treeStage(b, [], ctx) + '</div><div class="nh-tree-paper">' + treeList(b.root || {}, { gloss: null }) + "</div>", ' data-kind="tree"');
   }
   function compare(b, ctx) { return '<div class="nh-block">' + (b.title ? "<h4>" + inline(b.title) + "</h4>" : "") + R.table(b.cols, b.rows, "", rctx(ctx)) + "</div>"; }
   function stateHtml(s, ctx) {

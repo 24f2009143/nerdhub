@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* One course, several exams, in headless Chrome on the finished build. At 360x740 dark and 1280x800 light, each once. About half a minute.
+/* One course, several exams, in headless Chrome on the finished build. Decision trees at 360 and 1280 in both themes. About half a minute.
  *  - a lesson read on the Quiz 2 page is read on the End term page, its cold check is due on Today, and the Quiz 2 store is left as it was
  *  - the cold check: all right goes to the past question, one miss shows the idea on one screen, two misses open the lesson
  *  - the decision tree: every way ends in a method, an earlier answer can be changed, the buttons are big enough, the maths is drawn
@@ -105,7 +105,7 @@ const BAD = `(()=>{const r=document.querySelector("#nh-main"),bad=[...r.querySel
       for (const l of lessonsOf(readCourse(data(e.dir))).filter(x => (x.s.core || []).some(b => b.t === "tree"))) {
         const [topic, id] = l.at.split("/"), tree = l.s.core.find(b => b.t === "tree");
         const ways = (n, p = []) => (n.opts ? n.opts.flatMap((o, k) => ways(o.then, [...p, k])) : [p]), all = ways(tree.root);
-        for (const [w, h, dark] of [[360, 740, true], [1280, 800, false]]) {
+        for (const [w, h] of [[360, 740], [1280, 800]]) for (const dark of [true, false]) {
           where = e.id + " " + l.at + " " + w;
           await c.size(w, h); await c.dark(dark);
           await c.goto("/404.html"); await c.run("(localStorage.clear(),true)");
@@ -122,7 +122,7 @@ const BAD = `(()=>{const r=document.querySelector("#nh-main"),bad=[...r.querySel
           }
           const small = await c.run(`[...${T}.querySelectorAll("button")].filter(b=>b.offsetParent&&b.getBoundingClientRect().height<44).length`);
           ok(!small, small + " buttons lower than 44px");
-          await shot("tree-" + e.id + "-" + id + "-" + w);
+          await shot("tree-" + e.id + "-" + id + "-" + w + (dark ? "-dark" : "-light"));
         }
       }
     }
