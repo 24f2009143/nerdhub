@@ -132,10 +132,10 @@ A section with a `flow` is taught one idea to a screen, with Back, Continue, a R
 - `plain` puts the section's `plain` sentence on that step, so a guess can come before it. No step asks for it: it opens the first one.
 - `check` is the id of one of the section's `quiz` questions. `remember` shows the section's `remember` lines, `goal` its past question. Put `goal` last.
 - `pyq` is the id of a past question the lesson asks on the way: `{"title": "Past question: Rank", "pyq": "640653000000"}`. **Leave it out as a rule**: `emit` places two or three (the `goal` included; fewer where the papers ask fewer), never the same question twice in a course, never the reserved paper, and leaves the rest unseen for practice. Write one only to insist on a question. Lesson files hold the id alone; the words come from the packs, and a page without the packs leaves the step out.
-- **A first visit** (the lesson is not read yet) reorders the steps on the page, whatever `flow` says: a step of the `plain` sentence and the word list comes first, `recall` is left out, and `pyq` steps wait until just before `goal`. The data is not changed; a lesson already read is shown as written.
+- Set `"words": true` on one naming step after a teaching step to place the terms table. See [lesson order](../../engine/v1/README.md) for first visits, flat lessons and resume.
 - `recall` (`{"ask": ["check id", ...]}`) opens a lesson met on an earlier exam's page: up to three cold checks. All right goes to the past question, one miss shows `plain` and `remember` on one screen, two open the lesson. `emit` writes it from the spine (below), and Today offers it again after 1, 2, 4, 8 and 16 days.
 - `"steps": "auto"` in `site.json` teaches lessons that have no `flow` in steps, one block to a screen. A lesson with its own `flow` is left as written.
-- What no step names (blocks, `diagnostic`, checks, `terms`, clips, `deep`) waits under More. Nothing is dropped.
+- What no step names (blocks, `diagnostic`, checks, clips, `deep`) waits under More. Nothing is dropped.
 - A check there is answered once. After a miss the page shows why, the one step that was missed, and "Try one like it". For that, give it two or more `steps`, a `step` in each `optionNotes` entry or `slips` for a typed answer (below), and `again`: a whole question with the same idea and new numbers, which is never counted.
 
 A solution takes `figure` (beside the method) and `visual` (a `player` with plot frames, or a `trace`, under the method). Both show only after the answer.

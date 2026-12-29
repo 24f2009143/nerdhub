@@ -25,7 +25,7 @@ test("every route of the v1 list parses to its own name and params", () => {
   cases.forEach(([h, name, params]) => { const x = r.parse(h); assert.deepEqual([x.name, x.params, x.known, x.alias], [name, params, true, false], h); });
 });
 test("a canonical hash round-trips through format()", () => {
-  ["#topic/knn/lesson/s2", "#pyq/et:640653608747", "#exam/q2", "#practice", "#topic/a%20b/pyqs"].forEach(h => {
+  ["#upsolve/t", "#upsolve/t/problem-1", "#topic/knn/lesson/s2", "#pyq/et:640653608747", "#exam/q2", "#practice", "#topic/a%20b/pyqs"].forEach(h => {
     const x = r.parse(h); assert.equal(r.format(x.name, x.params), h);
   });
   assert.equal(r.format("topic", { id: "a b/c" }), "#topic/a%20b%2Fc");

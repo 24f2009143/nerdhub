@@ -1291,6 +1291,9 @@ html[data-focus="on"] .nh-lwrap { grid-template-columns: minmax(0, 1fr); }
 .nh-tree-way button { padding-inline: 0; background: none; }
 .nh-tree-way b { text-decoration: underline; text-underline-offset: 3px; }
 .nh-tree-was { color: var(--nh-muted); }
+/* Keep the surrounding line's type and hug the text with its dotted underline while preserving a 44px touch box. */
+.nh-tree .nh-gl { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; max-width: 100%; margin-block: -8px; border-bottom: 0; text-decoration: underline dotted; text-decoration-color: color-mix(in srgb, var(--nh-rule-c, var(--nh-accent)) 80%, transparent); text-decoration-thickness: 1.5px; text-underline-offset: 4px; overflow-wrap: anywhere; vertical-align: middle; }
+.nh-tree .nh-btn[data-a="again"] { min-height: 44px; }
 .nh-tree-ask { margin: 16px 0 8px; font-family: var(--nh-font-read); font-weight: 600; }
 .nh-tree-opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: 8px; }
 .nh-tree-opt { min-height: 52px; border: 1px solid var(--nh-line); background: var(--nh-part); font-family: var(--nh-font-read); font-size: var(--nh-t3); }

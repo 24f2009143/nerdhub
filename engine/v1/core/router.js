@@ -97,7 +97,9 @@
     /** the hash for a route name and its params, e.g. format("topic", {id: "knn"}) is "#topic/knn" */
     function format(name, params) {
       params = params || {};
-      const r = table.find(x => x.name === name);
+      const variants = table.filter(x => x.name === name);
+      const r = variants.filter(x => x.c.segs.every(s => s.names.every(n => params[n] != null && params[n] !== "")))
+        .sort((a, b) => b.c.segs.length - a.c.segs.length)[0] || variants[0];
       if (!r) throw new Error("unknown route: " + name);
       const out = r.pattern.split("/").map(seg => seg.replace(/:([A-Za-z_]\w*)/g, (_, n) => {
         if (params[n] == null || params[n] === "") throw new Error("route " + name + " needs " + n);

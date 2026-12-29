@@ -64,3 +64,10 @@ test("ship names the exams it knows and refuses one it does not", () => {
   assert.equal(bad.status, 2);
   assert.match(bad.stderr, /no exam nope-et in catalog\.json/);
 });
+
+test("revision lookup targets and drill IDs are unique within the topic", () => {
+  const check = cards => exam({ cheat: { t: { cards, lookup: [["cue", "rule", "", "target"]] } } }).errors.join();
+  assert.match(check([{ id: "elsewhere" }]), /lookup outside/);
+  assert.match(check([{ id: "target" }, { id: "target" }]), /duplicate revision card/);
+  assert.match(check([{ id: "target", drill: [1, "1"] }]), /duplicate drill/);
+});

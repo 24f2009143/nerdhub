@@ -55,7 +55,11 @@ function checkTier(entry, tree) {
   // Match cheat.js drillOf: a card can only open study questions from its own topic.
   for (const [topic, sheet] of Object.entries(APP.cheat || {})) {
     const eligible = new Set((packs[topic] || []).filter(q => !reserved.includes(q.paper)).map(q => String(q.id)));
+    const ids = new Set((sheet.cards || []).map(card => card.id));
+    if (ids.size !== (sheet.cards || []).length) errors.push(topic + ": duplicate revision card");
+    for (const row of sheet.lookup || []) if (row[3] && !ids.has(row[3])) errors.push(topic + ": lookup outside this topic's cards");
     for (const card of sheet.cards || []) {
+      if (card.drill && new Set(card.drill.map(String)).size !== card.drill.length) errors.push(topic + "/" + card.id + ": duplicate drill");
       if (card.drill?.some(id => !eligible.has(String(id)))) errors.push(topic + "/" + card.id + ": drill outside this topic's study questions");
     }
   }
@@ -78,4 +82,4 @@ function checkTier(entry, tree) {
   return { errors, gaps, still, pictures, facts: all.length + " questions, " + (shown.length - unsolved) + "/" + shown.length + " solved, " + (m.topics.length - unread.length) + "/" + m.topics.length + " topics with lessons, " + pictures + " solutions with a picture of their own" };
 }
 
-module.exports = { checkTier, NAMES };
+module.exports = { readExam, checkTier, NAMES };

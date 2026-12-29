@@ -100,13 +100,12 @@
   /** is the lesson being met for the first time? Not read yet, or left part way through such a visit: the last step marks it read, and a reload must not reorder it */
   const firstVisit = (read, kept, key) => !read || !!(kept && kept.k === key && kept.first);
   /**
-   * A first visit teaches before it asks: it opens on the plain sentence and the new words, and the past questions on the way wait
+   * A first visit teaches before it asks: it opens on the plain sentence, and the past questions on the way wait
    * until the teaching is done, before the closing one. The caller leaves the cold check out.
-   * @param {object[]} steps @param {boolean} intro has the lesson a sentence or words to open with?
+   * @param {object[]} steps @param {boolean} intro has the lesson a sentence to open with?
    */
   function firstSteps(steps, intro) {
-    const papers = steps.filter(f => f.pyq), out = steps.filter(f => !f.pyq), end = out.findIndex(f => f.goal);
-    out.splice(end < 0 ? out.length : end, 0, ...papers);
+    const out = steps.filter(f => !f.pyq && !f.goal).concat(steps.filter(f => f.pyq && !f.goal), steps.filter(f => f.goal));
     return intro ? [{ title: "In plain words", intro: true, blocks: [] }].concat(out) : out;
   }
   /**
@@ -288,7 +287,7 @@
     + '<p class="nh-small nh-muted">A real past question. Pick an answer now if you like: nothing is marked until you meet it again at the end.</p>'
     + '<article class="nh-q" data-goalq="start"></article></section>';
   const goalEnd = () => '<section class="nh-goal" data-goal="end" aria-labelledby="nh-goal-end"><h3 id="nh-goal-end">Now solve it</h3>'
-    + '<p class="nh-small nh-muted">The question from the top of this lesson. Try it without scrolling back.</p>'
+    + '<p class="nh-small nh-muted">The question you saw earlier. Try it without scrolling back.</p>'
     + '<article class="nh-q" data-goalq="end"></article><p class="nh-goal-said" role="status"></p></section>';
 
   /** what changed between the first pick and the final answer, in one sentence */

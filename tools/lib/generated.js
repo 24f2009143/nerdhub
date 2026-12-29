@@ -55,7 +55,7 @@ function blocks(c) {
     ["guide/index.html", "card", head(imageTags())],
     ["dashboard.js", "subjects", lines(c.subjects.flatMap(s => progress.filter(e => e.subject === s.id)).map(e => object(e.legacy
       ? { slug: e.dir, name: e.short, total: e.questions }
-      : { slug: e.dir, store: e.subject, exam: e.exam, name: e.short + " " + e.label, total: e.questions })))],
+      : { slug: e.dir, store: e.pilot ? e.subject : e.id, exam: e.exam, label: e.label, name: e.short + " " + e.label, total: e.questions })))],
     ["pwa.js", "subjects", "/^\\/(" + alt + ")\\//"],
     ["pwa.js", "own-pages", js(c.exams.filter(e => e.pilot).map(e => e.dir))],
     ["shared/analytics.js", "subjects", "/^\\/(" + alt + ")\\//"],

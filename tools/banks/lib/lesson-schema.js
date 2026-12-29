@@ -38,7 +38,7 @@ const BLOCKS = {
   tree: { root: [object, 'a question with its choices'] },
   fig: {}, flow: {}, order: {}, compare: {},
 };
-const STEP = { title: [text, 'text'], core: [list(Number.isInteger), 'a list of positions in core'], check: [text, 'a quiz id'], pyq: [text, 'the id of a past question'], recall: [(x) => object(x) && texts(x.ask) && x.ask.length > 0 && x.ask.length < 4, '{"ask": [one to three quiz ids]}'], plain: [(x) => typeof x === 'boolean', 'true or false'], remember: [(x) => typeof x === 'boolean', 'true or false'], goal: [(x) => typeof x === 'boolean', 'true or false'] };
+const STEP = { title: [text, 'text'], core: [list(Number.isInteger), 'a list of positions in core'], check: [text, 'a quiz id'], pyq: [text, 'the id of a past question'], recall: [(x) => object(x) && texts(x.ask) && x.ask.length > 0 && x.ask.length < 4, '{"ask": [one to three quiz ids]}'], words: [(x) => typeof x === 'boolean', 'true or false'], plain: [(x) => typeof x === 'boolean', 'true or false'], remember: [(x) => typeof x === 'boolean', 'true or false'], goal: [(x) => typeof x === 'boolean', 'true or false'] };
 
 /** a decision tree: every question has two to five choices, every way ends in what to do, and no way is longer than four answers */
 function treeProblems(node, at, depth = 0) {
@@ -77,6 +77,11 @@ function sectionProblems(s) {
     const at = `flow[${i}] `;
     fields(f, { title: STEP.title }, at, true);
     fields(f, STEP, at, false);
+    if (f.words) {
+      const prior = s.flow.slice(0, i);
+      if (prior.some(step => step?.words)) bad.push(at + 'words may appear only once');
+      if (f.pyq || f.goal || f.recall || !prior.some(step => step?.core?.length && !step.pyq && !step.goal && !step.recall)) bad.push(at + 'words needs a teaching step before it');
+    }
     for (const k of Array.isArray(f.core) ? f.core : []) if (Number.isInteger(k) && !(Array.isArray(s.core) && s.core[k])) bad.push(`${at}core names block ${k}, which is not there`);
     if (text(f.check) && !asked.has(f.check)) bad.push(`${at}check names ${f.check}, which is not in quiz`);
     if (f.recall && Array.isArray(f.recall.ask)) for (const id of f.recall.ask) if (!cold.has(id)) bad.push(`${at}recall names ${id}, which is not a check of this section`);

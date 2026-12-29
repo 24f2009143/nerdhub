@@ -1,0 +1,235 @@
+"use strict";
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const { parse, validate } = require("../features/schema");
+const { rules, load, releaseErrors } = require("../features/check");
+const { routes, routerErrors, exampleErrors } = require("../features/probes");
+const { measure, digest, assess } = require("../features/probes/units");
+const { clips, boards, cards, course } = require("../features/probes/course");
+const { reconcile, proofErrors } = require("../features/probes/questions");
+const { docs, roadmap } = require("../features/inventory");
+
+const clone = v => JSON.parse(JSON.stringify(v));
+const schema = load("schema");
+
+test("strict JSON parser rejects duplicate keys", () => {
+  assert.throws(() => parse('{"a":1,"a":2}'), /duplicate JSON key a/);
+  assert.deepEqual(parse('{"a":{"b":1},"c":{"b":2}}'), { a: { b: 1 }, c: { b: 2 } });
+});
+
+test("manifest schema rejects invalid decision combinations and calendar dates", () => {
+  const m = clone(load("manifest"));
+  assert.deepEqual(validate(m, schema), []);
+
+  const badDate = clone(m);
+  badDate.routes["mlt-et"].public.entry.review = "2027-02-30";
+  assert.match(validate(badDate, schema).join("\n"), /invalid calendar date/);
+
+  const liveWithTicket = clone(m);
+  liveWithTicket.routes["mlt-et"].public.entry.ticket = "review-ledger";
+  assert.match(validate(liveWithTicket, schema).join("\n"), /invalid decision fields or surface/);
+
+  const plannedNoDue = clone(m);
+  plannedNoDue.routes["mlt-et"].public.entry = {
+    state: "planned",
+    reason: "Temporarily hidden while testing negative rules.",
+    owner: "engine",
+    review: "2027-03-31",
+    surface: "hidden",
+    ticket: "review-ledger"
+  };
+  assert.match(validate(plannedNoDue, schema).join("\n"), /invalid decision fields or surface/);
+});
+
+test("rules catch route drift, expired dates, placeholder reasons, cycles, and missing specs", () => {
+  const base = load("manifest"), roster = routes(), day = "2026-12-29";
+  assert.deepEqual(rules(base, roster, day), []);
+
+  const missingRoute = clone(base);
+  delete missingRoute.routes["stats1-et"];
+  assert.match(rules(missingRoute, roster, day).join("\n"), /catalog and manifest route IDs differ/);
+
+  const badEngine = clone(base);
+  badEngine.engine = "0.0.1";
+  assert.match(rules(badEngine, roster, day).join("\n"), /engine VERSION mismatch/);
+
+  const placeholder = clone(base);
+  placeholder.routes["mlt-et"].public.entry.reason = "TODO fill this in later.";
+  assert.match(rules(placeholder, roster, day).join("\n"), /placeholder reason/);
+
+  const expired = clone(base);
+  expired.routes["mlt-et"].public.entry.review = "2026-01-01";
+  assert.match(rules(expired, roster, day).join("\n"), /review or due date expired/);
+
+  const badAdapter = clone(base);
+  badAdapter.routes["mlt-et"].adapter = "legacy";
+  assert.match(rules(badAdapter, roster, day).join("\n"), /adapter missing or wrong/);
+
+  const badSpec = clone(base);
+  badSpec.registry.entry.spec = "engine/v1/README.md#does-not-exist";
+  assert.match(rules(badSpec, roster, day).join("\n"), /missing spec/);
+
+  const cycle = clone(base);
+  cycle.registry.entry.depends = ["resume"];
+  cycle.registry.resume.depends = ["entry"];
+  assert.match(rules(cycle, roster, day).join("\n"), /dependency cycle/);
+
+  const badSingle = clone(base);
+  badSingle.routes["mlt-et"].public["exam-switcher"] = {
+    state: "exempt",
+    reason: "Claimed single exam despite siblings existing.",
+    owner: "course",
+    review: "2027-03-31",
+    surface: "hidden",
+    approval: "single-exam"
+  };
+  assert.match(rules(badSingle, roster, day).join("\n"), /sibling exists/);
+
+  const requiredDrop = clone(base);
+  requiredDrop.routes["mlt-et"].hybrid.ledger = {
+    state: "planned",
+    reason: "Required capability downgraded without approval.",
+    owner: "assessment",
+    review: "2027-03-31",
+    surface: "limited",
+    ticket: "review-ledger",
+    due: "2027-04-30"
+  };
+  // ledger is not forced required in non-release, so test teach-before-ask which is always required on v1
+  requiredDrop.routes["mlt-et"].public["teach-before-ask"] = {
+    state: "planned",
+    reason: "Attempting to downgrade required teaching order.",
+    owner: "teaching",
+    review: "2027-03-31",
+    surface: "limited",
+    ticket: "review-ledger",
+    due: "2027-04-30"
+  };
+  assert.match(rules(requiredDrop, roster, day).join("\n"), /teach-before-ask\/required capability/);
+});
+
+test("assess blocks regressions, empty live denominators, duplicate units, and hidden coverage", () => {
+  const out = measure("demo-et", "hybrid");
+  out.units("demo", [{ id: "a" }, { id: "b" }], x => x.id === "a", x => "v1");
+  const baseDigest = digest(out.cells.demo);
+  const limited = { state: "planned", surface: "limited" };
+  assert.equal(assess(out.cells.demo, limited, baseDigest), "");
+
+  // Constant count with swapped binding still fails baseline integrity
+  const swapped = measure("demo-et", "hybrid");
+  swapped.units("demo", [{ id: "a" }, { id: "b" }], x => x.id === "a", () => "v2");
+  assert.match(assess(swapped.cells.demo, limited, baseDigest), /unit, quality or binding changed/);
+
+  // Live cell cannot be partial or empty
+  assert.match(assess(out.cells.demo, { state: "live", surface: "enabled" }, baseDigest), /incomplete or hidden/);
+  const empty = measure("demo-et", "hybrid");
+  empty.units("demo", [], () => true);
+  assert.match(assess(empty.cells.demo, { state: "live", surface: "enabled" }, digest(empty.cells.demo)), /incomplete or hidden/);
+
+  // Hidden cell must not expose coverage
+  assert.match(assess(out.cells.demo, { state: "exempt", surface: "hidden" }, baseDigest), /hidden capability offered/);
+
+  // Duplicate unit IDs fail closed
+  const dup = measure("demo-et", "hybrid");
+  dup.units("demo", [{ id: "a" }, { id: "a" }], () => true);
+  assert.match(assess(dup.cells.demo, { state: "live", surface: "enabled" }, digest(dup.cells.demo)), /duplicate unit/);
+});
+
+test("clips, teacher boards, and card drills reject lost slides, bad tags, and cross-topic IDs", () => {
+  const app = {
+    data: { toc: { t1: { concepts: { c1: {} } } } },
+    manifest: {}
+  };
+  const topic = {
+    id: "t1",
+    t: {
+      sections: [{ id: "s1", concepts: ["c1"], core: [{ t: "p", text: "Teach." }] }],
+      videos: [{ videoId: "dQw4w9WgXcQ", lang: "hinglish", title: "Clip", tags: ["bad-tag"], startSec: 0, endSec: 60 }]
+    }
+  };
+  const clipOut = measure("demo-et", "hybrid");
+  clips(clipOut, app, [topic], [{ id: "t1/s1", topic: "t1", t: topic.t, s: topic.t.sections[0] }], [{ id: "q1", topic: "t1", concept: "c1" }]);
+  assert.match(clipOut.cells.bilingual.invalid.join(), /invalid language, tag or lesson/);
+
+  const boardOut = measure("demo-et", "hybrid");
+  boards(boardOut, [{ id: "t1/s1", topic: "t1" }, { id: "t1/s2", topic: "t1" }], { t1: { board: [{ sec: "s1", trap: "t" }] } }, ["t1"]);
+  assert.deepEqual(boardOut.cells["teacher-board"].covered, ["t1/s1"]);
+
+  const orphanOut = measure("demo-et", "hybrid");
+  boards(orphanOut, [{ id: "t1/s1", topic: "t1" }], { t1: { board: [{ sec: "ghost", trap: "t" }] } }, ["t1"]);
+  assert.match(orphanOut.cells["teacher-board"].invalid.join(), /orphan or duplicate slide/);
+
+  const cardOut = measure("demo-et", "hybrid");
+  cards(cardOut, [{ id: "t1", sheet: { cards: [{ id: "k1", drill: ["other-topic-q"] }] } }], [{ id: "q1", topic: "t1" }], false);
+  assert.match(cardOut.cells.drill.invalid.join(), /wrong topic, duplicate or protected drill/);
+});
+
+test("reconcile and proofErrors catch unresolved disputes, publication mismatch, and broken joins", () => {
+  const reserved = new Set(["2026 Sep AN"]);
+  const disputedQ = {
+    id: "101",
+    paper: "2026 Jan FN",
+    qno: 1,
+    date: "2026-01-01",
+    sol: { keyNote: { official: "A", verified: "B", answer: [1] } }
+  };
+  const heldPaper = { id: "202", paper: "2026 Sep AN", qno: 1, date: "2026-09-01" };
+  const bank = [disputedQ, heldPaper];
+
+  const missingLedger = reconcile(bank, [], [], reserved);
+  assert.equal(missingLedger.unresolved.length, 1);
+  assert.equal(missingLedger.unresolved[0].id, "101");
+
+  const mismatch = reconcile(bank, [{ id: "101", exam: "demo-et", paper: "2026 Jan FN", qno: 1, class: "err", official: "A", correct: "B", proof: "p", publish: true }], [], reserved);
+  assert.match(mismatch.invalid.join(), /publication mismatch/);
+
+  assert.match(proofErrors(bank, reserved, [{ latestId: "202", priorIds: ["999"] }]).join(), /invalid proof join/);
+  assert.match(proofErrors([disputedQ, { ...heldPaper, date: "2025-01-01" }], reserved, []).join(), /invalid newest sitting/);
+});
+
+test("routerErrors catches lossy routes and exampleErrors rejects ordinal OPPE lookup", () => {
+  const lossyRouter = {
+    parse: h => h.split("/").length > 2
+      ? { known: true, name: "upsolve.topic", params: { id: "t", problem: "p" }, hash: h }
+      : { known: true, name: "upsolve.topic", params: { id: "t" }, hash: h },
+    format: () => "#upsolve/t"
+  };
+  assert.match(routerErrors([["upsolve.topic", "upsolve/:id/:problem"]], lossyRouter).join(), /lossy route/);
+  assert.deepEqual(routerErrors(), []);
+
+  assert.match(exampleErrors([{ id: "real-id" }], q => q.id.includes("unbound") ? "code" : null).join(), /position/);
+  assert.deepEqual(exampleErrors([{ id: "real-id" }], q => q.id === "real-id" ? "code" : null), []);
+});
+
+test("teach-before-ask rejects check/pyq/goal before teaching and flat lessons without core", () => {
+  const makeOut = section => {
+    const out = measure("demo-et", "hybrid");
+    const topicData = { t1: { sections: [section] } };
+    const APP = {
+      manifest: { topics: [{ id: "t1", status: "ready" }], exams: { et: {} }, teacher: { topics: [] } },
+      counts: { exams: { et: { reservedPaper: "R" } } },
+      toc: { t1: { concepts: { c1: {} } } },
+      topics: topicData,
+      cheat: {},
+      teacher: {},
+      refreshers: []
+    };
+    const tree = { exists: () => false };
+    course(out, { id: "demo-et", exam: "et", dir: "demo/et" }, { APP, topics: topicData, packs: { t1: [] } }, tree);
+    return out.cells["teach-before-ask"];
+  };
+  assert.deepEqual(makeOut({ id: "s1", core: [] }).covered, []);
+  assert.deepEqual(makeOut({ id: "s1", core: [{ t: "p", text: "Teach." }] }).covered, ["t1/s1"]);
+  assert.deepEqual(makeOut({ id: "s1", core: [{ t: "p", text: "Teach." }], flow: [{ title: "Check", check: "c1" }, { title: "Learn", core: [0] }] }).covered, []);
+  assert.deepEqual(makeOut({ id: "s1", core: [{ t: "p", text: "Teach." }], flow: [{ title: "Learn", core: [0] }, { title: "Check", check: "c1" }] }).covered, ["t1/s1"]);
+});
+
+test("docs ownership passes and releaseErrors blocks skipped rows and unsigned trees", () => {
+  const m = load("manifest");
+  assert.deepEqual(docs(m), []);
+  assert.ok(roadmap(m).startsWith("# Capability reviews"));
+
+  const errs = releaseErrors([{ name: "tests: private", skip: true, ok: true, detail: "skipped" }], {});
+  assert.match(errs.join("\n"), /required check incomplete: tests: private/);
+  assert.match(errs.join("\n"), /missing or invalid signed release evidence/);
+});

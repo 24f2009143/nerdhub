@@ -1,0 +1,189 @@
+{
+  "owners": {
+    "platform": "engine/v1/README.md",
+    "course": "engine/v1/README.md",
+    "teaching": "tools/banks/README.md",
+    "revision": "engine/v1/README.md",
+    "assessment": "tools/banks/README.md",
+    "media": "tools/banks/README.md",
+    "engine": "tools/banks/README.md",
+    "coding": "tests/README.md"
+  },
+  "scopes": {
+    "public-only": "Build without the private overlay",
+    "coding-scope": "Starter problems and written exams have separate capabilities",
+    "single-exam": "No alternative catalog destination",
+    "legacy-scope": "Quiz 2 keeps its own tab set",
+    "optional-content": "Optional material is omitted unless authored for this course"
+  },
+  "tickets": {
+    "review-week-map": {
+      "owner": "course",
+      "task": "Review coverage of Week map"
+    },
+    "review-related": {
+      "owner": "course",
+      "task": "Review coverage of Explicit related lesson links"
+    },
+    "review-prerequisites": {
+      "owner": "course",
+      "task": "Review coverage of Prerequisite refreshers"
+    },
+    "review-exam-date": {
+      "owner": "course",
+      "task": "Review coverage of Preloaded date and countdown"
+    },
+    "review-minutes": {
+      "owner": "course",
+      "task": "Review coverage of Authored lesson minutes"
+    },
+    "review-lessons": {
+      "owner": "teaching",
+      "task": "Review coverage of Lessons and concept correspondence"
+    },
+    "review-story": {
+      "owner": "teaching",
+      "task": "Review coverage of Topic story and timeline"
+    },
+    "review-mind-map": {
+      "owner": "teaching",
+      "task": "Review coverage of Topic mind map"
+    },
+    "review-connect": {
+      "owner": "teaching",
+      "task": "Review coverage of Connect table"
+    },
+    "review-embedded-questions": {
+      "owner": "teaching",
+      "task": "Review coverage of At least two embedded PYQs"
+    },
+    "review-goal": {
+      "owner": "teaching",
+      "task": "Review coverage of Explicit goal binding"
+    },
+    "review-diagnostic": {
+      "owner": "teaching",
+      "task": "Review coverage of Entry diagnostic"
+    },
+    "review-quiz": {
+      "owner": "teaching",
+      "task": "Review coverage of Lesson quiz"
+    },
+    "review-again": {
+      "owner": "teaching",
+      "task": "Review coverage of Second variant again"
+    },
+    "review-deep": {
+      "owner": "teaching",
+      "task": "Review coverage of Deep blocks"
+    },
+    "review-teacher-board": {
+      "owner": "teaching",
+      "task": "Review coverage of Teacher board with trap"
+    },
+    "review-teacher-cues": {
+      "owner": "teaching",
+      "task": "Review coverage of Teacher cues"
+    },
+    "review-teacher-contrast": {
+      "owner": "teaching",
+      "task": "Review coverage of Teacher contrast"
+    },
+    "review-glossary": {
+      "owner": "teaching",
+      "task": "Review coverage of Glossary and popovers"
+    },
+    "review-topic-test": {
+      "owner": "teaching",
+      "task": "Review coverage of Dedicated topic test and score"
+    },
+    "review-recall": {
+      "owner": "revision",
+      "task": "Review coverage of Quick recall from formulas"
+    },
+    "review-formulas": {
+      "owner": "revision",
+      "task": "Review coverage of Formula strip"
+    },
+    "review-cheat": {
+      "owner": "revision",
+      "task": "Review coverage of Cheat cards and lookup"
+    },
+    "review-cheat-trap": {
+      "owner": "revision",
+      "task": "Review coverage of Cheat trap"
+    },
+    "review-cheat-trick": {
+      "owner": "revision",
+      "task": "Review coverage of Cheat trick"
+    },
+    "review-drill": {
+      "owner": "revision",
+      "task": "Review coverage of Same-topic card drill"
+    },
+    "review-traps": {
+      "owner": "revision",
+      "task": "Review coverage of Derived topic traps"
+    },
+    "review-methods": {
+      "owner": "revision",
+      "task": "Review coverage of Derived method cards"
+    },
+    "review-hints": {
+      "owner": "assessment",
+      "task": "Review coverage of Hints including fallback"
+    },
+    "review-worked": {
+      "owner": "assessment",
+      "task": "Review coverage of Worked study solutions"
+    },
+    "review-solution-trap": {
+      "owner": "assessment",
+      "task": "Review coverage of Study solution trap"
+    },
+    "review-choice-notes": {
+      "owner": "assessment",
+      "task": "Review coverage of Choice explanations"
+    },
+    "review-step-uses": {
+      "owner": "assessment",
+      "task": "Review coverage of Worked step-to-stem highlights"
+    },
+    "review-verify": {
+      "owner": "assessment",
+      "task": "Review coverage of Solution check-it field"
+    },
+    "review-ledger": {
+      "owner": "assessment",
+      "task": "Review coverage of Key Ledger proof reconciliation"
+    },
+    "review-bilingual": {
+      "owner": "media",
+      "task": "Review coverage of Bilingual Watch just enough"
+    },
+    "review-lesson-clips": {
+      "owner": "media",
+      "task": "Review coverage of Lesson clip placement"
+    },
+    "review-either-language": {
+      "owner": "media",
+      "task": "Review coverage of Reach in either language"
+    },
+    "review-both-languages": {
+      "owner": "media",
+      "task": "Review coverage of Reach independently in both"
+    },
+    "review-video-window": {
+      "owner": "media",
+      "task": "Review coverage of Bounded playback window"
+    },
+    "review-misses": {
+      "owner": "media",
+      "task": "Review coverage of Watch out (misses)"
+    },
+    "review-motion": {
+      "owner": "engine",
+      "task": "Review coverage of Motion by tier heuristic"
+    }
+  }
+}

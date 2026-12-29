@@ -18,9 +18,11 @@ const full = () => {
   return app;
 };
 
-test("a lesson leads with plain words, then its goal question, and asks that question again at the end", () => {
-  const html = render(full(), "#topic/t1/lesson/s1");
-  const order = ["nh-co-plain", 'data-goal="start"', "nh-words", 'data-goal="end"', "nh-lesson-nav"].map(k => html.indexOf(k));
+test("a lesson leads with plain words, then teaching and its goal question, and asks that question again at the end", () => {
+  const a = full();
+  a.data.topics.t1.sections[0].core = [{ t: "p", text: "Teaching first." }];
+  const html = render(a, "#topic/t1/lesson/s1");
+  const order = ["nh-co-plain", "Teaching first.", "nh-words", 'data-goal="start"', 'data-goal="end"', "nh-lesson-nav"].map(k => html.indexOf(k));
   assert.ok(order.every(i => i >= 0), "every part is there: " + order);
   assert.deepEqual(order.slice().sort((a, b) => a - b), order);
   assert.match(html, /By the end of this lesson, you can solve this/);
@@ -167,7 +169,7 @@ test("a lesson in steps teaches first and keeps everything else, each thing once
   const html = render(seen(inSteps()), "#topic/t1/lesson/s1"), more = html.slice(html.indexOf('id="nh-flow-more"'), html.indexOf('data-step="0"'));
   assert.equal((html.match(/<section class="nh-fs"/g) || []).length, 4);
   assert.match(html, /id="nh-flow-more" hidden/); assert.match(html, /data-flow="all" aria-pressed="false"/);
-  for (const [text, inMore] of [["Block zero.", false], ["Block one.", true], ["Block two.", false], ['data-q="0"', false], ['data-q="1"', true], ["nh-words", true]]) {
+  for (const [text, inMore] of [["Block zero.", false], ["Block one.", true], ["Block two.", false], ['data-q="0"', false], ['data-q="1"', true], ["nh-words", false]]) {
     assert.equal(html.split(text).length, 2, text + " stands once"); assert.equal(more.includes(text), inMore, text + " under More");
   }
   assert.ok(html.indexOf("nh-lead") > html.indexOf('data-step="0"') && html.indexOf("nh-lead") < html.indexOf("Block zero."), "the plain words open the first step");
