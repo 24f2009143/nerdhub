@@ -162,8 +162,9 @@ const inSteps = () => {
   s.flow = [{ title: "First " + EVIL, core: [0] }, { title: "Then", core: [2], remember: true }, { title: "Your turn", check: "s1-a" }, { title: "The real one", goal: true }];
   return app;
 };
+const seen = app => (app.store.update(s => { s.read["t1:s1"] = NOW; }), app);
 test("a lesson in steps teaches first and keeps everything else, each thing once, under More", () => {
-  const html = render(inSteps(), "#topic/t1/lesson/s1"), more = html.slice(html.indexOf('id="nh-flow-more"'), html.indexOf('data-step="0"'));
+  const html = render(seen(inSteps()), "#topic/t1/lesson/s1"), more = html.slice(html.indexOf('id="nh-flow-more"'), html.indexOf('data-step="0"'));
   assert.equal((html.match(/<section class="nh-fs"/g) || []).length, 4);
   assert.match(html, /id="nh-flow-more" hidden/); assert.match(html, /data-flow="all" aria-pressed="false"/);
   for (const [text, inMore] of [["Block zero.", false], ["Block one.", true], ["Block two.", false], ['data-q="0"', false], ['data-q="1"', true], ["nh-words", true]]) {
@@ -174,7 +175,7 @@ test("a lesson in steps teaches first and keeps everything else, each thing once
   clean(html); assert.ok(!/undefined|\[object|NaN/.test(words(html)));
 });
 test("a lesson in steps with no past question drops that step, and Read all is remembered", () => {
-  const app = inSteps(); app.data.topics.t1.sections[0].concepts = ["nobody-asks-this"]; app.pref = k => (k === "readAll" ? true : null);
+  const app = seen(inSteps()); app.data.topics.t1.sections[0].concepts = ["nobody-asks-this"]; app.pref = k => (k === "readAll" ? true : null);
   const html = render(app, "#topic/t1/lesson/s1");
   assert.equal((html.match(/<section class="nh-fs"/g) || []).length, 3);
   assert.match(html, /class="nh-flow" data-view="all"/); assert.match(html, /data-flow="all" aria-pressed="true"/);

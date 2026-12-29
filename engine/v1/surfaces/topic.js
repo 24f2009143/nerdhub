@@ -83,9 +83,10 @@
     const list = L().rail({ app, topicId: m.id, secs, current: i, state: ctx.state, readKey: S.readKey, pyqs: pyqs.length }), steps = L().flowOf(app, m.id, s);
     const wrap = body => header(ctx, m, t, "lessons", true) + '<div class="nh-lwrap"' + (steps ? " data-flow" : "") + ' data-closed="' + L().closedIn(ctx.state) + '">' + list + '<div class="nh-lbody">' + body + "</div></div>";
     if (steps) {   /* a step whose question is not here is left out, and the step numbers with it */
-      const asks = [], cold = [];
+      const asks = [], cold = [], key = m.id + "/" + s.id;
+      const first = L().firstVisit(Object.prototype.hasOwnProperty.call(ctx.state.read || {}, S.readKey(m.id, s.id)), app.pref("lessonStep", null), key);
       steps.steps = steps.steps.filter(f => {
-        if (f.goal && !goal) return false;
+        if ((f.goal && !goal) || (f.recall && first)) return false;
         if (f.recall) { cold.push(...L().recallQs(s, f.recall.ask).map(q => U.prep(q, m.id))); return cold.length > 0; }
         if (!f.pyq) return true;
         const q = L().pyqOf(f.pyq, pyqs);
@@ -93,10 +94,12 @@
         f.no = asks.push(U.prep(q, m.id)) - 1;
         return true;
       });
+      if (first) steps.steps = L().firstSteps(steps.steps, !!(s.plain || L().words(s, bctx)));
+      steps.first = first;
       const at = k => steps.steps.findIndex(k), twist = at(f => f.pyq || f.goal), start = at(f => f.recall) + 1;
       steps.asks = asks; steps.cold = cold; steps.jump = { twist: twist < 0 ? start : twist, start };
     }
-    if (steps) return { html: wrap(inSteps(ctx, m, t, { s, i, secs, steps, checks, goal, bctx, pyqs, related })), asks: steps.asks, cold: steps.cold, jump: steps.jump, checks, bctx, section: s, goal, flow: true, next: i < secs.length - 1 ? lessonHref(app, m.id, secs[i + 1].id) : app.href("topic.pyqs", { id: m.id }) };
+    if (steps) return { html: wrap(inSteps(ctx, m, t, { s, i, secs, steps, checks, goal, bctx, pyqs, related })), asks: steps.asks, cold: steps.cold, jump: steps.jump, first: steps.first, checks, bctx, section: s, goal, flow: true, next: i < secs.length - 1 ? lessonHref(app, m.id, secs[i + 1].id) : app.href("topic.pyqs", { id: m.id }) };
     let h = '<p class="nh-micro nh-lesson-no">Lesson ' + (i + 1) + " of " + secs.length + '</p><h2 class="nh-first">' + inline(s.title) + "</h2>" + L().plain(s, bctx);
     if (goal) h += L().goalStart();
     h += '<div class="nh-lesson-tools"><button type="button" class="nh-btn nh-btn-sm" data-tool="quick" aria-pressed="' + !!app.quick() + '">Quick read</button><span class="nh-small nh-muted">Essentials only: deeper dives and extras fold away.</span></div>';
@@ -127,17 +130,18 @@
     const asked = new Set(s.flow.map(f => f.check).concat(x.steps.cold.map(q => q.id)).filter(Boolean)), left = x.checks.map((q, k) => (asked.has(q.id) ? "" : U.slot(k))).join("");
     const link = (href, text) => '<a href="' + esc(href) + '">' + text + "</a>";
     /* the lesson's one sentence stands on its first step, or on the one that asks for it, so that a guess can come before it */
-    const says = x.steps.steps.findIndex(f => f.plain), first = x.steps.steps.findIndex(f => !f.recall);
+    const opens = x.steps.steps.some(f => f.intro), says = x.steps.steps.findIndex(f => f.plain), first = x.steps.steps.findIndex(f => !f.recall);
+    const leads = (f, k) => (opens ? f.intro : says < 0 ? k === first : f.plain);
     bctx.calm = true;   /* the lesson's own button is the only solid one on the screen */
     const steps = x.steps.steps.map((f, k) => ({
       title: f.title,
-      html: (s.plain && (says < 0 ? k === first : f.plain) ? '<p class="nh-lead">' + inline(s.plain, bctx) + "</p>" : "") + B().list(f.blocks, bctx) + (f.check ? slotOf(f.check) : "") + (f.recall ? L().recallHtml(x.steps.cold.length) : "") + (f.pyq ? L().pyqHtml(f.no) : "")
+      html: (s.plain && leads(f, k) ? '<p class="nh-lead">' + inline(s.plain, bctx) + "</p>" : "") + (f.intro ? L().words(s, bctx) : "") + B().list(f.blocks, bctx) + (f.check ? slotOf(f.check) : "") + (f.recall ? L().recallHtml(x.steps.cold.length) : "") + (f.pyq ? L().pyqHtml(f.no) : "")
         + (f.remember && (s.remember || []).length ? '<div class="nh-flow-keep"><h4>Keep ' + (s.remember.length === 1 ? "this" : "these") + "</h4><ul>" + s.remember.map(r => "<li>" + inline(r, bctx) + "</li>").join("") + "</ul></div>" : "")
         + (f.goal ? '<section data-goal="end"><p class="nh-small nh-muted">A real past question. One try, like in the exam.</p><article class="nh-q" data-goalq="end"></article><p class="nh-goal-said" role="status"></p></section>' + x.related : "")
     }));
     const extras = B().list(x.steps.rest, bctx) + (s.deep && s.deep.length ? B().list(s.deep, bctx) : "");
     const more = '<p class="nh-flow-links">' + [link(app.href("topic", { id: m.id }), "All " + secs.length + " lessons"), U.teacherFile(app.manifest, m.id) ? link(app.href("topic.teacher", { id: m.id }), "Teacher mode") : "", link(app.href("topic.pyqs", { id: m.id }), "Past questions"), link(app.href("topic.revise", { id: m.id }), "Revise"), link(app.href("classroom", { token: m.id }), "Share a class")].filter(Boolean).join("") + "</p>"
-      + (left ? "<h3>Know this already? Try one</h3>" + left : "") + L().words(s, bctx)
+      + (left ? "<h3>Know this already? Try one</h3>" + left : "") + (opens ? "" : L().words(s, bctx))
       + V.drawer({ app, topicId: m.id, clips: V.forLesson(app, m.id, t, s), pyqs: x.pyqs, state: ctx.state, lesson: s.id })
       + (extras ? "<h3>More practice</h3>" + extras : "") + (i === 0 ? L().order(app, m) : "");
     return L().flowHtml({ no: i + 1, of: secs.length, title: s.title, steps, all: !!app.pref("readAll", false), more, nav: '<nav class="nh-lesson-nav" aria-label="Previous and next lesson">'
@@ -554,7 +558,7 @@
               app.rememberPlace(app.href("topic.lesson", { id: m.id, section: r.section.id }), R.plain(r.section.title));
               const papers = r.asks.map((q, k) => U.mountQuestion(app, root.querySelector('[data-paperq="' + k + '"]'), q, { mode: "pyq", calm: true, lend: false }));
               const cold = L().mountRecall(root, app, { topic: m.id, section: r.section, qs: r.cold, ask: U.mountQuestion, bctx: r.bctx, twist: r.jump.twist, start: r.jump.start });
-              return L().mountFlow(root, app, { key: m.id + "/" + r.section.id, next: r.next, cards: () => cold().concat(cards, papers, end || []), done: read,
+              return L().mountFlow(root, app, { key: m.id + "/" + r.section.id, first: r.first, next: r.next, cards: () => cold().concat(cards, papers, end || []), done: read,
                 step: (i, of, title) => app.track?.("lesson_step_viewed", { topic: m.id, section: r.section.id, step: i + 1, steps_total: of, step_title: title }) });
             }
             L().mountGoal(root, app, r.goal, U.mountQuestion);

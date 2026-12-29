@@ -22,7 +22,7 @@ const cold = s.flow[0].recall.ask;
 /* the packs of the topic, for the key of the question the lesson asks */
 const pyqs = new Map();
 (function walk(d) { for (const f of fs.readdirSync(d, { withFileTypes: true })) if (f.isDirectory()) walk(path.join(d, f.name)); else vm.runInNewContext(fs.readFileSync(path.join(d, f.name), "utf8"), { APP: { registerPack: (e, t, p) => p.pyqs.forEach(q => pyqs.set(String(q.id), q)) } }); })(path.join(data(EXAM), "pyqs"));
-const paperAt = s.flow.findIndex(f => f.pyq && pyqs.get(f.pyq).options?.length), paper = pyqs.get(s.flow[paperAt].pyq);
+const paper = pyqs.get(s.flow.find(f => f.pyq && pyqs.get(f.pyq).options?.length).pyq);
 
 const STEP = "document.querySelector('.nh-fs:not([hidden])')", STORE = `JSON.parse(localStorage.getItem(${JSON.stringify(MINE)})||"{}")`;
 const BAD = `(()=>{const r=document.querySelector("#nh-main"),bad=[...r.querySelectorAll(".katex-error")].map(e=>"KaTeX: "+e.textContent.slice(0,60)),w=document.createTreeWalker(r,NodeFilter.SHOW_TEXT);
@@ -83,10 +83,12 @@ const BAD = `(()=>{const r=document.querySelector("#nh-main"),bad=[...r.querySel
       for (let i = 0; i < cold.length; i++) { await asked(i + 1); await answer(BOX, i < cold.length - 1); }
       await c.until(`${SAY}.querySelector("[data-jump]")`);
       ok(/One slip/.test(await c.run(SAY + ".textContent")) && await c.run(`!!${SAY}.querySelector("li")`), "a miss on the last question is passed over without the idea");
-      await c.run("(localStorage.clear(),true)"); await load(LESSON, "document.querySelector('[data-recall] form')");
+      await c.run("(localStorage.clear(),true)"); await load(LESSON, "document.querySelector('.nh-fs')");
+      ok(!await c.run("!!document.querySelector('[data-recall]')"), "a lesson never met opens on a cold check");
 
       where = size + " past question";
-      await step(paperAt);
+      /* on a first visit it stands after the teaching, not where the flow names it */
+      await step(await c.run(`[...document.querySelectorAll('.nh-fs')].findIndex(f=>[...f.querySelectorAll('.nh-q')].some(q=>q.dataset.uid.endsWith(":${paper.id}")))`));
       await answer(STEP, true);
       await c.until(`Object.keys(${STORE}.ans||{}).some(k=>k.endsWith(":${paper.id}"))`);
       ok(await c.run(`Object.entries(${STORE}.ans).find(([k])=>k.endsWith(":${paper.id}"))[1].ok`) === true, "the right answer was not graded right");
@@ -101,14 +103,14 @@ const BAD = `(()=>{const r=document.querySelector("#nh-main"),bad=[...r.querySel
 
     for (const e of catalog.ready.filter(x => x.engine !== "legacy" && fs.existsSync(path.join(data(x.dir), "toc.js")))) {
       for (const l of lessonsOf(readCourse(data(e.dir))).filter(x => (x.s.core || []).some(b => b.t === "tree"))) {
-        const [topic, id] = l.at.split("/"), i = l.s.flow.findIndex(f => (f.core || []).some(k => l.s.core[k].t === "tree")), tree = l.s.core.find(b => b.t === "tree");
+        const [topic, id] = l.at.split("/"), tree = l.s.core.find(b => b.t === "tree");
         const ways = (n, p = []) => (n.opts ? n.opts.flatMap((o, k) => ways(o.then, [...p, k])) : [p]), all = ways(tree.root);
         for (const [w, h, dark] of [[360, 740, true], [1280, 800, false]]) {
           where = e.id + " " + l.at + " " + w;
           await c.size(w, h); await c.dark(dark);
           await c.goto("/404.html"); await c.run("(localStorage.clear(),true)");
           await load("/" + e.dir.replace(/^\/|\/$/g, "") + "/#topic/" + topic + "/lesson/" + id, "document.querySelector('.nh-fs')");
-          await step(i);
+          await step(await c.run("[...document.querySelectorAll('.nh-fs')].findIndex(f=>f.querySelector('.nh-tree'))"));
           const T = STEP + ".querySelector('.nh-tree')";
           for (const way of all) {
             for (const k of way) await c.run(`(${T}.querySelectorAll(".nh-tree-opt")[${k}].click(),true)`);

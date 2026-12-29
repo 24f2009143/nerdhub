@@ -96,6 +96,19 @@
     const steps = s.flow.map(f => Object.assign({}, f, { blocks: [].concat(...(f.core || []).map(at)) }));
     return { steps, rest: [].concat(...core.map((_, i) => (used.has(i) ? [] : at(i)))) };
   }
+  /* ---------- the first visit ---------- */
+  /** is the lesson being met for the first time? Not read yet, or left part way through such a visit: the last step marks it read, and a reload must not reorder it */
+  const firstVisit = (read, kept, key) => !read || !!(kept && kept.k === key && kept.first);
+  /**
+   * A first visit teaches before it asks: it opens on the plain sentence and the new words, and the past questions on the way wait
+   * until the teaching is done, before the closing one. The caller leaves the cold check out.
+   * @param {object[]} steps @param {boolean} intro has the lesson a sentence or words to open with?
+   */
+  function firstSteps(steps, intro) {
+    const papers = steps.filter(f => f.pyq), out = steps.filter(f => !f.pyq), end = out.findIndex(f => f.goal);
+    out.splice(end < 0 ? out.length : end, 0, ...papers);
+    return intro ? [{ title: "In plain words", intro: true, blocks: [] }].concat(out) : out;
+  }
   /**
    * @param {{no: number, of: number, title: string, steps: {title: string, html: string}[], all: boolean, more: string, nav: string}} o every html is already safe
    */
@@ -114,7 +127,7 @@
   const stepAt = (kept, key, n) => (kept && kept.k === key && kept.i > 0 && kept.i < n ? kept.i | 0 : 0);
   /**
    * @param {Element} root @param {object} app
-   * @param {{key: string, next: string, cards: function(): object[], done: function(): void}} o `next` is where Continue goes after the last step
+   * @param {{key: string, first: boolean, next: string, cards: function(): object[], done: function(): void}} o `next` is where Continue goes after the last step
    * @returns {function(): void} takes the listeners away
    */
   function mountFlow(root, app, o) {
@@ -155,7 +168,7 @@
       if (i < 0) return;
       if (i > last) { app.setPref("lessonStep", null); win.location.hash = o.next.slice(o.next.indexOf("#")); return; }
       at = i;
-      app.setPref("lessonStep", at ? { k: o.key, i: at } : null);
+      app.setPref("lessonStep", at ? { k: o.key, i: at, first: !!o.first } : null);
       paint(); show(at);
     }
     box.addEventListener("click", e => {
@@ -329,5 +342,5 @@
       onDone: res => { line.textContent = said(earlier(), res); } });
   }
 
-  return { rail, closedIn, plain, words, order, orderOf, file, coreOf, flowOf, flowHtml, stepAt, mountFlow, pyqOf, pyqHtml, recallQs, recallHtml, mountRecall, goalOf, anotherPaper, goalStart, goalEnd, said, mountRail, mountGoal };
+  return { rail, closedIn, plain, words, order, orderOf, file, coreOf, flowOf, firstVisit, firstSteps, flowHtml, stepAt, mountFlow, pyqOf, pyqHtml, recallQs, recallHtml, mountRecall, goalOf, anotherPaper, goalStart, goalEnd, said, mountRail, mountGoal };
 });

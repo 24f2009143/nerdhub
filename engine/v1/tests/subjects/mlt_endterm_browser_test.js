@@ -1193,7 +1193,8 @@ const MATHS = `(function(){var m=document.getElementById('nh-main'),raw='',n;
     const STEP = "document.querySelector('.nh-fs:not([hidden])')", BAR = "document.querySelector('.nh-app').getAttribute('data-qsteps')";
     const to = i => ev(`(document.querySelector('.nh-flow [data-go="${i}"]').click(),true)`).then(drawn);
     const answer = async v => { await ev(`(function(){var s=${STEP},i=s.querySelector('input:not([type=radio])');i.value=${JSON.stringify(v)};i.dispatchEvent(new Event('input',{bubbles:true}));s.querySelector('[data-act=submit]').click();return true})()`); await sleep(200); };
-    /* every step of a lesson on a phone; a past question, on the way or at the end, is in the paper's words and may be longer than the screen */
+    /* every step of a lesson on a phone; a past question, on the way or at the end, is in the paper's words and may be longer than the screen,
+     * and so may the word list a first visit opens on, which is read down like any list */
     const steps = async lesson => {
       const n = await ev(`document.querySelectorAll('.nh-fs').length`);
       for (let i = 0; i < n; i++) {
@@ -1202,7 +1203,7 @@ const MATHS = `(function(){var m=document.getElementById('nh-main'),raw='',n;
         /* the longest it gets: a table or a player on its last row */
         await ev(`(function(){var b=${STEP}.querySelector('[data-a=next]');for(var k=0;b&&k<9&&!b.disabled;k++)b.click();return true})()`);
         const b = await ev(`Math.round(${STEP}.getBoundingClientRect().bottom+scrollY)`);
-        ok(b <= 720 || lesson !== "width" && i === n - 1 || await ev(`!!${STEP}.querySelector('[data-paperq]')`), name + " is longer than a phone screen: " + b);
+        ok(b <= 720 || lesson !== "width" && i === n - 1 || await ev(`!!${STEP}.querySelector('[data-paperq],.nh-words')`), name + " is longer than a phone screen: " + b);
         ok(await ev(OVERFLOW) <= 0, name + " scrolls sideways");
         const cut = await ev(`[].filter.call(${STEP}.querySelectorAll('.nh-tw'),function(t){return t.scrollWidth>t.clientWidth+1&&!t.closest('.nh-q')}).length`);
         ok(!cut, name + ": a table is cut off at the side");
@@ -1252,8 +1253,9 @@ const MATHS = `(function(){var m=document.getElementById('nh-main'),raw='',n;
         await go("#topic/" + tid + "/lesson/" + lesson);
         ok(await until(`!!document.querySelector('.nh-flow .katex')`, at + " draws"), "no steps in " + at);
         const count = await steps(at);
-        const asks = await ev(`(function(){var s=nhApp.data.sectionsOf('${tid}').find(function(x){return x.id==='${lesson}'});return s.flow.map(function(f,i){var q=f.check&&s.quiz.find(function(x){return x.id===f.check});
-          return q&&{i:i,type:q.type,slip:q.type==='SA'?q.sol.slips[0].answer:null}}).filter(Boolean)})()`);
+        /* a first visit does not show the steps in the order the flow names them, so a check is found by its card */
+        const asks = await ev(`(function(){var s=nhApp.data.sectionsOf('${tid}').find(function(x){return x.id==='${lesson}'});return s.flow.map(function(f){var q=f.check&&s.quiz.find(function(x){return x.id===f.check});
+          return q&&{i:[].findIndex.call(document.querySelectorAll('.nh-fs'),function(e){return !!e.querySelector('.nh-q[data-uid="chk:${tid}:'+f.check+'"]')}),type:q.type,slip:q.type==='SA'?q.sol.slips[0].answer:null}}).filter(Boolean)})()`);
         ok(asks.length >= 1, at + " asks something");
         for (const q of asks) {
           const step = at + ", step " + (q.i + 1);
