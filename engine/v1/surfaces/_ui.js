@@ -226,7 +226,8 @@
         if (!app.files) draw();
         else {
           const files = (blocks.some(b => b && b.interactive) ? ["_interactive"] : []).concat("_motion", "_blocks");
-          Promise.all([app.files(files), recipe && app.files("diagrams")]).then(() => {
+          const pack = recipe && surf("recipes") && surf("recipes").packOf ? surf("recipes").packOf(recipe.kind) : null;
+          Promise.all([app.files(files), recipe && app.files("diagrams"), pack && app.files(pack)]).then(() => {
             if (el.isConnected) draw();
           }).catch(() => {
             el.innerHTML = notice("The picture could not be loaded. Reload the page to try again.", "status");
