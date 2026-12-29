@@ -222,11 +222,11 @@ function groups(items, field) {
 }
 const topicName = (t) => (t === "DP" ? "Dynamic programming" : t);
 const count = (list) => list.length + (list.length === 1 ? " question" : " questions");
-const sets = (list) => new Set(list.map((q) => q.set)).size;
 const lesson = (q) => "#learn/" + q.id;
 
 export function study(body, mode, arg, { bank, plus, solved, status, esc, rows, meta }) {
   const topics = groups(bank, "topic");
+  const cueFor = (item) => lessons[item.pattern]?.[0] || item.hint;
   const patterns = groups(bank, "pattern");
   const q = bank.find((item) => item.id === arg);
   if (mode === "analysis") {
@@ -235,32 +235,32 @@ export function study(body, mode, arg, { bank, plus, solved, status, esc, rows, 
     const [name, top] = groupsShown[0];
     const unfinished = groupsShown.find(([, items]) => solved(items) < items.length);
     const next = unfinished?.[1].find((item) => status(item) !== "Passed");
-    body.innerHTML = `<h2>PYQ analysis</h2>
-      <p class="muted">No dated PDSA OPPE papers have been verified yet. These counts cover the ${sets(bank)} practice sets only. They show practice coverage, not exam probabilities.</p>
-      <div class="insights"><article><div class="label">Most questions</div><h3>${esc(topicName(name))}</h3><p>${top.length} of ${bank.length} questions · ${sets(top)} sets</p></article>
+    body.innerHTML = `<h2>Practice breakdown</h2>
+      <p class="muted">These counts cover only the original practice problems here. They do not predict exam frequency.</p>
+      <div class="insights"><article><div class="label">Most questions</div><h3>${esc(topicName(name))}</h3><p>${top.length} of ${bank.length} questions</p></article>
       <article><div class="label">Your coverage</div><h3>${groupsShown.filter(([, list]) => solved(list) > 0).length} / ${groupsShown.length} ${byPattern ? "patterns" : "topics"}</h3><p>At least one question passed</p></article>
-      <article><div class="label">Next to practise</div>${next ? `<h3><a href="${lesson(next)}">${esc(next.pattern)} →</a></h3><p>${esc(next.title)} · ${meta(next)}</p>` : "<h3>All checks passed</h3><a href='#plus'>Try one level up →</a>"}</article></div>
+      <article><div class="label">Next to practise</div>${next ? `<h3><a href="${lesson(next)}">${esc(next.pattern)} →</a></h3><p>${esc(next.title)} · ${meta(next)}</p>` : "<h3>All checks passed</h3>"}</article></div>
       <div class="row study-switch"><h3>Practice distribution</h3><div class="choices"><a href="#analysis" aria-current="${!byPattern}">Topics</a><a href="#analysis/patterns" aria-current="${byPattern}">Patterns</a></div></div>
       <article class="distribution">${groupsShown
         .map(([key, list]) => {
           const target = list.find((item) => status(item) !== "Passed") || list[0];
           return `<a href="${byPattern ? lesson(target) : "#learn/" + key}">
         <strong>${esc(topicName(key))} →</strong><span class="statbar"><i style="width:${(100 * list.length) / top.length}%"></i></span>
-        <span>${count(list)} · ${sets(list)} / ${sets(bank)} sets</span>
+        <span>${count(list)}</span>
         <span class="mono">${solved(list)} / ${list.length} passed</span></a>`;
         })
         .join(
           "",
-        )}</article><p class="muted">Each question counts once. Bars compare question counts with the largest group. Set counts include each set once per group. Twists are excluded.</p>`;
+        )}</article><p class="muted">Each question counts once. Bars compare question counts with the largest group.</p>`;
     return;
   }
   if (q) {
-    const [cue, example] = lessons[q.pattern];
+    const walkthrough = lessons[q.pattern]?.[1];
     const matches = bank.filter((x) => x.pattern === q.pattern);
     const related = plus.filter((x) => x.pattern === q.pattern);
     body.innerHTML = `<a class="back" href="#learn/${q.topic}">← ${topicName(q.topic)}</a>
       <div class="lesson"><article><div class="label">Recognise the pattern</div><h2>${esc(q.pattern)}</h2>
-      <p>${esc(cue)}</p><h3>Walk through it</h3><p>${esc(example)}</p>
+      ${walkthrough ? `<p>${esc(cueFor(q))}</p><h3>Walk through it</h3><p>${esc(walkthrough)}</p>` : "<p>Use the hint and sample below to practise this pattern.</p>"}
       <h3>Apply it to ${esc(q.title)}</h3><p>${esc(q.statement)}</p>
       <details><summary>How to approach this question</summary><p>${esc(q.hint)}</p></details></article>
       <article><div class="label">${meta(q)} · Quick drill</div><h3>Predict the output</h3>
@@ -269,7 +269,7 @@ export function study(body, mode, arg, { bank, plus, solved, status, esc, rows, 
       <textarea aria-label="Your output" id="prediction" rows="2" placeholder="Your output"></textarea>
       <button class="primary" id="predict">Check answer</button><p role="status" id="result"></p>
       <details><summary>Show expected output</summary><pre>${esc(q.sample_output)}</pre></details>
-      <a class="action" href="#solve/${q.id}/learn">Worked Python &amp; visual trace →</a></article></div>
+      <a class="action" href="#solve/${q.id}/learn">Open the Python editor →</a></article></div>
       <div id="watch"></div>
       <h3>Practise this pattern · ${solved(matches)} / ${matches.length} passed</h3>
       ${matches
@@ -281,7 +281,7 @@ export function study(body, mode, arg, { bank, plus, solved, status, esc, rows, 
         )
         .join("")}
       ${related.length ? "<h3>One level up</h3>" + rows(related) : ""}`;
-    watch(body.querySelector("#watch"), [[q.pattern, matches]], esc, (item) => "#solve/" + item.id, lessons);
+    if (walkthrough) watch(body.querySelector("#watch"), [[q.pattern, matches]], esc, (item) => "#solve/" + item.id, lessons);
     body.querySelector("#predict").onclick = () => {
       const guess = body.querySelector("#prediction").value.trim();
       body.querySelector("#result").textContent =
@@ -296,7 +296,7 @@ export function study(body, mode, arg, { bank, plus, solved, status, esc, rows, 
   const selected = topics.find(([key]) => key === arg);
   const list = selected ? selected[1] : bank;
   const choices = groups(list, "pattern");
-  body.innerHTML = `<h2>Learn by pattern</h2><p class="muted">${topics.length} topics · ${patterns.length} patterns. Pick a worked example, predict the output and try the code.</p>
+  body.innerHTML = `<h2>Learn by pattern</h2><p class="muted">${topics.length} topics · ${patterns.length} patterns. Pick a problem, predict the output and try the code.</p>
     <div class="filters"><input type="search" id="find-lesson" aria-label="Search lessons" placeholder="Search patterns or questions…">
     <select id="study-topic" aria-label="Choose topic"><option value="">All topics</option>${topics.map(([key, items]) => `<option value="${key}" ${arg === key ? "selected" : ""}>${topicName(key)} (${items.length})</option>`).join("")}</select></div>
     <div id="watch"></div><div id="study-count" class="label" role="status"></div><div id="lessons" class="grid"></div>`;
@@ -306,14 +306,14 @@ export function study(body, mode, arg, { bank, plus, solved, status, esc, rows, 
       .map(([key, items]) => [
         key,
         items.filter((item) =>
-          [item.topic, topicName(item.topic), item.pattern, item.title, lessons[key][0]]
+          [item.topic, topicName(item.topic), item.pattern, item.title, cueFor(item)]
             .join(" ")
             .toLowerCase()
             .includes(query),
         ),
       ])
       .filter(([, items]) => items.length);
-    watch(body.querySelector("#watch"), shown, esc, lesson, lessons);
+    watch(body.querySelector("#watch"), shown.filter(([key]) => lessons[key]), esc, lesson, lessons);
     body.querySelector("#study-count").textContent =
       shown.length === 0
         ? "No matches. Try another topic or search."
@@ -324,7 +324,7 @@ export function study(body, mode, arg, { bank, plus, solved, status, esc, rows, 
         return `<a class="lesson-card" href="${lesson(target)}"><span class="label">${groups(items, "topic")
           .map(([topic]) => topicName(topic))
           .join(" · ")}</span>
-      <h3>${esc(key)}</h3><p>${esc(lessons[key][0])}</p><span class="mono">${solved(items)} / ${items.length} passed</span><strong>Learn →</strong></a>`;
+      <h3>${esc(key)}</h3><p>${esc(cueFor(target))}</p><span class="mono">${solved(items)} / ${items.length} passed</span><strong>Learn →</strong></a>`;
       })
       .join("");
   }

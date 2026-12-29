@@ -35,6 +35,13 @@ test("tiers B and C report what is unfinished without failing", () => {
   assert.deepEqual([full.errors, full.gaps], [[], []]);
 });
 
+test("cheat drills must resolve in the same topic and exclude the reserved paper", () => {
+  const check = drill => exam({ pyqs: [q("1"), q("2", { paper: "2 Feb 2026" })], cheat: { t: { cards: [{ id: "rule", drill }] } } }).errors;
+  assert.deepEqual(check([1]), []);
+  assert.deepEqual(check([]), []);
+  for (const id of ["2", "other-topic"]) assert.match(check(["1", id]).join(), /t\/rule: drill outside/);
+});
+
 test("what can be seen moving is counted, and never a gap", () => {
   const fig = { visual: { t: "player", frames: [{}] } }, words = [{ core: [{ t: "p", text: "x" }] }], live = [{ core: [], deep: [{ t: "trace", rows: [["1"], ["2"]] }] }];
   const r = exam({ tier: "C", coming: [], cheat: { t: 1 }, proof: [1], sections: words, pyqs: [q("1", { sol: fig }), q("2", { sol: { steps: ["s"], visual: [] } })] });

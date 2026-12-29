@@ -45,7 +45,7 @@ function blocks(c) {
   const head = tags => "\n" + tags + "\n";
   /* the pages with their own HTML take their sharing tags here; entries.js writes the other exams whole */
   const oppe = headTags({ title: "PDSA OPPE practice in Python, free", path: "oppe/",
-    description: "PDSA OPPE practice for IIT Madras BS: original Python problems, coding drills, visual dry runs and timed mocks. Free. Unofficial." });
+    description: "PDSA OPPE practice for IIT Madras BS: original Python problems, coding drills and visual dry runs. Free. Unofficial." });
   const shares = c.ready.filter(e => e.legacy || e.pilot).map(e => [e.dir + "/index.html", "share", head(examShare(e))]);
   return [
     ["_redirects", "redirects", "\n" + short.join("\n") + "\n"],

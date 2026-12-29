@@ -19,6 +19,34 @@ async function draw(name, hash, o) {
 }
 const primaries = html => (html.replace(/<article class="nh-q"[\s\S]*?<\/article>/g, "").match(/class="[^"]*\bnh-btn-primary\b/g) || []).length;
 
+test("Home offers the date form only for an undated ready End term and respects the local override", async () => {
+  const app = makeApp(), home = surface("home");
+  app.manifest.exams.et = { ...app.manifest.exams.e1, examDate: "" };
+  const render = () => home.render({ app, route: app.router.parse("#home"), exam: "et", state: app.store.get(), now: app.now() }).html;
+  assert.match(render(), /data-r="date"/);
+  assert.ok(primaries(render()) <= 1);
+  assert.doesNotMatch((await draw("home", "#home", { examDate: "" })).out.html, /data-r="date"/);
+  app.manifest.exams.et.status = "planned";
+  assert.doesNotMatch(render(), /data-r="date"/);
+  app.manifest.exams.et.status = "ready";
+  let submit, refreshed = 0;
+  const field = { value: "" }, message = {};
+  const form = { elements: { d: field }, querySelector: () => message, addEventListener: (_, fn) => { submit = fn; } };
+  app.refresh = () => refreshed++;
+  require("../surfaces/_ui.js").bindDate({ querySelector: () => form }, app, "et");
+  submit({ preventDefault() {} });
+  assert.match(message.textContent, /full date/);
+  assert.equal(refreshed, 0);
+  field.value = "2026-12-24";
+  submit({ preventDefault() {} });
+  assert.equal(refreshed, 1);
+  assert.equal(app.examDate("et"), field.value);
+  assert.doesNotMatch(render(), /data-r="date"/);
+  app.setExamDate("et", "");
+  app.manifest.exams.et.examDate = "2026-12-20";
+  assert.doesNotMatch(render(), /data-r="date"/);
+});
+
 test("Today with no exam date asks for one and still offers the triage and the cheat sheet", async () => {
   const { out, text } = await draw("today", "#today", { examDate: "" });
   assert.ok(/data-r="date"/.test(out.html), "a date form");

@@ -52,6 +52,13 @@ function checkTier(entry, tree) {
   const cheat = filled(APP.cheat), proof = (APP.backtest?.items || []).length > 0;
   if (!cheat && !coming.has("cheat")) errors.push('the cheat sheet is empty: write one, or list "cheat" under manifest.coming in site.json');
   if (!proof && !coming.has("proof")) errors.push('PYQ Proof is empty: list "proof" under manifest.coming in site.json');
+  // Match cheat.js drillOf: a card can only open study questions from its own topic.
+  for (const [topic, sheet] of Object.entries(APP.cheat || {})) {
+    const eligible = new Set((packs[topic] || []).filter(q => !reserved.includes(q.paper)).map(q => String(q.id)));
+    for (const card of sheet.cards || []) {
+      if (card.drill?.some(id => !eligible.has(String(id)))) errors.push(topic + "/" + card.id + ": drill outside this topic's study questions");
+    }
+  }
   if (m.teacher) {
     const none = (m.teacher.topics || []).filter(id => !filled(APP.teacher?.[id]));
     if (none.length || !(m.teacher.topics || []).length) errors.push("the Teacher board is offered but empty" + (none.length ? " for " + none.join(", ") : ""));

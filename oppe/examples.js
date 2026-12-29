@@ -182,6 +182,10 @@ for x in a:
     result.append(total)
 print(*result)`,
 };
+// Legacy slots belong to a different bank. Only bind a reviewed program by stable problem ID.
+const reviewed = new Map();
 export function example(q) {
-  return examples[q.set + "-" + q.number]?.(!!q.base) ?? solutions[q.set + "-" + q.number];
+  const slot = reviewed.get(q.id);
+  if (!slot) return null;
+  return examples[slot]?.(!!q.base) ?? solutions[slot];
 }

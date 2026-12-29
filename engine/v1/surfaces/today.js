@@ -94,8 +94,7 @@
       if (panicNow) h += '<div class="nh-notice nh-panic-note" role="status"><p><b>' + (clock.days === 0 ? "Exam day." : "Under " + (clock.hoursLeft <= 24 ? 24 : 48) + " hours to go.") + "</b> Revision only: the traps, your mistakes and the checklist.</p>"
         + '<a class="nh-btn nh-btn-primary" href="' + esc(app.href("panic")) + '">Open the 24-hours-to-go plan</a></div>';
       if (clock.state === "undated" || clock.state === "past") {
-        h += '<form class="nh-datebox" data-r="date" novalidate><div class="nh-field"><label for="nh-exam-date">' + (clock.state === "past" ? "A later date for " : "When is ") + esc(label) + (clock.state === "past" ? "?" : "?") + '</label><input id="nh-exam-date" class="nh-input" type="date" name="d" value="' + esc(app.examDate(exam) || "") + '"></div>'
-          + '<button type="submit" class="nh-btn' + (clock.state === "undated" ? " nh-btn-primary" : "") + '">Save the date</button><p class="nh-small nh-muted">Kept on this device only. With a date, this page plans the last week for you.</p><p class="nh-small" data-r="date-msg" role="status"></p></form>';
+        h += U.dateForm(app, exam, label, clock);
       } else {
         h += stripHtml(clock, shownDay, plans, done) + '<div data-r="plan">' + planHtml(app, plan, done, !panicNow && first ? first.id : "") + "</div>";
       }
@@ -139,13 +138,7 @@
               const b = root.querySelector('[data-day="' + day + '"]'); if (b) b.querySelector(".nh-day-m").textContent = plans[day].tasks.every(t => cur[t.id]) ? "✓" : b.getAttribute("aria-current") ? "now" : "";
             }
           });
-          const form = root.querySelector('[data-r="date"]');
-          if (form) form.addEventListener("submit", e => {
-            e.preventDefault();
-            const v = form.elements.d.value, m = root.querySelector('[data-r="date-msg"]');
-            if (!E.parseDay(v)) { m.textContent = "Choose a full date."; return; }
-            app.setExamDate(exam, v); app.refresh();
-          });
+          U.bindDate(root, app, exam);
           return stopPrompts;
         }
       };
