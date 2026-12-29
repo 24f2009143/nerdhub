@@ -19,6 +19,10 @@ function hub(html, destinations, oppes) {
   if (!html.includes(start) || !html.includes(end)) throw Error("index.html: missing catalog card markers");
   const chips = list => list.length === 1 && list[0].legacy ? '<span class="card__exam">' + esc(list[0].label) + "</span>"
     : list.map(e => '<a class="card__exam" href="/' + e.dir + '/" aria-label="' + esc(e.short + " " + e.label) + '">' + esc(e.label) + "</a>").join("");
+  const progress = list => list.filter(e => e.progress).sort((a, b) => Number(b.legacy) - Number(a.legacy)).map(e =>
+    '<div data-progress="' + e.dir + '" hidden><span class="card__done" hidden></span>' +
+    '<div class="card__meter" role="progressbar" aria-label="' + esc(e.short + " " + e.label) + ' past questions solved" aria-valuemin="0" hidden><i class="card__tried"></i><i class="card__solved"></i></div></div>'
+  ).join("");
   const order = ["q1", "q2", "et"], bySubject = new Map();
   for (const e of destinations) bySubject.set(e.subject, [...(bySubject.get(e.subject) || []), e]);
   const plain = [];
@@ -28,11 +32,13 @@ function hub(html, destinations, oppes) {
     const m = head.exec(html);
     if (m) {
       html = html.replace(head, (_, open) => open + chips(list));
+      const slots = new RegExp('(<li [^>]*data-subject="' + subject + '"[^>]*>[\\s\\S]*?</h2>[^\\n]*?</div>)(?:\\n          <div data-progress=[^\\n]*)?');
+      html = html.replace(slots, (_, heading) => heading + "\n          " + progress(list));
       html = html.replace(new RegExp('data-subject="' + subject + '"(?: data-level="[^"]*")?(?: data-accent="[^"]*")?'), 'data-subject="' + subject + '" data-level="' + list[0].level + '" data-accent="' + list[0].accent + '"');
     } else {
       const e = list[0];
       plain.push('<li class="card" data-subject="' + subject + '" data-level="' + e.level + '" data-accent="' + e.accent + '"><div class="card__head"><h2 id="w-' + subject + '" tabindex="-1">' + esc(e.short) + "</h2>" + chips(list) +
-        '</div><p class="card__line">' + esc(e.title) + "</p></li>");
+        '</div>' + progress(list) + '<p class="card__line">' + esc(e.title) + "</p></li>");
     }
   }
   for (const e of oppes) plain.push('<li class="card"><div class="card__head"><h2>' + esc(e.short) + ' OPPE</h2></div><p class="card__line">' + esc(e.title + " · " + e.detail) +

@@ -282,3 +282,18 @@ test("only a past question is given a link, in any mode it is shown in", () => {
   } finally { Q.mount = real; }
   assert.deepEqual(got, ["https://example.test/course/#pyq/e1:1", "https://example.test/course/#pyq/e1:1", null]);
 });
+
+test("Revise and Cheat offer eligible drills on notes and formulas and label missing matches", () => {
+  const app = makeApp();
+  app.pyqsFor = () => [{ id: "one" }, { id: "two", protected: true }];
+  app.isReserved = q => q.protected;
+  for (const parts of [undefined, []]) {
+    const c = { id: "rule", title: "Rule", parts, drill: ["two"] };
+    app.data.cheat = { t1: { cards: [c] } };
+    const render = () => surface("cheat").topicCards(app, { id: "t1" }, "e1", {});
+    assert.match(render(), /No matching past question/);
+    assert.doesNotMatch(render(), /data-drill=/);
+    c.drill.push("one");
+    assert.match(render(), /data-drill="t1:rule".*1 past question/);
+  }
+});

@@ -25,8 +25,12 @@
     if (e.note) h += '<div class="nh-prose">' + rich(e.note) + "</div>";
     return h;
   }
-  function card(c) {
-    let h = '<details class="nh-fold" data-card="' + esc(c.id) + '"><summary>' + inline(c.title || c.id) + "</summary>";
+  function drillLink(key, drills) {
+    if (!drills) return '<p class="nh-small nh-muted nh-no-print">No matching past question is available for this card.</p>';
+    return '<div class="nh-row nh-no-print"><button type="button" class="nh-btn nh-btn-sm nh-btn-primary" data-drill="' + esc(key) + '" aria-expanded="false">Drill this card</button><span class="nh-small nh-muted">' + R.plural(drills, "past question") + '</span></div><div class="nh-drill nh-no-print" data-r="drill" hidden></div>';
+  }
+  function card(c, key, drills) {
+    let h = '<details class="nh-fold" data-card="' + esc(key) + '"><summary>' + inline(c.title || c.id) + "</summary>";
     if (c.idea) h += '<div class="nh-prose">' + rich(c.idea) + "</div>";
     if (c.spot && c.spot.length) h += "<h5>How to spot it</h5><ul>" + c.spot.map(x => "<li>" + inline(x) + "</li>").join("") + "</ul>";
     if (c.code) h += R.code(c.code, "", { compact: true });
@@ -37,7 +41,7 @@
     if (c.unseen) h += '<aside class="nh-co nh-co-cue"><div class="nh-co-title">Not asked yet</div><div class="nh-prose">' + rich(c.unseen) + "</div></aside>";
     if (c.trick) h += '<aside class="nh-co nh-co-tip"><div class="nh-co-title">Trick</div><div class="nh-prose">' + rich(c.trick) + "</div></aside>";
     if (c.trap) h += '<aside class="nh-co nh-co-warn"><div class="nh-co-title">Trap</div><div class="nh-prose">' + rich(c.trap) + "</div></aside>";
-    return h + "</details>";
+    return h + drillLink(key, drills) + "</details>";
   }
   const tone = n => (n >= 1 && n <= 5 ? Math.floor(n) : 1);
   /** the past questions a card drills: the ones it names, never one from the paper kept unseen, revealed or not */
@@ -65,7 +69,7 @@
     if (c.trick) h += '<aside class="nh-bc-note" data-kind="trick"><b>Exam trick</b><div class="nh-prose">' + rich(c.trick) + "</div></aside>";
     if (c.trap) h += '<aside class="nh-bc-note" data-kind="trap"><b>IITM trap</b><div class="nh-prose">' + rich(c.trap) + "</div></aside>";
     h += "</div>";
-    if (drills) h += '<div class="nh-row nh-no-print"><button type="button" class="nh-btn nh-btn-sm nh-btn-primary" data-drill="' + esc(key) + '" aria-expanded="false">Drill this formula</button><span class="nh-small nh-muted">' + R.plural(drills, "past question") + '</span></div><div class="nh-drill nh-no-print" data-r="drill" hidden></div>';
+    h += drillLink(key, drills);
     return h + "</article>";
   }
   function fallback(t) {
@@ -110,8 +114,9 @@
     if (!hasCards(app, m.id)) return '<div data-f-item data-topic="' + esc(m.id) + '" data-key="" data-pinned="0">' + fallback(app.data.topics[m.id] || {}) + "</div>";
     return '<ul class="nh-lookup nh-cards">' + app.data.cheat[m.id].cards.map(c => {
       const key = "cheat:" + m.id + ":card:" + c.id, on = ' data-pinned="' + (pins[key] ? 1 : 0) + '"', pin = pinBtn(key, c.title || c.id, pins[key]);
-      if (c.parts) return item(m.id, key, bento(c, m.id + ":" + c.id, drillOf(app, m.id, exam, c).length, pin), on);
-      return item(m.id, key, '<div class="nh-cardhead">' + card(c).replace('data-card="' + esc(c.id) + '"', 'data-card="' + esc(m.id + ":" + c.id) + '"') + pin + "</div>", on);
+      const ref = m.id + ":" + c.id, drills = drillOf(app, m.id, exam, c).length;
+      if (c.parts) return item(m.id, key, bento(c, ref, drills, pin), on);
+      return item(m.id, key, '<div class="nh-cardhead">' + card(c, ref, drills) + pin + "</div>", on);
     }).join("") + "</ul>";
   }
   /** the buttons on the cards: pin, open a card from a row, and drill its past questions */
@@ -120,7 +125,7 @@
     /* the questions are built on the first press, under their card */
     function drill(btn) {
       const box = btn.closest("[data-card]").querySelector('[data-r="drill"]'), open = box.hidden, ids = btn.dataset.drill.split(":");
-      box.hidden = !open; btn.setAttribute("aria-expanded", String(open)); btn.textContent = open ? "Close the drill" : "Drill this formula";
+      box.hidden = !open; btn.setAttribute("aria-expanded", String(open)); btn.textContent = open ? "Close the drill" : "Drill this card";
       if (!open || box.dataset.done) return;
       const c = (((app.data.cheat || {})[ids[0]] || {}).cards || []).find(x => x.id === ids[1]);
       if (!c) return;

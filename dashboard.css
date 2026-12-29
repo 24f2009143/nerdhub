@@ -45,11 +45,15 @@ a.card__exam:hover { background: var(--nh-on); }
 /* what you have done: a chip of its own, in the colour of progress */
 .card__done { order: 4; margin-left: auto; background: var(--nh-example-wash); color: var(--nh-example); font-weight: 650; font-variant-numeric: tabular-nums; }
 .card__line { margin-top: 12px; color: var(--nh-text-dim); font-size: 0.9rem; line-height: 1.5; }
-/* once every course is begun their progress stands where they said what they are about; until then the cards of a row stay alike */
-.cards:not(:has(.card__meter[hidden])) .card__line { display: none; }
+/* On return, make room for Continue and exam progress without pushing the next row down. */
+.cards:has([data-progress]:not([hidden])) .card__line { display: none; }
+.card [data-progress]:not([hidden]) { display: flex; align-items: center; gap: 8px; margin-top: 4px; }
+[data-progress] .card__done { order: 0; min-height: 22px; margin: 0; }
+[data-progress] .card__meter { flex: 1; margin: 0; }
+.card:has([data-progress]:not([hidden])) .card__facts { margin-top: 4px; }
 .card__facts { margin-top: 10px; margin-bottom: 8px; letter-spacing: -0.01em; font: 400 0.765rem / 1.5 var(--nh-font-sans); font-variant-numeric: tabular-nums; color: var(--nh-text-faint); }
 .card__facts b { color: var(--nh-text); font-weight: 620; }
-.card__meter { position: relative; height: 6px; margin-bottom: 14px; overflow: hidden; border-radius: 3px; background: var(--nh-hover); }
+.card__meter { position: relative; height: 6px; margin: 4px 0 2px; overflow: hidden; border-radius: 3px; background: var(--nh-hover); }
 .card__meter i { position: absolute; inset: 0 auto 0 0; font-style: normal; }
 .card__tried { background: color-mix(in srgb, var(--nh-example) 38%, var(--nh-hover)); }
 .card__solved { background: var(--nh-example); }
@@ -79,8 +83,6 @@ a.card__exam:hover { background: var(--nh-on); }
 }
 .oppe-catalog .hub-intro { display: block; }
 
-#endterm-progress:empty { display: none; }
-#endterm-progress { order: 4; font: 500 var(--nh-text-xs)/1.5 var(--nh-font-sans); font-variant-numeric: tabular-nums; color: var(--nh-text-dim); }
 .card__head h2 { scroll-margin-top: 16px; }
 .card:has(h2:target) { box-shadow: var(--nh-pick); }
 

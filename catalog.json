@@ -12,7 +12,7 @@
       "guide": { "topic1": "#topic-divide-conquer", "mit": true },
       "exams": {
         "q2": { "route": "pdsa", "engine": "legacy", "tier": "C", "questions": 159, "progress": true },
-        "et": { "tier": "A", "topicPages": true, "questions": 654 }
+        "et": { "tier": "A", "topicPages": true, "questions": 654, "progress": true }
       }
     },
     {
@@ -23,7 +23,7 @@
       "accent": "amethyst",
       "guide": { "topic1": "#t-linear-regression", "resumes": true, "sideMenu": true },
       "exams": {
-        "q1": { "route": "mlt/q1", "engine": "v1", "tier": "C", "topicPages": true, "questions": 138 },
+        "q1": { "route": "mlt/q1", "engine": "v1", "tier": "C", "topicPages": true, "questions": 138, "progress": true },
         "q2": { "route": "mlt", "engine": "legacy", "tier": "C", "questions": 161, "progress": true, "searchName": "MLT Quiz 2" },
         "et": {
           "route": "mlt/endterm",
@@ -51,7 +51,7 @@
       "guide": { "topic1": "#topic/web-arch", "mit": true },
       "exams": {
         "q2": { "route": "mad1", "engine": "legacy", "tier": "C", "questions": 160, "progress": true },
-        "et": { "tier": "A", "topicPages": true, "questions": 654 }
+        "et": { "tier": "A", "topicPages": true, "questions": 654, "progress": true }
       }
     },
     {
@@ -62,9 +62,9 @@
       "accent": "ruby",
       "guide": { "topic1": "#topic/eigen-diagonalization", "mit": true },
       "exams": {
-        "q1": { "route": "mlf/q1", "engine": "v1", "tier": "C", "topicPages": true, "questions": 153 },
+        "q1": { "route": "mlf/q1", "engine": "v1", "tier": "C", "topicPages": true, "questions": 153, "progress": true },
         "q2": { "route": "mlf", "engine": "legacy", "tier": "C", "questions": 140, "progress": true },
-        "et": { "route": "mlf/et", "engine": "v1", "tier": "C", "topicPages": true, "questions": 307 }
+        "et": { "route": "mlf/et", "engine": "v1", "tier": "C", "topicPages": true, "questions": 307, "progress": true }
       }
     },
     {
@@ -76,7 +76,7 @@
       "guide": { "topic1": "#topic/oop-dispatch" },
       "exams": {
         "q2": { "route": "java", "engine": "legacy", "tier": "C", "questions": 135, "progress": true },
-        "et": { "tier": "A", "topicPages": true, "questions": 595 }
+        "et": { "tier": "A", "topicPages": true, "questions": 595, "progress": true }
       }
     },
     {
@@ -85,7 +85,7 @@
       "title": "Mathematics for Data Science II",
       "level": "foundation",
       "accent": "sapphire",
-      "exams": { "et": { "tier": "B", "topicPages": true, "questions": 279 } }
+      "exams": { "et": { "tier": "B", "topicPages": true, "questions": 279, "progress": true } }
     },
     {
       "id": "stats1",
@@ -93,7 +93,7 @@
       "title": "Statistics for Data Science I",
       "level": "foundation",
       "accent": "peridot",
-      "exams": { "et": { "tier": "B", "topicPages": true, "questions": 74 } }
+      "exams": { "et": { "tier": "B", "topicPages": true, "questions": 74, "progress": true } }
     },
     {
       "id": "math1",
@@ -101,7 +101,7 @@
       "title": "Mathematics for Data Science I",
       "level": "foundation",
       "accent": "amethyst",
-      "exams": { "et": { "tier": "B", "topicPages": true, "questions": 176 } }
+      "exams": { "et": { "tier": "B", "topicPages": true, "questions": 176, "progress": true } }
     },
     {
       "id": "stats2",
@@ -109,7 +109,7 @@
       "title": "Statistics for Data Science II",
       "level": "foundation",
       "accent": "ruby",
-      "exams": { "et": { "tier": "B", "topicPages": true, "questions": 218 } }
+      "exams": { "et": { "tier": "B", "topicPages": true, "questions": 218, "progress": true } }
     },
     {
       "id": "ct",
@@ -117,7 +117,7 @@
       "title": "Computational Thinking",
       "level": "foundation",
       "accent": "jade",
-      "exams": { "et": { "tier": "B", "topicPages": true, "questions": 258 } }
+      "exams": { "et": { "tier": "B", "topicPages": true, "questions": 258, "progress": true } }
     },
     {
       "id": "dbms",
@@ -125,7 +125,7 @@
       "title": "Database Management Systems",
       "level": "programming",
       "accent": "aquamarine",
-      "exams": { "et": { "tier": "A", "topicPages": true, "questions": 483 } }
+      "exams": { "et": { "tier": "A", "topicPages": true, "questions": 483, "progress": true } }
     },
     {
       "id": "python",
@@ -133,7 +133,7 @@
       "title": "Programming in Python",
       "level": "foundation",
       "accent": "aquamarine",
-      "exams": { "et": { "tier": "A", "topicPages": true, "questions": 258 } }
+      "exams": { "et": { "tier": "A", "topicPages": true, "questions": 258, "progress": true } }
     },
     {
       "id": "tds",
@@ -141,7 +141,7 @@
       "title": "Tools in Data Science",
       "level": "data-science",
       "accent": "jade",
-      "exams": { "et": { "tier": "A", "topicPages": true, "questions": 478 } }
+      "exams": { "et": { "tier": "A", "topicPages": true, "questions": 478, "progress": true } }
     },
     {
       "id": "sc",
@@ -149,7 +149,7 @@
       "title": "System Commands",
       "level": "programming",
       "accent": "jade",
-      "exams": { "et": { "tier": "A", "topicPages": true, "questions": 398, "reservedPaper": "13 Sep 2026 AN" } }
+      "exams": { "et": { "tier": "A", "topicPages": true, "questions": 398, "progress": true, "reservedPaper": "13 Sep 2026 AN" } }
     },
     {
       "id": "ba",
@@ -157,7 +157,7 @@
       "title": "Business Analytics",
       "level": "data-science",
       "accent": "jade",
-      "exams": { "et": { "tier": "C", "topicPages": true, "questions": 616, "reservedPaper": "13 Sep 2026 AN" } }
+      "exams": { "et": { "tier": "C", "topicPages": true, "questions": 616, "progress": true, "reservedPaper": "13 Sep 2026 AN" } }
     },
     {
       "id": "bdm",
@@ -165,7 +165,7 @@
       "title": "Business Data Management",
       "level": "data-science",
       "accent": "sapphire",
-      "exams": { "et": { "tier": "A", "topicPages": true, "questions": 516, "reservedPaper": "13 Sep 2026 AN" } }
+      "exams": { "et": { "tier": "A", "topicPages": true, "questions": 516, "progress": true, "reservedPaper": "13 Sep 2026 AN" } }
     },
     {
       "id": "english1",
@@ -173,7 +173,7 @@
       "title": "English I",
       "level": "foundation",
       "accent": "peridot",
-      "exams": { "et": { "tier": "A", "topicPages": true, "questions": 1406, "reservedPaper": "13 Sep 2026" } }
+      "exams": { "et": { "tier": "A", "topicPages": true, "questions": 1406, "progress": true, "reservedPaper": "13 Sep 2026" } }
     },
     {
       "id": "english2",
@@ -181,14 +181,14 @@
       "title": "English II",
       "level": "foundation",
       "accent": "aquamarine",
-      "exams": { "et": { "tier": "A", "topicPages": true, "questions": 1104, "reservedPaper": "13 Sep 2026" } }
+      "exams": { "et": { "tier": "A", "topicPages": true, "questions": 1104, "progress": true, "reservedPaper": "13 Sep 2026" } }
     },
     {
       "id": "mlp",
       "short": "MLP",
       "title": "Machine Learning Practice",
       "level": "data-science",
-      "exams": { "et": { "tier": "C", "topicPages": true, "questions": 792 } },
+      "exams": { "et": { "tier": "C", "topicPages": true, "questions": 792, "progress": true } },
       "accent": "peridot"
     },
     {
@@ -197,7 +197,7 @@
       "title": "Modern Application Development II",
       "level": "programming",
       "accent": "aquamarine",
-      "exams": { "et": { "tier": "A", "topicPages": true, "questions": 575, "reservedPaper": "13 Sep 2026 AN" } }
+      "exams": { "et": { "tier": "A", "topicPages": true, "questions": 575, "progress": true, "reservedPaper": "13 Sep 2026 AN" } }
     }
   ]
 }

@@ -221,7 +221,7 @@ const WANT = { pdsa: [40, 30], mlt: [20, 5], mad1: [16, 16], mlf: [70, 35], java
     where = "seeded " + s;
     const c = await ev(`(function(){var c=document.querySelector('.card[data-subject=${s}]'),m=c.querySelector('[role=progressbar]');return {done:c.querySelector('.card__done').textContent,shown:m.getBoundingClientRect().height,now:+m.getAttribute('aria-valuenow'),max:+m.getAttribute('aria-valuemax'),tw:m.querySelector('.card__tried').style.width,sw:m.querySelector('.card__solved').style.width,links:[].map.call(c.querySelectorAll('.card__actions a'),function(a){return a.getAttribute('href')})}})()`);
     const [att, right] = WANT[s], total = bank[s];
-    ok(c.done === `${s === "mlt" ? "Quiz 2 · " : ""}${right}/${total} solved`, "card " + c.done);
+    ok(c.done === `Quiz 2 · ${right}/${total} solved`, "card " + c.done);
     ok(c.shown === 6 && c.now === right && c.max === total && Math.abs(parseFloat(c.tw) - 100 * att / total) < 0.01 && Math.abs(parseFloat(c.sw) - 100 * right / total) < 0.01, "progress bar " + JSON.stringify(c));
     const at = destinations.get(s);
     ok(c.links.join() === `${at},${at}study/,${at}#panic,${at}#proof`, "links " + c.links);
@@ -249,9 +249,19 @@ const WANT = { pdsa: [40, 30], mlt: [20, 5], mad1: [16, 16], mlf: [70, 35], java
   await hub();
   r = await resume();
   ok(r[0] === "/mlt/endterm/#topic/et-estimation/pyqs" && r[1].includes("MLT End term: Estimation"), "End term link " + r);
-  ok(await ev("document.getElementById('endterm-progress').textContent === 'End term · 1/189 solved' && document.querySelector('[data-subject=mlt] .card__done').textContent === 'Quiz 2 · 5/161 solved'"), "exam totals stay separate");
+  ok(await ev("document.querySelector('[data-progress=\"mlt/endterm\"] .card__done').textContent === 'End term · 1/189 solved' && document.querySelector('[data-subject=mlt] .card__done').textContent === 'Quiz 2 · 5/161 solved'"), "exam totals stay separate");
   await ev("localStorage.removeItem('nerdhub:mlt:v1'); localStorage.removeItem('nerdhub:visit:mlt/endterm')");
 
+  where = "all written exams";
+  for (const e of catalog.exams) {
+    const key = "nerdhub:" + (e.pilot ? e.subject : e.id) + ":v1", hash = "#topic/example/lesson/unit";
+    const record = { ans: { [e.exam + ":1"]: { ok: true, pyq: true }, [e.exam + ":2"]: { ok: true, unscored: true },
+      [e.exam + ":check"]: { ok: true, pyq: false }, "q2:other": { ok: true } }, prefs: { last: { hash } }, savedAt: Date.now() + 60000 };
+    await ev(`localStorage.setItem("${key}",${JSON.stringify(JSON.stringify(record))});dispatchEvent(new Event("storage"));true`);
+    ok((await resume())[0] === "/" + e.dir + "/" + hash, e.id + " resumes the lesson");
+    ok(await ev(`document.querySelector('[data-progress="${e.dir}"] [role=progressbar]').getAttribute('aria-valuetext') === "1 solved, 2 attempted of ${e.questions}"`), e.id + " keeps exam totals separate");
+    await ev(`localStorage.removeItem("${key}")`);
+  }
   where = "install"; await view(1280, "dark"); await hub();
   await ev(`(function(){var e=new Event('beforeinstallprompt',{cancelable:true});e.prompt=function(){window.__prompted=1};window.dispatchEvent(e);window.__prevented=e.defaultPrevented;return true})()`);
   ok(await ev("__prevented&&!document.getElementById('db-install').hidden&&document.getElementById('db-install').getBoundingClientRect().height>0"), "install button shown");

@@ -9,6 +9,7 @@
  *   MLF, MAD 1,   nerdhub:<slug>:v<n>   {ans{uid:{ok,t,pyq,unscored}}, pins{}, prefs.last, savedAt}
  *   Java
  *   MLT End term  nerdhub:mlt:v1        {ans{"et:<id>":{ok,t}}, prefs.last:{hash,title,t}}
+ *   Other v1 exams nerdhub:<subject>-<exam>:v<n>
  *   all entries      nerdhub:visit:<slug>  {hash, at}   written by pwa.js
  */
 (function () {
@@ -17,11 +18,32 @@
   /* from catalog.json (node tools/entries.js write). total = past questions on each site; tests/hub_pwa_test.js checks these against the data files */
   var SUBJECTS = [/* catalog:subjects */
     { slug: "pdsa", name: "PDSA", total: 159 },
+    { slug: "pdsa/et", store: "pdsa-et", exam: "et", label: "End term", name: "PDSA End term", total: 654 },
     { slug: "mlt", name: "MLT", total: 161 },
-    { slug: "mlt/endterm", store: "mlt", exam: "et", name: "MLT End term", total: 189 },
+    { slug: "mlt/q1", store: "mlt-q1", exam: "q1", label: "Quiz 1", name: "MLT Quiz 1", total: 138 },
+    { slug: "mlt/endterm", store: "mlt", exam: "et", label: "End term", name: "MLT End term", total: 189 },
     { slug: "mad1", name: "MAD 1", total: 160 },
+    { slug: "mad1/et", store: "mad1-et", exam: "et", label: "End term", name: "MAD 1 End term", total: 654 },
     { slug: "mlf", name: "MLF", total: 140 },
-    { slug: "java", name: "Java", total: 135 }
+    { slug: "mlf/q1", store: "mlf-q1", exam: "q1", label: "Quiz 1", name: "MLF Quiz 1", total: 153 },
+    { slug: "mlf/et", store: "mlf-et", exam: "et", label: "End term", name: "MLF End term", total: 307 },
+    { slug: "java", name: "Java", total: 135 },
+    { slug: "java/et", store: "java-et", exam: "et", label: "End term", name: "Java End term", total: 595 },
+    { slug: "math2/et", store: "math2-et", exam: "et", label: "End term", name: "Maths 2 End term", total: 279 },
+    { slug: "stats1/et", store: "stats1-et", exam: "et", label: "End term", name: "Stats 1 End term", total: 74 },
+    { slug: "math1/et", store: "math1-et", exam: "et", label: "End term", name: "Maths 1 End term", total: 176 },
+    { slug: "stats2/et", store: "stats2-et", exam: "et", label: "End term", name: "Stats 2 End term", total: 218 },
+    { slug: "ct/et", store: "ct-et", exam: "et", label: "End term", name: "CT End term", total: 258 },
+    { slug: "dbms/et", store: "dbms-et", exam: "et", label: "End term", name: "DBMS End term", total: 483 },
+    { slug: "python/et", store: "python-et", exam: "et", label: "End term", name: "Python End term", total: 258 },
+    { slug: "tds/et", store: "tds-et", exam: "et", label: "End term", name: "TDS End term", total: 478 },
+    { slug: "sc/et", store: "sc-et", exam: "et", label: "End term", name: "SC End term", total: 398 },
+    { slug: "ba/et", store: "ba-et", exam: "et", label: "End term", name: "BA End term", total: 616 },
+    { slug: "bdm/et", store: "bdm-et", exam: "et", label: "End term", name: "BDM End term", total: 516 },
+    { slug: "english1/et", store: "english1-et", exam: "et", label: "End term", name: "English I End term", total: 1406 },
+    { slug: "english2/et", store: "english2-et", exam: "et", label: "End term", name: "English II End term", total: 1104 },
+    { slug: "mlp/et", store: "mlp-et", exam: "et", label: "End term", name: "MLP End term", total: 792 },
+    { slug: "mad2/et", store: "mad2-et", exam: "et", label: "End term", name: "MAD 2 End term", total: 575 }
   /* end catalog:subjects */];
 
   function obj(v) { return v && typeof v === "object" ? v : {}; }
@@ -43,7 +65,7 @@
   }
 
   function stats(sub) {
-    var s = { slug: sub.slug, name: sub.name, total: sub.total, attempted: 0, solved: 0, at: 0, route: "", title: "" };
+    var s = { slug: sub.slug, name: sub.name, label: sub.label || "Quiz 2", total: sub.total, attempted: 0, solved: 0, at: 0, route: "", title: "" };
     var answerAt = 0, saved = null, savedRoute = "", savedAt = 0;
     function answer(ok, unscored, t) {
       s.attempted++;
@@ -80,13 +102,13 @@
         Object.keys(ans).forEach(function (k) {
           var a = ans[k];
           if (!a || typeof a !== "object") return;
-          if (sub.exam && !k.startsWith(sub.exam + ":")) return;   /* exams of one subject share a store */
-          var isPyq = sub.slug === "pdsa" ? /^\d{9,}$/.test(k) : a.pyq === true || /^(q1|q2|et):/.test(k);
+          if (!k.startsWith((sub.exam || "q2") + ":") && (sub.exam || /^(q1|q2|et):/.test(k))) return;   /* exams of one subject share a store */
+          var isPyq = sub.slug === "pdsa" ? /^\d{9,}$/.test(k) : a.pyq === true || (a.pyq == null && /^(q1|q2|et):/.test(k));
           if (isPyq) answer(!!a.ok, !!a.unscored, a.t); else answerAt = Math.max(answerAt, num(a.t));
         });
         var place = obj(saved.prefs).last;
         savedRoute = route(typeof place === "string" ? place : obj(place).hash);
-        savedAt = num(saved.savedAt);
+        savedAt = Math.max(num(saved.savedAt), num(obj(place).t));
       }
     }
 
@@ -154,22 +176,22 @@
 
   /* a card says nothing about progress until there is some */
   function drawCard(s) {
-    if (s.slug === "mlt/endterm") {
-      var progress = document.getElementById("endterm-progress");
-      if (progress) progress.textContent = s.attempted ? "End term · " + s.solved + "/" + s.total + " solved" : "";
-      return;
+    var slot = document.querySelector('[data-progress="' + s.slug + '"]');
+    if (!slot) return;
+    var done = slot.querySelector(".card__done"), bar = slot.querySelector(".card__meter");
+    slot.hidden = !s.attempted;
+    if (done) {
+      done.hidden = !s.attempted;
+      done.textContent = s.attempted ? s.label + " · " + s.solved + "/" + s.total + " solved" : "";
+      done.title = s.attempted ? s.attempted + " attempted. Solved means your latest answer was right." : "";
     }
-    var card = document.querySelector('.card[data-subject="' + s.slug + '"]');
-    if (!card) return;
-    var done = card.querySelector(".card__done"), bar = card.querySelector(".card__meter");
-    done.hidden = bar.hidden = !s.attempted;
-    done.textContent = s.attempted ? s.solved + "/" + s.total + " solved" : "";
-    if (s.slug === "mlt" && s.attempted) done.textContent = "Quiz 2 · " + done.textContent;
-    done.title = s.attempted ? s.attempted + " attempted; solved means your latest answer was right" : "";
+    if (!bar) return;
+    bar.hidden = !s.attempted;
     bar.setAttribute("aria-valuemax", s.total); bar.setAttribute("aria-valuenow", s.solved);
     bar.setAttribute("aria-valuetext", s.solved + " solved, " + s.attempted + " attempted of " + s.total);
-    bar.querySelector(".card__tried").style.width = pct(s.attempted, s.total) + "%";
-    bar.querySelector(".card__solved").style.width = pct(s.solved, s.total) + "%";
+    var tried = bar.querySelector(".card__tried"), solved = bar.querySelector(".card__solved");
+    if (tried) tried.style.width = pct(s.attempted, s.total) + "%";
+    if (solved) solved.style.width = pct(s.solved, s.total) + "%";
   }
 
   function render() {
