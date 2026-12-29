@@ -8,10 +8,6 @@ APP.manifest = {
  "hubUrl": "../../",
  "fullCourse": false,
  "officialKeys": true,
- "coming": [
-  "proof",
-  "cheat"
- ],
  "exams": {
   "et": {
    "label": "End term",
@@ -42,7 +38,7 @@ APP.manifest = {
    "id": "e1-phonetics",
    "name": "Phonetics, vowel and consonant sounds",
    "short": "Phonetics",
-   "why": "Name vowel and consonant sounds, diphthongs and consonant clusters.",
+   "why": "Most marks here come from sound-identification sets, which mix same-sound questions with passage blanks and word meanings; the rest test puffs, clusters, glides and vowel length.",
    "status": "ready",
    "weeks": [],
    "subs": [
@@ -69,7 +65,7 @@ APP.manifest = {
    "id": "e1-stress",
    "name": "Word stress, syllables and intonation",
    "short": "Stress & syllables",
-   "why": "Count syllables and place the primary stress in a word.",
+   "why": "The exam asks you to count or name syllables, pick the word with the stress mark in the right place, and stress a word by its job in a sentence.",
    "status": "ready",
    "weeks": [],
    "subs": [
@@ -88,7 +84,7 @@ APP.manifest = {
    "id": "e1-pos",
    "name": "Parts of speech, articles and pronouns",
    "short": "Parts of speech",
-   "why": "Tell word classes apart and pick the right article and pronoun.",
+   "why": "The exam gives you a blank, a marked word or a short list and asks for the one word or label that fits, with word class and noun questions carrying most of the marks.",
    "status": "ready",
    "weeks": [],
    "subs": [
@@ -119,7 +115,7 @@ APP.manifest = {
    "id": "e1-grammar",
    "name": "Tenses, verb forms and subject-verb agreement",
    "short": "Tenses & agreement",
-   "why": "Choose tenses, modals and verbs that agree with their subjects.",
+   "why": "The exam gives about half of this topic's marks to subject-verb agreement, then tests tenses, modals chosen from a hint, and a little voice and reported speech.",
    "status": "ready",
    "weeks": [],
    "subs": [
@@ -146,7 +142,7 @@ APP.manifest = {
    "id": "e1-syntax",
    "name": "Prepositions, conjunctions and sentence grammar",
    "short": "Syntax & errors",
-   "why": "Complete sentences with the right preposition or connector and spot errors.",
+   "why": "The exam tests this topic mostly through one-line blanks, which carry far more marks than preposition choice or error spotting, and a word near the blank usually settles the answer.",
    "status": "ready",
    "weeks": [],
    "subs": [
@@ -173,7 +169,7 @@ APP.manifest = {
    "id": "e1-vocab",
    "name": "Vocabulary, word formation and collocations",
    "short": "Vocabulary",
-   "why": "Pick the right word, collocation and word form.",
+   "why": "The exam spends 65 of every 100 marks here on pairing words, 22 on synonyms and antonyms, 11 on verb forms and word building, and 2 on single blanks.",
    "status": "ready",
    "weeks": [],
    "subs": [
@@ -200,7 +196,7 @@ APP.manifest = {
    "id": "e1-idioms",
    "name": "Phrasal verbs and idioms",
    "short": "Phrasal verbs & idioms",
-   "why": "Read phrasal verbs, idioms and proverbs in context.",
+   "why": "The exam gives a blank, a bare meaning or a matching list, and pays for the one phrasal verb or idiom whose accepted meaning fits.",
    "status": "ready",
    "weeks": [],
    "subs": [
@@ -219,7 +215,7 @@ APP.manifest = {
    "id": "e1-speaking",
    "name": "Speaking, dialogues and presentations",
    "short": "Speaking & dialogues",
-   "why": "Finish everyday and telephone conversations politely.",
+   "why": "Most marks here come from linked blanks in a phone dialogue, where you choose the reply that fits both neighbouring lines and is polite, while passage questions and presentation or group discussion facts bring a smaller share.",
    "status": "ready",
    "weeks": [],
    "subs": [
@@ -242,7 +238,7 @@ APP.manifest = {
    "id": "e1-reading",
    "name": "Reading comprehension passages",
    "short": "Reading",
-   "why": "Find the main idea, tone and details of a passage or poem.",
+   "why": "The exam gives you a passage and asks for facts, reasons, word meanings, true or false verdicts, verb, preposition and article blanks, and sometimes the main point or a literary device.",
    "status": "ready",
    "weeks": [],
    "subs": [
@@ -265,7 +261,7 @@ APP.manifest = {
    "id": "e1-writing",
    "name": "Listening concepts and writing skills",
    "short": "Listening & writing",
-   "why": "Follow the conventions of emails, academic writing, bio-notes and listening.",
+   "why": "The exam puts most of this topic's marks on passages and near-identical sentence versions, and the rest on dialogue blanks, a 200-word email, a bio-note and a rare listening fact.",
    "status": "ready",
    "weeks": [],
    "subs": [
@@ -288,5 +284,20 @@ APP.manifest = {
    ],
    "packs": {}
   }
- ]
+ ],
+ "teacher": {
+  "file": "js/data/teacher.js",
+  "topics": [
+   "e1-phonetics",
+   "e1-stress",
+   "e1-pos",
+   "e1-grammar",
+   "e1-syntax",
+   "e1-vocab",
+   "e1-idioms",
+   "e1-speaking",
+   "e1-reading",
+   "e1-writing"
+  ]
+ }
 };

@@ -43,7 +43,7 @@ APP.manifest = {
    "id": "ba-dashboards",
    "name": "Data summaries, charts and dashboards",
    "short": "Dashboards & charts",
-   "why": "Use aligned bars to compare counts. A percentage chart hides differences in group size.",
+   "why": "The exam mostly asks you to read skew or name a distribution from summary numbers, with an occasional mark for picking the right chart or the right increase formula.",
    "status": "ready",
    "weeks": [],
    "subs": [
@@ -66,7 +66,7 @@ APP.manifest = {
    "id": "ba-eda",
    "name": "Descriptive statistics, distributions and probability",
    "short": "Stats & probability",
-   "why": "Weight the event rate in each group by its share, then divide one contribution by the total.",
+   "why": "The exam gives each group's share and event rate, then asks for the overall chance, an expected count or cost, or which group caused an event that has already happened.",
    "status": "ready",
    "weeks": [],
    "subs": [
@@ -81,7 +81,7 @@ APP.manifest = {
    "id": "ba-assoc",
    "name": "Categorical data, chi-square and association",
    "short": "Chi-square & assoc.",
-   "why": "For each bin compute (observed − expected)² / expected, then sum the contributions.",
+   "why": "The exam gives a table of counts and asks for the null, one expected count, the degrees of freedom, the statistic and the conclusion, each as a separate question.",
    "status": "ready",
    "weeks": [],
    "subs": [
@@ -100,7 +100,7 @@ APP.manifest = {
    "id": "ba-hypothesis",
    "name": "Hypothesis testing and confidence intervals",
    "short": "Hypothesis testing",
-   "why": "Reject when the p-value is at most the chosen significance level.",
+   "why": "The exam gives most of its marks here to typed chi-square answers (bins, expected counts, the statistic, degrees of freedom) and a few to choosing the correct decision wording.",
    "status": "ready",
    "weeks": [],
    "subs": [
@@ -119,7 +119,7 @@ APP.manifest = {
    "id": "ba-reg-basics",
    "name": "Simple linear regression, correlation and pricing",
    "short": "Regression & pricing",
-   "why": "For demand a − bp, the zero-price quantity is a and the zero-demand price is a/b.",
+   "why": "The exam gives a small price and demand table and asks for typed values such as market size, satiating price and elasticity, then adds short questions on slopes, effects and what counts as an MLR.",
    "status": "ready",
    "weeks": [],
    "subs": [
@@ -138,7 +138,7 @@ APP.manifest = {
    "id": "ba-reg-diag",
    "name": "Multiple regression, ANOVA and diagnostics",
    "short": "Multiple regression",
-   "why": "Split total variation into explained and residual sums of squares. Divide each sum by its degrees of freedom before taking the F ratio.",
+   "why": "The exam prints a partly blank Excel output, a small data table or a correlation matrix and asks for typed numbers such as n, a sum of squares, adjusted R-square or VIF, plus statements to judge on significance and multicollinearity.",
    "status": "ready",
    "weeks": [],
    "subs": [
@@ -157,7 +157,7 @@ APP.manifest = {
    "id": "ba-logreg",
    "name": "Logistic regression, ROC and classification",
    "short": "Logistic & ROC",
-   "why": "Precision starts from predicted positives. Recall starts from actual positives.",
+   "why": "The exam gives a small prediction list, a class table or a set of coefficients and asks for several typed metrics from it, so one wrong count can cost several marks.",
    "status": "ready",
    "weeks": [],
    "subs": [
@@ -180,7 +180,7 @@ APP.manifest = {
    "id": "ba-timeseries",
    "name": "Time series modeling and forecasting",
    "short": "Time series",
-   "why": "Use only observations available before the forecast date. A trailing mean gives each selected period equal weight.",
+   "why": "The exam hands you a small sales table and asks for the right chart, its main message, an expected count, a chi-square value and its degrees of freedom, for 9 marks in all.",
    "status": "ready",
    "weeks": [],
    "subs": [
@@ -195,7 +195,7 @@ APP.manifest = {
    "id": "ba-dea",
    "name": "Data Envelopment Analysis (DEA) and efficiency",
    "short": "DEA & efficiency",
-   "why": "Compare units on a common input basis. With one output, divide each productivity by the best observed productivity.",
+   "why": "The exam gives a small table, chart or solver output and asks for a line of the LP, the frontier units, the reference pair or the target output of an inefficient unit.",
    "status": "ready",
    "weeks": [],
    "subs": [
@@ -210,7 +210,7 @@ APP.manifest = {
    "id": "ba-lp",
    "name": "Linear programming, solver and optimization",
    "short": "LP & optimization",
-   "why": "Multiply each activity by its resource use and compare the sum with capacity. Unused capacity is slack.",
+   "why": "The exam gives a business story and asks for counts of variables and rows, a feasibility test, the objective value, the dual's size and zeros, or a best price.",
    "status": "ready",
    "weeks": [],
    "subs": [
@@ -225,7 +225,7 @@ APP.manifest = {
    "id": "ba-conjoint",
    "name": "Conjoint analysis and customer preference",
    "short": "Conjoint analysis",
-   "why": "An attribute’s importance is its utility range divided by the sum of all attribute ranges.",
+   "why": "The exam gives a regression output and asks for one upgrade value and the weight of each attribute, then adds short questions on pair counts, the ideal point, the objective function and the conjoint types.",
    "status": "ready",
    "weeks": [],
    "subs": [

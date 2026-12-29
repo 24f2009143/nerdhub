@@ -1,169 +1,165 @@
 {
-  "out": "english1/et/js/data",
-  "steps": "auto",
-  "manifest": {
-    "slug": "english1",
-    "subject": "English I",
-    "short": "English I",
-    "dataVersion": 1,
-    "defaultExam": "et",
-    "hubUrl": "../../",
-    "fullCourse": false,
-    "officialKeys": true,
-    "coming": [
-      "proof",
-      "cheat"
-    ]
+ "out": "english1/et/js/data",
+ "steps": "auto",
+ "manifest": {
+  "slug": "english1",
+  "subject": "English I",
+  "short": "English I",
+  "dataVersion": 1,
+  "defaultExam": "et",
+  "hubUrl": "../../",
+  "fullCourse": false,
+  "officialKeys": true
+ },
+ "exams": {
+  "et": {
+   "label": "End term",
+   "status": "ready",
+   "weeks": []
+  }
+ },
+ "topics": [
+  {
+   "bankTitle": "Phonetics, vowel and consonant sounds",
+   "id": "e1-phonetics",
+   "name": "Phonetics, vowel and consonant sounds",
+   "short": "Phonetics",
+   "why": "Name vowel and consonant sounds, diphthongs and consonant clusters.",
+   "weeks": [
+    1,
+    8
+   ],
+   "sections": []
   },
-  "exams": {
-    "et": {
-      "label": "End term",
-      "status": "ready",
-      "weeks": []
-    }
+  {
+   "bankTitle": "Word stress, syllables and intonation",
+   "id": "e1-stress",
+   "name": "Word stress, syllables and intonation",
+   "short": "Stress & syllables",
+   "why": "Count syllables and place the primary stress in a word.",
+   "weeks": [
+    1,
+    8
+   ],
+   "sections": []
   },
-  "topics": [
-    {
-      "bankTitle": "Phonetics, vowel and consonant sounds",
-      "id": "e1-phonetics",
-      "name": "Phonetics, vowel and consonant sounds",
-      "short": "Phonetics",
-      "why": "Name vowel and consonant sounds, diphthongs and consonant clusters.",
-      "weeks": [
-        1,
-        8
-      ],
-      "sections": []
-    },
-    {
-      "bankTitle": "Word stress, syllables and intonation",
-      "id": "e1-stress",
-      "name": "Word stress, syllables and intonation",
-      "short": "Stress & syllables",
-      "why": "Count syllables and place the primary stress in a word.",
-      "weeks": [
-        1,
-        8
-      ],
-      "sections": []
-    },
-    {
-      "bankTitle": "Parts of speech, articles and pronouns",
-      "id": "e1-pos",
-      "name": "Parts of speech, articles and pronouns",
-      "short": "Parts of speech",
-      "why": "Tell word classes apart and pick the right article and pronoun.",
-      "weeks": [
-        2
-      ],
-      "sections": []
-    },
-    {
-      "bankTitle": "Tenses, verb forms and subject-verb agreement",
-      "id": "e1-grammar",
-      "name": "Tenses, verb forms and subject-verb agreement",
-      "short": "Tenses & agreement",
-      "why": "Choose tenses, modals and verbs that agree with their subjects.",
-      "weeks": [
-        5
-      ],
-      "sections": []
-    },
-    {
-      "bankTitle": "Prepositions, conjunctions and sentence grammar",
-      "id": "e1-syntax",
-      "name": "Prepositions, conjunctions and sentence grammar",
-      "short": "Syntax & errors",
-      "why": "Complete sentences with the right preposition or connector and spot errors.",
-      "weeks": [
-        2,
-        5,
-        10
-      ],
-      "sections": []
-    },
-    {
-      "bankTitle": "Vocabulary, word formation and collocations",
-      "id": "e1-vocab",
-      "name": "Vocabulary, word formation and collocations",
-      "short": "Vocabulary",
-      "why": "Pick the right word, collocation and word form.",
-      "weeks": [
-        3
-      ],
-      "sections": []
-    },
-    {
-      "bankTitle": "Phrasal verbs and idioms",
-      "id": "e1-idioms",
-      "name": "Phrasal verbs and idioms",
-      "short": "Phrasal verbs & idioms",
-      "why": "Read phrasal verbs, idioms and proverbs in context.",
-      "weeks": [
-        3
-      ],
-      "sections": []
-    },
-    {
-      "bankTitle": "Speaking, dialogues and presentations",
-      "id": "e1-speaking",
-      "name": "Speaking, dialogues and presentations",
-      "short": "Speaking & dialogues",
-      "why": "Finish everyday and telephone conversations politely.",
-      "weeks": [
-        4,
-        9
-      ],
-      "sections": []
-    },
-    {
-      "bankTitle": "Reading comprehension passages",
-      "id": "e1-reading",
-      "name": "Reading comprehension passages",
-      "short": "Reading",
-      "why": "Find the main idea, tone and details of a passage or poem.",
-      "weeks": [
-        6
-      ],
-      "sections": []
-    },
-    {
-      "bankTitle": "Listening concepts and writing skills",
-      "id": "e1-writing",
-      "name": "Listening concepts and writing skills",
-      "short": "Listening & writing",
-      "why": "Follow the conventions of emails, academic writing, bio-notes and listening.",
-      "weeks": [
-        7,
-        10,
-        11,
-        12
-      ],
-      "sections": []
-    }
-  ],
-  "syllabus": {
-    "source": "https://study.iitm.ac.in/ds/course_pages/BSHS1001.html",
-    "checked": "2026-12-27",
-    "weeks": [
-      "Sounds and Words (vowel and consonant sounds)",
-      "Parts of Speech and Articles",
-      "Words and Phrases (vocabulary, phrasal & modal verbs, idioms)",
-      "Speaking Skill 1 (spoken English preliminaries, telephone English)",
-      "Functional Grammar (tenses and agreement in English sentences)",
-      "Reading Skills (skimming, scanning and comprehension)",
-      "Listening Skill (active, passive and effective listening)",
-      "Nuances of Words (aspiration, word stress and syllabification)",
-      "Speaking Skill 2 (presentation and group discussion)",
-      "Grammar (common errors) and Writing Skill 1 (basics of writing)",
-      "Writing Skill 2 (notes, business writing and essays)",
-      "Writing Skill 3 (professional writing)"
-    ]
+  {
+   "bankTitle": "Parts of speech, articles and pronouns",
+   "id": "e1-pos",
+   "name": "Parts of speech, articles and pronouns",
+   "short": "Parts of speech",
+   "why": "Tell word classes apart and pick the right article and pronoun.",
+   "weeks": [
+    2
+   ],
+   "sections": []
   },
-  "notation": {
-    "/b/": "A sound, written between slashes",
-    "CAPS": "The stressed syllable, as in reCORD",
-    "___": "A blank to fill"
+  {
+   "bankTitle": "Tenses, verb forms and subject-verb agreement",
+   "id": "e1-grammar",
+   "name": "Tenses, verb forms and subject-verb agreement",
+   "short": "Tenses & agreement",
+   "why": "Choose tenses, modals and verbs that agree with their subjects.",
+   "weeks": [
+    5
+   ],
+   "sections": []
   },
-  "outOfScope": []
+  {
+   "bankTitle": "Prepositions, conjunctions and sentence grammar",
+   "id": "e1-syntax",
+   "name": "Prepositions, conjunctions and sentence grammar",
+   "short": "Syntax & errors",
+   "why": "Complete sentences with the right preposition or connector and spot errors.",
+   "weeks": [
+    2,
+    5,
+    10
+   ],
+   "sections": []
+  },
+  {
+   "bankTitle": "Vocabulary, word formation and collocations",
+   "id": "e1-vocab",
+   "name": "Vocabulary, word formation and collocations",
+   "short": "Vocabulary",
+   "why": "Pick the right word, collocation and word form.",
+   "weeks": [
+    3
+   ],
+   "sections": []
+  },
+  {
+   "bankTitle": "Phrasal verbs and idioms",
+   "id": "e1-idioms",
+   "name": "Phrasal verbs and idioms",
+   "short": "Phrasal verbs & idioms",
+   "why": "Read phrasal verbs, idioms and proverbs in context.",
+   "weeks": [
+    3
+   ],
+   "sections": []
+  },
+  {
+   "bankTitle": "Speaking, dialogues and presentations",
+   "id": "e1-speaking",
+   "name": "Speaking, dialogues and presentations",
+   "short": "Speaking & dialogues",
+   "why": "Finish everyday and telephone conversations politely.",
+   "weeks": [
+    4,
+    9
+   ],
+   "sections": []
+  },
+  {
+   "bankTitle": "Reading comprehension passages",
+   "id": "e1-reading",
+   "name": "Reading comprehension passages",
+   "short": "Reading",
+   "why": "Find the main idea, tone and details of a passage or poem.",
+   "weeks": [
+    6
+   ],
+   "sections": []
+  },
+  {
+   "bankTitle": "Listening concepts and writing skills",
+   "id": "e1-writing",
+   "name": "Listening concepts and writing skills",
+   "short": "Listening & writing",
+   "why": "Follow the conventions of emails, academic writing, bio-notes and listening.",
+   "weeks": [
+    7,
+    10,
+    11,
+    12
+   ],
+   "sections": []
+  }
+ ],
+ "syllabus": {
+  "source": "https://study.iitm.ac.in/ds/course_pages/BSHS1001.html",
+  "checked": "2026-12-27",
+  "weeks": [
+   "Sounds and Words (vowel and consonant sounds)",
+   "Parts of Speech and Articles",
+   "Words and Phrases (vocabulary, phrasal & modal verbs, idioms)",
+   "Speaking Skill 1 (spoken English preliminaries, telephone English)",
+   "Functional Grammar (tenses and agreement in English sentences)",
+   "Reading Skills (skimming, scanning and comprehension)",
+   "Listening Skill (active, passive and effective listening)",
+   "Nuances of Words (aspiration, word stress and syllabification)",
+   "Speaking Skill 2 (presentation and group discussion)",
+   "Grammar (common errors) and Writing Skill 1 (basics of writing)",
+   "Writing Skill 2 (notes, business writing and essays)",
+   "Writing Skill 3 (professional writing)"
+  ]
+ },
+ "notation": {
+  "/b/": "A sound, written between slashes",
+  "CAPS": "The stressed syllable, as in reCORD",
+  "___": "A blank to fill"
+ },
+ "outOfScope": []
 }

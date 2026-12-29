@@ -8,10 +8,6 @@ APP.manifest = {
  "hubUrl": "../../",
  "fullCourse": false,
  "officialKeys": true,
- "coming": [
-  "proof",
-  "cheat"
- ],
  "exams": {
   "et": {
    "label": "End term",
@@ -39,7 +35,7 @@ APP.manifest = {
    "id": "td-dev",
    "name": "Development tools",
    "short": "Dev tools",
-   "why": "Git, the shell and the environment are where every TDS project starts.",
+   "why": "The exam describes a small work situation and asks for the one command or team habit that fits it, with most marks on Git, branches and reproducible environments.",
    "status": "ready",
    "weeks": [],
    "subs": [
@@ -70,7 +66,7 @@ APP.manifest = {
    "id": "td-deploy",
    "name": "Deployment",
    "short": "Deployment",
-   "why": "Getting your work to run for other people: containers, servers, caching and security.",
+   "why": "The exam asks one-mark recall and short scenarios here: name the right command, Streamlit call, status code, release term or place to run.",
    "status": "ready",
    "weeks": [],
    "subs": [
@@ -101,7 +97,7 @@ APP.manifest = {
    "id": "td-llm",
    "name": "Large language models",
    "short": "LLMs",
-   "why": "Writing prompts, grounding answers in your own documents, and knowing what a model cannot do.",
+   "why": "The exam gives you scenarios and asks you to choose the true claims about LLMs, the best-built prompt, or the correct retrieval flow.",
    "status": "ready",
    "weeks": [],
    "subs": [
@@ -124,7 +120,7 @@ APP.manifest = {
    "id": "td-source",
    "name": "Data sourcing",
    "short": "Sourcing",
-   "why": "Getting data out of web pages, APIs and files without breaking the rules.",
+   "why": "The exam asks for the one right name, whether a DevTools tab, a library or a method, and sometimes asks which scraping code runs or which selector fits.",
    "status": "ready",
    "weeks": [],
    "subs": [
@@ -155,7 +151,7 @@ APP.manifest = {
    "id": "td-prep",
    "name": "Data preparation",
    "short": "Preparation",
-   "why": "Cleaning, encoding, anonymising and parsing data before you can trust it.",
+   "why": "The exam asks you to pick the right function, format string, condition or safe process from near-identical choices, and log parsing carries the most marks.",
    "status": "ready",
    "weeks": [],
    "subs": [
@@ -194,7 +190,7 @@ APP.manifest = {
    "id": "td-analysis",
    "name": "Data analysis",
    "short": "Analysis",
-   "why": "Correlations, spreadsheets, pandas and models: turning rows into findings.",
+   "why": "The exam asks short recall and choose-the-tool questions here, with the most marks on sentiment scores, then on losses and model faults, then on pandas and correlation.",
    "status": "ready",
    "weeks": [],
    "subs": [
@@ -237,7 +233,7 @@ APP.manifest = {
    "id": "td-geo",
    "name": "Maps and networks",
    "short": "Maps, networks",
-   "why": "Distances between places, spatial libraries and how things connect.",
+   "why": "The exam names a job, a feature or a measure and asks for the one tool, term or line of code that matches it.",
    "status": "ready",
    "weeks": [],
    "subs": [
@@ -260,7 +256,7 @@ APP.manifest = {
    "id": "td-visual",
    "name": "Visualisation and stories",
    "short": "Visuals",
-   "why": "Choosing the chart and telling the reader what it means.",
+   "why": "The exam asks short one-choice and true/false questions here: half the marks are for matching a tool to its output, and most of the rest are for Tableau terms.",
    "status": "ready",
    "weeks": [],
    "subs": [

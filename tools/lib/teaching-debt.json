@@ -1,7 +1,7 @@
 {
   "_": "What each course still owes, counted by tools/lib/teaching.js. A number may only go down: a rebuild that lowers one writes the new number here. short: lessons with fewer than two past questions, nearly always because the papers ask no more. untwinned: lessons whose check has no second version. archive: papers whose date needs the sources to be put right.",
   "courses": {
-    "mlt-et": {"short":5},
+    "mlt-et": {"short":4},
     "mad1-et": {"short":2},
     "mlf-et": {"short":9,"prose":1},
     "java-et": {"short":1},
@@ -11,12 +11,10 @@
     "ct-et": {"short":1},
     "dbms-et": {"short":2},
     "python-et": {"short":7},
-    "tds-et": {"clones":27},
-    "ba-et": {"clones":19,"short":2},
-    "bdm-et": {"clones":20,"uncovered":19,"short":1},
-    "english1-et": {"clones":10,"uncovered":24,"untwinned":10},
-    "english2-et": {"clones":9,"uncovered":20,"untwinned":9},
-    "mad2-et": {"clones":19,"untwinned":29}
+    "ba-et": {"short":2},
+    "bdm-et": {"short":1},
+    "english1-et": {"short":1},
+    "english2-et": {"short":1,"uncovered":2,"untwinned":1}
   },
   "archive": ["english1: 16 Jul 2023","mlt: 18 Dec 2025","mlt: 06 May 2026"]
 }

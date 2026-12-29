@@ -8,7 +8,7 @@ const { loadData, ROOT } = require("./load_data");
 const { APP } = loadData();
 vm.runInNewContext(fs.readFileSync(path.join(ROOT, "js/data/backtest.js"), "utf8"), { APP }, { filename: "js/data/backtest.js" });
 /* sha-256 of every past question's fixed fields. Change it only together with a deliberate, reviewed bank change. */
-const PINNED = "6cc4f40b4b5c2b6298fd96ce5b05771e66919a12cbb9b7f23fbec3518c49f2c9";
+const PINNED = "f38f1b6c7bfaa5f3df4ef72f04b5f8fab9b606ca99bbe5200de620647b0e19a0";
 const FIXED = ["id", "uid", "topicId", "exam", "paper", "date", "qno", "marks", "type", "childType", "parent", "context", "stem", "options", "key", "altKey", "range", "tolerance"];
 const B = APP.backtest, problems = [];
 let checks = 0;

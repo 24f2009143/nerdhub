@@ -1,4 +1,4 @@
-/* Cheat sheet for the Python End term, written by hand; emit leaves it alone. */
+/* Cheat sheet for Python End term, written by hand; emit leaves it alone. */
 (function () {
   var A = window.APP;
   A.cheat = A.cheat || {};
@@ -1323,7 +1323,7 @@
     "answer": "The object's class first."
    },
    "trick": "Restart the search at the object.",
-   "trap": "No `super().__init__` means no parent attributes.",
+   "trap": "A child `__init__` that never runs the parent's `__init__` leaves the parent's attributes unset.",
    "drill": [
     "640653903560",
     "640653903559",
