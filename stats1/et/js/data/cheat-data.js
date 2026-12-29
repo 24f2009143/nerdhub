@@ -80,7 +80,7 @@
         tiny: { ask: R`$4$ students average $70$ and $6$ students average $80$. What is the average of all $10$?`, answer: R`$(4\times 70+6\times 80)/10=760/10=76$.` },
         trick: R`Median: sort. For odd $n$ take position $(n+1)/2$; for even $n$ average positions $n/2$ and $n/2+1$. The mode is the most frequent value.`,
         trap: R`Taking the plain average of the two averages when the group sizes differ.`,
-        drill: ["6406532136040", "6406531851904"]
+        drill: ["6406532136040"]
       }
     ]
   };
@@ -180,7 +180,7 @@
         tiny: { ask: R`From $5$ boys and $4$ girls, how many teams have $2$ boys and $1$ girl?`, answer: R`$\binom{5}{2}\binom{4}{1}=10\times 4=40$.` },
         trick: R`Separate choices made together ("and") multiply. Separate kinds of pair that cannot mix, counted as one total ("or"), add.`,
         trap: R`Taking all people as one group when only pairs within the same group are allowed.`,
-        drill: ["6406531861324", "6406531851909", "6406531851910", "6406531861320"]
+        drill: ["6406531861324"]
       },
       {
         id: "s1ct-perm", concept: ["permutations"], tone: 4, title: "Arrange in order",
@@ -231,7 +231,7 @@
         tiny: { ask: R`A fair die is rolled. Find $P(\text{even}\mid \text{more than }3)$.`, answer: R`The die shows $4,5$ or $6$; two of these are even, so $2/3$.` },
         trick: R`List the outcomes inside $B$ and count how many of them are also in $A$, each with its own probability.`,
         trap: R`Dividing by $P(A)$, or forgetting to cut the numerator down to $A\cap B$.`,
-        drill: ["6406531861316", "6406531851898"]
+        drill: ["6406531851909", "6406531861325"]
       },
       {
         id: "s1pr-indep", concept: ["events-and-their-probabilities"], tone: 4, title: "Exclusive versus independent",
@@ -241,7 +241,7 @@
         tiny: { ask: R`Fair die, $A$: even, $B$: at most $2$. Exclusive? Independent?`, answer: R`$A\cap B=\{2\}$, so not exclusive. $1/6=\tfrac12\times\tfrac13$, so independent.` },
         trick: R`For independent events, $P(\text{at least one})=1-(1-P(A))(1-P(B))$.`,
         trap: R`Treating the two words as the same. Exclusive events that both have positive probability are never independent.`,
-        drill: ["6406531851910", "6406532136034"]
+        drill: ["6406531851910"]
       },
       {
         id: "s1pr-bayes", concept: ["total-probability-and-bayes-theorem"], tone: 2, title: "Total probability, then Bayes",
