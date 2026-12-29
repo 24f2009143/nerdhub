@@ -1,0 +1,171 @@
+{
+  "AGENTS.md": {
+    "owner": "platform",
+    "features": [
+      "entry"
+    ],
+    "keys": [
+      "agents.md"
+    ],
+    "canonical": "AGENTS.md",
+    "budget": 120,
+    "check": "feature-contract",
+    "class": "spec"
+  },
+  "CLAUDE.md": {
+    "owner": "platform",
+    "features": [
+      "entry"
+    ],
+    "keys": [
+      "claude.md"
+    ],
+    "canonical": "AGENTS.md",
+    "budget": 120,
+    "check": "feature-contract",
+    "class": "alias"
+  },
+  "PRODUCT.md": {
+    "owner": "course",
+    "features": [
+      "lessons"
+    ],
+    "keys": [
+      "product.md"
+    ],
+    "canonical": "PRODUCT.md",
+    "budget": 250,
+    "check": "feature-contract",
+    "class": "spec"
+  },
+  "DESIGN.md": {
+    "owner": "platform",
+    "features": [
+      "theme"
+    ],
+    "keys": [
+      "design.md"
+    ],
+    "canonical": "DESIGN.md",
+    "budget": 250,
+    "check": "feature-contract",
+    "class": "spec"
+  },
+  "README.md": {
+    "owner": "platform",
+    "features": [
+      "hub"
+    ],
+    "keys": [
+      "readme.md"
+    ],
+    "canonical": "README.md",
+    "budget": 90,
+    "check": "feature-contract",
+    "class": "spec"
+  },
+  "SECURITY.md": {
+    "owner": "platform",
+    "features": [
+      "signed-out"
+    ],
+    "keys": [
+      "security.md"
+    ],
+    "canonical": "SECURITY.md",
+    "budget": 250,
+    "check": "feature-contract",
+    "class": "spec"
+  },
+  "CONTRIBUTING.md": {
+    "owner": "platform",
+    "features": [
+      "entry"
+    ],
+    "keys": [
+      "contributing.md"
+    ],
+    "canonical": "CONTRIBUTING.md",
+    "budget": 250,
+    "check": "feature-contract",
+    "class": "spec"
+  },
+  "tests/README.md": {
+    "owner": "engine",
+    "features": [
+      "grading"
+    ],
+    "keys": [
+      "tests-readme.md"
+    ],
+    "canonical": "tests/README.md",
+    "budget": 250,
+    "check": "feature-contract",
+    "class": "spec"
+  },
+  "engine/v1/README.md": {
+    "owner": "engine",
+    "features": [
+      "entry"
+    ],
+    "keys": [
+      "engine-v1-readme.md"
+    ],
+    "canonical": "engine/v1/README.md",
+    "budget": 250,
+    "check": "feature-contract",
+    "class": "spec"
+  },
+  "tools/banks/README.md": {
+    "owner": "teaching",
+    "features": [
+      "lessons"
+    ],
+    "keys": [
+      "tools-banks-readme.md"
+    ],
+    "canonical": "tools/banks/README.md",
+    "budget": 250,
+    "check": "feature-contract",
+    "class": "spec"
+  },
+  "tools/banks/fixtures/mini/bank.md": {
+    "owner": "assessment",
+    "features": [
+      "bank"
+    ],
+    "keys": [
+      "tools-banks-fixtures-mini-bank.md"
+    ],
+    "canonical": "tools/banks/fixtures/mini/bank.md",
+    "budget": 250,
+    "check": "feature-contract",
+    "class": "fixture"
+  },
+  "tools/features/README.md": {
+    "owner": "engine",
+    "features": [
+      "ledger"
+    ],
+    "keys": [
+      "tools-features-readme.md"
+    ],
+    "canonical": "tools/features/README.md",
+    "budget": 250,
+    "check": "feature-contract",
+    "class": "spec"
+  },
+  "tools/features/roadmap.md": {
+    "owner": "engine",
+    "features": [
+      "entry"
+    ],
+    "keys": [
+      "tools-features-roadmap.md"
+    ],
+    "canonical": "tools/features/roadmap.md",
+    "budget": 250,
+    "check": "feature-contract",
+    "class": "generated"
+  }
+}

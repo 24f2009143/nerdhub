@@ -1,0 +1,16 @@
+{
+  "routes": {
+    "home":"entry", "exam":"exam-switcher", "week":"week-map", "topic":"lessons", "topic.sub":"lessons",
+    "topic.lesson":"lesson-rail", "topic.teacher":"teacher-board", "topic.pyqs":"bank", "topic.test":"topic-test",
+    "topic.revise":"revise", "classroom":"classroom", "upsolve.topic":"problem-link", "pyq":"question-link",
+    "paper":"paper", "paper.topic":"paper", "sprint":"sprint", "tonight":"tonight", "upsolve":"upsolve",
+    "practice":"practice", "mock":"mock", "mistakes":"mistakes", "cards":"practice", "glossary":"glossary",
+    "plan":"plan", "things":"things", "traps":"standalone-traps", "coverage":"coverage", "examday":"examday",
+    "cheat":"cheat", "board":"cheat", "search":"filter", "settings":"backup", "panic":"panic", "proof":"proof",
+    "pinned":"pins", "today":"today", "sheet":"cheat", "pack":"share", "share":"share"
+  },
+  "oppe":{"learn":"lessons","home":"editor","sets":"sets","mocks":"timed-code","analysis":"distribution","plus":"upsolve","retry":"mistakes","saved":"pins"},
+  "legacy":{"overview":"story","learn":"lessons","lessons":"lessons","teacher":"teacher-board","pyqs":"bank","test":"topic-test","revise":"revise","rr":"revise"},
+  "static":{"studyPages":"study","forecastPage":"forecast","problemSlug":"problem-link","topicSlug":"lessons"},
+  "extensions":{"registerTopic":"lessons","registerPack":"bank","registerGlossary":"glossary","registerRefreshers":"prerequisites","patchTopic":"patches"}
+}

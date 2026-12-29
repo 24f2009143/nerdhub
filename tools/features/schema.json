@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "engine", "registry", "routes"],
+  "properties": {
+    "schema": {"const": 1},
+    "engine": {"type":"string","pattern":"^[0-9]+[.][0-9]+[.][0-9]+$"},
+    "registry": {"type":"object","minProperties":1,"propertyNames":{"$ref":"#/$defs/id"},"additionalProperties":{"$ref":"#/$defs/feature"}},
+    "routes": {"type":"object","minProperties":1,"propertyNames":{"$ref":"#/$defs/id"},"additionalProperties":{"$ref":"#/$defs/route"}}
+  },
+  "$defs": {
+    "id": {"type":"string","pattern":"^[a-z][a-z0-9-]*$"},
+    "text": {"type":"string","minLength":12,"maxLength":300,"pattern":"\\S"},
+    "date": {"type":"string","format":"date"},
+    "feature": {
+      "type":"object","additionalProperties":false,
+      "required":["unit","probe","owner","spec","depends","policy"],
+      "properties":{
+        "unit":{"enum":["route","sibling","topic","lesson","slide","card","study-question","choice-question","dispute","clip","language-topic","problem","pattern","set"]},
+        "probe":{"$ref":"#/$defs/id"},
+        "owner":{"$ref":"#/$defs/id"},
+        "spec":{"type":"string","pattern":"^[A-Za-z0-9_./-]+[.]md#[a-z0-9-]+$"},
+        "depends":{"type":"array","uniqueItems":true,"items":{"$ref":"#/$defs/id"}},
+        "policy":{"enum":["required","conditional","optional"]}
+      }
+    },
+    "route": {
+      "type":"object","additionalProperties":false,
+      "required":["adapter","public","hybrid"],
+      "properties":{
+        "adapter":{"enum":["v1","v1-own","legacy","oppe"]},
+        "public":{"$ref":"#/$defs/map"},
+        "hybrid":{"$ref":"#/$defs/map"}
+      }
+    },
+    "map":{"type":"object","minProperties":1,"propertyNames":{"$ref":"#/$defs/id"},"additionalProperties":{"$ref":"#/$defs/decision"}},
+    "decision":{
+      "type":"object","additionalProperties":false,
+      "required":["state","reason","owner","review","surface"],
+      "properties":{
+        "state":{"enum":["live","planned","exempt"]},
+        "reason":{"$ref":"#/$defs/text"},
+        "owner":{"$ref":"#/$defs/id"},
+        "review":{"$ref":"#/$defs/date"},
+        "surface":{"enum":["enabled","limited","hidden"]},
+        "ticket":{"$ref":"#/$defs/id"},
+        "due":{"$ref":"#/$defs/date"},
+        "approval":{"$ref":"#/$defs/id"}
+      },
+      "oneOf":[
+        {"properties":{"state":{"const":"live"},"surface":{"const":"enabled"}},"not":{"anyOf":[{"required":["ticket"]},{"required":["due"]},{"required":["approval"]}]}},
+        {"properties":{"state":{"const":"planned"},"surface":{"enum":["limited","hidden"]}},"required":["ticket","due"],"not":{"required":["approval"]}},
+        {"properties":{"state":{"const":"exempt"},"surface":{"const":"hidden"}},"required":["approval"],"not":{"anyOf":[{"required":["ticket"]},{"required":["due"]}]}}
+      ]
+    }
+  }
+}

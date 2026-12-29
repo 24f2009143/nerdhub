@@ -265,6 +265,12 @@ row("packs pin", async () => {
   return { ok: s.ok, detail: s.say, out: s.say };
 });
 row("docs", () => { const r = require("./lib/docs-check.js").checkDocs(ROOT); return problems(r.errors, r.checked + " paths named in the docs exist"); });
+row("feature contract", () => { const r = require("./features/check.js").contract(); return problems(r.errors, r.detail); });
+row("feature evidence", () => {
+  if (!packs) return skip(PRIVATE);
+  const r = require("./features/check.js").hybrid(packs, release);
+  return { ...problems(r.errors, r.detail), notes: r.notes };
+});
 row("solutions recomputed", () => (packs ? unproved() : skip(PRIVATE)));
 row("tiers", () => (packs ? tiers() : skip(PRIVATE)));
 const distRow = row("build: dist", async () => built(await build(DIST, env)));

@@ -8,6 +8,7 @@ Use this file to find the owner of a rule. Do not use staging reports as instruc
 - Tokens, visual language, motion, accessibility and phone rules → [DESIGN.md](DESIGN.md)
 - Engine routes, storage, adapters and runtime behavior → [engine/v1/README.md](engine/v1/README.md)
 - Lesson, clip, board, solution and assessment fields → [tools/banks/README.md](tools/banks/README.md)
+- Live, planned and exempt capabilities → [manifest](tools/features/manifest.json) and [validator](tools/features/check.js)
 - Coverage targets and active checks → [tiers](tools/lib/tiers.js) and [gate](tools/gate.mjs)
 - Catalog and route truth → [catalog.json](catalog.json) and [tools/lib/catalog.js](tools/lib/catalog.js)
 - Test scope and brokered browser runner → [tests/README.md](tests/README.md). Release pin → [packs lock](tools/packs-lock.mjs)
