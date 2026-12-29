@@ -14,7 +14,8 @@ const load = name => parse(read("tools/features/" + name + ".json"));
 const runtime = file => !file.includes("/tests/") && /\.(js|css)$/.test(file);
 const normalized = file => read(file).replace(/\r\n/g, "\n").trim();
 function fingerprints() {
-  const source = files("engine/v1", "shared/exam-start.js", "tools/banks/lib/emit.js", "tools/lib/exam-study.js",
+  const source = files("engine/v1", "shared/exam-start.js", "tools/banks/lib/emit.js", "tools/banks/lib/canonical.js", "tools/banks/lib/exam-compiler.js",
+    "tools/banks/lib/recap.js", "tools/lib/compile-exams.js", "tools/lib/exam-study.js",
     "tools/build-study.js", "dashboard.js", "pwa.js", "oppe/*.js").filter(runtime).filter(f => !f.includes("/vendor/"));
   const controls = source.flatMap(f => [...normalized(f).matchAll(/<(?:button|input|select|textarea|a\s)[^>]*>/g)].map(m => [f, m[0]]));
   const boot = read("engine/v1/boot.js");

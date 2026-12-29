@@ -2,7 +2,6 @@
 const { course } = require("./course");
 const { questions, records } = require("./questions");
 const { measure, hash, digest, assess } = require("./units");
-const { readExam } = require("../../lib/tiers");
 const names = require("./names.json"), legacy = require("./legacy.json"), privateOnly = new Set(require("./private.json"));
 const catalog = require("../../lib/catalog");
 const { ROUTES, createRouter } = require("../../../engine/v1/core/router");
@@ -76,7 +75,7 @@ function observe(e, tree, ledger) {
       const fingerprint = hash(bindings);
       for (const k of legacy[e.id]) if (!cells[k]) flag(k, page.includes("js/") && bindings.length > 1, fingerprint);
     } else {
-      const data = readExam(e, tree);
+      const data = require("../../lib/compile-exams").compileExam(e, tree, !!tree.packs);
       const inv = course(out, e, data, tree);
       stats = questions(out, e, inv, data.APP, ledger);
       for (const [k, file] of Object.entries(surfaces)) flag(k, tree.exists(fileFor(file)), file);
