@@ -52,6 +52,7 @@ function compileExam(entry, tree, live) {
   m.topics = selected;
   const files = new Map();
   if (exam === 'et') require('../banks/lib/et-dates').applyDates(id, data, files);
+  if (exam === 'et') require('../banks/lib/et-motion').addMotion(id, topics);
   const tests = live && exam === 'et' ? topicTests(data.packs, APP.counts.exams.et) : null;
   for (const meta of selected) {
     const t = topics[meta.id];
