@@ -1,7 +1,7 @@
 import { progressKey, progressStore } from "./progress.js";
 import { study } from "./learn.js";
 import { example } from "./examples.js";
-import { starter, variations } from "./extensions.js";
+import { completePapers, starter, variations } from "./extensions.js";
 import { execute, stop } from "./runtime.js";
 
 const $ = (s) => document.querySelector(s);
@@ -70,14 +70,16 @@ function status(q) {
   return w.code ? "Draft" : "";
 }
 const solved = (list) => list.filter((q) => status(q) === "Passed").length;
-const paper = (n) => bank.filter((q) => q.set === n);
+let papers;
+const paper = (n) => papers.get(n);
+// Ignore stale mocks without erasing saved drafts.
+const availableMock = () => papers.has(db.mock?.set) ? db.mock : null;
 const link = (q) => "#solve/" + q.id;
 const meta = (q) => (q.base ? "Twist " + pad(q.set) : "Set " + pad(q.set)) + " · Q" + q.number;
 function listen(selector, fn) {
   app.querySelectorAll(selector).forEach((el) => (el.onclick = () => fn(el)));
 }
 const filters = { topic: "", pattern: "", query: "", state: "" };
-const setNumbers = Array.from({ length: 15 }, (_, i) => i + 1);
 function rows(items) {
   return (
     items
@@ -115,13 +117,13 @@ function home(mode, arg) {
   const tabs = {
     learn: "Learn",
     home: "Practice",
-    sets: "Papers",
-    analysis: "PYQ analysis",
-    plus: "One level up",
+    ...(papers.size && { sets: "Papers", mocks: "Mocks" }),
+    analysis: "Practice breakdown",
+    ...(plus.length && { plus: "One level up" }),
     retry: "Mistakes",
     saved: "Saved",
-    mocks: "Mocks",
   };
+  if (!Object.hasOwn(tabs, mode)) mode = "home";
   const items =
     mode === "plus"
       ? plus
@@ -131,11 +133,11 @@ function home(mode, arg) {
           ? all.filter((q) => work(q).pin)
           : bank;
   const progress = solved(bank);
-  const mock = db.mock;
+  const mock = availableMock();
   app.innerHTML = `<section class="hero row"><div><div class="label">BSCS2002 &nbsp; / &nbsp; PYTHON</div>
-  <h1>PDSA OPPE</h1><p>${new Set(bank.map((q) => q.set)).size} starter set(s) · ${bank.length} original practice problems</p>
+  <h1>PDSA OPPE</h1><p>${bank.length} original practice problems</p>
   <a class="primary" href="${link(next)}">${last ? "Continue" : "Start practising"} <span>→</span></a></div>${diagram()}
-  <div class="progress"><div class="label">Checks passed</div><div class="score">${progress}<small> / ${bank.length}</small></div><progress max="${bank.length}" value="${progress}"></progress><p>${all.filter((q) => status(q) === "Retry").length} to retry · ${solved(plus)} twists passed</p></div></section>
+  <div class="progress"><div class="label">Checks passed</div><div class="score">${progress}<small> / ${bank.length}</small></div><progress max="${bank.length}" value="${progress}"></progress><p>${all.filter((q) => status(q) === "Retry").length} to retry${plus.length ? " · " + solved(plus) + " twists passed" : ""}</p></div></section>
   ${mock && !mock.end ? `<a class="notice" href="#mock/${mock.current}">Resume timed mock · Set ${pad(mock.set)} →</a>` : ""}
   <nav>${Object.entries(tabs)
     .map(([id, name]) => `<a href="#${id}" ${id === mode ? 'aria-current="page"' : ""}>${name}</a>`)
@@ -147,9 +149,9 @@ function home(mode, arg) {
   }
   if (mode === "sets" || mode === "mocks") {
     const timed = mode === "mocks";
-    body.innerHTML = `<h2>${timed ? "Timed mocks" : "Expected papers"}</h2><p class="muted">${timed ? "120 minutes · Separate drafts · Hints and traces off. Practise four mandatory questions and choose one of two optional questions. This is a local practice rule." : "Undated practice material. These sets are excluded from historical PYQ counts."}</p>
+    body.innerHTML = `<h2>${timed ? "Timed mocks" : "Practice papers"}</h2><p class="muted">${timed ? "120 minutes · Separate drafts · Hints and traces off. Practise four mandatory questions and choose one of two optional questions. This is a local practice rule." : "Undated practice material. These sets are excluded from historical PYQ counts."}</p>
     ${timed && mock?.end ? '<a class="notice" href="#report">View last mock results →</a>' : ""}
-    <div class="grid">${setNumbers
+    <div class="grid">${[...papers.keys()]
       .map(
         (
           n,
@@ -205,9 +207,9 @@ function home(mode, arg) {
   update();
 }
 function brief(n, timed) {
-  const m = db.mock;
+  const m = availableMock();
   app.innerHTML = `<a class="back" href="#${timed ? "mocks" : "sets"}">← All ${timed ? "mocks" : "sets"}</a>
-    <h1>Expected set ${pad(n)}</h1>${
+    <h1>Practice set ${pad(n)}</h1>${
       timed
         ? `<article class="brief"><h2>120-minute mock</h2>
     <p>Complete Q1–4 and choose either Q5 or Q6. Each question earns 20 practice marks when all three checks pass. This scoring rule is for NerdHub practice only.</p>
@@ -258,7 +260,7 @@ function route() {
   clearInterval(clock);
   clearInterval(play);
   const [mode, arg, panel] = location.hash.slice(1).split("/");
-  const m = db.mock;
+  const m = availableMock();
   if (m && !m.end) {
     if (Date.now() >= m.deadline) {
       finish();
@@ -272,9 +274,9 @@ function route() {
         ? all.find((x) => x.id === arg)
         : null;
   if (q) workspace(q, mode === "mock", panel);
-  else if (["paper", "brief"].includes(mode) && setNumbers.includes(+arg)) brief(+arg, mode === "brief");
+  else if (["paper", "brief"].includes(mode) && papers.has(+arg)) brief(+arg, mode === "brief");
   else if (mode === "report" && m?.end) report();
-  else home(["learn", "analysis", "sets", "plus", "mocks", "retry", "saved"].includes(mode) ? mode : "home", arg);
+  else home(mode, arg);
   app.focus({ preventScroll: true });
   if (arg && (mode === "learn" || mode === "analysis")) $("#app > nav").scrollIntoView();
   else window.scrollTo(0, 0);
@@ -317,9 +319,9 @@ function workspace(q, timed, panelName) {
     <div class="workspace">
     <article class="prompt">
     <button id="jump">Code ↓</button>
-    <div class="label">${timed ? meta(q) + " · " + (q.number < 5 ? "Mandatory" : "Optional") : esc(q.topic) + " / " + (q.base ? "Original twist" : "Expected set " + pad(q.set))}</div>
+    <div class="label">${timed ? meta(q) + " · " + (q.number < 5 ? "Mandatory" : "Optional") : esc(q.topic) + " / " + (q.base ? "Original twist" : "Practice set " + pad(q.set))}</div>
     <h1>${esc(q.title)}</h1>
-    <nav id="tabs">${(timed ? ["Problem"] : ["Problem", "Learn", "Drills", "+1 Level"]).map((x) => `<button>${x}</button>`).join("")}</nav>
+    <nav id="tabs">${(timed ? ["Problem"] : ["Problem", "Learn", "Drills", ...(plus.length ? ["+1 Level"] : [])]).map((x) => `<button>${x}</button>`).join("")}</nav>
     <div id="panel"></div></article>
     <article class="ide">
     <div class="row idehead"><strong>Python 3</strong><span id="saved">${progress.blocked ? "Not saved" : "Local draft"}</span><button id="expand" aria-label="Toggle full editor">${icon.expand}</button></div>
@@ -390,7 +392,7 @@ function workspace(q, timed, panelName) {
       ].sort();
       panel.innerHTML = `<h3>1 · Recognize the pattern</h3><p>${esc(q.statement)}</p><div class="choices">${choices.map((c) => `<button>${esc(c)}</button>`).join("")}</div><div id="why" role="status"></div>
       <h3>2 · Predict the output</h3><pre>${esc(inputs[1])}</pre><textarea id="guess" aria-label="Predicted output" rows="2"></textarea><button id="check">Check prediction</button><div id="feedback" role="status"></div>
-      <h3>3 · Restore the missing line</h3><p>Complete line ${missingLine + 1}. Indentation is supplied. Any code that passes the checks works here.</p>
+      ${reference ? `<h3>3 · Restore the missing line</h3><p>Complete line ${missingLine + 1}. Indentation is supplied. Any code that passes the checks works here.</p>
       <pre>${esc(
         reference
           .split("\n")
@@ -399,12 +401,14 @@ function workspace(q, timed, panelName) {
       )}</pre>
       <textarea id="line" rows="2" aria-label="Missing Python line" spellcheck="false"></textarea>
       <button id="tryline">Test my line</button>
-      <details><summary>Reveal the line</summary><pre>${esc(reference.split("\n")[missingLine])}</pre></details>`;
+      <details><summary>Reveal the line</summary><pre>${esc(reference.split("\n")[missingLine])}</pre></details>` : ""}`;
       $("#guess").value = prediction;
       $("#guess").oninput = (e) => (prediction = e.target.value);
-      $("#line").value = replacement;
-      $("#line").oninput = (e) => (replacement = e.target.value);
-      $("#tryline").onclick = () => run("drill");
+      if (reference) {
+        $("#line").value = replacement;
+        $("#line").oninput = (e) => (replacement = e.target.value);
+        $("#tryline").onclick = () => run("drill");
+      }
       listen(
         ".choices button",
         (b) =>
@@ -432,7 +436,7 @@ function workspace(q, timed, panelName) {
   listen("#tabs button", (b) => tab(b.textContent));
   const stdin = $("#stdin"),
     output = $("#output");
-  const value = w.code ?? starter(q);
+  const value = w.code ?? starter(q) ?? "";
   if (w.result)
     output.textContent =
       "Last submission · " +
@@ -624,6 +628,7 @@ async function init() {
   const res = await fetch("bank.json");
   if (!res.ok) throw Error("Bank unavailable");
   bank = await res.json();
+  papers = completePapers(bank);
   plus = variations(bank);
   all = bank.concat(plus);
   window.addEventListener("hashchange", route);
