@@ -1,0 +1,843 @@
+{
+  "db-algebra": [
+    {
+      "lang": "english",
+      "videoId": "F6MBz_h3Uj8",
+      "title": "Lec-53: Cross/Cartesian Product in Relational Algebra | Database Management System",
+      "channel": "Gate Smashers",
+      "lesson": "ra-core",
+      "tags": [
+        "joins-and-cartesian-products"
+      ],
+      "startSec": 0,
+      "endSec": 378,
+      "misses": "Verify exact candidate keys, schedule precedence edges, B+ tree order vs keys count, and SQL NULL three-valued logic."
+    },
+    {
+      "lang": "english",
+      "videoId": "SnsrohgiPo0",
+      "title": "Lec-58: Tuple Calculus in DBMS with examples",
+      "channel": "Gate Smashers",
+      "lesson": "ra-calc",
+      "tags": [
+        "tuple-and-domain-relational-calculus"
+      ],
+      "startSec": 0,
+      "endSec": 969,
+      "misses": "Verify exact candidate keys, schedule precedence edges, B+ tree order vs keys count, and SQL NULL three-valued logic."
+    },
+    {
+      "lang": "english",
+      "videoId": "b6x16oSjVWM",
+      "title": "RELATIONAL ALGEBRA OPERATION PART 1 | DBMS",
+      "channel": "SSIT.GANDHINAGAR",
+      "lesson": "ra-div",
+      "tags": [
+        "division-and-for-all-queries",
+        "equivalent-algebra-expressions",
+        "selection-projection-and-set-operations"
+      ],
+      "startSec": 913,
+      "endSec": 1677,
+      "misses": "Verify exact candidate keys, schedule precedence edges, B+ tree order vs keys count, and SQL NULL three-valued logic."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "FWhHVJj2FwA",
+      "title": "DBMS Relational Algebra | Learn Coding",
+      "channel": "Learn Coding",
+      "lesson": "ra-div",
+      "tags": [
+        "division-and-for-all-queries",
+        "equivalent-algebra-expressions",
+        "joins-and-cartesian-products",
+        "selection-projection-and-set-operations"
+      ],
+      "startSec": 0,
+      "endSec": 803,
+      "misses": "Verify exact candidate keys, schedule precedence edges, B+ tree order vs keys count, and SQL NULL three-valued logic."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "mDSDdDSJqts",
+      "title": "Relational Calculus: Tuple & Domain Relational Calculus | DBMS | Lecture-42 | Shanu Kuttan | Hindi",
+      "channel": "Shanu Kuttan CSE Classes",
+      "lesson": "ra-calc",
+      "tags": [
+        "tuple-and-domain-relational-calculus"
+      ],
+      "startSec": 0,
+      "endSec": 1922,
+      "misses": "Verify exact candidate keys, schedule precedence edges, B+ tree order vs keys count, and SQL NULL three-valued logic."
+    }
+  ],
+  "db-er": [
+    {
+      "lang": "english",
+      "videoId": "MAft3dNdazw",
+      "title": "DBMS 7: Understanding the ER Model in Database Design #dbmstutorials",
+      "channel": "CS & IT Tutorials by Vrushali",
+      "lesson": "er-reduce",
+      "tags": [
+        "from-e-r-diagrams-to-tables"
+      ],
+      "startSec": 0,
+      "endSec": 595,
+      "misses": "Verify exact candidate keys, schedule precedence edges, B+ tree order vs keys count, and SQL NULL three-valued logic."
+    },
+    {
+      "lang": "english",
+      "videoId": "n3mHfQft5P8",
+      "title": "Concept of Relationships in ER Diagram",
+      "channel": "Neso Academy",
+      "lesson": "er-card",
+      "tags": [
+        "cardinality-and-participation"
+      ],
+      "startSec": 143,
+      "endSec": 481,
+      "misses": "Verify exact candidate keys, schedule precedence edges, B+ tree order vs keys count, and SQL NULL three-valued logic."
+    },
+    {
+      "lang": "english",
+      "videoId": "nWbDVV5PPN4",
+      "title": "Strong Entity and Weak Entity in DBMS",
+      "channel": "Sudhakar Atchala",
+      "lesson": "er-attr",
+      "tags": [
+        "attributes-weak-entities-and-specialisation"
+      ],
+      "startSec": 234,
+      "endSec": 771,
+      "misses": "Verify exact candidate keys, schedule precedence edges, B+ tree order vs keys count, and SQL NULL three-valued logic."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "GBjLgU1WZvo",
+      "title": "What is ER Diagram? full Explanation | ER Model in DBMS | #dbms #erdiagram",
+      "channel": "Learn Coding",
+      "lesson": "er-reduce",
+      "tags": [
+        "from-e-r-diagrams-to-tables"
+      ],
+      "startSec": 0,
+      "endSec": 610,
+      "misses": "Verify exact candidate keys, schedule precedence edges, B+ tree order vs keys count, and SQL NULL three-valued logic."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "lJJLow3o1Sc",
+      "title": "Generalization and Specialization in DBMS | DBMS Tutorial in Hindi",
+      "channel": "Zeenat Hasan Academy",
+      "lesson": "er-attr",
+      "tags": [
+        "attributes-weak-entities-and-specialisation"
+      ],
+      "startSec": 0,
+      "endSec": 1143,
+      "misses": "Verify exact candidate keys, schedule precedence edges, B+ tree order vs keys count, and SQL NULL three-valued logic."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "sWZw69Wf5SQ",
+      "title": "2.7 Participation Constraints in ER Diagram",
+      "channel": "KnowledgeGATE by Sanchit Sir",
+      "lesson": "er-card",
+      "tags": [
+        "cardinality-and-participation"
+      ],
+      "startSec": 0,
+      "endSec": 723,
+      "misses": "Verify exact candidate keys, schedule precedence edges, B+ tree order vs keys count, and SQL NULL three-valued logic."
+    }
+  ],
+  "db-fd": [
+    {
+      "lang": "english",
+      "videoId": "qn5neFBpU40",
+      "title": "Lec-27: Functional Dependency & its properties in DBMS in HINDI",
+      "channel": "Gate Smashers",
+      "lesson": "fd-closure",
+      "tags": [
+        "attribute-closure-and-implied-dependencies",
+        "candidate-keys-and-superkeys",
+        "canonical-cover-and-equivalence-of-dependency"
+      ],
+      "startSec": 0,
+      "endSec": 1028,
+      "misses": "Verify exact candidate keys, schedule precedence edges, B+ tree order vs keys count, and SQL NULL three-valued logic."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "o0GQQFu-5C0",
+      "title": "3.8 Minimal Cover or Canonical Cover or Irreducible set of Functional Dependencies",
+      "channel": "KnowledgeGATE by Sanchit Sir",
+      "lesson": "fd-cover",
+      "tags": [
+        "canonical-cover-and-equivalence-of-dependency"
+      ],
+      "startSec": 0,
+      "endSec": 873,
+      "misses": "Verify exact candidate keys, schedule precedence edges, B+ tree order vs keys count, and SQL NULL three-valued logic."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "RRUeFwuJ39Q",
+      "title": "L2.4 Keys in DBMS | Super Key, Candidate Key, Primary Key, Alternate Key, Foreign Key, Composite Key",
+      "channel": "Shanu Kuttan CSE Classes",
+      "lesson": "fd-keys",
+      "tags": [
+        "candidate-keys-and-superkeys"
+      ],
+      "startSec": 530,
+      "endSec": 955,
+      "misses": "Verify exact candidate keys, schedule precedence edges, B+ tree order vs keys count, and SQL NULL three-valued logic."
+    }
+  ],
+  "db-index": [
+    {
+      "lang": "english",
+      "videoId": "E--yzX05_k8",
+      "title": "Lec-107: Why Indexing is used | Indexing Beginning | DBMS",
+      "channel": "Gate Smashers",
+      "lesson": "ix-order",
+      "tags": [
+        "primary-secondary-and-multilevel-indexes"
+      ],
+      "startSec": 0,
+      "endSec": 620,
+      "misses": "Verify exact candidate keys, schedule precedence edges, B+ tree order vs keys count, and SQL NULL three-valued logic."
+    },
+    {
+      "lang": "english",
+      "videoId": "IHNCayJBUqY",
+      "title": "DW M7 RL 7 7 2 Compression of Bitmap Indexes",
+      "channel": "Aashish Khandelwal",
+      "lesson": "ix-hash",
+      "tags": [
+        "bitmap-indexes"
+      ],
+      "startSec": 0,
+      "endSec": 1750,
+      "misses": "Verify exact candidate keys, schedule precedence edges, B+ tree order vs keys count, and SQL NULL three-valued logic."
+    },
+    {
+      "lang": "english",
+      "videoId": "JWSObwhGGxY",
+      "title": "B-Trees and B+ Trees Explained: Database Indexing for Beginners",
+      "channel": "CodeLucky",
+      "lesson": "ix-bplus",
+      "tags": [
+        "b-tree-and-b-tree-operations",
+        "b-tree-size-and-height"
+      ],
+      "startSec": 97,
+      "endSec": 354,
+      "misses": "Verify exact candidate keys, schedule precedence edges, B+ tree order vs keys count, and SQL NULL three-valued logic."
+    },
+    {
+      "lang": "english",
+      "videoId": "Y_h1bH2FJ7M",
+      "title": "08 - Tree Indexes II (CMU Databases Systems / Fall 2019)",
+      "channel": "CMU Database Group",
+      "lesson": "ix-order",
+      "tags": [
+        "binary-search-trees"
+      ],
+      "startSec": 763,
+      "endSec": 3154,
+      "misses": "Verify exact candidate keys, schedule precedence edges, B+ tree order vs keys count, and SQL NULL three-valued logic."
+    },
+    {
+      "lang": "english",
+      "videoId": "VkP_yLM5KBU",
+      "title": "#07 - Hash Tables RelationalAI Database Talk (CMU Intro to Database Systems)",
+      "channel": "CMU Database Group",
+      "lesson": "ix-hash",
+      "tags": [
+        "static-and-dynamic-hashing"
+      ],
+      "startSec": 3116,
+      "endSec": 4137,
+      "misses": "Verify exact candidate keys, schedule precedence edges, B+ tree order vs keys count, and SQL NULL three-valued logic."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "BDVY2BfgiVA",
+      "title": "Introduction To B+ tree Explained in Hindi l DBMS Course",
+      "channel": "5 Minutes Engineering",
+      "lesson": "ix-bplus",
+      "tags": [
+        "b-tree-and-b-tree-operations",
+        "b-tree-size-and-height"
+      ],
+      "startSec": 0,
+      "endSec": 514,
+      "misses": "Verify exact candidate keys, schedule precedence edges, B+ tree order vs keys count, and SQL NULL three-valued logic."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "O-Mbn6VI1zc",
+      "title": "5.4 Types of Indexing in DBMS | Primary | Clustered | Secondary | Sparse | Dense",
+      "channel": "KnowledgeGATE by Sanchit Sir",
+      "lesson": "ix-order",
+      "tags": [
+        "primary-secondary-and-multilevel-indexes"
+      ],
+      "startSec": 0,
+      "endSec": 544,
+      "misses": "Verify exact candidate keys, schedule precedence edges, B+ tree order vs keys count, and SQL NULL three-valued logic."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "OxZj2S6bjS4",
+      "title": "Lec-51: Binary Search in Python | Complete DSA in Python",
+      "channel": "Gate Smashers",
+      "lesson": "ix-order",
+      "tags": [
+        "binary-search-trees"
+      ],
+      "startSec": 0,
+      "endSec": 451,
+      "misses": "Verify exact candidate keys, schedule precedence edges, B+ tree order vs keys count, and SQL NULL three-valued logic."
+    }
+  ],
+  "db-locks": [
+    {
+      "lang": "english",
+      "videoId": "-818Ch1F6tI",
+      "title": "16 - Two-Phase Locking in Databases (CMU Intro to Database Systems / Fall 2022)",
+      "channel": "CMU Database Group",
+      "lesson": "cc-lock",
+      "tags": [
+        "two-phase-locking"
+      ],
+      "startSec": 370,
+      "endSec": 2025,
+      "misses": "Verify exact candidate keys, schedule precedence edges, B+ tree order vs keys count, and SQL NULL three-valued logic."
+    },
+    {
+      "lang": "english",
+      "videoId": "DyYO3yaA1wc",
+      "title": "CMU Advanced Database Systems - 02 Transaction Models & In-Memory Concurrency Control (Spring 2019)",
+      "channel": "CMU Database Group",
+      "lesson": "cc-time",
+      "tags": [
+        "timestamp-ordering"
+      ],
+      "startSec": 2830,
+      "endSec": 4225,
+      "misses": "Verify exact candidate keys, schedule precedence edges, B+ tree order vs keys count, and SQL NULL three-valued logic."
+    },
+    {
+      "lang": "english",
+      "videoId": "-818Ch1F6tI",
+      "title": "16 - Two-Phase Locking in Databases (CMU Intro to Database Systems / Fall 2022)",
+      "channel": "CMU Database Group",
+      "lesson": "cc-time",
+      "tags": [
+        "deadlocks"
+      ],
+      "startSec": 3069,
+      "endSec": 4205,
+      "misses": "Verify exact candidate keys, schedule precedence edges, B+ tree order vs keys count, and SQL NULL three-valued logic."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "7R7nifdiBss",
+      "title": "DBMS - Two Phase Locking Protocol | Database Management System",
+      "channel": "Learn Coding",
+      "lesson": "cc-lock",
+      "tags": [
+        "two-phase-locking"
+      ],
+      "startSec": 0,
+      "endSec": 315,
+      "misses": "Verify exact candidate keys, schedule precedence edges, B+ tree order vs keys count, and SQL NULL three-valued logic."
+    }
+  ],
+  "db-model": [
+    {
+      "lang": "english",
+      "videoId": "b6x16oSjVWM",
+      "title": "RELATIONAL ALGEBRA OPERATION PART 1 | DBMS",
+      "channel": "SSIT.GANDHINAGAR",
+      "lesson": "md-keys",
+      "tags": [
+        "keys-and-integrity-constraints",
+        "table-definitions-and-constraints-in-sql"
+      ],
+      "startSec": 411,
+      "endSec": 792,
+      "misses": "Verify exact candidate keys, schedule precedence edges, B+ tree order vs keys count, and SQL NULL three-valued logic."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "Nsv0MX3IDJE",
+      "title": "Lec-62: CREATE Command (DDL) in SQL with Implementation on ORACLE",
+      "channel": "Gate Smashers",
+      "lesson": "md-ddl",
+      "tags": [
+        "table-definitions-and-constraints-in-sql"
+      ],
+      "startSec": 0,
+      "endSec": 657,
+      "misses": "Verify exact candidate keys, schedule precedence edges, B+ tree order vs keys count, and SQL NULL three-valued logic."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "RRUeFwuJ39Q",
+      "title": "L2.4 Keys in DBMS | Super Key, Candidate Key, Primary Key, Alternate Key, Foreign Key, Composite Key",
+      "channel": "Shanu Kuttan CSE Classes",
+      "lesson": "md-keys",
+      "tags": [
+        "keys-and-integrity-constraints"
+      ],
+      "startSec": 530,
+      "endSec": 1385,
+      "misses": "Verify exact candidate keys, schedule precedence edges, B+ tree order vs keys count, and SQL NULL three-valued logic."
+    }
+  ],
+  "db-normal": [
+    {
+      "lang": "english",
+      "videoId": "GFQaEYEc8_8",
+      "title": "Learn Database Normalization - 1NF, 2NF, 3NF, 4NF, 5NF",
+      "channel": "Decomplexify",
+      "lesson": "nf-form",
+      "tags": [
+        "finding-the-highest-normal-form"
+      ],
+      "startSec": 0,
+      "endSec": 1601,
+      "misses": "Verify exact candidate keys, schedule precedence edges, B+ tree order vs keys count, and SQL NULL three-valued logic."
+    },
+    {
+      "lang": "english",
+      "videoId": "GFQaEYEc8_8",
+      "title": "Learn Database Normalization - 1NF, 2NF, 3NF, 4NF, 5NF",
+      "channel": "Decomplexify",
+      "lesson": "nf-mvd",
+      "tags": [
+        "multivalued-dependencies-and-4nf"
+      ],
+      "startSec": 1229,
+      "endSec": 1427,
+      "misses": "Verify exact candidate keys, schedule precedence edges, B+ tree order vs keys count, and SQL NULL three-valued logic."
+    },
+    {
+      "lang": "english",
+      "videoId": "guOyZBnSKXg",
+      "title": "CMU Database Systems - 04 Functional Dependencies (Fall 2017)",
+      "channel": "CMU Database Group",
+      "lesson": "nf-decomp",
+      "tags": [
+        "lossless-and-dependency-preserving-decomposition"
+      ],
+      "startSec": 2686,
+      "endSec": 3351,
+      "misses": "Verify exact candidate keys, schedule precedence edges, B+ tree order vs keys count, and SQL NULL three-valued logic."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "NlgZy30Dv9A",
+      "title": "Lec-25: First Normal form in DBMS in HINDI | 1st Normal form क्या होती है ?",
+      "channel": "Gate Smashers",
+      "lesson": "nf-form",
+      "tags": [
+        "finding-the-highest-normal-form"
+      ],
+      "startSec": 0,
+      "endSec": 508,
+      "misses": "Verify exact candidate keys, schedule precedence edges, B+ tree order vs keys count, and SQL NULL three-valued logic."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "isOLwsdB4Ns",
+      "title": "4.18 Dependency Preserving Decomposition in DBMS in Hindi",
+      "channel": "KnowledgeGATE by Sanchit Sir",
+      "lesson": "nf-decomp",
+      "tags": [
+        "lossless-and-dependency-preserving-decomposition"
+      ],
+      "startSec": 0,
+      "endSec": 948,
+      "misses": "Verify exact candidate keys, schedule precedence edges, B+ tree order vs keys count, and SQL NULL three-valued logic."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "z0sz9dyFGUA",
+      "title": "L66: Fourth Normal Form(4NF) with Multi-Valued Dependency(MVD) in DBMS with Example in Hindi",
+      "channel": "Easy Engineering Classes",
+      "lesson": "nf-mvd",
+      "tags": [
+        "multivalued-dependencies-and-4nf"
+      ],
+      "startSec": 0,
+      "endSec": 1114,
+      "misses": "Verify exact candidate keys, schedule precedence edges, B+ tree order vs keys count, and SQL NULL three-valued logic."
+    }
+  ],
+  "db-query": [
+    {
+      "lang": "english",
+      "videoId": "3c-Bf7F7gnI",
+      "title": "CMU Database Systems - 13 Query Optimization (Fall 2017)",
+      "channel": "CMU Database Group",
+      "lesson": "qp-opt",
+      "tags": [
+        "query-optimisation-and-equivalence-rules"
+      ],
+      "startSec": 81,
+      "endSec": 275,
+      "misses": "Verify exact candidate keys, schedule precedence edges, B+ tree order vs keys count, and SQL NULL three-valued logic."
+    },
+    {
+      "lang": "english",
+      "videoId": "R_FhR1Qr3Vs",
+      "title": "L18 - Parallel Join Algorithms (Hashing) [CMU Database Systems Spring 2017]",
+      "channel": "CMU Database Group",
+      "lesson": "qp-cost",
+      "tags": [
+        "cost-of-selection-and-join"
+      ],
+      "startSec": 3251,
+      "endSec": 4040,
+      "misses": "Verify exact candidate keys, schedule precedence edges, B+ tree order vs keys count, and SQL NULL three-valued logic."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "TyHUU05XKMY",
+      "title": "Query Optimization | SQL Query Optimization with Examples",
+      "channel": "Gate Smashers",
+      "lesson": "qp-opt",
+      "tags": [
+        "query-optimisation-and-equivalence-rules"
+      ],
+      "startSec": 0,
+      "endSec": 584,
+      "misses": "Verify exact candidate keys, schedule precedence edges, B+ tree order vs keys count, and SQL NULL three-valued logic."
+    }
+  ],
+  "db-recovery": [
+    {
+      "lang": "english",
+      "videoId": "RDvMk2qHLIY",
+      "title": "Database Recovery Techniques | Log based Recovery, Shadow paging, Checkpoint | DBMS",
+      "channel": "SB Tech Tuts",
+      "lesson": "rc-log",
+      "tags": [
+        "log-based-recovery"
+      ],
+      "startSec": 0,
+      "endSec": 703,
+      "misses": "Verify exact candidate keys, schedule precedence edges, B+ tree order vs keys count, and SQL NULL three-valued logic."
+    },
+    {
+      "lang": "english",
+      "videoId": "xoZmZGKxRYM",
+      "title": "20 - Database Recovery with ARIES (CMU Intro to Database Systems / Fall 2022)",
+      "channel": "CMU Database Group",
+      "lesson": "rc-backup",
+      "tags": [
+        "backup-strategies"
+      ],
+      "startSec": 4446,
+      "endSec": 4817,
+      "misses": "Verify exact candidate keys, schedule precedence edges, B+ tree order vs keys count, and SQL NULL three-valued logic."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "0_DnBLn3nqg",
+      "title": "Log Based Database Recovery in Hindi | DBMS lectures for Beginners in Hindi",
+      "channel": "Last moment tuitions",
+      "lesson": "rc-log",
+      "tags": [
+        "log-based-recovery"
+      ],
+      "startSec": 0,
+      "endSec": 516,
+      "misses": "Verify exact candidate keys, schedule precedence edges, B+ tree order vs keys count, and SQL NULL three-valued logic."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "bVtBp-V8iSs",
+      "title": "Data Backup | Complete Backup vs Incremental Backup Explained",
+      "channel": "CS Concepts",
+      "lesson": "rc-backup",
+      "tags": [
+        "backup-strategies"
+      ],
+      "startSec": 0,
+      "endSec": 334,
+      "misses": "Verify exact candidate keys, schedule precedence edges, B+ tree order vs keys count, and SQL NULL three-valued logic."
+    }
+  ],
+  "db-sql-lang": [
+    {
+      "lang": "english",
+      "videoId": "b0zitqncxP8",
+      "title": "Lec-55: Union Operation in Relational Algebra | Database Management System",
+      "channel": "Gate Smashers",
+      "lesson": "sq-nest",
+      "tags": [
+        "set-operations-in-sql"
+      ],
+      "startSec": 0,
+      "endSec": 439,
+      "misses": "Verify exact candidate keys, schedule precedence edges, B+ tree order vs keys count, and SQL NULL three-valued logic."
+    },
+    {
+      "lang": "english",
+      "videoId": "bonJEipf3VU",
+      "title": "Lec-83: Difference between Joins, Nested Subquery and Correlated Subquery | Most Imp Concept of SQL",
+      "channel": "Gate Smashers",
+      "lesson": "sq-nest",
+      "tags": [
+        "nested-and-correlated-subqueries"
+      ],
+      "startSec": 0,
+      "endSec": 957,
+      "misses": "Verify exact candidate keys, schedule precedence edges, B+ tree order vs keys count, and SQL NULL three-valued logic."
+    },
+    {
+      "lang": "english",
+      "videoId": "vUj-kUEC_oA",
+      "title": "Lec-60: All Types of SQL Commands with Example | DDL, DML, DCL, TCL and CONSTRAINTS | DBMS",
+      "channel": "Gate Smashers",
+      "lesson": "sq-change",
+      "tags": [
+        "views-and-authorisation"
+      ],
+      "startSec": 50,
+      "endSec": 632,
+      "misses": "Verify exact candidate keys, schedule precedence edges, B+ tree order vs keys count, and SQL NULL three-valued logic."
+    },
+    {
+      "lang": "english",
+      "videoId": "f8Spl8ZKJJo",
+      "title": "SQL GROUP BY, HAVING & Aggregate Functions | Complete Engineering Tutorial (with Lab Examples)",
+      "channel": "TUTORIA",
+      "lesson": "sq-group",
+      "tags": [
+        "grouping-and-aggregation"
+      ],
+      "startSec": 105,
+      "endSec": 199,
+      "misses": "Verify exact candidate keys, schedule precedence edges, B+ tree order vs keys count, and SQL NULL three-valued logic."
+    },
+    {
+      "lang": "english",
+      "videoId": "4YAAgrm8_ZI",
+      "title": "INSERT UPDATE, DELETE & ALTER Table in SQL With Example | SQL Tutorial in Hindi 4",
+      "channel": "Rishabh Mishra",
+      "lesson": "sq-change",
+      "tags": [
+        "inserting-updating-and-deleting"
+      ],
+      "startSec": 277,
+      "endSec": 376,
+      "misses": "Verify exact candidate keys, schedule precedence edges, B+ tree order vs keys count, and SQL NULL three-valued logic."
+    },
+    {
+      "lang": "english",
+      "videoId": "wOD02sezmX8",
+      "title": "Basic Concepts of Entity-Relationship Model",
+      "channel": "Neso Academy",
+      "lesson": "sq-rows",
+      "tags": [
+        "filtering-pattern-matching-and-null"
+      ],
+      "startSec": 296,
+      "endSec": 388,
+      "misses": "Verify exact candidate keys, schedule precedence edges, B+ tree order vs keys count, and SQL NULL three-valued logic."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "kexRg0O2ir4",
+      "title": "Lec-82: Non Correlated Subquery in SQL | Imp for Placements, GATE, NET & SQL certification",
+      "channel": "Gate Smashers",
+      "lesson": "sq-nest",
+      "tags": [
+        "nested-and-correlated-subqueries"
+      ],
+      "startSec": 0,
+      "endSec": 1086,
+      "misses": "Verify exact candidate keys, schedule precedence edges, B+ tree order vs keys count, and SQL NULL three-valued logic."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "FX6xOrXyHYI",
+      "title": "#124 Python Tutorial for Beginners | PANDAS : Data Aggregation and Grouping | Hindi",
+      "channel": "Analytics With Rajat",
+      "lesson": "sq-group",
+      "tags": [
+        "grouping-and-aggregation"
+      ],
+      "startSec": 23,
+      "endSec": 264,
+      "misses": "Verify exact candidate keys, schedule precedence edges, B+ tree order vs keys count, and SQL NULL three-valued logic."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "c8p0kKEecbs",
+      "title": "What is IAM? Complete Explanation with Real Life Example",
+      "channel": "Gate Smashers",
+      "lesson": "sq-change",
+      "tags": [
+        "views-and-authorisation"
+      ],
+      "startSec": 280,
+      "endSec": 379,
+      "misses": "Verify exact candidate keys, schedule precedence edges, B+ tree order vs keys count, and SQL NULL three-valued logic."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "YdoR3bGAEx4",
+      "title": "Complete SQL Interview Questions in One Shot | Placement Revision | Structured Query Language",
+      "channel": "Gate Smashers",
+      "lesson": "sq-change",
+      "tags": [
+        "inserting-updating-and-deleting"
+      ],
+      "startSec": 1596,
+      "endSec": 1695,
+      "misses": "Verify exact candidate keys, schedule precedence edges, B+ tree order vs keys count, and SQL NULL three-valued logic."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "YdoR3bGAEx4",
+      "title": "Complete SQL Interview Questions in One Shot | Placement Revision | Structured Query Language",
+      "channel": "Gate Smashers",
+      "lesson": "sq-rows",
+      "tags": [
+        "filtering-pattern-matching-and-null"
+      ],
+      "startSec": 2154,
+      "endSec": 2286,
+      "misses": "Verify exact candidate keys, schedule precedence edges, B+ tree order vs keys count, and SQL NULL three-valued logic."
+    }
+  ],
+  "db-storage": [
+    {
+      "lang": "english",
+      "videoId": "DbxddGtHl70",
+      "title": "How Do Databases Store Tables on Disk? Explained both SSD & HDD",
+      "channel": "Hussein Nasser",
+      "lesson": "st-disk",
+      "tags": [
+        "disk-access-time"
+      ],
+      "startSec": 186,
+      "endSec": 456,
+      "misses": "Verify exact candidate keys, schedule precedence edges, B+ tree order vs keys count, and SQL NULL three-valued logic."
+    },
+    {
+      "lang": "english",
+      "videoId": "8-2yv4z0VZc",
+      "title": "#04 - Memory Management & Buffer Pools (CMU Intro to Database Systems)",
+      "channel": "CMU Database Group",
+      "lesson": "st-buffer",
+      "tags": [
+        "buffer-management"
+      ],
+      "startSec": 269,
+      "endSec": 1372,
+      "misses": "Verify exact candidate keys, schedule precedence edges, B+ tree order vs keys count, and SQL NULL three-valued logic."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "spBQBc-DGsU",
+      "title": "L58: Disk Access Time with Example | Seek Time, Rotational Time and Transfer Time | Operating System",
+      "channel": "Easy Engineering Classes",
+      "lesson": "st-disk",
+      "tags": [
+        "disk-access-time"
+      ],
+      "startSec": 0,
+      "endSec": 316,
+      "misses": "Verify exact candidate keys, schedule precedence edges, B+ tree order vs keys count, and SQL NULL three-valued logic."
+    }
+  ],
+  "db-txn": [
+    {
+      "lang": "english",
+      "videoId": "zv0ba0Iok1Y",
+      "title": "Lec-98: Conflict Serializability | Precedence Graph | Transaction | DBMS",
+      "channel": "Gate Smashers",
+      "lesson": "tx-conflict",
+      "tags": [
+        "conflict-serialisability"
+      ],
+      "startSec": 0,
+      "endSec": 737,
+      "misses": "Verify exact candidate keys, schedule precedence edges, B+ tree order vs keys count, and SQL NULL three-valued logic."
+    },
+    {
+      "lang": "english",
+      "videoId": "bZlk4_a48AQ",
+      "title": "ACID Properties in DBMS | ACID Properties of Transaction | Database Management System | Intellipaat",
+      "channel": "Intellipaat",
+      "lesson": "tx-acid",
+      "tags": [
+        "acid-properties-and-transaction-states"
+      ],
+      "startSec": 127,
+      "endSec": 615,
+      "misses": "Verify exact candidate keys, schedule precedence edges, B+ tree order vs keys count, and SQL NULL three-valued logic."
+    },
+    {
+      "lang": "english",
+      "videoId": "NJyisAkDJYI",
+      "title": "F2023 #15 - Concurrency Control Theory (CMU Intro to Database Systems)",
+      "channel": "CMU Database Group",
+      "lesson": "tx-view",
+      "tags": [
+        "view-serialisability"
+      ],
+      "startSec": 2724,
+      "endSec": 3523,
+      "misses": "Verify exact candidate keys, schedule precedence edges, B+ tree order vs keys count, and SQL NULL three-valued logic."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "W-DpqRvfpVI",
+      "title": "Lec - 41 : ACID Properties of a Transaction in DBMS with example in Hindi",
+      "channel": "CS Engineering Gyan",
+      "lesson": "tx-acid",
+      "tags": [
+        "acid-properties-and-transaction-states"
+      ],
+      "startSec": 0,
+      "endSec": 421,
+      "misses": "Verify exact candidate keys, schedule precedence edges, B+ tree order vs keys count, and SQL NULL three-valued logic."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "d0gBdWkFXvM",
+      "title": "Recoverable Schedule| Cascadeless Schedule| Strict Schedule in DBMS",
+      "channel": "TechMate Educator",
+      "lesson": "tx-view",
+      "tags": [
+        "recoverable-and-cascadeless-schedules"
+      ],
+      "startSec": 0,
+      "endSec": 483,
+      "misses": "Verify exact candidate keys, schedule precedence edges, B+ tree order vs keys count, and SQL NULL three-valued logic."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "sRzlrlIzQ7Q",
+      "title": "View Serializability in dbms in hindi | view serializability in dbms | view serializability example",
+      "channel": "Well Academy",
+      "lesson": "tx-conflict",
+      "tags": [
+        "conflict-serialisability",
+        "view-serialisability"
+      ],
+      "startSec": 0,
+      "endSec": 438,
+      "misses": "Verify exact candidate keys, schedule precedence edges, B+ tree order vs keys count, and SQL NULL three-valued logic."
+    }
+  ]
+}

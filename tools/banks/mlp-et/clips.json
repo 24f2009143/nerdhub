@@ -1,0 +1,1237 @@
+{
+  "mp-cluster": [
+    {
+      "lang": "english",
+      "videoId": "RDZUdRSDOok",
+      "title": "Clustering with DBSCAN, Clearly Explained!!!",
+      "channel": "StatQuest with Josh Starmer",
+      "lesson": "cluster-pick",
+      "tags": [
+        "picking-a-clustering-method"
+      ],
+      "startSec": 61,
+      "endSec": 569,
+      "misses": "Watch exact scikit-learn defaults (penalty, C, scaling requirement, `fit` vs `transform` leakage rules) — tutorials often skip them."
+    },
+    {
+      "lang": "english",
+      "videoId": "4b5d3muPQmA",
+      "title": "StatQuest: K-means clustering",
+      "channel": "StatQuest with Josh Starmer",
+      "lesson": "cluster-move",
+      "tags": [
+        "assigning-points-and-moving-centroids",
+        "inertia"
+      ],
+      "startSec": 388,
+      "endSec": 510,
+      "misses": "Watch exact scikit-learn defaults (penalty, C, scaling requirement, `fit` vs `transform` leakage rules) — tutorials often skip them."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "zxQF8Rmpk1M",
+      "title": "Lec-14: Hierarchical Clustering | Agglomerative vs Divisive with examples",
+      "channel": "Gate Smashers",
+      "lesson": "cluster-tree",
+      "tags": [
+        "hierarchical-clustering-and-linkage"
+      ],
+      "startSec": 22,
+      "endSec": 366,
+      "misses": "Watch exact scikit-learn defaults (penalty, C, scaling requirement, `fit` vs `transform` leakage rules) — tutorials often skip them."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "5shTLzwAdEc",
+      "title": "K-Means Clustering Algorithm | Geometric Intuition | Clustering | Unsupervised Learning",
+      "channel": "CampusX",
+      "lesson": "cluster-k",
+      "tags": [
+        "choosing-k-elbow-and-silhouette"
+      ],
+      "startSec": 868,
+      "endSec": 1438,
+      "misses": "Watch exact scikit-learn defaults (penalty, C, scaling requirement, `fit` vs `transform` leakage rules) — tutorials often skip them."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "UFAHXZW2hU8",
+      "title": "Part 4 - Model Tuning, Ensemble & Unsupervised Learning | Full ML Course | Sheryians AI School",
+      "channel": "Sheryians AI School",
+      "lesson": "cluster-inertia",
+      "tags": [
+        "inertia"
+      ],
+      "startSec": 9931,
+      "endSec": 11909,
+      "misses": "Watch exact scikit-learn defaults (penalty, C, scaling requirement, `fit` vs `transform` leakage rules) — tutorials often skip them."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "hR-tMLTMw0s",
+      "title": "Machine Learning Full Course | Beginner to Advanced (FREE) 2026",
+      "channel": "The iScale",
+      "lesson": "cluster-move",
+      "tags": [
+        "assigning-points-and-moving-centroids",
+        "picking-a-clustering-method"
+      ],
+      "startSec": 17872,
+      "endSec": 19484,
+      "misses": "Watch exact scikit-learn defaults (penalty, C, scaling requirement, `fit` vs `transform` leakage rules) — tutorials often skip them."
+    }
+  ],
+  "mp-data": [
+    {
+      "lang": "hinglish",
+      "videoId": "zTa4MIrGTIE",
+      "title": "Session 18 - Important DataFrame Methods | Data Science Mentorship Program (DSMP) 2022-23",
+      "channel": "CampusX",
+      "lesson": "data-columns",
+      "tags": [
+        "columns-apply-and-summaries"
+      ],
+      "startSec": 3296,
+      "endSec": 3480,
+      "misses": "Watch exact scikit-learn defaults (penalty, C, scaling requirement, `fit` vs `transform` leakage rules) — tutorials often skip them."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "LvC68w9JS4Y",
+      "title": "Machine Learning FULL Course with Practical (10 HOURS) | Learn Free ML in 2025 | Part-1",
+      "channel": "WsCube Tech",
+      "lesson": "data-gaps",
+      "tags": [
+        "missing-values-in-pandas"
+      ],
+      "startSec": 3950,
+      "endSec": 5680,
+      "misses": "Watch exact scikit-learn defaults (penalty, C, scaling requirement, `fit` vs `transform` leakage rules) — tutorials often skip them."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "hR-tMLTMw0s",
+      "title": "Machine Learning Full Course | Beginner to Advanced (FREE) 2026",
+      "channel": "The iScale",
+      "lesson": "data-group",
+      "tags": [
+        "groupby-and-value-counts"
+      ],
+      "startSec": 4094,
+      "endSec": 4449,
+      "misses": "Watch exact scikit-learn defaults (penalty, C, scaling requirement, `fit` vs `transform` leakage rules) — tutorials often skip them."
+    }
+  ],
+  "mp-ensembles": [
+    {
+      "lang": "english",
+      "videoId": "J4Wdy0Wc_xQ",
+      "title": "StatQuest: Random Forests Part 1 - Building, Using and Evaluating",
+      "channel": "StatQuest with Josh Starmer",
+      "lesson": "ens-forest",
+      "tags": [
+        "random-forest-settings"
+      ],
+      "startSec": 280,
+      "endSec": 594,
+      "misses": "Watch exact scikit-learn defaults (penalty, C, scaling requirement, `fit` vs `transform` leakage rules) — tutorials often skip them."
+    },
+    {
+      "lang": "english",
+      "videoId": "GrJP9FLV3FE",
+      "title": "XGBoost in Python from Start to Finish",
+      "channel": "StatQuest with Josh Starmer",
+      "lesson": "ens-boost",
+      "tags": [
+        "boosting"
+      ],
+      "startSec": 2005,
+      "endSec": 3403,
+      "misses": "Watch exact scikit-learn defaults (penalty, C, scaling requirement, `fit` vs `transform` leakage rules) — tutorials often skip them."
+    },
+    {
+      "lang": "english",
+      "videoId": "JxgmHe2NyeY",
+      "title": "Complete Machine Learning In 6 Hours| Krish Naik",
+      "channel": "Krish Naik",
+      "lesson": "ens-bag",
+      "tags": [
+        "bagging-and-max-samples",
+        "hard-and-soft-voting"
+      ],
+      "startSec": 14954,
+      "endSec": 15689,
+      "misses": "Watch exact scikit-learn defaults (penalty, C, scaling requirement, `fit` vs `transform` leakage rules) — tutorials often skip them."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "jGwjE0dqo-s",
+      "title": "Ensemble Techniques in Machine Learning",
+      "channel": "CampusX",
+      "lesson": "ens-vote",
+      "tags": [
+        "hard-and-soft-voting"
+      ],
+      "startSec": 0,
+      "endSec": 361,
+      "misses": "Watch exact scikit-learn defaults (penalty, C, scaling requirement, `fit` vs `transform` leakage rules) — tutorials often skip them."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "DXqxXe3rep0",
+      "title": "Lec-18: Random Forest in Machine Learning",
+      "channel": "Gate Smashers",
+      "lesson": "ens-forest",
+      "tags": [
+        "random-forest-settings"
+      ],
+      "startSec": 23,
+      "endSec": 245,
+      "misses": "Watch exact scikit-learn defaults (penalty, C, scaling requirement, `fit` vs `transform` leakage rules) — tutorials often skip them."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "UFAHXZW2hU8",
+      "title": "Part 4 - Model Tuning, Ensemble & Unsupervised Learning | Full ML Course | Sheryians AI School",
+      "channel": "Sheryians AI School",
+      "lesson": "ens-boost",
+      "tags": [
+        "boosting"
+      ],
+      "startSec": 7666,
+      "endSec": 9180,
+      "misses": "Watch exact scikit-learn defaults (penalty, C, scaling requirement, `fit` vs `transform` leakage rules) — tutorials often skip them."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "hR-tMLTMw0s",
+      "title": "Machine Learning Full Course | Beginner to Advanced (FREE) 2026",
+      "channel": "The iScale",
+      "lesson": "ens-bag",
+      "tags": [
+        "bagging-and-max-samples"
+      ],
+      "startSec": 15225,
+      "endSec": 15518,
+      "misses": "Watch exact scikit-learn defaults (penalty, C, scaling requirement, `fit` vs `transform` leakage rules) — tutorials often skip them."
+    }
+  ],
+  "mp-eval": [
+    {
+      "lang": "english",
+      "videoId": "n9jz7G68pVg",
+      "title": "What is Data Leakage In Machine Learning?",
+      "channel": "Krish Naik",
+      "lesson": "eval-split",
+      "tags": [
+        "splitting-leakage-and-learning-curves"
+      ],
+      "startSec": 0,
+      "endSec": 649,
+      "misses": "Watch exact scikit-learn defaults (penalty, C, scaling requirement, `fit` vs `transform` leakage rules) — tutorials often skip them."
+    },
+    {
+      "lang": "english",
+      "videoId": "fSytzGwwBVw",
+      "title": "Machine Learning Fundamentals: Cross Validation",
+      "channel": "StatQuest with Josh Starmer",
+      "lesson": "eval-folds",
+      "tags": [
+        "cross-validation-splitters",
+        "valid-scoring-names"
+      ],
+      "startSec": 25,
+      "endSec": 364,
+      "misses": "Watch exact scikit-learn defaults (penalty, C, scaling requirement, `fit` vs `transform` leakage rules) — tutorials often skip them."
+    },
+    {
+      "lang": "english",
+      "videoId": "LbX4X71-TFI",
+      "title": "How to evaluate ML models | Evaluation metrics for machine learning",
+      "channel": "AssemblyAI",
+      "lesson": "eval-r2",
+      "tags": [
+        "r-squared-and-error-metrics"
+      ],
+      "startSec": 367,
+      "endSec": 512,
+      "misses": "Watch exact scikit-learn defaults (penalty, C, scaling requirement, `fit` vs `transform` leakage rules) — tutorials often skip them."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "UFAHXZW2hU8",
+      "title": "Part 4 - Model Tuning, Ensemble & Unsupervised Learning | Full ML Course | Sheryians AI School",
+      "channel": "Sheryians AI School",
+      "lesson": "eval-folds",
+      "tags": [
+        "cross-validation-splitters",
+        "valid-scoring-names"
+      ],
+      "startSec": 646,
+      "endSec": 1632,
+      "misses": "Watch exact scikit-learn defaults (penalty, C, scaling requirement, `fit` vs `transform` leakage rules) — tutorials often skip them."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "A3fowDMo8mM",
+      "title": "Complete Time Series Analysis for Data Science | Data Analysis | Full Crash Course | Statistics",
+      "channel": "Tech Classes",
+      "lesson": "eval-r2",
+      "tags": [
+        "r-squared-and-error-metrics"
+      ],
+      "startSec": 9294,
+      "endSec": 9524,
+      "misses": "Watch exact scikit-learn defaults (penalty, C, scaling requirement, `fit` vs `transform` leakage rules) — tutorials often skip them."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "LvC68w9JS4Y",
+      "title": "Machine Learning FULL Course with Practical (10 HOURS) | Learn Free ML in 2025 | Part-1",
+      "channel": "WsCube Tech",
+      "lesson": "eval-split",
+      "tags": [
+        "splitting-leakage-and-learning-curves"
+      ],
+      "startSec": 15626,
+      "endSec": 16279,
+      "misses": "Watch exact scikit-learn defaults (penalty, C, scaling requirement, `fit` vs `transform` leakage rules) — tutorials often skip them."
+    }
+  ],
+  "mp-knn": [
+    {
+      "lang": "english",
+      "videoId": "HVXime0nQeI",
+      "title": "StatQuest: K-nearest neighbors, Clearly Explained",
+      "channel": "StatQuest with Josh Starmer",
+      "lesson": "knn-store",
+      "tags": [
+        "knn-attributes-and-cost"
+      ],
+      "startSec": 21,
+      "endSec": 330,
+      "misses": "Watch exact scikit-learn defaults (penalty, C, scaling requirement, `fit` vs `transform` leakage rules) — tutorials often skip them."
+    },
+    {
+      "lang": "english",
+      "videoId": "gs9E7E0qOIc",
+      "title": "K-nearest Neighbors (KNN) in 3 min",
+      "channel": "Visually Explained",
+      "lesson": "knn-choose",
+      "tags": [
+        "choosing-k-and-scaling-for-knn",
+        "knn-votes-and-averages",
+        "neighbours-within-a-radius"
+      ],
+      "startSec": 36,
+      "endSec": 191,
+      "misses": "Watch exact scikit-learn defaults (penalty, C, scaling requirement, `fit` vs `transform` leakage rules) — tutorials often skip them."
+    },
+    {
+      "lang": "english",
+      "videoId": "H3EjCKtlVog",
+      "title": "Gaussian Naive Bayes, Clearly Explained!!!",
+      "channel": "StatQuest with Josh Starmer",
+      "lesson": "knn-bayes",
+      "tags": [
+        "naive-bayes-variants-and-assumptions"
+      ],
+      "startSec": 60,
+      "endSec": 566,
+      "misses": "Watch exact scikit-learn defaults (penalty, C, scaling requirement, `fit` vs `transform` leakage rules) — tutorials often skip them."
+    },
+    {
+      "lang": "english",
+      "videoId": "O2L2Uv9pdDA",
+      "title": "Naive Bayes, Clearly Explained!!!",
+      "channel": "StatQuest with Josh Starmer",
+      "lesson": "knn-prior",
+      "tags": [
+        "priors-and-likelihoods"
+      ],
+      "startSec": 755,
+      "endSec": 912,
+      "misses": "Watch exact scikit-learn defaults (penalty, C, scaling requirement, `fit` vs `transform` leakage rules) — tutorials often skip them."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "CJjSPCslxqQ",
+      "title": "K-Nearest Neighbor Classification ll KNN Classification Explained with Solved Example in Hindi",
+      "channel": "5 Minutes Engineering",
+      "lesson": "knn-vote",
+      "tags": [
+        "knn-votes-and-averages"
+      ],
+      "startSec": 0,
+      "endSec": 477,
+      "misses": "Watch exact scikit-learn defaults (penalty, C, scaling requirement, `fit` vs `transform` leakage rules) — tutorials often skip them."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "1Yw9sC0PNwY",
+      "title": "Feature Scaling - Standardization | Day 24 | 100 Days of Machine Learning",
+      "channel": "CampusX",
+      "lesson": "knn-choose",
+      "tags": [
+        "choosing-k-and-scaling-for-knn"
+      ],
+      "startSec": 70,
+      "endSec": 360,
+      "misses": "Watch exact scikit-learn defaults (penalty, C, scaling requirement, `fit` vs `transform` leakage rules) — tutorials often skip them."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "-fK-xEev2I8",
+      "title": "KNN Imputer | Multivariate Imputation | Handling Missing Data Part 5",
+      "channel": "CampusX",
+      "lesson": "knn-radius",
+      "tags": [
+        "neighbours-within-a-radius"
+      ],
+      "startSec": 135,
+      "endSec": 956,
+      "misses": "Watch exact scikit-learn defaults (penalty, C, scaling requirement, `fit` vs `transform` leakage rules) — tutorials often skip them."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "omGvjpmPDoY",
+      "title": "Part 3 - Supervised Learning| Classification Algorithms for Beginners | Sheryians AI School",
+      "channel": "Sheryians AI School",
+      "lesson": "knn-bayes",
+      "tags": [
+        "naive-bayes-variants-and-assumptions"
+      ],
+      "startSec": 6152,
+      "endSec": 7538,
+      "misses": "Watch exact scikit-learn defaults (penalty, C, scaling requirement, `fit` vs `transform` leakage rules) — tutorials often skip them."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "hR-tMLTMw0s",
+      "title": "Machine Learning Full Course | Beginner to Advanced (FREE) 2026",
+      "channel": "The iScale",
+      "lesson": "knn-prior",
+      "tags": [
+        "priors-and-likelihoods"
+      ],
+      "startSec": 9947,
+      "endSec": 11327,
+      "misses": "Watch exact scikit-learn defaults (penalty, C, scaling requirement, `fit` vs `transform` leakage rules) — tutorials often skip them."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "hR-tMLTMw0s",
+      "title": "Machine Learning Full Course | Beginner to Advanced (FREE) 2026",
+      "channel": "The iScale",
+      "lesson": "knn-store",
+      "tags": [
+        "knn-attributes-and-cost"
+      ],
+      "startSec": 11327,
+      "endSec": 11552,
+      "misses": "Watch exact scikit-learn defaults (penalty, C, scaling requirement, `fit` vs `transform` leakage rules) — tutorials often skip them."
+    }
+  ],
+  "mp-linclass": [
+    {
+      "lang": "english",
+      "videoId": "Toet3EiSFcM",
+      "title": "Support Vector Machines Part 2: The Polynomial Kernel (Part 2 of 3)",
+      "channel": "StatQuest with Josh Starmer",
+      "lesson": "cls-margin",
+      "tags": [
+        "support-vectors-and-the-margin"
+      ],
+      "startSec": 10,
+      "endSec": 368,
+      "misses": "Watch exact scikit-learn defaults (penalty, C, scaling requirement, `fit` vs `transform` leakage rules) — tutorials often skip them."
+    },
+    {
+      "lang": "english",
+      "videoId": "7YaqzpitBXw",
+      "title": "What are MLPs (Multilayer Perceptrons)?",
+      "channel": "IBM Technology",
+      "lesson": "cls-perc",
+      "tags": [
+        "perceptron"
+      ],
+      "startSec": 37,
+      "endSec": 169,
+      "misses": "Watch exact scikit-learn defaults (penalty, C, scaling requirement, `fit` vs `transform` leakage rules) — tutorials often skip them."
+    },
+    {
+      "lang": "english",
+      "videoId": "Q81RR3yKn30",
+      "title": "Regularization Part 1: Ridge (L2) Regression",
+      "channel": "StatQuest with Josh Starmer",
+      "lesson": "cls-ridge",
+      "tags": [
+        "ridgeclassifier"
+      ],
+      "startSec": 85,
+      "endSec": 1155,
+      "misses": "Watch exact scikit-learn defaults (penalty, C, scaling requirement, `fit` vs `transform` leakage rules) — tutorials often skip them."
+    },
+    {
+      "lang": "english",
+      "videoId": "yIYKR4sgzI8",
+      "title": "StatQuest: Logistic Regression",
+      "channel": "StatQuest with Josh Starmer",
+      "lesson": "cls-logreg",
+      "tags": [
+        "logisticregression-settings"
+      ],
+      "startSec": 189,
+      "endSec": 486,
+      "misses": "Watch exact scikit-learn defaults (penalty, C, scaling requirement, `fit` vs `transform` leakage rules) — tutorials often skip them."
+    },
+    {
+      "lang": "english",
+      "videoId": "Toet3EiSFcM",
+      "title": "Support Vector Machines Part 2: The Polynomial Kernel (Part 2 of 3)",
+      "channel": "StatQuest with Josh Starmer",
+      "lesson": "cls-kernel",
+      "tags": [
+        "kernels-gamma-and-c"
+      ],
+      "startSec": 221,
+      "endSec": 368,
+      "misses": "Watch exact scikit-learn defaults (penalty, C, scaling requirement, `fit` vs `transform` leakage rules) — tutorials often skip them."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "oDlZBQjk_3A",
+      "title": "Ridge Regression Part 2 | Mathematical Formulation & Code from scratch | Regularized Linear Models",
+      "channel": "CampusX",
+      "lesson": "cls-ridge",
+      "tags": [
+        "ridgeclassifier"
+      ],
+      "startSec": 32,
+      "endSec": 2026,
+      "misses": "Watch exact scikit-learn defaults (penalty, C, scaling requirement, `fit` vs `transform` leakage rules) — tutorials often skip them."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "rvxd13IHx1Y",
+      "title": "Lec-48: Perceptron Learning in ANN | Single Layer Perceptron Model",
+      "channel": "Gate Smashers",
+      "lesson": "cls-perc",
+      "tags": [
+        "perceptron"
+      ],
+      "startSec": 75,
+      "endSec": 904,
+      "misses": "Watch exact scikit-learn defaults (penalty, C, scaling requirement, `fit` vs `transform` leakage rules) — tutorials often skip them."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "omGvjpmPDoY",
+      "title": "Part 3 - Supervised Learning| Classification Algorithms for Beginners | Sheryians AI School",
+      "channel": "Sheryians AI School",
+      "lesson": "cls-logreg",
+      "tags": [
+        "logisticregression-settings"
+      ],
+      "startSec": 512,
+      "endSec": 1881,
+      "misses": "Watch exact scikit-learn defaults (penalty, C, scaling requirement, `fit` vs `transform` leakage rules) — tutorials often skip them."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "omGvjpmPDoY",
+      "title": "Part 3 - Supervised Learning| Classification Algorithms for Beginners | Sheryians AI School",
+      "channel": "Sheryians AI School",
+      "lesson": "cls-loss",
+      "tags": [
+        "sgdclassifier-the-loss-names-the-model"
+      ],
+      "startSec": 1881,
+      "endSec": 2711,
+      "misses": "Watch exact scikit-learn defaults (penalty, C, scaling requirement, `fit` vs `transform` leakage rules) — tutorials often skip them."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "omGvjpmPDoY",
+      "title": "Part 3 - Supervised Learning| Classification Algorithms for Beginners | Sheryians AI School",
+      "channel": "Sheryians AI School",
+      "lesson": "cls-kernel",
+      "tags": [
+        "kernels-gamma-and-c",
+        "support-vectors-and-the-margin"
+      ],
+      "startSec": 9761,
+      "endSec": 10935,
+      "misses": "Watch exact scikit-learn defaults (penalty, C, scaling requirement, `fit` vs `transform` leakage rules) — tutorials often skip them."
+    }
+  ],
+  "mp-linear": [
+    {
+      "lang": "english",
+      "videoId": "yIYKR4sgzI8",
+      "title": "StatQuest: Logistic Regression",
+      "channel": "StatQuest with Josh Starmer",
+      "lesson": "lin-coef",
+      "tags": [
+        "coefficients-and-intercept",
+        "sgdregressor-settings"
+      ],
+      "startSec": 23,
+      "endSec": 486,
+      "misses": "Watch exact scikit-learn defaults (penalty, C, scaling requirement, `fit` vs `transform` leakage rules) — tutorials often skip them."
+    },
+    {
+      "lang": "english",
+      "videoId": "Q81RR3yKn30",
+      "title": "Regularization Part 1: Ridge (L2) Regression",
+      "channel": "StatQuest with Josh Starmer",
+      "lesson": "lin-ridge",
+      "tags": [
+        "ridge-lasso-and-elastic-net"
+      ],
+      "startSec": 85,
+      "endSec": 1155,
+      "misses": "Watch exact scikit-learn defaults (penalty, C, scaling requirement, `fit` vs `transform` leakage rules) — tutorials often skip them."
+    },
+    {
+      "lang": "english",
+      "videoId": "QptI-vDle8Y",
+      "title": "Polynomial regression",
+      "channel": "Mike X Cohen",
+      "lesson": "lin-poly",
+      "tags": [
+        "polynomialfeatures"
+      ],
+      "startSec": 136,
+      "endSec": 259,
+      "misses": "Watch exact scikit-learn defaults (penalty, C, scaling requirement, `fit` vs `transform` leakage rules) — tutorials often skip them."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "BNWLf3cKdbQ",
+      "title": "Polynomial Regression | Machine Learning",
+      "channel": "CampusX",
+      "lesson": "lin-poly",
+      "tags": [
+        "polynomialfeatures"
+      ],
+      "startSec": 10,
+      "endSec": 445,
+      "misses": "Watch exact scikit-learn defaults (penalty, C, scaling requirement, `fit` vs `transform` leakage rules) — tutorials often skip them."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "UZPfbG0jNec",
+      "title": "Simple Linear Regression | Code + Intuition | Simplest Explanation in Hindi",
+      "channel": "CampusX",
+      "lesson": "lin-coef",
+      "tags": [
+        "coefficients-and-intercept",
+        "sgdregressor-settings"
+      ],
+      "startSec": 15,
+      "endSec": 1027,
+      "misses": "Watch exact scikit-learn defaults (penalty, C, scaling requirement, `fit` vs `transform` leakage rules) — tutorials often skip them."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "LvC68w9JS4Y",
+      "title": "Machine Learning FULL Course with Practical (10 HOURS) | Learn Free ML in 2025 | Part-1",
+      "channel": "WsCube Tech",
+      "lesson": "lin-ridge",
+      "tags": [
+        "ridge-lasso-and-elastic-net"
+      ],
+      "startSec": 23558,
+      "endSec": 25592,
+      "misses": "Watch exact scikit-learn defaults (penalty, C, scaling requirement, `fit` vs `transform` leakage rules) — tutorials often skip them."
+    }
+  ],
+  "mp-metrics": [
+    {
+      "lang": "english",
+      "videoId": "LbX4X71-TFI",
+      "title": "How to evaluate ML models | Evaluation metrics for machine learning",
+      "channel": "AssemblyAI",
+      "lesson": "met-prf",
+      "tags": [
+        "precision-recall-and-f1-from-labels"
+      ],
+      "startSec": 84,
+      "endSec": 253,
+      "misses": "Watch exact scikit-learn defaults (penalty, C, scaling requirement, `fit` vs `transform` leakage rules) — tutorials often skip them."
+    },
+    {
+      "lang": "english",
+      "videoId": "Kdsp6soqA7o",
+      "title": "Machine Learning Fundamentals: The Confusion Matrix",
+      "channel": "StatQuest with Josh Starmer",
+      "lesson": "met-cm",
+      "tags": [
+        "confusion-matrix"
+      ],
+      "startSec": 98,
+      "endSec": 380,
+      "misses": "Watch exact scikit-learn defaults (penalty, C, scaling requirement, `fit` vs `transform` leakage rules) — tutorials often skip them."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "AyP85ocS-8Y",
+      "title": "Confusion Matrix ll Accuracy,Error Rate,Precision,Recall Explained with Solved Example in Hindi",
+      "channel": "5 Minutes Engineering",
+      "lesson": "met-cm",
+      "tags": [
+        "confusion-matrix"
+      ],
+      "startSec": 0,
+      "endSec": 501,
+      "misses": "Watch exact scikit-learn defaults (penalty, C, scaling requirement, `fit` vs `transform` leakage rules) — tutorials often skip them."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "yh2AKoJCV3k",
+      "title": "Imbalanced Data in Machine Learning | Undersampling | Oversampling | SMOTE",
+      "channel": "CampusX",
+      "lesson": "met-choose",
+      "tags": [
+        "imbalanced-classes-and-choosing-a-metric"
+      ],
+      "startSec": 54,
+      "endSec": 1018,
+      "misses": "Watch exact scikit-learn defaults (penalty, C, scaling requirement, `fit` vs `transform` leakage rules) — tutorials often skip them."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "omGvjpmPDoY",
+      "title": "Part 3 - Supervised Learning| Classification Algorithms for Beginners | Sheryians AI School",
+      "channel": "Sheryians AI School",
+      "lesson": "met-roc",
+      "tags": [
+        "roc-auc-and-log-loss"
+      ],
+      "startSec": 1881,
+      "endSec": 2711,
+      "misses": "Watch exact scikit-learn defaults (penalty, C, scaling requirement, `fit` vs `transform` leakage rules) — tutorials often skip them."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "hR-tMLTMw0s",
+      "title": "Machine Learning Full Course | Beginner to Advanced (FREE) 2026",
+      "channel": "The iScale",
+      "lesson": "met-prf",
+      "tags": [
+        "precision-recall-and-f1-from-labels"
+      ],
+      "startSec": 8312,
+      "endSec": 8546,
+      "misses": "Watch exact scikit-learn defaults (penalty, C, scaling requirement, `fit` vs `transform` leakage rules) — tutorials often skip them."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "LvC68w9JS4Y",
+      "title": "Machine Learning FULL Course with Practical (10 HOURS) | Learn Free ML in 2025 | Part-1",
+      "channel": "WsCube Tech",
+      "lesson": "met-types",
+      "tags": [
+        "multiclass-and-multilabel-targets"
+      ],
+      "startSec": 29243,
+      "endSec": 30211,
+      "misses": "Watch exact scikit-learn defaults (penalty, C, scaling requirement, `fit` vs `transform` leakage rules) — tutorials often skip them."
+    }
+  ],
+  "mp-neural": [
+    {
+      "lang": "english",
+      "videoId": "CqOfi41LfDw",
+      "title": "The Essential Main Ideas of Neural Networks",
+      "channel": "StatQuest with Josh Starmer",
+      "lesson": "net-layers",
+      "tags": [
+        "layer-sizes-and-weight-shapes",
+        "mlp-estimators-scaling-and-score"
+      ],
+      "startSec": 925,
+      "endSec": 1134,
+      "misses": "Watch exact scikit-learn defaults (penalty, C, scaling requirement, `fit` vs `transform` leakage rules) — tutorials often skip them."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "7LcUkgzx3AY",
+      "title": "Activation Functions in Deep Learning | Sigmoid, Tanh and Relu Activation Function",
+      "channel": "CampusX",
+      "lesson": "net-output",
+      "tags": [
+        "activations-and-the-output-layer"
+      ],
+      "startSec": 665,
+      "endSec": 1237,
+      "misses": "Watch exact scikit-learn defaults (penalty, C, scaling requirement, `fit` vs `transform` leakage rules) — tutorials often skip them."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "hJzhyQeGSt4",
+      "title": "Machine Learning in Python | Complete Crash Course | Python | Scikit-learn | (Part-1/2)",
+      "channel": "Codanics",
+      "lesson": "net-layers",
+      "tags": [
+        "layer-sizes-and-weight-shapes",
+        "mlp-estimators-scaling-and-score"
+      ],
+      "startSec": 41438,
+      "endSec": 42248,
+      "misses": "Watch exact scikit-learn defaults (penalty, C, scaling requirement, `fit` vs `transform` leakage rules) — tutorials often skip them."
+    }
+  ],
+  "mp-prep": [
+    {
+      "lang": "english",
+      "videoId": "mNofgNhpJdg",
+      "title": "Pipelines and Column Transformers Made Easy | scikit-learn, GridSearchCV | Chapter 12",
+      "channel": "Vectoslide",
+      "lesson": "prep-api",
+      "tags": [
+        "fit-transform-and-the-estimator-api"
+      ],
+      "startSec": 19,
+      "endSec": 1089,
+      "misses": "Watch exact scikit-learn defaults (penalty, C, scaling requirement, `fit` vs `transform` leakage rules) — tutorials often skip them."
+    },
+    {
+      "lang": "english",
+      "videoId": "FgakZw6K1QQ",
+      "title": "StatQuest: Principal Component Analysis (PCA), Step-by-Step",
+      "channel": "StatQuest with Josh Starmer",
+      "lesson": "prep-pca",
+      "tags": [
+        "pca-and-explained-variance"
+      ],
+      "startSec": 30,
+      "endSec": 303,
+      "misses": "Watch exact scikit-learn defaults (penalty, C, scaling requirement, `fit` vs `transform` leakage rules) — tutorials often skip them."
+    },
+    {
+      "lang": "english",
+      "videoId": "589nCGeWG1w",
+      "title": "One-Hot, Label, Target and K-Fold Target Encoding, Clearly Explained!!!",
+      "channel": "StatQuest with Josh Starmer",
+      "lesson": "prep-encode",
+      "tags": [
+        "encoding-categories"
+      ],
+      "startSec": 84,
+      "endSec": 279,
+      "misses": "Watch exact scikit-learn defaults (penalty, C, scaling requirement, `fit` vs `transform` leakage rules) — tutorials often skip them."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "BotYLBQfd5M",
+      "title": "Difference Between fit(), transform(), fit_transform() and predict() methods in Scikit-Learn",
+      "channel": "Krish Naik",
+      "lesson": "prep-api",
+      "tags": [
+        "fit-transform-and-the-estimator-api"
+      ],
+      "startSec": 0,
+      "endSec": 1562,
+      "misses": "Watch exact scikit-learn defaults (penalty, C, scaling requirement, `fit` vs `transform` leakage rules) — tutorials often skip them."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "vZDDmULsCUU",
+      "title": "Feature Selection Techniques Explained with Examples in Hindi ll Machine Learning Course",
+      "channel": "5 Minutes Engineering",
+      "lesson": "prep-select",
+      "tags": [
+        "feature-selection"
+      ],
+      "startSec": 0,
+      "endSec": 781,
+      "misses": "Watch exact scikit-learn defaults (penalty, C, scaling requirement, `fit` vs `transform` leakage rules) — tutorials often skip them."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "1Yw9sC0PNwY",
+      "title": "Feature Scaling - Standardization | Day 24 | 100 Days of Machine Learning",
+      "channel": "CampusX",
+      "lesson": "prep-scale",
+      "tags": [
+        "scaling-a-column"
+      ],
+      "startSec": 70,
+      "endSec": 835,
+      "misses": "Watch exact scikit-learn defaults (penalty, C, scaling requirement, `fit` vs `transform` leakage rules) — tutorials often skip them."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "mCL2xLBDw8M",
+      "title": "Handling missing data | Numerical Data | Simple Imputer",
+      "channel": "CampusX",
+      "lesson": "prep-missing",
+      "tags": [
+        "filling-missing-values"
+      ],
+      "startSec": 213,
+      "endSec": 1809,
+      "misses": "Watch exact scikit-learn defaults (penalty, C, scaling requirement, `fit` vs `transform` leakage rules) — tutorials often skip them."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "LvC68w9JS4Y",
+      "title": "Machine Learning FULL Course with Practical (10 HOURS) | Learn Free ML in 2025 | Part-1",
+      "channel": "WsCube Tech",
+      "lesson": "prep-encode",
+      "tags": [
+        "encoding-categories"
+      ],
+      "startSec": 5680,
+      "endSec": 7922,
+      "misses": "Watch exact scikit-learn defaults (penalty, C, scaling requirement, `fit` vs `transform` leakage rules) — tutorials often skip them."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "UFAHXZW2hU8",
+      "title": "Part 4 - Model Tuning, Ensemble & Unsupervised Learning | Full ML Course | Sheryians AI School",
+      "channel": "Sheryians AI School",
+      "lesson": "prep-pca",
+      "tags": [
+        "pca-and-explained-variance"
+      ],
+      "startSec": 13785,
+      "endSec": 14102,
+      "misses": "Watch exact scikit-learn defaults (penalty, C, scaling requirement, `fit` vs `transform` leakage rules) — tutorials often skip them."
+    }
+  ],
+  "mp-text": [
+    {
+      "lang": "english",
+      "videoId": "ATK6fm3cYfI",
+      "title": "Text Representation Using TF-IDF: NLP Tutorial For Beginners - S2 E6",
+      "channel": "codebasics",
+      "lesson": "text-count",
+      "tags": [
+        "countvectorizer",
+        "tfidfvectorizer"
+      ],
+      "startSec": 0,
+      "endSec": 2178,
+      "misses": "Watch exact scikit-learn defaults (penalty, C, scaling requirement, `fit` vs `transform` leakage rules) — tutorials often skip them."
+    },
+    {
+      "lang": "english",
+      "videoId": "e9U0QAFbfLI",
+      "title": "Cosine Similarity, Clearly Explained!!!",
+      "channel": "StatQuest with Josh Starmer",
+      "lesson": "text-cosine",
+      "tags": [
+        "cosine-similarity"
+      ],
+      "startSec": 106,
+      "endSec": 613,
+      "misses": "Watch exact scikit-learn defaults (penalty, C, scaling requirement, `fit` vs `transform` leakage rules) — tutorials often skip them."
+    },
+    {
+      "lang": "english",
+      "videoId": "U-yq3I9QugQ",
+      "title": "Recommender System in 6 Minutes",
+      "channel": "AI Sciences",
+      "lesson": "text-rating",
+      "tags": [
+        "predicting-a-missing-rating"
+      ],
+      "startSec": 173,
+      "endSec": 310,
+      "misses": "Watch exact scikit-learn defaults (penalty, C, scaling requirement, `fit` vs `transform` leakage rules) — tutorials often skip them."
+    },
+    {
+      "lang": "english",
+      "videoId": "U-yq3I9QugQ",
+      "title": "Recommender System in 6 Minutes",
+      "channel": "AI Sciences",
+      "lesson": "text-cold",
+      "tags": [
+        "content-cold-start-and-matrix-factorization"
+      ],
+      "startSec": 310,
+      "endSec": 401,
+      "misses": "Watch exact scikit-learn defaults (penalty, C, scaling requirement, `fit` vs `transform` leakage rules) — tutorials often skip them."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "A3fowDMo8mM",
+      "title": "Complete Time Series Analysis for Data Science | Data Analysis | Full Crash Course | Statistics",
+      "channel": "Tech Classes",
+      "lesson": "text-arima",
+      "tags": [
+        "lags-arima-and-decomposition"
+      ],
+      "startSec": 0,
+      "endSec": 2329,
+      "misses": "Watch exact scikit-learn defaults (penalty, C, scaling requirement, `fit` vs `transform` leakage rules) — tutorials often skip them."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "BEOn6RynAZQ",
+      "title": "Tutorial 9-TF-IDF Word Embedding Indepth Intuition- Krish Naik Hindi",
+      "channel": "Krish Naik Hindi",
+      "lesson": "text-tfidf",
+      "tags": [
+        "tfidfvectorizer"
+      ],
+      "startSec": 0,
+      "endSec": 875,
+      "misses": "Watch exact scikit-learn defaults (penalty, C, scaling requirement, `fit` vs `transform` leakage rules) — tutorials often skip them."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "jhFFOmvPne4",
+      "title": "Recommendation System : Content Based Recommendation and Collaborative Filtering Explained in Hindi",
+      "channel": "5 Minutes Engineering",
+      "lesson": "text-cold",
+      "tags": [
+        "content-cold-start-and-matrix-factorization"
+      ],
+      "startSec": 0,
+      "endSec": 502,
+      "misses": "Watch exact scikit-learn defaults (penalty, C, scaling requirement, `fit` vs `transform` leakage rules) — tutorials often skip them."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "vY1bG4P7mwI",
+      "title": "Cosine similarity, cosine distance explained | Math, Statistics for data science, machine learning",
+      "channel": "codebasics Hindi",
+      "lesson": "text-cosine",
+      "tags": [
+        "cosine-similarity"
+      ],
+      "startSec": 0,
+      "endSec": 859,
+      "misses": "Watch exact scikit-learn defaults (penalty, C, scaling requirement, `fit` vs `transform` leakage rules) — tutorials often skip them."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "1YoD0fg3_EM",
+      "title": "Book Recommender System | Machine Learning Project | Collaborative Filtering Based Recommender",
+      "channel": "CampusX",
+      "lesson": "text-rating",
+      "tags": [
+        "predicting-a-missing-rating"
+      ],
+      "startSec": 411,
+      "endSec": 817,
+      "misses": "Watch exact scikit-learn defaults (penalty, C, scaling requirement, `fit` vs `transform` leakage rules) — tutorials often skip them."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "A3fowDMo8mM",
+      "title": "Complete Time Series Analysis for Data Science | Data Analysis | Full Crash Course | Statistics",
+      "channel": "Tech Classes",
+      "lesson": "text-steady",
+      "tags": [
+        "stationarity-and-the-adf-test"
+      ],
+      "startSec": 2611,
+      "endSec": 3612,
+      "misses": "Watch exact scikit-learn defaults (penalty, C, scaling requirement, `fit` vs `transform` leakage rules) — tutorials often skip them."
+    }
+  ],
+  "mp-trees": [
+    {
+      "lang": "english",
+      "videoId": "YtebGVx-Fxw",
+      "title": "Entropy (for data science) Clearly Explained!!!",
+      "channel": "StatQuest with Josh Starmer",
+      "lesson": "trees-split",
+      "tags": [
+        "when-a-node-may-split"
+      ],
+      "startSec": 575,
+      "endSec": 994,
+      "misses": "Watch exact scikit-learn defaults (penalty, C, scaling requirement, `fit` vs `transform` leakage rules) — tutorials often skip them."
+    },
+    {
+      "lang": "english",
+      "videoId": "JxgmHe2NyeY",
+      "title": "Complete Machine Learning In 6 Hours| Krish Naik",
+      "channel": "Krish Naik",
+      "lesson": "trees-depth",
+      "tags": [
+        "depth-leaves-and-training-score",
+        "properties-of-decision-trees",
+        "pruning-against-overfitting",
+        "tree-parameters-and-attributes"
+      ],
+      "startSec": 12227,
+      "endSec": 14577,
+      "misses": "Watch exact scikit-learn defaults (penalty, C, scaling requirement, `fit` vs `transform` leakage rules) — tutorials often skip them."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "mvveVcbHynE",
+      "title": "Lec-9: Introduction to Decision Tree with Real life examples",
+      "channel": "Gate Smashers",
+      "lesson": "trees-depth",
+      "tags": [
+        "depth-leaves-and-training-score",
+        "properties-of-decision-trees",
+        "pruning-against-overfitting",
+        "tree-parameters-and-attributes",
+        "when-a-node-may-split"
+      ],
+      "startSec": 0,
+      "endSec": 367,
+      "misses": "Watch exact scikit-learn defaults (penalty, C, scaling requirement, `fit` vs `transform` leakage rules) — tutorials often skip them."
+    }
+  ],
+  "mp-tune": [
+    {
+      "lang": "english",
+      "videoId": "fSytzGwwBVw",
+      "title": "Machine Learning Fundamentals: Cross Validation",
+      "channel": "StatQuest with Josh Starmer",
+      "lesson": "tune-count",
+      "tags": [
+        "counting-fits-in-a-grid-search"
+      ],
+      "startSec": 25,
+      "endSec": 364,
+      "misses": "Watch exact scikit-learn defaults (penalty, C, scaling requirement, `fit` vs `transform` leakage rules) — tutorials often skip them."
+    },
+    {
+      "lang": "english",
+      "videoId": "Q81RR3yKn30",
+      "title": "Regularization Part 1: Ridge (L2) Regression",
+      "channel": "StatQuest with Josh Starmer",
+      "lesson": "tune-ridge",
+      "tags": [
+        "ridgecv-and-its-alphas"
+      ],
+      "startSec": 85,
+      "endSec": 1155,
+      "misses": "Watch exact scikit-learn defaults (penalty, C, scaling requirement, `fit` vs `transform` leakage rules) — tutorials often skip them."
+    },
+    {
+      "lang": "english",
+      "videoId": "HZ9MUzCRlzI",
+      "title": "Implementing Machine Learninng Pipelines USsing Sklearn And Python",
+      "channel": "Krish Naik",
+      "lesson": "tune-fill",
+      "tags": [
+        "imputing-and-scaling-by-hand",
+        "naming-parameters-in-a-grid",
+        "pipeline-steps-and-rules"
+      ],
+      "startSec": 92,
+      "endSec": 948,
+      "misses": "Watch exact scikit-learn defaults (penalty, C, scaling requirement, `fit` vs `transform` leakage rules) — tutorials often skip them."
+    },
+    {
+      "lang": "english",
+      "videoId": "mNofgNhpJdg",
+      "title": "Pipelines and Column Transformers Made Easy | scikit-learn, GridSearchCV | Chapter 12",
+      "channel": "Vectoslide",
+      "lesson": "tune-columns",
+      "tags": [
+        "columntransformer-output",
+        "featureunion-column-counts"
+      ],
+      "startSec": 148,
+      "endSec": 255,
+      "misses": "Watch exact scikit-learn defaults (penalty, C, scaling requirement, `fit` vs `transform` leakage rules) — tutorials often skip them."
+    },
+    {
+      "lang": "english",
+      "videoId": "fSytzGwwBVw",
+      "title": "Machine Learning Fundamentals: Cross Validation",
+      "channel": "StatQuest with Josh Starmer",
+      "lesson": "tune-hyper",
+      "tags": [
+        "parameters-versus-hyperparameters"
+      ],
+      "startSec": 221,
+      "endSec": 364,
+      "misses": "Watch exact scikit-learn defaults (penalty, C, scaling requirement, `fit` vs `transform` leakage rules) — tutorials often skip them."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "4Im0CT43QxY",
+      "title": "Hyperparameter Tuning Random Forest using GridSearchCV and RandomizedSearchCV | Code Example",
+      "channel": "CampusX",
+      "lesson": "tune-random",
+      "tags": [
+        "randomizedsearchcv"
+      ],
+      "startSec": 0,
+      "endSec": 703,
+      "misses": "Watch exact scikit-learn defaults (penalty, C, scaling requirement, `fit` vs `transform` leakage rules) — tutorials often skip them."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "5TVj6iEBR4I",
+      "title": "Column Transformer in Machine Learning | How to use ColumnTransformer in Sklearn",
+      "channel": "CampusX",
+      "lesson": "tune-columns",
+      "tags": [
+        "columntransformer-output",
+        "featureunion-column-counts"
+      ],
+      "startSec": 0,
+      "endSec": 941,
+      "misses": "Watch exact scikit-learn defaults (penalty, C, scaling requirement, `fit` vs `transform` leakage rules) — tutorials often skip them."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "kIrRRr5W0Ok",
+      "title": "GridSearchCV in Hindi | Hyperparameter Tuning in Python",
+      "channel": "eduKaksha Tech",
+      "lesson": "tune-count",
+      "tags": [
+        "counting-fits-in-a-grid-search",
+        "naming-parameters-in-a-grid"
+      ],
+      "startSec": 28,
+      "endSec": 282,
+      "misses": "Watch exact scikit-learn defaults (penalty, C, scaling requirement, `fit` vs `transform` leakage rules) — tutorials often skip them."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "oDlZBQjk_3A",
+      "title": "Ridge Regression Part 2 | Mathematical Formulation & Code from scratch | Regularized Linear Models",
+      "channel": "CampusX",
+      "lesson": "tune-ridge",
+      "tags": [
+        "ridgecv-and-its-alphas"
+      ],
+      "startSec": 32,
+      "endSec": 2026,
+      "misses": "Watch exact scikit-learn defaults (penalty, C, scaling requirement, `fit` vs `transform` leakage rules) — tutorials often skip them."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "xOccYkgRV4Q",
+      "title": "Machine Learning Pipelines A-Z | Day 29 | 100 Days of Machine Learning",
+      "channel": "CampusX",
+      "lesson": "tune-fill",
+      "tags": [
+        "imputing-and-scaling-by-hand",
+        "pipeline-steps-and-rules"
+      ],
+      "startSec": 1295,
+      "endSec": 2738,
+      "misses": "Watch exact scikit-learn defaults (penalty, C, scaling requirement, `fit` vs `transform` leakage rules) — tutorials often skip them."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "UFAHXZW2hU8",
+      "title": "Part 4 - Model Tuning, Ensemble & Unsupervised Learning | Full ML Course | Sheryians AI School",
+      "channel": "Sheryians AI School",
+      "lesson": "tune-hyper",
+      "tags": [
+        "parameters-versus-hyperparameters"
+      ],
+      "startSec": 1632,
+      "endSec": 2006,
+      "misses": "Watch exact scikit-learn defaults (penalty, C, scaling requirement, `fit` vs `transform` leakage rules) — tutorials often skip them."
+    }
+  ]
+}

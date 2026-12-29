@@ -1,0 +1,514 @@
+{
+  "s2-bayes": [
+    {
+      "lang": "english",
+      "videoId": "HZGCoVF3YvM",
+      "title": "Bayes theorem, the geometry of changing beliefs",
+      "channel": "3Blue1Brown",
+      "lesson": "s2g-bayes",
+      "tags": [
+        "bayes-on-a-two-point-prior"
+      ],
+      "startSec": 0,
+      "endSec": 911,
+      "misses": "Always check the support of transformed/joint densities (indicator bounds!) and verify estimator bias vs MSE definitions."
+    },
+    {
+      "lang": "english",
+      "videoId": "UZjlBQbV1KU",
+      "title": "Lecture 23: Beta distribution | Statistics 110",
+      "channel": "Harvard University",
+      "lesson": "s2g-bayes",
+      "tags": [
+        "beta-binomial-updating",
+        "gamma-poisson-updating"
+      ],
+      "startSec": 506,
+      "endSec": 1004,
+      "misses": "Always check the support of transformed/joint densities (indicator bounds!) and verify estimator bias vs MSE definitions."
+    },
+    {
+      "lang": "english",
+      "videoId": "Z6HGJMUakmc",
+      "title": "Bayesian Linear Regression : Data Science Concepts",
+      "channel": "ritvikmath",
+      "lesson": "s2g-bayes",
+      "tags": [
+        "posterior-mode"
+      ],
+      "startSec": 727,
+      "endSec": 835,
+      "misses": "Always check the support of transformed/joint densities (indicator bounds!) and verify estimator bias vs MSE definitions."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "GhlmjvCQ24s",
+      "title": "Bayes Theorem | Bayes Rule | Probability & Statistics | Engineering Mathematics | Class 12 Maths JEE",
+      "channel": "Gautam Varde",
+      "lesson": "s2g-bayes",
+      "tags": [
+        "bayes-on-a-two-point-prior"
+      ],
+      "startSec": 0,
+      "endSec": 470,
+      "misses": "Always check the support of transformed/joint densities (indicator bounds!) and verify estimator bias vs MSE definitions."
+    }
+  ],
+  "s2-densities": [
+    {
+      "lang": "english",
+      "videoId": "bM6nFDjvEns",
+      "title": "Lecture 16: Exponential Distribution | Statistics 110",
+      "channel": "Harvard University",
+      "lesson": "s2d-cdf-tail",
+      "tags": [
+        "uniform-and-exponential-laws"
+      ],
+      "startSec": 67,
+      "endSec": 1099,
+      "misses": "Always check the support of transformed/joint densities (indicator bounds!) and verify estimator bias vs MSE definitions."
+    },
+    {
+      "lang": "english",
+      "videoId": "u0ku4bvp40I",
+      "title": "The Moment Generating Function",
+      "channel": "Steve Brunton",
+      "lesson": "s2n-density-mgf",
+      "tags": [
+        "moment-generating-functions"
+      ],
+      "startSec": 223,
+      "endSec": 601,
+      "misses": "Always check the support of transformed/joint densities (indicator bounds!) and verify estimator bias vs MSE definitions."
+    },
+    {
+      "lang": "english",
+      "videoId": "Tci---bVs60",
+      "title": "Lecture 12: Discrete vs. Continuous, the Uniform | Statistics 110",
+      "channel": "Harvard University",
+      "lesson": "s2d-cdf-tail",
+      "tags": [
+        "density-and-cdf-rules"
+      ],
+      "startSec": 285,
+      "endSec": 1060,
+      "misses": "Always check the support of transformed/joint densities (indicator bounds!) and verify estimator bias vs MSE definitions."
+    },
+    {
+      "lang": "english",
+      "videoId": "yXwPUAIvFyg",
+      "title": "Lecture 22: Transformations and Convolutions | Statistics 110",
+      "channel": "Harvard University",
+      "lesson": "s2d-cdf-tail",
+      "tags": [
+        "change-of-variable"
+      ],
+      "startSec": 410,
+      "endSec": 808,
+      "misses": "Always check the support of transformed/joint densities (indicator bounds!) and verify estimator bias vs MSE definitions."
+    },
+    {
+      "lang": "english",
+      "videoId": "LX2q356N2rU",
+      "title": "Lecture 9: Expectation, Indicator Random Variables, Linearity | Statistics 110",
+      "channel": "Harvard University",
+      "lesson": "s2n-density-mgf",
+      "tags": [
+        "expectation-of-a-continuous-variable"
+      ],
+      "startSec": 1338,
+      "endSec": 2451,
+      "misses": "Always check the support of transformed/joint densities (indicator bounds!) and verify estimator bias vs MSE definitions."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "50_00fkUlj0",
+      "title": "PROBABILITY | MATHEMATICAL EXPECTATION | Lecture 06 | Moment Generating Function and Central Moment",
+      "channel": "Pradeep Giri Academy",
+      "lesson": "s2n-density-mgf",
+      "tags": [
+        "moment-generating-functions"
+      ],
+      "startSec": 0,
+      "endSec": 1125,
+      "misses": "Always check the support of transformed/joint densities (indicator bounds!) and verify estimator bias vs MSE definitions."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "xEJZHCYVQ74",
+      "title": "Continuous Random Variable & Probability in 5 Minutes | Statistics and Probability | By GP Sir",
+      "channel": "Dr.Gajendra Purohit",
+      "lesson": "s2n-density-mgf",
+      "tags": [
+        "expectation-of-a-continuous-variable"
+      ],
+      "startSec": 0,
+      "endSec": 293,
+      "misses": "Always check the support of transformed/joint densities (indicator bounds!) and verify estimator bias vs MSE definitions."
+    }
+  ],
+  "s2-estimation": [
+    {
+      "lang": "english",
+      "videoId": "J1twbrHel3o",
+      "title": "Standard error of the mean | Inferential statistics | Probability and Statistics | Khan Academy",
+      "channel": "Khan Academy",
+      "lesson": "s2g-estimators",
+      "tags": [
+        "bias-and-mean-squared-error"
+      ],
+      "startSec": 0,
+      "endSec": 915,
+      "misses": "Always check the support of transformed/joint densities (indicator bounds!) and verify estimator bias vs MSE definitions."
+    },
+    {
+      "lang": "english",
+      "videoId": "XepXtl9YKwc",
+      "title": "Maximum Likelihood, clearly explained!!!",
+      "channel": "StatQuest with Josh Starmer",
+      "lesson": "s2g-mom-mle",
+      "tags": [
+        "maximum-likelihood"
+      ],
+      "startSec": 205,
+      "endSec": 319,
+      "misses": "Always check the support of transformed/joint densities (indicator bounds!) and verify estimator bias vs MSE definitions."
+    }
+  ],
+  "s2-expectation": [
+    {
+      "lang": "english",
+      "videoId": "IujCYxtpszU",
+      "title": "Lecture 21: Covariance and Correlation | Statistics 110",
+      "channel": "Harvard University",
+      "lesson": "s2g-moments",
+      "tags": [
+        "covariance-and-correlation"
+      ],
+      "startSec": 220,
+      "endSec": 2413,
+      "misses": "Always check the support of transformed/joint densities (indicator bounds!) and verify estimator bias vs MSE definitions."
+    },
+    {
+      "lang": "english",
+      "videoId": "Tci---bVs60",
+      "title": "Lecture 12: Discrete vs. Continuous, the Uniform | Statistics 110",
+      "channel": "Harvard University",
+      "lesson": "s2g-moments",
+      "tags": [
+        "variance-of-a-linear-change"
+      ],
+      "startSec": 1060,
+      "endSec": 2321,
+      "misses": "Always check the support of transformed/joint densities (indicator bounds!) and verify estimator bias vs MSE definitions."
+    },
+    {
+      "lang": "english",
+      "videoId": "J70dP_AECzQ",
+      "title": "Lecture 19: Joint, Conditional, and Marginal Distributions | Statistics 110",
+      "channel": "Harvard University",
+      "lesson": "s2g-moments",
+      "tags": [
+        "expectation-of-a-function"
+      ],
+      "startSec": 1334,
+      "endSec": 1744,
+      "misses": "Always check the support of transformed/joint densities (indicator bounds!) and verify estimator bias vs MSE definitions."
+    },
+    {
+      "lang": "english",
+      "videoId": "LX2q356N2rU",
+      "title": "Lecture 9: Expectation, Indicator Random Variables, Linearity | Statistics 110",
+      "channel": "Harvard University",
+      "lesson": "s2g-moments",
+      "tags": [
+        "expectation-from-a-table"
+      ],
+      "startSec": 1338,
+      "endSec": 2451,
+      "misses": "Always check the support of transformed/joint densities (indicator bounds!) and verify estimator bias vs MSE definitions."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "4AcPpWzvVLQ",
+      "title": "Mathematical Expectation in 5 Minutes | Statistics and Probability |5 Minutes Series By GP Sir",
+      "channel": "Dr.Gajendra Purohit",
+      "lesson": "s2g-moments",
+      "tags": [
+        "expectation-from-a-table",
+        "expectation-of-a-function"
+      ],
+      "startSec": 0,
+      "endSec": 313,
+      "misses": "Always check the support of transformed/joint densities (indicator bounds!) and verify estimator bias vs MSE definitions."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "kX2uzvLBtBc",
+      "title": "PERT & CPM | Variance of Activity | Probability of Completing the Project by GP Sir",
+      "channel": "Dr.Gajendra Purohit",
+      "lesson": "s2g-moments",
+      "tags": [
+        "variance-of-a-linear-change"
+      ],
+      "startSec": 142,
+      "endSec": 1575,
+      "misses": "Always check the support of transformed/joint densities (indicator bounds!) and verify estimator bias vs MSE definitions."
+    }
+  ],
+  "s2-joint": [
+    {
+      "lang": "english",
+      "videoId": "L0zWnBrjhng",
+      "title": "Joint Probability Distribution , Joint PMF, Marginal PMF, Bivariate RV",
+      "channel": "Dr.Gajendra Purohit",
+      "lesson": "s2d-joint-table",
+      "tags": [
+        "joint-and-marginal-pmfs"
+      ],
+      "startSec": 100,
+      "endSec": 1245,
+      "misses": "Always check the support of transformed/joint densities (indicator bounds!) and verify estimator bias vs MSE definitions."
+    },
+    {
+      "lang": "english",
+      "videoId": "k2BB0p8byGA",
+      "title": "Lecture 8: Random Variables and Their Distributions | Statistics 110",
+      "channel": "Harvard University",
+      "lesson": "s2g-pmf-events",
+      "tags": [
+        "binomial-distribution"
+      ],
+      "startSec": 1092,
+      "endSec": 1202,
+      "misses": "Always check the support of transformed/joint densities (indicator bounds!) and verify estimator bias vs MSE definitions."
+    },
+    {
+      "lang": "english",
+      "videoId": "Qjeswpm0cWY",
+      "title": "Lecture 24: Gamma distribution and Poisson process | Statistics 110",
+      "channel": "Harvard University",
+      "lesson": "s2g-pmf-events",
+      "tags": [
+        "discrete-distributions"
+      ],
+      "startSec": 1471,
+      "endSec": 1941,
+      "misses": "Always check the support of transformed/joint densities (indicator bounds!) and verify estimator bias vs MSE definitions."
+    },
+    {
+      "lang": "english",
+      "videoId": "P7NE4WF8j-Q",
+      "title": "Lecture 4: Conditional Probability | Statistics 110",
+      "channel": "Harvard University",
+      "lesson": "s2g-pmf-events",
+      "tags": [
+        "conditional-probability"
+      ],
+      "startSec": 1819,
+      "endSec": 2691,
+      "misses": "Always check the support of transformed/joint densities (indicator bounds!) and verify estimator bias vs MSE definitions."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "GhlmjvCQ24s",
+      "title": "Bayes Theorem | Bayes Rule | Probability & Statistics | Engineering Mathematics | Class 12 Maths JEE",
+      "channel": "Gautam Varde",
+      "lesson": "s2g-pmf-events",
+      "tags": [
+        "conditional-probability"
+      ],
+      "startSec": 0,
+      "endSec": 470,
+      "misses": "Always check the support of transformed/joint densities (indicator bounds!) and verify estimator bias vs MSE definitions."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "R_ttkwqEEKo",
+      "title": "Discrete Random Variable And PMF in 5 Minutes | Statistics and Probability | By GP Sir",
+      "channel": "Dr.Gajendra Purohit",
+      "lesson": "s2g-pmf-events",
+      "tags": [
+        "discrete-distributions"
+      ],
+      "startSec": 0,
+      "endSec": 277,
+      "misses": "Always check the support of transformed/joint densities (indicator bounds!) and verify estimator bias vs MSE definitions."
+    }
+  ],
+  "s2-joint-continuous": [
+    {
+      "lang": "english",
+      "videoId": "2LR5JYbhyjg",
+      "title": "Lecture 25: Order Statistics and Conditional Expectation | Statistics 110",
+      "channel": "Harvard University",
+      "lesson": "s2d-joint-density",
+      "tags": [
+        "marginals-from-a-joint-density"
+      ],
+      "startSec": 353,
+      "endSec": 761,
+      "misses": "Always check the support of transformed/joint densities (indicator bounds!) and verify estimator bias vs MSE definitions."
+    },
+    {
+      "lang": "english",
+      "videoId": "J70dP_AECzQ",
+      "title": "Lecture 19: Joint, Conditional, and Marginal Distributions | Statistics 110",
+      "channel": "Harvard University",
+      "lesson": "s2g-region-density",
+      "tags": [
+        "conditional-densities"
+      ],
+      "startSec": 1051,
+      "endSec": 1334,
+      "misses": "Always check the support of transformed/joint densities (indicator bounds!) and verify estimator bias vs MSE definitions."
+    },
+    {
+      "lang": "english",
+      "videoId": "72QjzHnYvL0",
+      "title": "Lecture 13: Normal distribution | Statistics 110",
+      "channel": "Harvard University",
+      "lesson": "s2d-joint-density",
+      "tags": [
+        "normalising-a-joint-density"
+      ],
+      "startSec": 1749,
+      "endSec": 2436,
+      "misses": "Always check the support of transformed/joint densities (indicator bounds!) and verify estimator bias vs MSE definitions."
+    }
+  ],
+  "s2-limits": [
+    {
+      "lang": "english",
+      "videoId": "5fMWW9cbPcs",
+      "title": "Chi-square class - Harvard's T.H. Chan's - Principles and Practices of Clinical Research",
+      "channel": "Roberto Rodríguez",
+      "lesson": "s2n-bounds",
+      "tags": [
+        "sampling-distributions"
+      ],
+      "startSec": 0,
+      "endSec": 1025,
+      "misses": "Always check the support of transformed/joint densities (indicator bounds!) and verify estimator bias vs MSE definitions."
+    },
+    {
+      "lang": "english",
+      "videoId": "OprNqnHsVIA",
+      "title": "Lecture 29: Law of Large Numbers and Central Limit Theorem | Statistics 110",
+      "channel": "Harvard University",
+      "lesson": "s2d-sums-clt",
+      "tags": [
+        "central-limit-theorem"
+      ],
+      "startSec": 128,
+      "endSec": 2241,
+      "misses": "Always check the support of transformed/joint densities (indicator bounds!) and verify estimator bias vs MSE definitions."
+    },
+    {
+      "lang": "english",
+      "videoId": "k2BB0p8byGA",
+      "title": "Lecture 8: Random Variables and Their Distributions | Statistics 110",
+      "channel": "Harvard University",
+      "lesson": "s2d-sums-clt",
+      "tags": [
+        "sums-of-independent-variables"
+      ],
+      "startSec": 1491,
+      "endSec": 1932,
+      "misses": "Always check the support of transformed/joint densities (indicator bounds!) and verify estimator bias vs MSE definitions."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "NJsK7wvDk6E",
+      "title": "Lec-43: Central Limit Theorem | Probability and Statistics",
+      "channel": "Gate Smashers",
+      "lesson": "s2d-sums-clt",
+      "tags": [
+        "central-limit-theorem"
+      ],
+      "startSec": 0,
+      "endSec": 736,
+      "misses": "Always check the support of transformed/joint densities (indicator bounds!) and verify estimator bias vs MSE definitions."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "OCLvVvnFeTY",
+      "title": "CHI - Square Distribution | Concept & Example By GP Sir",
+      "channel": "Dr.Gajendra Purohit",
+      "lesson": "s2n-bounds",
+      "tags": [
+        "sampling-distributions"
+      ],
+      "startSec": 639,
+      "endSec": 1719,
+      "misses": "Always check the support of transformed/joint densities (indicator bounds!) and verify estimator bias vs MSE definitions."
+    }
+  ],
+  "s2-testing": [
+    {
+      "lang": "english",
+      "videoId": "1g3pCE_B12E",
+      "title": "Hypothesis Testing EXPLAINED",
+      "channel": "Ace Tutors",
+      "lesson": "s2i-hypotheses",
+      "tags": [
+        "setting-up-hypotheses"
+      ],
+      "startSec": 0,
+      "endSec": 135,
+      "misses": "Always check the support of transformed/joint densities (indicator bounds!) and verify estimator bias vs MSE definitions."
+    },
+    {
+      "lang": "english",
+      "videoId": "5fMWW9cbPcs",
+      "title": "Chi-square class - Harvard's T.H. Chan's - Principles and Practices of Clinical Research",
+      "channel": "Roberto Rodríguez",
+      "lesson": "s2g-test-regions",
+      "tags": [
+        "t-and-chi-square-tests"
+      ],
+      "startSec": 0,
+      "endSec": 1025,
+      "misses": "Always check the support of transformed/joint densities (indicator bounds!) and verify estimator bias vs MSE definitions."
+    },
+    {
+      "lang": "english",
+      "videoId": "1g3pCE_B12E",
+      "title": "Hypothesis Testing EXPLAINED",
+      "channel": "Ace Tutors",
+      "lesson": "s2i-z-pvalue",
+      "tags": [
+        "z-tests-and-p-values"
+      ],
+      "startSec": 472,
+      "endSec": 680,
+      "misses": "Always check the support of transformed/joint densities (indicator bounds!) and verify estimator bias vs MSE definitions."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "LSIgQH06j74",
+      "title": "Hypothesis Testing Full concept in Hindi | statistics | Engineering Maths 4 Lectures",
+      "channel": "Last moment tuitions",
+      "lesson": "s2i-hypotheses",
+      "tags": [
+        "setting-up-hypotheses"
+      ],
+      "startSec": 0,
+      "endSec": 1191,
+      "misses": "Always check the support of transformed/joint densities (indicator bounds!) and verify estimator bias vs MSE definitions."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "OCLvVvnFeTY",
+      "title": "CHI - Square Distribution | Concept & Example By GP Sir",
+      "channel": "Dr.Gajendra Purohit",
+      "lesson": "s2g-test-regions",
+      "tags": [
+        "t-and-chi-square-tests"
+      ],
+      "startSec": 639,
+      "endSec": 1719,
+      "misses": "Always check the support of transformed/joint densities (indicator bounds!) and verify estimator bias vs MSE definitions."
+    }
+  ]
+}

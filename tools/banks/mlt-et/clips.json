@@ -1,0 +1,859 @@
+{
+  "et-clustering": [
+    {
+      "lang": "english",
+      "videoId": "wT2yLNUfyoM",
+      "title": "Gaussian Mixture Models (GMM) Explained",
+      "channel": "DataMListic",
+      "lesson": "soft",
+      "tags": [
+        "e-step-responsibility-computation"
+      ],
+      "startSec": 30,
+      "endSec": 274,
+      "misses": "This course stores data points as columns of X (d × n), so matrix formulas like XXᵀw = Xy differ from row-major tutorials (XᵀXw = Xᵀy)."
+    },
+    {
+      "lang": "english",
+      "videoId": "4b5d3muPQmA",
+      "title": "StatQuest: K-means clustering",
+      "channel": "StatQuest with Josh Starmer",
+      "lesson": "rounds",
+      "tags": [
+        "algorithm-steps-initialization-properties",
+        "convexity-of-voronoi-cells-cluster-geometry",
+        "iterative-execution-objective-function"
+      ],
+      "startSec": 388,
+      "endSec": 510,
+      "misses": "This course stores data points as columns of X (d × n), so matrix formulas like XXᵀw = Xy differ from row-major tutorials (XᵀXw = Xᵀy)."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "ZVvUUT8yusI",
+      "title": "Gaussian Mixture Model | Bayesian Estimation | Maximum Likelihood Estimation | EM Algorithm",
+      "channel": "MyCampus",
+      "lesson": "soft",
+      "tags": [
+        "e-step-responsibility-computation"
+      ],
+      "startSec": 0,
+      "endSec": 2260,
+      "misses": "This course stores data points as columns of X (d × n), so matrix formulas like XXᵀw = Xy differ from row-major tutorials (XᵀXw = Xᵀy)."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "5shTLzwAdEc",
+      "title": "K-Means Clustering Algorithm | Geometric Intuition | Clustering | Unsupervised Learning",
+      "channel": "CampusX",
+      "lesson": "extras",
+      "tags": [
+        "convexity-of-voronoi-cells-cluster-geometry"
+      ],
+      "startSec": 70,
+      "endSec": 274,
+      "misses": "This course stores data points as columns of X (d × n), so matrix formulas like XXᵀw = Xy differ from row-major tutorials (XᵀXw = Xᵀy)."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "5shTLzwAdEc",
+      "title": "K-Means Clustering Algorithm | Geometric Intuition | Clustering | Unsupervised Learning",
+      "channel": "CampusX",
+      "lesson": "rounds",
+      "tags": [
+        "iterative-execution-objective-function"
+      ],
+      "startSec": 560,
+      "endSec": 1438,
+      "misses": "This course stores data points as columns of X (d × n), so matrix formulas like XXᵀw = Xy differ from row-major tutorials (XᵀXw = Xᵀy)."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "5shTLzwAdEc",
+      "title": "K-Means Clustering Algorithm | Geometric Intuition | Clustering | Unsupervised Learning",
+      "channel": "CampusX",
+      "lesson": "rounds",
+      "tags": [
+        "algorithm-steps-initialization-properties"
+      ],
+      "startSec": 868,
+      "endSec": 1438,
+      "misses": "This course stores data points as columns of X (d × n), so matrix formulas like XXᵀw = Xy differ from row-major tutorials (XᵀXw = Xᵀy)."
+    }
+  ],
+  "et-ensembles": [
+    {
+      "lang": "english",
+      "videoId": "LsK-xG1cLYA",
+      "title": "AdaBoost, Clearly Explained",
+      "channel": "StatQuest with Josh Starmer",
+      "lesson": "boost",
+      "tags": [
+        "adaboost-sample-weight-updates-classifier-weight"
+      ],
+      "startSec": 56,
+      "endSec": 1254,
+      "misses": "This course stores data points as columns of X (d × n), so matrix formulas like XXᵀw = Xy differ from row-major tutorials (XᵀXw = Xᵀy)."
+    },
+    {
+      "lang": "english",
+      "videoId": "J4Wdy0Wc_xQ",
+      "title": "StatQuest: Random Forests Part 1 - Building, Using and Evaluating",
+      "channel": "StatQuest with Josh Starmer",
+      "lesson": "average",
+      "tags": [
+        "feature-subsampling-tree-correlation-variance",
+        "random-forest-probability-averaging"
+      ],
+      "startSec": 280,
+      "endSec": 594,
+      "misses": "This course stores data points as columns of X (d × n), so matrix formulas like XXᵀw = Xy differ from row-major tutorials (XᵀXw = Xᵀy)."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "jHgG4gjuFAk",
+      "title": "How Random Forest Performs So Well? Bias Variance Trade-Off in Random Forest",
+      "channel": "CampusX",
+      "lesson": "average",
+      "tags": [
+        "feature-subsampling-tree-correlation-variance"
+      ],
+      "startSec": 0,
+      "endSec": 771,
+      "misses": "This course stores data points as columns of X (d × n), so matrix formulas like XXᵀw = Xy differ from row-major tutorials (XᵀXw = Xᵀy)."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "sFKnP0iP0K0",
+      "title": "How Adaboost Classifier Works? | Geometric Intuition",
+      "channel": "CampusX",
+      "lesson": "boost",
+      "tags": [
+        "adaboost-sample-weight-updates-classifier-weight"
+      ],
+      "startSec": 0,
+      "endSec": 1033,
+      "misses": "This course stores data points as columns of X (d × n), so matrix formulas like XXᵀw = Xy differ from row-major tutorials (XᵀXw = Xᵀy)."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "pGQnNYdPTvY",
+      "title": "Voting Ensemble | Classification | Voting Classifier | Hard Voting Vs Soft Voting | Part 2",
+      "channel": "CampusX",
+      "lesson": "forest",
+      "tags": [
+        "random-forest-probability-averaging"
+      ],
+      "startSec": 63,
+      "endSec": 1410,
+      "misses": "This course stores data points as columns of X (d × n), so matrix formulas like XXᵀw = Xy differ from row-major tutorials (XᵀXw = Xᵀy)."
+    }
+  ],
+  "et-estimation": [
+    {
+      "lang": "english",
+      "videoId": "9euDxQ0GRbE",
+      "title": "Maximum A Posteriori and Maximum Likelihood Estimation",
+      "channel": "Ryan Baten",
+      "lesson": "belief",
+      "tags": [
+        "map-estimation-with-uniform-prior"
+      ],
+      "startSec": 0,
+      "endSec": 249,
+      "misses": "This course stores data points as columns of X (d × n), so matrix formulas like XXᵀw = Xy differ from row-major tutorials (XᵀXw = Xᵀy)."
+    },
+    {
+      "lang": "english",
+      "videoId": "GqSX-8AQL90",
+      "title": "Bayesian Updates and Conjugate Priors",
+      "channel": "Steve Brunton",
+      "lesson": "belief",
+      "tags": [
+        "beta-binomial-conjugate-prior"
+      ],
+      "startSec": 162,
+      "endSec": 332,
+      "misses": "This course stores data points as columns of X (d × n), so matrix formulas like XXᵀw = Xy differ from row-major tutorials (XᵀXw = Xᵀy)."
+    },
+    {
+      "lang": "english",
+      "videoId": "XepXtl9YKwc",
+      "title": "Maximum Likelihood, clearly explained!!!",
+      "channel": "StatQuest with Josh Starmer",
+      "lesson": "likely",
+      "tags": [
+        "bernoulli-gaussian-mle-derivation"
+      ],
+      "startSec": 205,
+      "endSec": 372,
+      "misses": "This course stores data points as columns of X (d × n), so matrix formulas like XXᵀw = Xy differ from row-major tutorials (XᵀXw = Xᵀy)."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "ZVvUUT8yusI",
+      "title": "Gaussian Mixture Model | Bayesian Estimation | Maximum Likelihood Estimation | EM Algorithm",
+      "channel": "MyCampus",
+      "lesson": "likely",
+      "tags": [
+        "bernoulli-gaussian-mle-derivation",
+        "beta-binomial-conjugate-prior"
+      ],
+      "startSec": 0,
+      "endSec": 2260,
+      "misses": "This course stores data points as columns of X (d × n), so matrix formulas like XXᵀw = Xy differ from row-major tutorials (XᵀXw = Xᵀy)."
+    }
+  ],
+  "et-linear-classifiers": [
+    {
+      "lang": "english",
+      "videoId": "IjSfa7Q8ngs",
+      "title": "Soft Margin SVM : Data Science Concepts",
+      "channel": "ritvikmath",
+      "lesson": "loss",
+      "tags": [
+        "convex-surrogates-for-0-1-loss-evaluation"
+      ],
+      "startSec": 134,
+      "endSec": 592,
+      "misses": "This course stores data points as columns of X (d × n), so matrix formulas like XXᵀw = Xy differ from row-major tutorials (XᵀXw = Xᵀy)."
+    },
+    {
+      "lang": "english",
+      "videoId": "yIYKR4sgzI8",
+      "title": "StatQuest: Logistic Regression",
+      "channel": "StatQuest with Josh Starmer",
+      "lesson": "train",
+      "tags": [
+        "cross-entropy-loss-gradient-ascent-update-rule",
+        "sigmoid-function-probabilities-decision"
+      ],
+      "startSec": 189,
+      "endSec": 486,
+      "misses": "The update rule w := w − α Xᵀ(σ(Xw) − y) and threshold effects need the site lesson."
+    },
+    {
+      "lang": "english",
+      "videoId": "p0UQwDM8PaY",
+      "title": "Concept of Linear Separability",
+      "channel": "Deron Rodrigues",
+      "lesson": "score",
+      "tags": [
+        "linear-separability-classifier-comparison"
+      ],
+      "startSec": 359,
+      "endSec": 1037,
+      "misses": "The boundary is wᵀx + b = 0, and w points across it, at right angles."
+    },
+    {
+      "lang": "english",
+      "videoId": "p0UQwDM8PaY",
+      "title": "Concept of Linear Separability",
+      "channel": "Deron Rodrigues",
+      "lesson": "bound",
+      "tags": [
+        "perceptron-mistake-bound-theoretical-properties",
+        "perceptron-weight-updates-convergence-simulation"
+      ],
+      "startSec": 782,
+      "endSec": 1037,
+      "misses": "This course stores data points as columns of X (d × n), so matrix formulas like XXᵀw = Xy differ from row-major tutorials (XᵀXw = Xᵀy)."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "jGQt2zehzjA",
+      "title": "Lec-21 Logistic Regression: Basics, Sigmoid Function, Graph, Decision Boundary | Machine Learning |",
+      "channel": "R K Classes",
+      "lesson": "odds",
+      "tags": [
+        "sigmoid-function-probabilities-decision"
+      ],
+      "startSec": 0,
+      "endSec": 528,
+      "misses": "The model predicts σ(wᵀx + b); a label-1 point costs −log p and a label-0 point costs −log(1 − p)."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "r8OjlgWpAI0",
+      "title": "Lec-5: Logistic Regression with Simplest & Easiest Example | Machine Learning",
+      "channel": "Gate Smashers",
+      "lesson": "train",
+      "tags": [
+        "cross-entropy-loss-gradient-ascent-update-rule"
+      ],
+      "startSec": 0,
+      "endSec": 188,
+      "misses": "This course stores data points as columns of X (d × n), so matrix formulas like XXᵀw = Xy differ from row-major tutorials (XᵀXw = Xᵀy)."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "rvxd13IHx1Y",
+      "title": "Lec-48: Perceptron Learning in ANN | Single Layer Perceptron Model",
+      "channel": "Gate Smashers",
+      "lesson": "score",
+      "tags": [
+        "linear-separability-classifier-comparison",
+        "perceptron-mistake-bound-theoretical-properties",
+        "perceptron-weight-updates-convergence-simulation"
+      ],
+      "startSec": 75,
+      "endSec": 904,
+      "misses": "This course stores data points as columns of X (d × n), so matrix formulas like XXᵀw = Xy differ from row-major tutorials (XᵀXw = Xᵀy)."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "2_gCL5RAkHc",
+      "title": "Perceptron Loss Function | Hinge Loss | Binary Cross Entropy | Sigmoid Function",
+      "channel": "CampusX",
+      "lesson": "loss",
+      "tags": [
+        "convex-surrogates-for-0-1-loss-evaluation"
+      ],
+      "startSec": 635,
+      "endSec": 2348,
+      "misses": "This course stores data points as columns of X (d × n), so matrix formulas like XXᵀw = Xy differ from row-major tutorials (XᵀXw = Xᵀy)."
+    }
+  ],
+  "et-naive-bayes": [
+    {
+      "lang": "english",
+      "videoId": "O2L2Uv9pdDA",
+      "title": "Naive Bayes, Clearly Explained!!!",
+      "channel": "StatQuest with Josh Starmer",
+      "lesson": "assume",
+      "tags": [
+        "conditional-independence-priors-parameter",
+        "parameter-estimation-posterior-probability"
+      ],
+      "startSec": 755,
+      "endSec": 912,
+      "misses": "The video uses word counts (a multinomial model). Exam questions often use binary features: use p̂ for a 1 and 1 − p̂ for a 0."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "GBMMtXRiQX0",
+      "title": "Lec-8: Naive Bayes Classification Full Explanation with examples | Supervised Learning",
+      "channel": "Gate Smashers",
+      "lesson": "assume",
+      "tags": [
+        "conditional-independence-priors-parameter",
+        "parameter-estimation-posterior-probability"
+      ],
+      "startSec": 0,
+      "endSec": 811,
+      "misses": "Joint, likelihood and posterior are different answers: the posterior divides the class score by the sum of scores. In the exam X is d × n (columns are points)."
+    }
+  ],
+  "et-neural-nets": [
+    {
+      "lang": "english",
+      "videoId": "68BZ5f7P94E",
+      "title": "Neural Networks Pt. 3: ReLU In Action!!!",
+      "channel": "StatQuest with Josh Starmer",
+      "lesson": "activation",
+      "tags": [
+        "activation-function-selection-identification"
+      ],
+      "startSec": 105,
+      "endSec": 538,
+      "misses": "This course stores data points as columns of X (d × n), so matrix formulas like XXᵀw = Xy differ from row-major tutorials (XᵀXw = Xᵀy)."
+    },
+    {
+      "lang": "english",
+      "videoId": "AsNTP8Kwu80",
+      "title": "Recurrent Neural Networks (RNNs), Clearly Explained!!!",
+      "channel": "StatQuest with Josh Starmer",
+      "lesson": "count",
+      "tags": [
+        "counting-learnable-weights-biases-in-fully"
+      ],
+      "startSec": 253,
+      "endSec": 683,
+      "misses": "This course stores data points as columns of X (d × n), so matrix formulas like XXᵀw = Xy differ from row-major tutorials (XᵀXw = Xᵀy)."
+    },
+    {
+      "lang": "english",
+      "videoId": "CqOfi41LfDw",
+      "title": "The Essential Main Ideas of Neural Networks",
+      "channel": "StatQuest with Josh Starmer",
+      "lesson": "neuron",
+      "tags": [
+        "forward-pass-computation-loss"
+      ],
+      "startSec": 925,
+      "endSec": 1134,
+      "misses": "This course stores data points as columns of X (d × n), so matrix formulas like XXᵀw = Xy differ from row-major tutorials (XᵀXw = Xᵀy)."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "7MuiScUkboE",
+      "title": "Forward Propagation | How a neural network predicts output?",
+      "channel": "CampusX",
+      "lesson": "neuron",
+      "tags": [
+        "forward-pass-computation-loss"
+      ],
+      "startSec": 0,
+      "endSec": 931,
+      "misses": "This course stores data points as columns of X (d × n), so matrix formulas like XXᵀw = Xy differ from row-major tutorials (XᵀXw = Xᵀy)."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "rvxd13IHx1Y",
+      "title": "Lec-48: Perceptron Learning in ANN | Single Layer Perceptron Model",
+      "channel": "Gate Smashers",
+      "lesson": "count",
+      "tags": [
+        "counting-learnable-weights-biases-in-fully"
+      ],
+      "startSec": 75,
+      "endSec": 904,
+      "misses": "This course stores data points as columns of X (d × n), so matrix formulas like XXᵀw = Xy differ from row-major tutorials (XᵀXw = Xᵀy)."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "7LcUkgzx3AY",
+      "title": "Activation Functions in Deep Learning | Sigmoid, Tanh and Relu Activation Function",
+      "channel": "CampusX",
+      "lesson": "activation",
+      "tags": [
+        "activation-function-selection-identification"
+      ],
+      "startSec": 665,
+      "endSec": 1237,
+      "misses": "This course stores data points as columns of X (d × n), so matrix formulas like XXᵀw = Xy differ from row-major tutorials (XᵀXw = Xᵀy)."
+    }
+  ],
+  "et-pca": [
+    {
+      "lang": "english",
+      "videoId": "xA-dvUSwKH8",
+      "title": "Question 9 - What is the Nadaraya Watson Method in Data Science | Regression",
+      "channel": "Alkademy Learning",
+      "lesson": "extras",
+      "tags": [
+        "kernel-regression-prediction"
+      ],
+      "startSec": 0,
+      "endSec": 325,
+      "misses": "This course stores data points as columns of X (d × n), so matrix formulas like XXᵀw = Xy differ from row-major tutorials (XᵀXw = Xᵀy)."
+    },
+    {
+      "lang": "english",
+      "videoId": "Toet3EiSFcM",
+      "title": "Support Vector Machines Part 2: The Polynomial Kernel (Part 2 of 3)",
+      "channel": "StatQuest with Josh Starmer",
+      "lesson": "similar",
+      "tags": [
+        "kernel-pca-vs-linear-pca-degree-selection"
+      ],
+      "startSec": 10,
+      "endSec": 368,
+      "misses": "This course stores data points as columns of X (d × n), so matrix formulas like XXᵀw = Xy differ from row-major tutorials (XᵀXw = Xᵀy)."
+    },
+    {
+      "lang": "english",
+      "videoId": "FgakZw6K1QQ",
+      "title": "StatQuest: Principal Component Analysis (PCA), Step-by-Step",
+      "channel": "StatQuest with Josh Starmer",
+      "lesson": "spread",
+      "tags": [
+        "principal-component-directions-orthogonality",
+        "reconstruction-error-dimensionality-reduction",
+        "variance-eigenvalues-of-covariance-matrix"
+      ],
+      "startSec": 30,
+      "endSec": 1317,
+      "misses": "This course stores data points as columns of X (d × n), so matrix formulas like XXᵀw = Xy differ from row-major tutorials (XᵀXw = Xᵀy)."
+    },
+    {
+      "lang": "english",
+      "videoId": "Toet3EiSFcM",
+      "title": "Support Vector Machines Part 2: The Polynomial Kernel (Part 2 of 3)",
+      "channel": "StatQuest with Josh Starmer",
+      "lesson": "similar",
+      "tags": [
+        "kernel-matrix-properties"
+      ],
+      "startSec": 221,
+      "endSec": 368,
+      "misses": "This course stores data points as columns of X (d × n), so matrix formulas like XXᵀw = Xy differ from row-major tutorials (XᵀXw = Xᵀy)."
+    },
+    {
+      "lang": "english",
+      "videoId": "efR1C6CvhmE",
+      "title": "Support Vector Machines Part 1 (of 3): Main Ideas!!!",
+      "channel": "StatQuest with Josh Starmer",
+      "lesson": "similar",
+      "tags": [
+        "explicit-feature-map-extraction"
+      ],
+      "startSec": 1112,
+      "endSec": 1232,
+      "misses": "This course stores data points as columns of X (d × n), so matrix formulas like XXᵀw = Xy differ from row-major tutorials (XᵀXw = Xᵀy)."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "Dv-Kk7PDEas",
+      "title": "Lec-46: Principal Component Analysis (PCA) Explained | Machine Learning",
+      "channel": "Gate Smashers",
+      "lesson": "spread",
+      "tags": [
+        "principal-component-directions-orthogonality",
+        "variance-eigenvalues-of-covariance-matrix"
+      ],
+      "startSec": 0,
+      "endSec": 846,
+      "misses": "This course stores data points as columns of X (d × n), so matrix formulas like XXᵀw = Xy differ from row-major tutorials (XᵀXw = Xᵀy)."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "S9zeTEeN0rY",
+      "title": "Kernel PCA Algorithm | Why Kernel PCA over Classical PCA Algorithm | Machine Learning Techniques",
+      "channel": "MyCampus",
+      "lesson": "similar",
+      "tags": [
+        "kernel-pca-vs-linear-pca-degree-selection"
+      ],
+      "startSec": 0,
+      "endSec": 1535,
+      "misses": "This course stores data points as columns of X (d × n), so matrix formulas like XXᵀw = Xy differ from row-major tutorials (XᵀXw = Xᵀy)."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "egxjT0p7_K8",
+      "title": "Kernel Trick in SVM | Geometric Intuition",
+      "channel": "CampusX",
+      "lesson": "similar",
+      "tags": [
+        "explicit-feature-map-extraction",
+        "kernel-matrix-properties"
+      ],
+      "startSec": 0,
+      "endSec": 378,
+      "misses": "This is the kernel trick shown with SVMs, not kernel regression: solving Kα = y and predicting Σ αᵢk(xᵢ, x) are not its subject."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "iRbsBi5W0-c",
+      "title": "Principle Component Analysis (PCA) | Part 1 | Geometric Intuition",
+      "channel": "CampusX",
+      "lesson": "spread",
+      "tags": [
+        "reconstruction-error-dimensionality-reduction"
+      ],
+      "startSec": 44,
+      "endSec": 453,
+      "misses": "This course stores data points as columns of X (d × n), so matrix formulas like XXᵀw = Xy differ from row-major tutorials (XᵀXw = Xᵀy)."
+    }
+  ],
+  "et-regression": [
+    {
+      "lang": "english",
+      "videoId": "yIYKR4sgzI8",
+      "title": "StatQuest: Logistic Regression",
+      "channel": "StatQuest with Josh Starmer",
+      "lesson": "fit",
+      "tags": [
+        "ols-solution-space-orthogonality-zero-loss"
+      ],
+      "startSec": 23,
+      "endSec": 486,
+      "misses": "This course stores data points as columns of X (d × n), so matrix formulas like XXᵀw = Xy differ from row-major tutorials (XᵀXw = Xᵀy)."
+    },
+    {
+      "lang": "english",
+      "videoId": "fSytzGwwBVw",
+      "title": "Machine Learning Fundamentals: Cross Validation",
+      "channel": "StatQuest with Josh Starmer",
+      "lesson": "choose",
+      "tags": [
+        "leave-one-out-cross-validation"
+      ],
+      "startSec": 25,
+      "endSec": 364,
+      "misses": "This course stores data points as columns of X (d × n), so matrix formulas like XXᵀw = Xy differ from row-major tutorials (XᵀXw = Xᵀy)."
+    },
+    {
+      "lang": "english",
+      "videoId": "Q81RR3yKn30",
+      "title": "Regularization Part 1: Ridge (L2) Regression",
+      "channel": "StatQuest with Josh Starmer",
+      "lesson": "shrink",
+      "tags": [
+        "bayesian-map-equivalence-regularization",
+        "ridge-regression-closed-form-calculation"
+      ],
+      "startSec": 85,
+      "endSec": 1155,
+      "misses": "This course stores data points as columns of X (d × n), so matrix formulas like XXᵀw = Xy differ from row-major tutorials (XᵀXw = Xᵀy)."
+    },
+    {
+      "lang": "english",
+      "videoId": "sDv4f4s2SB8",
+      "title": "Gradient Descent, Step-by-Step",
+      "channel": "StatQuest with Josh Starmer",
+      "lesson": "descent",
+      "tags": [
+        "gradient-descent-update-sse-gradient"
+      ],
+      "startSec": 85,
+      "endSec": 1434,
+      "misses": "This window is the one-variable case. The matrix update w ← w − η(2XXᵀw − 2Xy) is still yours to practise."
+    },
+    {
+      "lang": "english",
+      "videoId": "gkXX4h3qYm4",
+      "title": "What is Random Forest?",
+      "channel": "IBM Technology",
+      "lesson": "choose",
+      "tags": [
+        "overfitting-underfitting-bias-variance-learning"
+      ],
+      "startSec": 141,
+      "endSec": 251,
+      "misses": "This course stores data points as columns of X (d × n), so matrix formulas like XXᵀw = Xy differ from row-major tutorials (XᵀXw = Xᵀy)."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "74DU02Fyrhk",
+      "title": "Bias Variance Trade-off | Overfitting and Underfitting in Machine Learning",
+      "channel": "CampusX",
+      "lesson": "choose",
+      "tags": [
+        "overfitting-underfitting-bias-variance-learning"
+      ],
+      "startSec": 0,
+      "endSec": 485,
+      "misses": "This course stores data points as columns of X (d × n), so matrix formulas like XXᵀw = Xy differ from row-major tutorials (XᵀXw = Xᵀy)."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "9hU2RZ_Y3DA",
+      "title": "Lec-37: Ridge and Lasso Regression | Machine Learning",
+      "channel": "Gate Smashers",
+      "lesson": "shrink",
+      "tags": [
+        "bayesian-map-equivalence-regularization"
+      ],
+      "startSec": 20,
+      "endSec": 850,
+      "misses": "This course stores data points as columns of X (d × n), so matrix formulas like XXᵀw = Xy differ from row-major tutorials (XᵀXw = Xᵀy)."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "4tIrEho8UJo",
+      "title": "Lec-45: Leave-One-Out Cross Validation (LOOCV) Explained with Example | Machine Learning",
+      "channel": "Gate Smashers",
+      "lesson": "choose",
+      "tags": [
+        "leave-one-out-cross-validation"
+      ],
+      "startSec": 30,
+      "endSec": 575,
+      "misses": "This window is the idea of leave-one-out. Fitting the line without each point (w₁ = Sxy/Sxx) is still to be practised."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "NU37mF5q8VE",
+      "title": "Multiple Linear Regression | Part 2 | Mathematical Formulation From Scratch",
+      "channel": "CampusX",
+      "lesson": "fit",
+      "tags": [
+        "ols-solution-space-orthogonality-zero-loss"
+      ],
+      "startSec": 30,
+      "endSec": 211,
+      "misses": "This course stores data points as the columns of X, so the normal equations read XXᵀw = Xy. A video that puts points in rows writes XᵀXw = Xᵀy."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "oDlZBQjk_3A",
+      "title": "Ridge Regression Part 2 | Mathematical Formulation & Code from scratch | Regularized Linear Models",
+      "channel": "CampusX",
+      "lesson": "shrink",
+      "tags": [
+        "ridge-regression-closed-form-calculation"
+      ],
+      "startSec": 32,
+      "endSec": 2026,
+      "misses": "Here ridge is ‖Xᵀw − y‖² + λ‖w‖² with columns as points, so λ goes on the diagonal of XXᵀ. Watch for a different matrix layout, ½ factor or penalised intercept."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "vtOI7NgXMQQ",
+      "title": "Introduction to Gradient Descent | How Models Minimize Loss",
+      "channel": "Gate Smashers",
+      "lesson": "descent",
+      "tags": [
+        "gradient-descent-update-sse-gradient"
+      ],
+      "startSec": 95,
+      "endSec": 443,
+      "misses": "Check which loss is being differentiated: with a mean (1/n) loss each step is n times smaller than with the sum of squared errors."
+    }
+  ],
+  "et-svm": [
+    {
+      "lang": "english",
+      "videoId": "6-ntMIaJpm0",
+      "title": "SVM Dual : Data Science Concepts",
+      "channel": "ritvikmath",
+      "lesson": "dual",
+      "tags": [
+        "support-vectors-dual-prediction-loocv-bound"
+      ],
+      "startSec": 105,
+      "endSec": 931,
+      "misses": "This course stores data points as columns of X (d × n), so matrix formulas like XXᵀw = Xy differ from row-major tutorials (XᵀXw = Xᵀy)."
+    },
+    {
+      "lang": "english",
+      "videoId": "IjSfa7Q8ngs",
+      "title": "Soft Margin SVM : Data Science Concepts",
+      "channel": "ritvikmath",
+      "lesson": "slack",
+      "tags": [
+        "graphical-evaluation-of-slack-variables-dual"
+      ],
+      "startSec": 106,
+      "endSec": 748,
+      "misses": "Hard-margin constraint is yᵢ(wᵀxᵢ + b) ≥ 1. Check how C and the hinge loss are written in the question."
+    },
+    {
+      "lang": "english",
+      "videoId": "6-ntMIaJpm0",
+      "title": "SVM Dual : Data Science Concepts",
+      "channel": "ritvikmath",
+      "lesson": "lagrange",
+      "tags": [
+        "maximization-of-lagrangian-function-at"
+      ],
+      "startSec": 184,
+      "endSec": 408,
+      "misses": "This course stores data points as columns of X (d × n), so matrix formulas like XXᵀw = Xy differ from row-major tutorials (XᵀXw = Xᵀy)."
+    },
+    {
+      "lang": "english",
+      "videoId": "efR1C6CvhmE",
+      "title": "Support Vector Machines Part 1 (of 3): Main Ideas!!!",
+      "channel": "StatQuest with Josh Starmer",
+      "lesson": "kkt",
+      "tags": [
+        "kkt-conditions-dual-variables-slack-variables"
+      ],
+      "startSec": 406,
+      "endSec": 925,
+      "misses": "This course stores data points as columns of X (d × n), so matrix formulas like XXᵀw = Xy differ from row-major tutorials (XᵀXw = Xᵀy)."
+    },
+    {
+      "lang": "english",
+      "videoId": "IjSfa7Q8ngs",
+      "title": "Soft Margin SVM : Data Science Concepts",
+      "channel": "ritvikmath",
+      "lesson": "width",
+      "tags": [
+        "margin-width-perpendicular-distance-decision"
+      ],
+      "startSec": 592,
+      "endSec": 748,
+      "misses": "This course stores data points as columns of X (d × n), so matrix formulas like XXᵀw = Xy differ from row-major tutorials (XᵀXw = Xᵀy)."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "utqrvIFAE1k",
+      "title": "Mathematics of Support Vector Machine | Soft Margin SVM",
+      "channel": "CampusX",
+      "lesson": "slack",
+      "tags": [
+        "graphical-evaluation-of-slack-variables-dual",
+        "kkt-conditions-dual-variables-slack-variables",
+        "margin-width-perpendicular-distance-decision",
+        "support-vectors-dual-prediction-loocv-bound"
+      ],
+      "startSec": 0,
+      "endSec": 877,
+      "misses": "Slack for a point is max(0, 1 − yᵢ(wᵀxᵢ + b)): compute it with the label sign included."
+    }
+  ],
+  "et-trees-knn": [
+    {
+      "lang": "english",
+      "videoId": "HVXime0nQeI",
+      "title": "StatQuest: K-nearest neighbors, Clearly Explained",
+      "channel": "StatQuest with Josh Starmer",
+      "lesson": "nearest",
+      "tags": [
+        "k-nn-classification-properties-bias-variance"
+      ],
+      "startSec": 44,
+      "endSec": 252,
+      "misses": "Short overview only: regression averaging, leave-one-out error and distance counting need the site lesson."
+    },
+    {
+      "lang": "english",
+      "videoId": "ZVR2Way4nwQ",
+      "title": "Decision Tree Classification Clearly Explained!",
+      "channel": "Normalized Nerd",
+      "lesson": "cuts",
+      "tags": [
+        "decision-tree-partitioning-thresholds-general"
+      ],
+      "startSec": 111,
+      "endSec": 205,
+      "misses": "This course sends Yes to the left for x ≤ θ. A tree with L leaves has L − 1 questions; depth counts edges."
+    },
+    {
+      "lang": "english",
+      "videoId": "YtebGVx-Fxw",
+      "title": "Entropy (for data science) Clearly Explained!!!",
+      "channel": "StatQuest with Josh Starmer",
+      "lesson": "entropy",
+      "tags": [
+        "entropy-information-gain-node-purity"
+      ],
+      "startSec": 575,
+      "endSec": 994,
+      "misses": "Entropy alone is not enough: practise the weighted child entropy in information gain and the exam given-log values."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "L8h2CHh5KJ4",
+      "title": "Bias and Variance Explained in Hindi l Machine Learning Course",
+      "channel": "5 Minutes Engineering",
+      "lesson": "nearest",
+      "tags": [
+        "k-nn-classification-properties-bias-variance"
+      ],
+      "startSec": 0,
+      "endSec": 472,
+      "misses": "This course stores data points as columns of X (d × n), so matrix formulas like XXᵀw = Xy differ from row-major tutorials (XᵀXw = Xᵀy)."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "mvveVcbHynE",
+      "title": "Lec-9: Introduction to Decision Tree with Real life examples",
+      "channel": "Gate Smashers",
+      "lesson": "cuts",
+      "tags": [
+        "decision-tree-partitioning-thresholds-general"
+      ],
+      "startSec": 0,
+      "endSec": 367,
+      "misses": "This course stores data points as columns of X (d × n), so matrix formulas like XXᵀw = Xy differ from row-major tutorials (XᵀXw = Xᵀy)."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "6fcpQLl8nBo",
+      "title": "Entropy in Decision Trees",
+      "channel": "CampusX",
+      "lesson": "entropy",
+      "tags": [
+        "entropy-information-gain-node-purity"
+      ],
+      "startSec": 29,
+      "endSec": 871,
+      "misses": "Entropy here uses log base 2 and class proportions, never raw counts. Learn the common values, such as E(0.75) = 0.811."
+    }
+  ]
+}

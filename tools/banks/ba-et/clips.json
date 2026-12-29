@@ -1,0 +1,464 @@
+{
+  "ba-assoc": [
+    {
+      "lang": "english",
+      "videoId": "AuYRQVmpSaE",
+      "title": "Chi-Square Test of Independence | Contingency Table | Hypothesis Test",
+      "channel": "Joshua Emmanuel",
+      "lesson": "ba-assoc-2",
+      "tags": [
+        "chi-square-test-of-independence"
+      ],
+      "startSec": 0,
+      "endSec": 391,
+      "misses": "Verify degrees of freedom: (k − 1) for goodness-of-fit vs (r − 1)(c − 1) for independence, and confirm expected counts E = (row × col)/total."
+    },
+    {
+      "lang": "english",
+      "videoId": "y24q6BhRiDc",
+      "title": "Chi-Square Goodness-of-Fit Test",
+      "channel": "Joshua Emmanuel",
+      "lesson": "ba-assoc-1",
+      "tags": [
+        "observed-vs-expected-fit-test"
+      ],
+      "startSec": 48,
+      "endSec": 420,
+      "misses": "Verify degrees of freedom: (k − 1) for goodness-of-fit vs (r − 1)(c − 1) for independence, and confirm expected counts E = (row × col)/total."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "hRTe7tSkR2k",
+      "title": "Session 54 - Feature Selection Part 1 | Filter Methods | Variance Threshold | Chi-Square | DSMP 2023",
+      "channel": "CampusX",
+      "lesson": "ba-assoc-2",
+      "tags": [
+        "chi-square-test-of-independence"
+      ],
+      "startSec": 5868,
+      "endSec": 7076,
+      "misses": "Verify degrees of freedom: (k − 1) for goodness-of-fit vs (r − 1)(c − 1) for independence, and confirm expected counts E = (row × col)/total."
+    }
+  ],
+  "ba-conjoint": [
+    {
+      "lang": "english",
+      "videoId": "9jOoQxMNFKQ",
+      "title": "How to Read Conjoint Analysis Results: Utilities and Importances Explained",
+      "channel": "Choicery",
+      "lesson": "ba-conjoint-1",
+      "tags": [
+        "part-worth-utility-and-attribute-importance"
+      ],
+      "startSec": 0,
+      "endSec": 486,
+      "misses": "Verify whether utility range importance is computed as (max − min) / Σ ranges, and check the base/reference level convention in dummy coding."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "-Pfgq1dqNuw",
+      "title": "Marketing Analytics | Conjoint Analysis | AKTU Digital Education",
+      "channel": "AKTU Digital Education",
+      "lesson": "ba-conjoint-1",
+      "tags": [
+        "part-worth-utility-and-attribute-importance"
+      ],
+      "startSec": 0,
+      "endSec": 1451,
+      "misses": "Verify whether utility range importance is computed as (max − min) / Σ ranges, and check the base/reference level convention in dummy coding."
+    }
+  ],
+  "ba-dashboards": [
+    {
+      "lang": "english",
+      "videoId": "Q3YY1Ue9j-k",
+      "title": "Smart Excel Pivot Table Trick - Choose Your KPI from Slicer (Excel Dashboard with DAX)",
+      "channel": "Leila Gharani",
+      "lesson": "ba-dashboards-2",
+      "tags": [
+        "dashboard-insights-and-tables"
+      ],
+      "startSec": 0,
+      "endSec": 759,
+      "misses": "Check whether the exam asks for skewness from mean vs median (mean > median for right skew) or exact IQR/whisker bounds rather than plot styling."
+    },
+    {
+      "lang": "english",
+      "videoId": "1MXcyrNkprk",
+      "title": "Mastering Data Visualization: Histograms, Bar Charts, Box Plots, and Scatter Plots Explained",
+      "channel": "Fatima’s Digital Space",
+      "lesson": "ba-dashboards-1",
+      "tags": [
+        "visual-encoding-and-chart-design"
+      ],
+      "startSec": 17,
+      "endSec": 202,
+      "misses": "Check whether the exam asks for skewness from mean vs median (mean > median for right skew) or exact IQR/whisker bounds rather than plot styling."
+    },
+    {
+      "lang": "english",
+      "videoId": "LZzq1zSL1bs",
+      "title": "Complete Statistics For Data Science In 6 hours By Krish Naik",
+      "channel": "Krish Naik",
+      "lesson": "ba-dashboards-3",
+      "tags": [
+        "histograms-and-boxplots"
+      ],
+      "startSec": 4535,
+      "endSec": 5352,
+      "misses": "Check whether the exam asks for skewness from mean vs median (mean > median for right skew) or exact IQR/whisker bounds rather than plot styling."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "aWmHYYQJukk",
+      "title": "Data Visualization : Scatter Plot Explained with Example in Hindi",
+      "channel": "5 Minutes Engineering",
+      "lesson": "ba-dashboards-1",
+      "tags": [
+        "visual-encoding-and-chart-design"
+      ],
+      "startSec": 0,
+      "endSec": 392,
+      "misses": "Check whether the exam asks for skewness from mean vs median (mean > median for right skew) or exact IQR/whisker bounds rather than plot styling."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "mseLP3AxCRg",
+      "title": "Interquartile Range (IQR) and Outliers Explained in Hindi l Machine Learning Course l Statistics",
+      "channel": "5 Minutes Engineering",
+      "lesson": "ba-dashboards-3",
+      "tags": [
+        "histograms-and-boxplots"
+      ],
+      "startSec": 0,
+      "endSec": 520,
+      "misses": "Check whether the exam asks for skewness from mean vs median (mean > median for right skew) or exact IQR/whisker bounds rather than plot styling."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "yAJi1Tj83v4",
+      "title": "Creating Interactive Excel Dashboard | Pivot table dashboard with KPI, Charts & Slicers",
+      "channel": "Guruji Computer Course",
+      "lesson": "ba-dashboards-2",
+      "tags": [
+        "dashboard-insights-and-tables"
+      ],
+      "startSec": 0,
+      "endSec": 1934,
+      "misses": "Check whether the exam asks for skewness from mean vs median (mean > median for right skew) or exact IQR/whisker bounds rather than plot styling."
+    }
+  ],
+  "ba-eda": [
+    {
+      "lang": "english",
+      "videoId": "LZzq1zSL1bs",
+      "title": "Complete Statistics For Data Science In 6 hours By Krish Naik",
+      "channel": "Krish Naik",
+      "lesson": "ba-eda-1",
+      "tags": [
+        "summary-statistics-and-probability"
+      ],
+      "startSec": 2575,
+      "endSec": 4085,
+      "misses": "Watch sample (n − 1) vs population (n) variance denominators and keep units consistent when combining share × rate totals."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "1jfHFNSPJO0",
+      "title": "Lec-16: Mean, Variance and Standard Deviation of Distribution | Probability and Statistics",
+      "channel": "Gate Smashers",
+      "lesson": "ba-eda-1",
+      "tags": [
+        "summary-statistics-and-probability"
+      ],
+      "startSec": 0,
+      "endSec": 1678,
+      "misses": "Watch sample (n − 1) vs population (n) variance denominators and keep units consistent when combining share × rate totals."
+    }
+  ],
+  "ba-hypothesis": [
+    {
+      "lang": "english",
+      "videoId": "IcLSKko2tsg",
+      "title": "Non-parametric tests - Sign test, Wilcoxon signed rank, Mann-Whitney",
+      "channel": "zedstatistics",
+      "lesson": "ba-hypothesis-2",
+      "tags": [
+        "mean-and-proportion-hypothesis-tests"
+      ],
+      "startSec": 168,
+      "endSec": 1716,
+      "misses": "Compare p-value to α in the same direction every time (reject H₀ if p ≤ α) and distinguish one-tailed vs two-tailed critical values."
+    },
+    {
+      "lang": "english",
+      "videoId": "LZzq1zSL1bs",
+      "title": "Complete Statistics For Data Science In 6 hours By Krish Naik",
+      "channel": "Krish Naik",
+      "lesson": "ba-hypothesis-1",
+      "tags": [
+        "decision-rules-and-test-errors"
+      ],
+      "startSec": 10582,
+      "endSec": 12355,
+      "misses": "Compare p-value to α in the same direction every time (reject H₀ if p ≤ α) and distinguish one-tailed vs two-tailed critical values."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "xHTMjxx14sU",
+      "title": "Session 46 - Hypothesis Testing Part 2 | p-values | t-tests | DSMP 2023",
+      "channel": "CampusX",
+      "lesson": "ba-hypothesis-1",
+      "tags": [
+        "decision-rules-and-test-errors"
+      ],
+      "startSec": 400,
+      "endSec": 2558,
+      "misses": "Compare p-value to α in the same direction every time (reject H₀ if p ≤ α) and distinguish one-tailed vs two-tailed critical values."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "xHTMjxx14sU",
+      "title": "Session 46 - Hypothesis Testing Part 2 | p-values | t-tests | DSMP 2023",
+      "channel": "CampusX",
+      "lesson": "ba-hypothesis-2",
+      "tags": [
+        "mean-and-proportion-hypothesis-tests"
+      ],
+      "startSec": 1638,
+      "endSec": 3578,
+      "misses": "Compare p-value to α in the same direction every time (reject H₀ if p ≤ α) and distinguish one-tailed vs two-tailed critical values."
+    }
+  ],
+  "ba-logreg": [
+    {
+      "lang": "english",
+      "videoId": "vP06aMoz4v8",
+      "title": "Machine Learning Fundamentals: Sensitivity and Specificity",
+      "channel": "StatQuest with Josh Starmer",
+      "lesson": "ba-logreg-1",
+      "tags": [
+        "classification-performance-metrics"
+      ],
+      "startSec": 35,
+      "endSec": 622,
+      "misses": "Check the sign of β in log-odds vs odds ratio (eᵝ), and verify whether the exam's confusion matrix puts Actual in rows or columns."
+    },
+    {
+      "lang": "english",
+      "videoId": "4jRBRDbJemM",
+      "title": "ROC and AUC, Clearly Explained!",
+      "channel": "StatQuest with Josh Starmer",
+      "lesson": "ba-logreg-3",
+      "tags": [
+        "roc-curve-and-cutoff-evaluation"
+      ],
+      "startSec": 48,
+      "endSec": 977,
+      "misses": "Check the sign of β in log-odds vs odds ratio (eᵝ), and verify whether the exam's confusion matrix puts Actual in rows or columns."
+    },
+    {
+      "lang": "english",
+      "videoId": "yIYKR4sgzI8",
+      "title": "StatQuest: Logistic Regression",
+      "channel": "StatQuest with Josh Starmer",
+      "lesson": "ba-logreg-2",
+      "tags": [
+        "logit-probability-and-odds-ratios"
+      ],
+      "startSec": 189,
+      "endSec": 486,
+      "misses": "Check the sign of β in log-odds vs odds ratio (eᵝ), and verify whether the exam's confusion matrix puts Actual in rows or columns."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "0d_QjvJcFXc",
+      "title": "9. AUC-ROC Curve Explained In Hindi | Machine Learning Interview Questions",
+      "channel": "AI SayI",
+      "lesson": "ba-logreg-3",
+      "tags": [
+        "roc-curve-and-cutoff-evaluation"
+      ],
+      "startSec": 0,
+      "endSec": 401,
+      "misses": "Check the sign of β in log-odds vs odds ratio (eᵝ), and verify whether the exam's confusion matrix puts Actual in rows or columns."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "r8OjlgWpAI0",
+      "title": "Lec-5: Logistic Regression with Simplest & Easiest Example | Machine Learning",
+      "channel": "Gate Smashers",
+      "lesson": "ba-logreg-2",
+      "tags": [
+        "logit-probability-and-odds-ratios"
+      ],
+      "startSec": 0,
+      "endSec": 600,
+      "misses": "Check the sign of β in log-odds vs odds ratio (eᵝ), and verify whether the exam's confusion matrix puts Actual in rows or columns."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "c09drtuCS3c",
+      "title": "Accuracy and Confusion Matrix | Type 1 and Type 2 Errors | Classification Metrics Part 1",
+      "channel": "CampusX",
+      "lesson": "ba-logreg-1",
+      "tags": [
+        "classification-performance-metrics"
+      ],
+      "startSec": 930,
+      "endSec": 1803,
+      "misses": "Check the sign of β in log-odds vs odds ratio (eᵝ), and verify whether the exam's confusion matrix puts Actual in rows or columns."
+    }
+  ],
+  "ba-lp": [
+    {
+      "lang": "english",
+      "videoId": "9YKLXFqCy6E",
+      "title": "Intro to Simplex Method | Solve LP | Simplex Tableau",
+      "channel": "Joshua Emmanuel",
+      "lesson": "ba-lp-1",
+      "tags": [
+        "lp-formulation-and-solver-analysis"
+      ],
+      "startSec": 79,
+      "endSec": 282,
+      "misses": "Standard simplex tutorials skip Solver report wording: practise reading shadow prices, allowable increase/decrease and primal-dual correspondence."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "H0sBZdjuego",
+      "title": "Duality in Linear Programming | Primal to Dual Conversion | LPP",
+      "channel": "Dr.Gajendra Purohit",
+      "lesson": "ba-lp-1",
+      "tags": [
+        "lp-formulation-and-solver-analysis"
+      ],
+      "startSec": 141,
+      "endSec": 357,
+      "misses": "Standard simplex tutorials skip Solver report wording: practise reading shadow prices, allowable increase/decrease and primal-dual correspondence."
+    }
+  ],
+  "ba-reg-basics": [
+    {
+      "lang": "english",
+      "videoId": "eYTumjgE2IY",
+      "title": "Learn Statistical Regression in 40 mins! My best video ever. Legit.",
+      "channel": "zedstatistics",
+      "lesson": "ba-reg-basics-2",
+      "tags": [
+        "ols-slope-intercept-and-prediction"
+      ],
+      "startSec": 283,
+      "endSec": 1131,
+      "misses": "Videos often show correlation/OLS without pricing algebra: practise reading market size, satiating price and point elasticity directly from demand tables."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "qhxKJE0083Q",
+      "title": "Slope And Elasticity Of Demand | Diagram And Numerical | Ugc Net Economics 2026 | Dr. Simranjit Kaur",
+      "channel": "MS Study Guru by Dr. Simranjit Kaur",
+      "lesson": "ba-reg-basics-1",
+      "tags": [
+        "demand-response-and-pricing-analysis"
+      ],
+      "startSec": 0,
+      "endSec": 474,
+      "misses": "Videos often show correlation/OLS without pricing algebra: practise reading market size, satiating price and point elasticity directly from demand tables."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "V6qsuv_1Wbw",
+      "title": "Simple Linear Regression Explained in Hindi | Machine Learning Day 2 | Data Science 2026",
+      "channel": "Master Tech Education",
+      "lesson": "ba-reg-basics-2",
+      "tags": [
+        "ols-slope-intercept-and-prediction"
+      ],
+      "startSec": 1015,
+      "endSec": 1254,
+      "misses": "Videos often show correlation/OLS without pricing algebra: practise reading market size, satiating price and point elasticity directly from demand tables."
+    }
+  ],
+  "ba-reg-diag": [
+    {
+      "lang": "english",
+      "videoId": "8YC73paDntY",
+      "title": "The A to Z of Multicollinearity | Variance Inflation Factor | Data Preprocessing | Data Science",
+      "channel": "Six Sigma Pro SMART",
+      "lesson": "ba-reg-diag-2",
+      "tags": [
+        "vif-residuals-and-influence"
+      ],
+      "startSec": 150,
+      "endSec": 754,
+      "misses": "Global tutorials may use R/Python output; practise filling blank cells in Excel ANOVA/regression tables (MS = SS/df, F = MSR/MSE, t = coeff/SE)."
+    },
+    {
+      "lang": "english",
+      "videoId": "eYTumjgE2IY",
+      "title": "Learn Statistical Regression in 40 mins! My best video ever. Legit.",
+      "channel": "zedstatistics",
+      "lesson": "ba-reg-diag-1",
+      "tags": [
+        "excel-regression-output-and-f-tests"
+      ],
+      "startSec": 1131,
+      "endSec": 2425,
+      "misses": "Global tutorials may use R/Python output; practise filling blank cells in Excel ANOVA/regression tables (MS = SS/df, F = MSR/MSE, t = coeff/SE)."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "JKj2BhRfgzQ",
+      "title": "Simplest and In depth math intuition for Linear Regression in Hindi",
+      "channel": "Sahi PadhAI",
+      "lesson": "ba-reg-diag-1",
+      "tags": [
+        "excel-regression-output-and-f-tests"
+      ],
+      "startSec": 152,
+      "endSec": 415,
+      "misses": "Global tutorials may use R/Python output; practise filling blank cells in Excel ANOVA/regression tables (MS = SS/df, F = MSR/MSE, t = coeff/SE)."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "JKj2BhRfgzQ",
+      "title": "Simplest and In depth math intuition for Linear Regression in Hindi",
+      "channel": "Sahi PadhAI",
+      "lesson": "ba-reg-diag-2",
+      "tags": [
+        "vif-residuals-and-influence"
+      ],
+      "startSec": 836,
+      "endSec": 930,
+      "misses": "Global tutorials may use R/Python output; practise filling blank cells in Excel ANOVA/regression tables (MS = SS/df, F = MSR/MSE, t = coeff/SE)."
+    }
+  ],
+  "ba-timeseries": [
+    {
+      "lang": "english",
+      "videoId": "O7SJy7yIshQ",
+      "title": "Forecasting with trend and Seasonality (Multiplicative Decomposition)",
+      "channel": "Karti Puranam",
+      "lesson": "ba-timeseries-1",
+      "tags": [
+        "seasonality-trend-and-accuracy"
+      ],
+      "startSec": 91,
+      "endSec": 1207,
+      "misses": "Python/stock tutorials focus on pandas syntax; exam items test trend/seasonality identification and forecast error metrics (MAD/MAPE/MSE)."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "zB4nuPKCRmI",
+      "title": "All Forecasting Models in ONE Video | AR | MA | ARMA | ARIMA | SARIMA | VAR | VMA | VARIMA | Part 9",
+      "channel": "Tech Classes",
+      "lesson": "ba-timeseries-1",
+      "tags": [
+        "seasonality-trend-and-accuracy"
+      ],
+      "startSec": 0,
+      "endSec": 1967,
+      "misses": "Python/stock tutorials focus on pandas syntax; exam items test trend/seasonality identification and forecast error metrics (MAD/MAPE/MSE)."
+    }
+  ]
+}

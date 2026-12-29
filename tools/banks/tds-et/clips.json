@@ -1,0 +1,477 @@
+{
+  "td-analysis": [
+    {
+      "lang": "english",
+      "videoId": "vtgDGrUiUKk",
+      "title": "Pandas Full Course (2025) | Python Pandas Tutorial For Beginners | Python Pandas Course |Intellipaat",
+      "channel": "Intellipaat",
+      "lesson": "td-summaries",
+      "tags": [
+        "exploring-and-profiling-data",
+        "pandas-scipy-and-sql"
+      ],
+      "startSec": 0,
+      "endSec": 2133,
+      "misses": "Tutorials emphasize happy-path demos; exam items test exact CLI flags, file formats, HTTP headers and edge-case outputs."
+    },
+    {
+      "lang": "english",
+      "videoId": "4y6fUC56KPw",
+      "title": "The Fundamentals of Predictive Analytics - Data Science Wednesday",
+      "channel": "Decisive Data",
+      "lesson": "td-errors",
+      "tags": [
+        "models-losses-and-metrics"
+      ],
+      "startSec": 75,
+      "endSec": 286,
+      "misses": "Tutorials emphasize happy-path demos; exam items test exact CLI flags, file formats, HTTP headers and edge-case outputs."
+    },
+    {
+      "lang": "english",
+      "videoId": "xPPs59pn6qU",
+      "title": "Python Pandas Tutorial 10. Pivot table",
+      "channel": "codebasics",
+      "lesson": "td-summaries",
+      "tags": [
+        "pivot-tables"
+      ],
+      "startSec": 161,
+      "endSec": 468,
+      "misses": "Tutorials emphasize happy-path demos; exam items test exact CLI flags, file formats, HTTP headers and edge-case outputs."
+    },
+    {
+      "lang": "english",
+      "videoId": "HrRA67O-QXI",
+      "title": "Learn Python AND Data Science in just an hour",
+      "channel": "Visual Studio Code",
+      "lesson": "td-fit",
+      "tags": [
+        "correlation-and-regression"
+      ],
+      "startSec": 3737,
+      "endSec": 4194,
+      "misses": "Tutorials emphasize happy-path demos; exam items test exact CLI flags, file formats, HTTP headers and edge-case outputs."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "jgsclE4xxzM",
+      "title": "#143 Python Tutorial for Beginners | Pandas Project: Analyzing a real finance dataset | Hindi",
+      "channel": "Analytics With Rajat",
+      "lesson": "td-summaries",
+      "tags": [
+        "exploring-and-profiling-data",
+        "pandas-scipy-and-sql"
+      ],
+      "startSec": 1194,
+      "endSec": 1351,
+      "misses": "Tutorials emphasize happy-path demos; exam items test exact CLI flags, file formats, HTTP headers and edge-case outputs."
+    }
+  ],
+  "td-deploy": [
+    {
+      "lang": "english",
+      "videoId": "yfBtjLxn_6k",
+      "title": "How GitHub Actions 10x my productivity",
+      "channel": "Beyond Fireship",
+      "lesson": "td-freshness",
+      "tags": [
+        "releasing-monitoring-and-securing"
+      ],
+      "startSec": 29,
+      "endSec": 498,
+      "misses": "Tutorials emphasize happy-path demos; exam items test exact CLI flags, file formats, HTTP headers and edge-case outputs."
+    },
+    {
+      "lang": "english",
+      "videoId": "HwhIz-pnyg4",
+      "title": "What is a Request?",
+      "channel": "Hussein Nasser",
+      "lesson": "td-freshness",
+      "tags": [
+        "requests-caching-and-cors"
+      ],
+      "startSec": 110,
+      "endSec": 208,
+      "misses": "Tutorials emphasize happy-path demos; exam items test exact CLI flags, file formats, HTTP headers and edge-case outputs."
+    },
+    {
+      "lang": "english",
+      "videoId": "DQdB7wFEygo",
+      "title": "The Only Docker Tutorial You Need To Get Started",
+      "channel": "The Coding Sloth",
+      "lesson": "td-container",
+      "tags": [
+        "docker-and-containers"
+      ],
+      "startSec": 172,
+      "endSec": 385,
+      "misses": "Tutorials emphasize happy-path demos; exam items test exact CLI flags, file formats, HTTP headers and edge-case outputs."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "-FKQwXtrSSQ",
+      "title": "Amazon EC2 - Elastic Cloud Server & Hosting with AWS",
+      "channel": "Piyush Garg",
+      "lesson": "td-container",
+      "tags": [
+        "serverless-edge-and-browser-runtimes"
+      ],
+      "startSec": 0,
+      "endSec": 1253,
+      "misses": "Tutorials emphasize happy-path demos; exam items test exact CLI flags, file formats, HTTP headers and edge-case outputs."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "foGklduxhM0",
+      "title": "FastAPI crash course in Hindi",
+      "channel": "Chai aur Code",
+      "lesson": "td-freshness",
+      "tags": [
+        "requests-caching-and-cors"
+      ],
+      "startSec": 0,
+      "endSec": 1451,
+      "misses": "Tutorials emphasize happy-path demos; exam items test exact CLI flags, file formats, HTTP headers and edge-case outputs."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "zCsbp_iBTq8",
+      "title": "Docker Tutorial For Beginners in Hindi",
+      "channel": "Piyush Garg",
+      "lesson": "td-container",
+      "tags": [
+        "docker-and-containers"
+      ],
+      "startSec": 0,
+      "endSec": 1740,
+      "misses": "Tutorials emphasize happy-path demos; exam items test exact CLI flags, file formats, HTTP headers and edge-case outputs."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "a-nWPre5QYI",
+      "title": "What is Kubernetes? | Kubernetes Explained",
+      "channel": "Piyush Garg",
+      "lesson": "td-freshness",
+      "tags": [
+        "releasing-monitoring-and-securing"
+      ],
+      "startSec": 180,
+      "endSec": 715,
+      "misses": "Tutorials emphasize happy-path demos; exam items test exact CLI flags, file formats, HTTP headers and edge-case outputs."
+    }
+  ],
+  "td-dev": [
+    {
+      "lang": "english",
+      "videoId": "yfBtjLxn_6k",
+      "title": "How GitHub Actions 10x my productivity",
+      "channel": "Beyond Fireship",
+      "lesson": "td-snapshots",
+      "tags": [
+        "branches-merges-and-teamwork"
+      ],
+      "startSec": 29,
+      "endSec": 498,
+      "misses": "Tutorials emphasize happy-path demos; exam items test exact CLI flags, file formats, HTTP headers and edge-case outputs."
+    },
+    {
+      "lang": "english",
+      "videoId": "xAcTmDO6NTI",
+      "title": "Lecture 1: Introduction to CS and Programming Using Python",
+      "channel": "MIT OpenCourseWare",
+      "lesson": "td-rerun",
+      "tags": [
+        "shell-commands-and-files"
+      ],
+      "startSec": 1206,
+      "endSec": 1300,
+      "misses": "Tutorials emphasize happy-path demos; exam items test exact CLI flags, file formats, HTTP headers and edge-case outputs."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "CeCah9nD9XE",
+      "title": "Shell Scripting in 20 Minutes - Crash Course | In One Video for Beginners | MPrashant",
+      "channel": "M Prashant",
+      "lesson": "td-rerun",
+      "tags": [
+        "shell-commands-and-files"
+      ],
+      "startSec": 115,
+      "endSec": 820,
+      "misses": "Tutorials emphasize happy-path demos; exam items test exact CLI flags, file formats, HTTP headers and edge-case outputs."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "RDxQEzXN8AU",
+      "title": "Complete Git and GitHub Tutorial for Beginners",
+      "channel": "Piyush Garg",
+      "lesson": "td-snapshots",
+      "tags": [
+        "git-commands-and-history"
+      ],
+      "startSec": 405,
+      "endSec": 2320,
+      "misses": "Tutorials emphasize happy-path demos; exam items test exact CLI flags, file formats, HTTP headers and edge-case outputs."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "RDxQEzXN8AU",
+      "title": "Complete Git and GitHub Tutorial for Beginners",
+      "channel": "Piyush Garg",
+      "lesson": "td-snapshots",
+      "tags": [
+        "branches-merges-and-teamwork"
+      ],
+      "startSec": 3045,
+      "endSec": 3620,
+      "misses": "Tutorials emphasize happy-path demos; exam items test exact CLI flags, file formats, HTTP headers and edge-case outputs."
+    }
+  ],
+  "td-geo": [
+    {
+      "lang": "hinglish",
+      "videoId": "7YmA1MvKnuA",
+      "title": "Claude Can Now Dream - Memory of Agentic AI Explained!",
+      "channel": "Piyush Garg",
+      "lesson": "td-locate",
+      "tags": [
+        "geocoding-and-distance"
+      ],
+      "startSec": 1233,
+      "endSec": 1343,
+      "misses": "Tutorials emphasize happy-path demos; exam items test exact CLI flags, file formats, HTTP headers and edge-case outputs."
+    }
+  ],
+  "td-llm": [
+    {
+      "lang": "english",
+      "videoId": "UabBYexBD4k",
+      "title": "Is RAG Still Needed? Choosing the Best Approach for LLMs",
+      "channel": "IBM Technology",
+      "lesson": "td-evidence",
+      "tags": [
+        "retrieval-augmented-generation"
+      ],
+      "startSec": 42,
+      "endSec": 136,
+      "misses": "Tutorials emphasize happy-path demos; exam items test exact CLI flags, file formats, HTTP headers and edge-case outputs."
+    },
+    {
+      "lang": "english",
+      "videoId": "E4l91XKQSgw",
+      "title": "How to Build a Local AI Agent With Python (Ollama, LangChain & RAG)",
+      "channel": "Tech With Tim",
+      "lesson": "td-instructions",
+      "tags": [
+        "what-language-models-can-do"
+      ],
+      "startSec": 502,
+      "endSec": 1688,
+      "misses": "Tutorials emphasize happy-path demos; exam items test exact CLI flags, file formats, HTTP headers and edge-case outputs."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "Ty8gcCKuwNI",
+      "title": "What is RAG ? | Completely Explained in 15 Minutes",
+      "channel": "Apna College",
+      "lesson": "td-evidence",
+      "tags": [
+        "retrieval-augmented-generation"
+      ],
+      "startSec": 0,
+      "endSec": 1044,
+      "misses": "Tutorials emphasize happy-path demos; exam items test exact CLI flags, file formats, HTTP headers and edge-case outputs."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "7YmA1MvKnuA",
+      "title": "Claude Can Now Dream - Memory of Agentic AI Explained!",
+      "channel": "Piyush Garg",
+      "lesson": "td-instructions",
+      "tags": [
+        "what-language-models-can-do"
+      ],
+      "startSec": 17,
+      "endSec": 109,
+      "misses": "Tutorials emphasize happy-path demos; exam items test exact CLI flags, file formats, HTTP headers and edge-case outputs."
+    }
+  ],
+  "td-prep": [
+    {
+      "lang": "english",
+      "videoId": "bAyrObl7TYE",
+      "title": "Big Data In 5 Minutes | What Is Big Data?| Big Data Analytics | Big Data Tutorial | Simplilearn",
+      "channel": "Simplilearn",
+      "lesson": "td-chunks",
+      "tags": [
+        "data-larger-than-memory"
+      ],
+      "startSec": 0,
+      "endSec": 243,
+      "misses": "Tutorials emphasize happy-path demos; exam items test exact CLI flags, file formats, HTTP headers and edge-case outputs."
+    },
+    {
+      "lang": "english",
+      "videoId": "WpX2F2BS3Qc",
+      "title": "What is Data Cleaning? | Data Fundamentals for Beginners",
+      "channel": "Alex The Analyst",
+      "lesson": "td-cleanup",
+      "tags": [
+        "cleaning-with-openrefine"
+      ],
+      "startSec": 27,
+      "endSec": 385,
+      "misses": "Tutorials emphasize happy-path demos; exam items test exact CLI flags, file formats, HTTP headers and edge-case outputs."
+    },
+    {
+      "lang": "english",
+      "videoId": "xhB-dmKmzRk",
+      "title": "Step By Step Process In EDA And Feature Engineering In Data Science Projects",
+      "channel": "Krish Naik",
+      "lesson": "td-categories",
+      "tags": [
+        "types-encoding-gaps-and-outliers"
+      ],
+      "startSec": 216,
+      "endSec": 567,
+      "misses": "Tutorials emphasize happy-path demos; exam items test exact CLI flags, file formats, HTTP headers and edge-case outputs."
+    },
+    {
+      "lang": "english",
+      "videoId": "xECXZ3tyONo",
+      "title": "Learn NUMPY in 5 minutes - BEST Python Library!",
+      "channel": "Python Programmer",
+      "lesson": "td-privacy",
+      "tags": [
+        "anonymising-data"
+      ],
+      "startSec": 579,
+      "endSec": 692,
+      "misses": "Tutorials emphasize happy-path demos; exam items test exact CLI flags, file formats, HTTP headers and edge-case outputs."
+    },
+    {
+      "lang": "english",
+      "videoId": "vmEHCJofslg",
+      "title": "Complete Python Pandas Data Science Tutorial! (Reading CSV/Excel files, Sorting, Filtering, Groupby)",
+      "channel": "Keith Galli",
+      "lesson": "td-logs",
+      "tags": [
+        "parsing-server-logs"
+      ],
+      "startSec": 2261,
+      "endSec": 2588,
+      "misses": "Tutorials emphasize happy-path demos; exam items test exact CLI flags, file formats, HTTP headers and edge-case outputs."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "jgsclE4xxzM",
+      "title": "#143 Python Tutorial for Beginners | Pandas Project: Analyzing a real finance dataset | Hindi",
+      "channel": "Analytics With Rajat",
+      "lesson": "td-cleanup",
+      "tags": [
+        "cleaning-with-openrefine"
+      ],
+      "startSec": 57,
+      "endSec": 225,
+      "misses": "Tutorials emphasize happy-path demos; exam items test exact CLI flags, file formats, HTTP headers and edge-case outputs."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "jgsclE4xxzM",
+      "title": "#143 Python Tutorial for Beginners | Pandas Project: Analyzing a real finance dataset | Hindi",
+      "channel": "Analytics With Rajat",
+      "lesson": "td-categories",
+      "tags": [
+        "types-encoding-gaps-and-outliers"
+      ],
+      "startSec": 698,
+      "endSec": 1351,
+      "misses": "Tutorials emphasize happy-path demos; exam items test exact CLI flags, file formats, HTTP headers and edge-case outputs."
+    }
+  ],
+  "td-source": [
+    {
+      "lang": "english",
+      "videoId": "xJA8tP74KD0",
+      "title": "API Authentication: JWT, OAuth2, and More",
+      "channel": "ByteMonk",
+      "lesson": "td-response",
+      "tags": [
+        "apis-and-web-libraries"
+      ],
+      "startSec": 30,
+      "endSec": 177,
+      "misses": "Tutorials emphasize happy-path demos; exam items test exact CLI flags, file formats, HTTP headers and edge-case outputs."
+    },
+    {
+      "lang": "english",
+      "videoId": "bargNl2WeN4",
+      "title": "BeautifulSoup + Requests | Web Scraping in Python",
+      "channel": "Alex The Analyst",
+      "lesson": "td-selector",
+      "tags": [
+        "scraping-pages-with-beautiful-soup",
+        "scraping-responsibly"
+      ],
+      "startSec": 45,
+      "endSec": 418,
+      "misses": "Tutorials emphasize happy-path demos; exam items test exact CLI flags, file formats, HTTP headers and edge-case outputs."
+    },
+    {
+      "lang": "english",
+      "videoId": "vmEHCJofslg",
+      "title": "Complete Python Pandas Data Science Tutorial! (Reading CSV/Excel files, Sorting, Filtering, Groupby)",
+      "channel": "Keith Galli",
+      "lesson": "td-files",
+      "tags": [
+        "tables-out-of-files"
+      ],
+      "startSec": 1686,
+      "endSec": 1907,
+      "misses": "Tutorials emphasize happy-path demos; exam items test exact CLI flags, file formats, HTTP headers and edge-case outputs."
+    }
+  ],
+  "td-visual": [
+    {
+      "lang": "english",
+      "videoId": "xECXZ3tyONo",
+      "title": "Learn NUMPY in 5 minutes - BEST Python Library!",
+      "channel": "Python Programmer",
+      "lesson": "td-story",
+      "tags": [
+        "telling-a-data-story"
+      ],
+      "startSec": 296,
+      "endSec": 475,
+      "misses": "Tutorials emphasize happy-path demos; exam items test exact CLI flags, file formats, HTTP headers and edge-case outputs."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "RZBAaIsnUbU",
+      "title": "Complete Power BI Tutorial in Just 15 Minutes (Full Crash Course)",
+      "channel": "Accounts Expert",
+      "lesson": "td-grain",
+      "tags": [
+        "tableau"
+      ],
+      "startSec": 0,
+      "endSec": 1043,
+      "misses": "Tutorials emphasize happy-path demos; exam items test exact CLI flags, file formats, HTTP headers and edge-case outputs."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "jgsclE4xxzM",
+      "title": "#143 Python Tutorial for Beginners | Pandas Project: Analyzing a real finance dataset | Hindi",
+      "channel": "Analytics With Rajat",
+      "lesson": "td-outlier",
+      "tags": [
+        "choosing-a-chart",
+        "telling-a-data-story"
+      ],
+      "startSec": 1982,
+      "endSec": 2090,
+      "misses": "Tutorials emphasize happy-path demos; exam items test exact CLI flags, file formats, HTTP headers and edge-case outputs."
+    }
+  ]
+}

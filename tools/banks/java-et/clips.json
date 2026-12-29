@@ -1,0 +1,627 @@
+{
+  "jv-abstract": [
+    {
+      "lang": "english",
+      "videoId": "Gs8ZPKCFlTc",
+      "title": "#73 Functional Interface New in Java",
+      "channel": "Telusko",
+      "lesson": "abs-contract",
+      "tags": [
+        "interface-contracts"
+      ],
+      "startSec": 0,
+      "endSec": 172,
+      "misses": "Check compile-time vs runtime types (overloading vs overriding, checked exceptions, generics erasure) — Java traps live there."
+    },
+    {
+      "lang": "english",
+      "videoId": "4B8XKEORJss",
+      "title": "Learn Java abstraction in 9 minutes!",
+      "channel": "Bro Code",
+      "lesson": "abs-contract",
+      "tags": [
+        "abstract-classes"
+      ],
+      "startSec": 30,
+      "endSec": 574,
+      "misses": "Check compile-time vs runtime types (overloading vs overriding, checked exceptions, generics erasure) — Java traps live there."
+    },
+    {
+      "lang": "english",
+      "videoId": "GhslBwrRsnw",
+      "title": "Java interface",
+      "channel": "Bro Code",
+      "lesson": "abs-default",
+      "tags": [
+        "default-and-static-interface-methods"
+      ],
+      "startSec": 137,
+      "endSec": 395,
+      "misses": "Check compile-time vs runtime types (overloading vs overriding, checked exceptions, generics erasure) — Java traps live there."
+    },
+    {
+      "lang": "english",
+      "videoId": "tklkyVa7KZo",
+      "title": "Stream API in Java",
+      "channel": "Telusko",
+      "lesson": "abs-order",
+      "tags": [
+        "comparable-and-comparator"
+      ],
+      "startSec": 343,
+      "endSec": 613,
+      "misses": "Check compile-time vs runtime types (overloading vs overriding, checked exceptions, generics erasure) — Java traps live there."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "FDqmO5oM8Ms",
+      "title": "Java Comparable Interface Explained: Master Sorting Custom Objects Easily",
+      "channel": "Engineering Digest",
+      "lesson": "abs-order",
+      "tags": [
+        "comparable-and-comparator",
+        "interface-contracts"
+      ],
+      "startSec": 0,
+      "endSec": 541,
+      "misses": "Check compile-time vs runtime types (overloading vs overriding, checked exceptions, generics erasure) — Java traps live there."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "W0Qv4UkCo6k",
+      "title": "Abstraction in Java | Abstract Class | Abstract Method",
+      "channel": "Engineering Digest",
+      "lesson": "abs-contract",
+      "tags": [
+        "abstract-classes"
+      ],
+      "startSec": 0,
+      "endSec": 1174,
+      "misses": "Check compile-time vs runtime types (overloading vs overriding, checked exceptions, generics erasure) — Java traps live there."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "WHhoxDpst8A",
+      "title": "Java 8 Consumer Interface ( Complete Explanation )",
+      "channel": "Engineering Digest",
+      "lesson": "abs-default",
+      "tags": [
+        "default-and-static-interface-methods"
+      ],
+      "startSec": 0,
+      "endSec": 375,
+      "misses": "Check compile-time vs runtime types (overloading vs overriding, checked exceptions, generics erasure) — Java traps live there."
+    }
+  ],
+  "jv-cloning": [
+    {
+      "lang": "hinglish",
+      "videoId": "yMD5viuXc5g",
+      "title": "Lecture - 19 | Shallow Copy vs Deep Copy in Java | Key Differences with Practical Examples",
+      "channel": "Engineer's CodingHub",
+      "lesson": "cln-deep",
+      "tags": [
+        "deep-copies",
+        "shallow-copies"
+      ],
+      "startSec": 240,
+      "endSec": 1140,
+      "misses": "Check compile-time vs runtime types (overloading vs overriding, checked exceptions, generics erasure) — Java traps live there."
+    }
+  ],
+  "jv-collections": [
+    {
+      "lang": "english",
+      "videoId": "K1iu1kXkVoA",
+      "title": "Generics In Java - Full Simple Tutorial",
+      "channel": "Coding with John",
+      "lesson": "col-list",
+      "tags": [
+        "lists-and-iteration",
+        "the-collection-interfaces"
+      ],
+      "startSec": 372,
+      "endSec": 578,
+      "misses": "Check compile-time vs runtime types (overloading vs overriding, checked exceptions, generics erasure) — Java traps live there."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "FDqmO5oM8Ms",
+      "title": "Java Comparable Interface Explained: Master Sorting Custom Objects Easily",
+      "channel": "Engineering Digest",
+      "lesson": "col-list",
+      "tags": [
+        "sets-and-ordering",
+        "the-collection-interfaces"
+      ],
+      "startSec": 0,
+      "endSec": 541,
+      "misses": "Check compile-time vs runtime types (overloading vs overriding, checked exceptions, generics erasure) — Java traps live there."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "VphowcSkBX4",
+      "title": "Java Collections Framework | Java Placement Course",
+      "channel": "Apna College",
+      "lesson": "col-list",
+      "tags": [
+        "lists-and-iteration"
+      ],
+      "startSec": 0,
+      "endSec": 1073,
+      "misses": "Check compile-time vs runtime types (overloading vs overriding, checked exceptions, generics erasure) — Java traps live there."
+    }
+  ],
+  "jv-dispatch": [
+    {
+      "lang": "english",
+      "videoId": "E-0MMeNi5Cw",
+      "title": "Java method overriding",
+      "channel": "Bro Code",
+      "lesson": "inh-dynamic",
+      "tags": [
+        "overriding-and-dynamic-dispatch"
+      ],
+      "startSec": 18,
+      "endSec": 228,
+      "misses": "Check compile-time vs runtime types (overloading vs overriding, checked exceptions, generics erasure) — Java traps live there."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "CGHL1zuD5fY",
+      "title": "Inheritance in Java | Method Overriding | super keyword",
+      "channel": "Engineering Digest",
+      "lesson": "inh-dynamic",
+      "tags": [
+        "overriding-and-dynamic-dispatch",
+        "super-and-constructor-chaining"
+      ],
+      "startSec": 0,
+      "endSec": 2076,
+      "misses": "Check compile-time vs runtime types (overloading vs overriding, checked exceptions, generics erasure) — Java traps live there."
+    }
+  ],
+  "jv-events": [
+    {
+      "lang": "english",
+      "videoId": "LEJ1kGHSXdA",
+      "title": "Java lambda λ",
+      "channel": "Bro Code",
+      "lesson": "gui-event",
+      "tags": [
+        "event-listeners-and-timers",
+        "swing-components"
+      ],
+      "startSec": 578,
+      "endSec": 1080,
+      "misses": "Check compile-time vs runtime types (overloading vs overriding, checked exceptions, generics erasure) — Java traps live there."
+    }
+  ],
+  "jv-exceptions": [
+    {
+      "lang": "english",
+      "videoId": "vZm0lHciFsQ",
+      "title": "Java Unit Testing with JUnit - Tutorial - How to Create And Use Unit Tests",
+      "channel": "Coding with John",
+      "lesson": "exc-assert",
+      "tags": [
+        "assertions-and-logging"
+      ],
+      "startSec": 24,
+      "endSec": 120,
+      "misses": "Check compile-time vs runtime types (overloading vs overriding, checked exceptions, generics erasure) — Java traps live there."
+    },
+    {
+      "lang": "english",
+      "videoId": "1XAfapkBQjk",
+      "title": "Exception Handling in Java Tutorial",
+      "channel": "Coding with John",
+      "lesson": "exc-custom",
+      "tags": [
+        "rethrowing-and-exception-causes"
+      ],
+      "startSec": 237,
+      "endSec": 444,
+      "misses": "Check compile-time vs runtime types (overloading vs overriding, checked exceptions, generics erasure) — Java traps live there."
+    },
+    {
+      "lang": "english",
+      "videoId": "1XAfapkBQjk",
+      "title": "Exception Handling in Java Tutorial",
+      "channel": "Coding with John",
+      "lesson": "exc-flow",
+      "tags": [
+        "try-catch-and-finally"
+      ],
+      "startSec": 507,
+      "endSec": 800,
+      "misses": "Check compile-time vs runtime types (overloading vs overriding, checked exceptions, generics erasure) — Java traps live there."
+    }
+  ],
+  "jv-generics": [
+    {
+      "lang": "english",
+      "videoId": "H9vc4gTtGGA",
+      "title": "Learn Java generics in 13 minutes!",
+      "channel": "Bro Code",
+      "lesson": "gen-erase",
+      "tags": [
+        "type-erasure-and-reflection"
+      ],
+      "startSec": 62,
+      "endSec": 224,
+      "misses": "Check compile-time vs runtime types (overloading vs overriding, checked exceptions, generics erasure) — Java traps live there."
+    },
+    {
+      "lang": "english",
+      "videoId": "K1iu1kXkVoA",
+      "title": "Generics In Java - Full Simple Tutorial",
+      "channel": "Coding with John",
+      "lesson": "gen-bound",
+      "tags": [
+        "bounded-type-parameters"
+      ],
+      "startSec": 176,
+      "endSec": 957,
+      "misses": "Check compile-time vs runtime types (overloading vs overriding, checked exceptions, generics erasure) — Java traps live there."
+    },
+    {
+      "lang": "english",
+      "videoId": "K1iu1kXkVoA",
+      "title": "Generics In Java - Full Simple Tutorial",
+      "channel": "Coding with John",
+      "lesson": "gen-wild",
+      "tags": [
+        "wildcards"
+      ],
+      "startSec": 841,
+      "endSec": 1054,
+      "misses": "Check compile-time vs runtime types (overloading vs overriding, checked exceptions, generics erasure) — Java traps live there."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "UypoeUL4T_U",
+      "title": "Java Generics Explained: Classes, Methods, Interfaces, Enums, & Exceptions | Full Tutorial",
+      "channel": "Engineering Digest",
+      "lesson": "gen-bound",
+      "tags": [
+        "bounded-type-parameters"
+      ],
+      "startSec": 55,
+      "endSec": 2262,
+      "misses": "Check compile-time vs runtime types (overloading vs overriding, checked exceptions, generics erasure) — Java traps live there."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "UypoeUL4T_U",
+      "title": "Java Generics Explained: Classes, Methods, Interfaces, Enums, & Exceptions | Full Tutorial",
+      "channel": "Engineering Digest",
+      "lesson": "gen-erase",
+      "tags": [
+        "type-erasure-and-reflection",
+        "wildcards"
+      ],
+      "startSec": 1700,
+      "endSec": 3126,
+      "misses": "Check compile-time vs runtime types (overloading vs overriding, checked exceptions, generics erasure) — Java traps live there."
+    }
+  ],
+  "jv-io": [
+    {
+      "lang": "english",
+      "videoId": "nUFoDfGl1II",
+      "title": "Serialization Deserialization & Externalization | Java Interview Questions and Answer | Code Decode",
+      "channel": "Code Decode",
+      "lesson": "io-serial",
+      "tags": [
+        "serialization-and-transient-fields"
+      ],
+      "startSec": 22,
+      "endSec": 1197,
+      "misses": "Check compile-time vs runtime types (overloading vs overriding, checked exceptions, generics erasure) — Java traps live there."
+    },
+    {
+      "lang": "english",
+      "videoId": "ScUJx4aWRi0",
+      "title": "Java File Input/Output - It's Way Easier Than You Think",
+      "channel": "Coding with John",
+      "lesson": "io-stream",
+      "tags": [
+        "byte-streams-scanners-and-files"
+      ],
+      "startSec": 38,
+      "endSec": 497,
+      "misses": "Check compile-time vs runtime types (overloading vs overriding, checked exceptions, generics erasure) — Java traps live there."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "Uxhb3IHKMQk",
+      "title": "Serialization and De-Serialization in Java | Pradeep Nailwal",
+      "channel": "Lets Make Automation Easy - Pradeep Nailwal",
+      "lesson": "io-serial",
+      "tags": [
+        "serialization-and-transient-fields"
+      ],
+      "startSec": 0,
+      "endSec": 768,
+      "misses": "Check compile-time vs runtime types (overloading vs overriding, checked exceptions, generics erasure) — Java traps live there."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "Vy2l3lGAb2I",
+      "title": "File Handling in Java",
+      "channel": "CodeWithHarry",
+      "lesson": "io-stream",
+      "tags": [
+        "byte-streams-scanners-and-files"
+      ],
+      "startSec": 0,
+      "endSec": 952,
+      "misses": "Check compile-time vs runtime types (overloading vs overriding, checked exceptions, generics erasure) — Java traps live there."
+    }
+  ],
+  "jv-nested": [
+    {
+      "lang": "english",
+      "videoId": "eboNNUADeIc",
+      "title": "Java encapsulation",
+      "channel": "Bro Code",
+      "lesson": "nes-access",
+      "tags": [
+        "packages-and-access-modifiers"
+      ],
+      "startSec": 18,
+      "endSec": 506,
+      "misses": "Check compile-time vs runtime types (overloading vs overriding, checked exceptions, generics erasure) — Java traps live there."
+    },
+    {
+      "lang": "english",
+      "videoId": "LNpUj80JLGI",
+      "title": "#63 Anonymous Inner Class in Java",
+      "channel": "Telusko",
+      "lesson": "nes-private",
+      "tags": [
+        "private-classes-behind-interfaces"
+      ],
+      "startSec": 48,
+      "endSec": 308,
+      "misses": "Check compile-time vs runtime types (overloading vs overriding, checked exceptions, generics erasure) — Java traps live there."
+    },
+    {
+      "lang": "english",
+      "videoId": "LNpUj80JLGI",
+      "title": "#63 Anonymous Inner Class in Java",
+      "channel": "Telusko",
+      "lesson": "nes-inner",
+      "tags": [
+        "member-local-and-anonymous-classes"
+      ],
+      "startSec": 121,
+      "endSec": 308,
+      "misses": "Check compile-time vs runtime types (overloading vs overriding, checked exceptions, generics erasure) — Java traps live there."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "LqPl23MTK5o",
+      "title": "Master OOP in Java: Encapsulation, Abstraction, Polymorphism & Inheritance Explained in 20 Minutes",
+      "channel": "Engineering Digest",
+      "lesson": "nes-access",
+      "tags": [
+        "packages-and-access-modifiers"
+      ],
+      "startSec": 0,
+      "endSec": 1367,
+      "misses": "Check compile-time vs runtime types (overloading vs overriding, checked exceptions, generics erasure) — Java traps live there."
+    }
+  ],
+  "jv-objects": [
+    {
+      "lang": "english",
+      "videoId": "eboNNUADeIc",
+      "title": "Java encapsulation",
+      "channel": "Bro Code",
+      "lesson": "obj-ref",
+      "tags": [
+        "references-and-copy-constructors"
+      ],
+      "startSec": 18,
+      "endSec": 506,
+      "misses": "Check compile-time vs runtime types (overloading vs overriding, checked exceptions, generics erasure) — Java traps live there."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "ar5jQQRWxFM",
+      "title": "Java 8 Method and Constructor References: Simplifying Code and Boosting Efficiency - Explained!",
+      "channel": "Engineering Digest",
+      "lesson": "obj-ref",
+      "tags": [
+        "references-and-copy-constructors"
+      ],
+      "startSec": 0,
+      "endSec": 604,
+      "misses": "Check compile-time vs runtime types (overloading vs overriding, checked exceptions, generics erasure) — Java traps live there."
+    }
+  ],
+  "jv-streams": [
+    {
+      "lang": "english",
+      "videoId": "LEJ1kGHSXdA",
+      "title": "Java lambda λ",
+      "channel": "Bro Code",
+      "lesson": "str-lambda",
+      "tags": [
+        "lambdas-and-functional-interfaces"
+      ],
+      "startSec": 22,
+      "endSec": 578,
+      "misses": "Check compile-time vs runtime types (overloading vs overriding, checked exceptions, generics erasure) — Java traps live there."
+    },
+    {
+      "lang": "english",
+      "videoId": "tklkyVa7KZo",
+      "title": "Stream API in Java",
+      "channel": "Telusko",
+      "lesson": "str-reduce",
+      "tags": [
+        "reduction-and-collectors",
+        "stream-pipelines"
+      ],
+      "startSec": 96,
+      "endSec": 1563,
+      "misses": "Check compile-time vs runtime types (overloading vs overriding, checked exceptions, generics erasure) — Java traps live there."
+    },
+    {
+      "lang": "english",
+      "videoId": "vKVzRbsMnTQ",
+      "title": "Optionals In Java - Simple Tutorial",
+      "channel": "Coding with John",
+      "lesson": "str-opt",
+      "tags": [
+        "optional"
+      ],
+      "startSec": 419,
+      "endSec": 741,
+      "misses": "Check compile-time vs runtime types (overloading vs overriding, checked exceptions, generics erasure) — Java traps live there."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "-PBOA_u743I",
+      "title": "Master Optional in Java 8: Complete Guide for Beginners",
+      "channel": "Engineering Digest",
+      "lesson": "str-opt",
+      "tags": [
+        "optional"
+      ],
+      "startSec": 0,
+      "endSec": 930,
+      "misses": "Check compile-time vs runtime types (overloading vs overriding, checked exceptions, generics erasure) — Java traps live there."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "COc5i6hG1j0",
+      "title": "Java 8 Function Interface Explained: How to Use apply(), andThen(), compose() and identity()",
+      "channel": "Engineering Digest",
+      "lesson": "str-reduce",
+      "tags": [
+        "reduction-and-collectors"
+      ],
+      "startSec": 0,
+      "endSec": 937,
+      "misses": "Check compile-time vs runtime types (overloading vs overriding, checked exceptions, generics erasure) — Java traps live there."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "ZmWBxXc0WSA",
+      "title": "How to use lambda expression in Java 8 ?",
+      "channel": "Engineering Digest",
+      "lesson": "str-lambda",
+      "tags": [
+        "lambdas-and-functional-interfaces"
+      ],
+      "startSec": 0,
+      "endSec": 600,
+      "misses": "Check compile-time vs runtime types (overloading vs overriding, checked exceptions, generics erasure) — Java traps live there."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "DYyhFLC2eJ0",
+      "title": "Java 8 Streams Ultimate Tutorial: All You Need to Know in One Video",
+      "channel": "Engineering Digest",
+      "lesson": "str-pipe",
+      "tags": [
+        "stream-pipelines"
+      ],
+      "startSec": 150,
+      "endSec": 1105,
+      "misses": "Check compile-time vs runtime types (overloading vs overriding, checked exceptions, generics erasure) — Java traps live there."
+    }
+  ],
+  "jv-sync": [
+    {
+      "lang": "english",
+      "videoId": "FpNRXz696ZY",
+      "title": "The Synchronized Keyword in Java Multithreading - Java Programming",
+      "channel": "Will Tollefson",
+      "lesson": "syn-sync",
+      "tags": [
+        "synchronized-methods-and-blocks",
+        "thread-safe-collections"
+      ],
+      "startSec": 220,
+      "endSec": 413,
+      "misses": "Check compile-time vs runtime types (overloading vs overriding, checked exceptions, generics erasure) — Java traps live there."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "ge6_41ZRr_w",
+      "title": "Master Synchronization & the synchronized Keyword (2025 Update!)",
+      "channel": "Engineering Digest",
+      "lesson": "syn-sync",
+      "tags": [
+        "synchronized-methods-and-blocks",
+        "thread-safe-collections"
+      ],
+      "startSec": 0,
+      "endSec": 608,
+      "misses": "Check compile-time vs runtime types (overloading vs overriding, checked exceptions, generics erasure) — Java traps live there."
+    }
+  ],
+  "jv-threads": [
+    {
+      "lang": "english",
+      "videoId": "taI7G6U29L8",
+      "title": "Learn Java multithreading in 8 minutes!",
+      "channel": "Bro Code",
+      "lesson": "thr-join",
+      "tags": [
+        "join-sleep-and-interrupts",
+        "race-conditions",
+        "thread-states"
+      ],
+      "startSec": 34,
+      "endSec": 481,
+      "misses": "Check compile-time vs runtime types (overloading vs overriding, checked exceptions, generics erasure) — Java traps live there."
+    },
+    {
+      "lang": "english",
+      "videoId": "r_MbozD32eo",
+      "title": "Multithreading in Java Explained in 10 Minutes",
+      "channel": "Coding with John",
+      "lesson": "thr-create",
+      "tags": [
+        "creating-and-starting-threads"
+      ],
+      "startSec": 35,
+      "endSec": 522,
+      "misses": "Check compile-time vs runtime types (overloading vs overriding, checked exceptions, generics erasure) — Java traps live there."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "GVLBkASbg-s",
+      "title": "Java Multithreading with Example in HINDI | Java Multithreading Code Tutorial in Hindi",
+      "channel": "codeonedigest",
+      "lesson": "thr-join",
+      "tags": [
+        "join-sleep-and-interrupts",
+        "race-conditions",
+        "thread-states"
+      ],
+      "startSec": 44,
+      "endSec": 1012,
+      "misses": "Check compile-time vs runtime types (overloading vs overriding, checked exceptions, generics erasure) — Java traps live there."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "GVLBkASbg-s",
+      "title": "Java Multithreading with Example in HINDI | Java Multithreading Code Tutorial in Hindi",
+      "channel": "codeonedigest",
+      "lesson": "thr-create",
+      "tags": [
+        "creating-and-starting-threads"
+      ],
+      "startSec": 131,
+      "endSec": 496,
+      "misses": "Check compile-time vs runtime types (overloading vs overriding, checked exceptions, generics erasure) — Java traps live there."
+    }
+  ]
+}
