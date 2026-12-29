@@ -42,6 +42,7 @@ be a list, a block needs a known type with what it is drawn from, and a `flow` s
 A full re-parse also fails on: header count differing from parsed blocks, leftover or unplaceable lines, a failed round trip, unbalanced `$`, duplicate ids, missing sidecar keys, `sidecar.options_count` differing from the parsed options, an answer outside the options, a sidecar id of a shipped paper missing from the bank, and fingerprint drift against the committed manifest. Each problem has a code (`OPTIONS_COUNT_MISMATCH`, `DROP_UNLISTED`, ...) that the tests name.
 
 ## Packs (`emit`)
+The [final exam compiler](../lib/compile-exams.js) applies [ET lesson additions](lib/et-lessons.js) after joining the pinned halves. A lesson without a spare study question can bind `goalCheck` to a graded local quiz in its last step. It earns no past-question coverage. [Structural tests](tests/et-lessons.test.js) check both targets.
 
 `lib/emit.js` writes what the v1 engine loads for a subject page: `manifest.js`, `counts.js`, `toc.js`, one `topic-<id>.js` and one `pyqs/<exam>/<id>.js` per topic. For `mlt-et` that is `mlt/endterm/js/data/`. It refuses to run unless the sources match the committed bank manifest, and it throws if a graded question would not land in exactly one pack. A whole-line `\[Image Description: ...\]` becomes `figureNote` (with `figureAfter` when text follows it); a parent travels with each child as `parent: {id, text, figureNote?}`. A concept is the bank's question pattern.
 

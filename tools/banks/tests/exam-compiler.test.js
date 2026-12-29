@@ -106,3 +106,49 @@ test('a projection keeps its own delta and excludes every reserved sitting from 
   assert.equal(views.et[0].pyqs.length, 1);
   assert.equal(views.et[0].sections[0].goal, undefined);
 });
+
+test('ET tests reject foreign exams and exclude reserved sessions, reprints and duplicate stems', () => {
+  const { topicTests } = require('../lib/emit');
+  const make = id => record('et', id, 'one', 'a');
+  const q = make('1'), held = { ...make('2'), paper: 'AM', date: '2026-01-01' };
+  const pm = { ...held, id: '3', uid: 'et:3', paper: 'PM', stem: 'Session two' };
+  const other = { ...make('4'), stem: held.stem }, duplicate = { ...make('5'), stem: q.stem };
+  const pool = [q, duplicate, pm, other, make('6'), make('7'), make('8'), make('9'), { ...make('99'), concept: 'b' }];
+  const pick = one => topicTests({ one, two: [held] }, { reservedPaper: 'AM' });
+  const expected = { one: ['et:1', 'et:99', 'et:6', 'et:7', 'et:8'], two: [] };
+  assert.deepEqual(pick(pool), expected);
+  assert.deepEqual(pick(pool.reverse()), expected);
+  for (const bad of [record('q1', '1'), record('q2', '1'), { ...q, uid: 'q1:1' }]) {
+    assert.throws(() => pick([bad]), /Cross-exam/);
+  }
+});
+
+test('a substituted reserved or foreign test fails the assembled view audit', { skip: !tree.packs }, () => {
+  const e = entry('mlf-et'), data = compileExam(e, openTree(REPO, tree.packs), true);
+  const held = data.APP.counts.exams.et.reservedPaper;
+  const [id, qs] = Object.entries(data.packs).find(([, rows]) => rows.some(q => q.paper === held));
+  for (const bad of ['q2:1', qs.find(q => q.paper === held).uid]) {
+    data.topics[id].test[0] = bad;
+    assert.throws(() => checkView(e, data, true), /reserved topic test/);
+  }
+});
+
+test('compiled ET calendar and archive keep the index, papers and old links in agreement', () => {
+  for (const id of ['english1', 'english2', 'sc', 'bdm', 'mad2', 'ba']) {
+    const { APP } = compileExam(entry(id + '-et'), openTree(REPO), false);
+    assert.equal(APP.manifest.exams.et.examDate, '2027-01-10');
+  }
+  const e = entry('mlt-et'), view = openTree(REPO, tree.packs);
+  compileExam(e, view, !!tree.packs);
+  const { APP, packs } = readExam(e, view), exam = APP.manifest.exams.et;
+  for (const [old, label, date, n] of [['18 Dec 2025', '21 Dec 2025', '2025-12-21', 17], ['06 May 2026', '10 May 2026', '2026-05-10', 16]]) {
+    assert.equal(exam.paperAliases[old], label);
+    assert.ok(exam.papers.includes(label) && !exam.papers.includes(old));
+    if (!tree.packs) continue;
+    const counts = APP.counts.exams.et, rows = Object.values(packs).flat().filter(q => q.paper === label);
+    assert.equal(rows.length, n);
+    assert.ok(rows.every(q => q.date === date));
+    assert.equal(counts.paperMarks[label], rows.reduce((a, q) => a + q.marks, 0));
+    assert.equal(Object.values(counts.topics).reduce((a, t) => a + (t.papers[label] || 0), 0), n);
+  }
+});

@@ -101,3 +101,7 @@ The lesson order above applies to Continue and Read all. A saved first visit bel
 `#topic/:id/recap` opens the topic summary between practice and Revise. Without data the tab stays hidden and a bookmark links back to lessons. On a mapped course, Home links earlier weeks directly and marks topics that intersect the new weeks. Each exam serves only its own questions.
 
 At 30 days since the newest dated read or answer for that topic, the overview leads with Recap. A read imported by the spine retains its timestamp. Opening the summary records no progress. Optional checks use the existing lesson recall box, with a link to the lesson after a miss. See [consumer tests](tests/recap.test.js).
+
+## End Term topic tests
+
+The final [emitter](../../tools/banks/lib/emit.js) groups eligible study questions by concept and takes up to five in rounds, newest first within each concept. It excludes every sitting on the reserved day, reprints across topics, disputed keys and unaskable items. Only the hybrid build writes exam-qualified references and a test count in the topic index. The [Test tab](surfaces/topic.js) resolves the whole list against the same topic and exam even after a mock reveal. Attempts keep the existing paper UID and the best completed score uses the existing topic test key. See [consumer checks](tests/topic-test.test.js).

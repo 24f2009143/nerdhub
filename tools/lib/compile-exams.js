@@ -5,6 +5,7 @@ const { manifestText } = require('./page-data');
 const { readExam } = require('./tiers');
 const { examTopics } = require('../../engine/v1/core/select');
 const { projectLessons, scope, windows, courses, assertLive, partition, compileCourse } = require('../banks/lib/exam-compiler');
+const { topicTests } = require('../banks/lib/emit');
 const { recapOf, validRecap } = require('../banks/lib/recap');
 
 function treeHasForeignPaths(manifest, exam) {
@@ -23,11 +24,19 @@ function checkView(entry, data, live) {
   const ids = new Set(m.topics.map(t => t.id));
   if (!ids.size || examTopics(m, e).length !== ids.size || Object.keys(packs).some(id => !ids.has(id))) fail('empty or mismatched topic list');
   const counts = APP.counts.exams[e], held = new Set(counts?.reservedPapers || [counts?.reservedPaper]);
+  const expected = live && e === 'et' ? topicTests(packs, counts) : null;
   for (const meta of m.topics) {
     const t = topics[meta.id], qs = packs[meta.id] || [];
     if (!t?.sections.length || !meta.weeks.length || !validRecap(t.recap, new Map(t.sections.map(s => [s.id, s])))) fail('incomplete topic ' + meta.id);
+    for (const s of t.sections) {
+      if (s.goalCheck && (s.goal || s.flow?.at(-1)?.check !== s.goalCheck ||
+          !s.quiz?.some(q => q.id === s.goalCheck && q.stem && q.key != null && !q.exam && !q.uid))) fail('invalid local goal');
+    }
+    if (!live && t.test?.length) fail('private test in public build');
     if (!live) continue;
     if (!qs.length || !meta.packs[e]?.length || qs.length !== counts.topics[meta.id]?.pyqs) fail('missing topic bank');
+    if (expected && (!expected[meta.id]?.length || JSON.stringify(t.test) !== JSON.stringify(expected[meta.id]) ||
+        APP.toc[meta.id].test !== t.test.length)) fail('invalid, foreign or reserved topic test ' + meta.id);
     const eligible = new Set(qs.filter(q => !held.has(q.paper)).flatMap(q => [q.uid, q.id]));
     for (const s of t.sections) {
       if ([s.goal, ...s.flow?.map(f => f.pyq) || []].some(k => k && !eligible.has(k))) fail('foreign or reserved lesson PYQ');
@@ -40,22 +49,32 @@ function compileExam(entry, tree, live) {
   const data = readExam(entry, tree), { APP, topics } = data, m = APP.manifest;
   const { id, exam } = entry, dir = entry.dir + '/js/data/';
   if (entry.engine !== 'v1' || entry.status !== 'ready' || m.exams[exam]?.status !== 'ready') throw Error(id + ': planned or legacy route');
+  if (live) assertLive(entry, m, Object.values(data.packs).flat().length);
   const selected = scope(id, exam, m.topics);
   if (selected.length !== m.topics.length) throw Error(id + ': topic lost during compilation');
   Object.assign(m.exams[exam], windows[exam]);
   m.weekMap = courses[id].weekMap;
   m.topics = selected;
+  const files = new Map();
+  if (exam === 'et') require('../banks/lib/et-dates').applyDates(id, data, files);
+  if (exam === 'et') require('../banks/lib/et-lessons').addLessons(id, data, files);
+  const tests = live && exam === 'et' ? topicTests(data.packs, APP.counts.exams.et) : null;
   for (const meta of selected) {
     const t = topics[meta.id];
     t.sections = projectLessons({ id: meta.id, sections: t.sections }, exam);
+    if (tests) {
+      t.test = tests[meta.id];
+      APP.toc[meta.id].test = t.test?.length;
+    }
     t.recap = recapOf({ ...t, id: meta.id });
     meta.recap = true;
   }
   checkView(entry, data, live);
-  const files = new Map([['manifest.js', manifestText('', m, APP.refreshers)]]);
+  files.set('manifest.js', manifestText('', m, APP.refreshers));
   for (const { id: topic } of selected) {
     files.set('topic-' + topic + '.js', 'APP.registerTopic(' + JSON.stringify(topic) + ', ' + JSON.stringify(topics[topic]) + ');\n');
   }
+  if (tests) files.set('toc.js', 'APP.toc = ' + JSON.stringify(APP.toc) + ';\n');
   for (const [file, text] of files) tree.overlay.set(dir + file, () => text);
   return data;
 }

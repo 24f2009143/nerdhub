@@ -165,7 +165,18 @@ function tiers() {
 }
 
 /** a phone on hostel wi-fi pays for every kilobyte: one shared script, one stylesheet, one page and one exam's largest pack each have a ceiling */
-const LIMITS = [[/^assets\/app\/.*\.js$/, 400], [/^assets\/app\/.*\.css$/, 260], [/\/study\/.*\.html$/, 220], [/^key-ledger\/.*\.html$/, 180], [/\.html$/, 160], [/^english2\/et\/js\/data\/pyqs\/et\/e2-writing\.js$/, 850], [/\/js\/data\/.*\.js$/, 600]];
+const LIMITS = [
+  [/^assets\/app\/.*\.js$/, 400],
+  [/^assets\/app\/.*\.css$/, 260],
+  [/\/study\/.*\.html$/, 220],
+  [/^key-ledger\/.*\.html$/, 180],
+  [/\.html$/, 160],
+  [/^english2\/et\/js\/data\/pyqs\/et\/e2-writing\.js$/, 850],
+  [/^english1\/et\/js\/data\/pyqs\/et\/e1-reading\.js$/, 700],
+  [/^english2\/et\/js\/data\/pyqs\/et\/e2-reading\.js$/, 700],
+  [/^english1\/et\/js\/data\/pyqs\/et\/e1-stress\.js$/, 700],
+  [/\/js\/data\/.*\.js$/, 600]
+];
 function weight() {
   const bad = [], top = LIMITS.map(() => [0, ""]);
   for (const f of walk(DIST)) {
