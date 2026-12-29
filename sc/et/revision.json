@@ -1,0 +1,462 @@
+{
+  "sc-files": {
+    "terms": {
+      "sc-files-1": [
+        [
+          "inode",
+          "A filesystem record that holds file metadata and points to the data."
+        ]
+      ],
+      "sc-files-2": [
+        [
+          "permission class",
+          "The owner, group or other bits used for a basic access check."
+        ]
+      ],
+      "sc-files-3": [
+        [
+          "relative path",
+          "A path resolved from the working directory."
+        ]
+      ]
+    },
+    "connect": [
+      [
+        "File name",
+        "Inode",
+        "A directory entry pairs a name with an inode number."
+      ],
+      [
+        "Inode",
+        "Permissions",
+        "Hard links share one set of mode bits because they name the same inode."
+      ]
+    ],
+    "formulas": [
+      {
+        "tex": "read = 4, write = 2, execute = 1",
+        "means": "How do you total one octal permission digit?",
+        "breaksWhen": "You combine bits from different classes into one digit."
+      },
+      {
+        "tex": "New hard link → link count +1",
+        "means": "What happens to the target’s link count when you make a hard link?",
+        "breaksWhen": "A symbolic link gets its own inode instead."
+      }
+    ]
+  },
+  "sc-env": {
+    "terms": {
+      "sc-env-1": [
+        [
+          "PATH",
+          "An ordered list of directories the shell searches for external commands."
+        ]
+      ],
+      "sc-env-2": [
+        [
+          "export",
+          "Mark a shell variable for inclusion in the environment of child processes."
+        ]
+      ],
+      "sc-env-4": [
+        [
+          "command substitution",
+          "Replacing a command expression with its output after dropping trailing newlines."
+        ]
+      ]
+    },
+    "connect": [
+      [
+        "Shell variable",
+        "Environment",
+        "Export a variable to pass it to a new program."
+      ],
+      [
+        "Environment",
+        "Command search",
+        "A child shell can use the inherited PATH to find executables."
+      ]
+    ],
+    "formulas": [
+      {
+        "tex": "First executable in PATH wins",
+        "means": "How does a fresh Bash lookup choose between two external commands with the same name?",
+        "breaksWhen": "A command name containing a slash bypasses PATH."
+      },
+      {
+        "tex": "`export NAME=value`",
+        "means": "How do you assign a value and pass it to future child programs?",
+        "breaksWhen": "An already running process keeps its own environment."
+      }
+    ]
+  },
+  "sc-pipes": {
+    "terms": {
+      "sc-pipes-1": [
+        [
+          "pipeline",
+          "Commands connected so output from one becomes input to the next."
+        ]
+      ],
+      "sc-pipes-2": [
+        [
+          "file descriptor",
+          "A number a process uses to refer to an open input or output."
+        ]
+      ],
+      "sc-pipes-4": [
+        [
+          "stderr",
+          "The diagnostic stream, normally file descriptor 2."
+        ]
+      ]
+    },
+    "connect": [
+      [
+        "Standard output",
+        "Pipe",
+        "A pipe takes standard output to the next command’s standard input."
+      ],
+      [
+        "Pipe",
+        "Duplicate lines",
+        "Sorting before uniq puts identical lines next to one another."
+      ]
+    ],
+    "formulas": [
+      {
+        "tex": "`sort | uniq -c`",
+        "means": "How can a pipeline count occurrences of each complete line?",
+        "breaksWhen": "Using uniq alone counts only consecutive repeats."
+      },
+      {
+        "tex": "`cmd >log 2>&1`",
+        "means": "How do you send both normal output and errors to one log?",
+        "breaksWhen": "Reversing the redirects copies the old destination of standard output."
+      }
+    ]
+  },
+  "sc-find": {
+    "terms": {
+      "sc-find-1": [
+        [
+          "predicate",
+          "A test such as -type f that is true or false for each path."
+        ]
+      ],
+      "sc-find-3": [
+        [
+          "mtime",
+          "The timestamp of the last change to file contents."
+        ]
+      ],
+      "sc-find-6": [
+        [
+          "glob",
+          "A shell pattern matched against names, such as *.txt."
+        ]
+      ]
+    },
+    "connect": [
+      [
+        "Quoted glob",
+        "Name test",
+        "Quotes keep the shell from expanding a pattern before find sees it."
+      ],
+      [
+        "Name test",
+        "Action",
+        "With implicit AND, find runs the action only on matching paths."
+      ]
+    ],
+    "formulas": [
+      {
+        "tex": "`find . -type f -name '*.txt'`",
+        "means": "How do you select regular files ending in .txt below the current directory?",
+        "breaksWhen": "An unquoted star can expand in the current shell."
+      },
+      {
+        "tex": "`find . -type f -print0 | xargs -0 wc -l`",
+        "means": "How can file names with spaces travel safely from find to wc?",
+        "breaksWhen": "Both ends must agree on the zero-byte separator."
+      }
+    ]
+  },
+  "sc-procs": {
+    "terms": {
+      "sc-procs-1": [
+        [
+          "cron",
+          "A service that starts commands on a repeating schedule."
+        ]
+      ],
+      "sc-procs-2": [
+        [
+          "PID",
+          "The number identifying a running process."
+        ]
+      ],
+      "sc-procs-3": [
+        [
+          "polling",
+          "Checking a condition repeatedly at intervals."
+        ]
+      ]
+    },
+    "connect": [
+      [
+        "Schedule",
+        "Process",
+        "Each matching cron tick can start a new process."
+      ],
+      [
+        "Process",
+        "Output",
+        "Redirection determines where a scheduled command writes its results."
+      ]
+    ],
+    "formulas": [
+      {
+        "tex": "`15 8 * * *`",
+        "means": "Which five cron fields mean every day at 08:15?",
+        "breaksWhen": "Swapping the first fields gives minute 8 of hour 15."
+      },
+      {
+        "tex": "`job & pid=$!`",
+        "means": "How can Bash remember the PID of the background job it just launched?",
+        "breaksWhen": "Starting another background job first replaces the value of $!."
+      }
+    ]
+  },
+  "sc-regex": {
+    "terms": {
+      "sc-regex-1": [
+        [
+          "anchor",
+          "A zero-width test for a position such as the beginning or end of a line."
+        ]
+      ],
+      "sc-regex-3": [
+        [
+          "character class",
+          "A set of possible characters for one position."
+        ]
+      ],
+      "sc-regex-4": [
+        [
+          "backreference",
+          "A match for the exact text captured by an earlier group."
+        ]
+      ]
+    },
+    "connect": [
+      [
+        "Character class",
+        "Repetition",
+        "A count after a class sets how many positions to match."
+      ],
+      [
+        "Repetition",
+        "Anchors",
+        "Line anchors keep a valid substring from passing as a whole record."
+      ]
+    ],
+    "formulas": [
+      {
+        "tex": "`^[0-9]{4}$`",
+        "means": "Which extended regular expression matches a whole line of four ASCII digits in the C locale?",
+        "breaksWhen": "Basic grep needs escaped braces for the count."
+      },
+      {
+        "tex": "`grep -o PATTERN | wc -l`",
+        "means": "How can you count non-overlapping, nonempty matches in text with GNU grep?",
+        "breaksWhen": "The -c option counts matching lines instead."
+      }
+    ]
+  },
+  "sc-sed": {
+    "terms": {
+      "sc-sed-1": [
+        [
+          "pattern space",
+          "The working text that sed edits in the current cycle."
+        ]
+      ],
+      "sc-sed-2": [
+        [
+          "address",
+          "A line number or pattern that selects where a sed command runs."
+        ]
+      ],
+      "sc-sed-4": [
+        [
+          "hold space",
+          "A second buffer that stores text between sed cycles."
+        ]
+      ]
+    },
+    "connect": [
+      [
+        "Address",
+        "Pattern space",
+        "The address selects which working lines receive the edit."
+      ],
+      [
+        "Pattern space",
+        "Output",
+        "Default printing sends the final working text to standard output at the end of a normal cycle."
+      ]
+    ],
+    "formulas": [
+      {
+        "tex": "`s/old/new/g`",
+        "means": "How do you replace every non-overlapping occurrence of old on the current line?",
+        "breaksWhen": "Omitting g replaces only the first occurrence."
+      },
+      {
+        "tex": "`sed -n '2,4p'`",
+        "means": "How can you print only lines 2 through 4?",
+        "breaksWhen": "Leaving default printing on prints the selected lines twice."
+      }
+    ]
+  },
+  "sc-awk": {
+    "terms": {
+      "sc-awk-1": [
+        [
+          "associative array",
+          "A collection of values looked up by a key such as a name."
+        ]
+      ],
+      "sc-awk-2": [
+        [
+          "record",
+          "One input unit, normally a line."
+        ]
+      ],
+      "sc-awk-4": [
+        [
+          "field",
+          "One part of a record after splitting on the field separator."
+        ]
+      ]
+    },
+    "connect": [
+      [
+        "Field separator",
+        "Field number",
+        "The separator determines which text becomes the second field."
+      ],
+      [
+        "Field number",
+        "Grouped sum",
+        "Use one field as the array key and another as the amount to add."
+      ]
+    ],
+    "formulas": [
+      {
+        "tex": "`sum[$1] += $2`",
+        "means": "How does awk accumulate the second field by the first?",
+        "breaksWhen": "Extra separators may move a value to a different field."
+      },
+      {
+        "tex": "`NR == FNR`",
+        "means": "How can awk recognize the loading phase when reading two nonempty files?",
+        "breaksWhen": "If the first file is empty, both counters still agree in the second."
+      }
+    ]
+  },
+  "sc-scripting": {
+    "terms": {
+      "sc-scripting-1": [
+        [
+          "word splitting",
+          "Bash divides unquoted expansion results using delimiters from IFS."
+        ]
+      ],
+      "sc-scripting-3": [
+        [
+          "exit status",
+          "A numeric command result where zero signals success."
+        ]
+      ],
+      "sc-scripting-4": [
+        [
+          "positional parameter",
+          "A numbered argument passed to a script or function."
+        ]
+      ]
+    },
+    "connect": [
+      [
+        "Quoted arguments",
+        "Loop",
+        "Quoted $@ preserves argument boundaries for each iteration."
+      ],
+      [
+        "Loop",
+        "Exit status",
+        "A while loop runs its body each time its condition succeeds."
+      ]
+    ],
+    "formulas": [
+      {
+        "tex": "`\"$@\"`",
+        "means": "Which Bash expansion preserves each argument as a separate word?",
+        "breaksWhen": "Quoted $* joins the arguments into one string."
+      },
+      {
+        "tex": "`$#`",
+        "means": "How does Bash give the current argument count?",
+        "breaksWhen": "A shift changes the remaining count."
+      }
+    ]
+  },
+  "sc-tools": {
+    "terms": {
+      "sc-tools-1": [
+        [
+          "index",
+          "The staged snapshot Git uses for a normal commit."
+        ]
+      ],
+      "sc-tools-2": [
+        [
+          "prerequisite",
+          "An input that Make checks before updating a target."
+        ]
+      ],
+      "sc-tools-7": [
+        [
+          "merge conflict",
+          "A change Git needs help reconciling between histories."
+        ]
+      ]
+    },
+    "connect": [
+      [
+        "Working tree",
+        "Index",
+        "Git add stages the selected contents as they stand now."
+      ],
+      [
+        "Index",
+        "Commit",
+        "A normal commit records the staged snapshot, leaving later edits in the working tree."
+      ]
+    ],
+    "formulas": [
+      {
+        "tex": "`git diff --cached`",
+        "means": "How can you review staged changes against the current commit?",
+        "breaksWhen": "Plain git diff compares the working tree with the index."
+      },
+      {
+        "tex": "Missing target or newer prerequisite → rebuild",
+        "means": "When does Make rerun a normal file recipe?",
+        "breaksWhen": "A phony target runs regardless of the file timestamp."
+      }
+    ]
+  }
+}

@@ -51,11 +51,11 @@
       if (!u) return null;
       return ctx.app.loadData(u.file).then(ok => { if (!ok) throw new Error("could not load " + u.file); });
     },
-    /* `within`: drawn as a tab of one topic, under that topic's own heading, so there is nothing to filter */
+    /* `within`: drawn within one topic, under that topic's own heading, so there is nothing to filter */
     render(ctx, within) {
       const app = ctx.app, u = info(app.manifest), list = (app.data.upsolve && app.data.upsolve.problems) || [];
       const say = "Unseen problems, harder than the past papers. Nothing here changes your readiness.";
-      const head = U.head("Upsolve", say);
+      const head = U.practiceHead(app, "upsolve", say, S.mistakeCount(ctx.state));
       if (!u || !list.length) return { title: "Upsolve", html: head + U.notice("There are no Upsolve problems for this course yet.") };
       const wanted = ctx.route.params.id || "", topic = wanted && (u.topics || {})[wanted] ? wanted : "";
       const topics = (app.manifest.topics || []).filter(m => (u.topics || {})[m.id]).map(m => [m.id, nameOf(m)]);

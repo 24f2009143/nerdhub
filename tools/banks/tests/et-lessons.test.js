@@ -31,6 +31,17 @@ for (const live of [false, true]) test('ET compiler round trip, ' + (live ? 'hyb
         for (const card of APP.cheat[id].cards) assert.ok(card.drill.length && card.drill.every(key =>
           packs[id].some(q => q.id === key && !held.has(q.paper))));
       } else assert.equal(t.test, undefined);
+      if (e.id === 'sc-et') {
+        assert.ok(t.sections.flatMap(s => s.terms || []).length >= 3);
+        assert.ok(t.connect.length >= 2 && t.connect.every(row => row.length === 3 && row.every(Boolean)));
+        const cards = require('../../../engine/v1/surfaces/_recall').cardsOf({ data: APP }, id);
+        assert.ok(cards.length >= 2 && cards.every(c => c.kind === 'formula' && c.front && c.back));
+        assert.equal(new Set(cards.map(c => c.id)).size, cards.length);
+        for (const { contrast } of APP.teacher[id].board) {
+          assert.ok(contrast.head.length >= 2 && contrast.rows.length);
+          assert.ok(contrast.rows.every(row => row.length === contrast.head.length + 1 && row.every(Boolean)));
+        }
+      }
       if (id === 'e2-writing') {
         assert.equal(t.recap.checks.length, 2);
         assert.ok(APP.manifest.teacher.topics.includes(id));

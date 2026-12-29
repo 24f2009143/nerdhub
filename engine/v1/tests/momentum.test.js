@@ -110,5 +110,5 @@ test("one wrong attempt on a hundred-mark paper is coverage, never an exam predi
   const pool = [q("e1:1", "2026 Jul 01", 4), q("e1:2", "2026 Jul 01", 96)];
   const [p] = M.paperScores(pool, state({ "e1:1": rec(false, NOON) }));
   const line = require("../surfaces/_nudge.js").progressLine(p);
-  assert.equal(line, "Covered 1 of 2 questions · Demonstrated 0 marks · Needs revision 1");
+  assert.equal(line, "Covered 1 of 2 questions · Solved 0 marks · Needs revision 1");
 });

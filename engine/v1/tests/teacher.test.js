@@ -22,21 +22,27 @@ const render = (app, hash) => {
   return s.render({ app, route: r, exam: "e1", state: app.store.get(), now: NOW }).html;
 };
 
-test("the tab and the page appear only when the manifest names a Teacher mode file", () => {
-  assert.ok(!/Teacher mode/.test(render(makeApp(), "#topic/t1")));
+test("Quick slides opens inside Cheat sheet, only advertised for topics with a board", () => {
+  assert.doesNotMatch(render(makeApp(), "#topic/t1/revise"), /Quick slides/);
   const app = teaching(), html = render(app, "#topic/t1/teacher");
-  assert.match(render(app, "#topic/t1"), /href="#topic\/t1\/teacher"/);
+  assert.doesNotMatch(render(app, "#topic/t1"), /href="#topic\/t1\/teacher"/);
+  assert.match(render(app, "#topic/t1/revise"), /href="#topic\/t1\/teacher">Quick slides/);
+  assert.match(html, /data-tab="revise" aria-current="page">Cheat sheet/);
+  assert.match(html, /class="nh-chips nh-sheet-views".*Cards.*aria-current="page">Quick slides.*Flashcards/);
+  assert.equal(html.match(/class="nh-tabs"/g).length, 1);
   assert.equal((html.match(/data-go="/g) || []).length, 2, "one numbered button a slide");
   assert.deepEqual(hostile(html), []);
   app.data.teacher = {};
-  assert.match(render(app, "#topic/t1/teacher"), /no Teacher mode for this topic yet/);
+  assert.match(render(app, "#topic/t1/teacher"), /no quick slides for this topic yet/);
 });
 
 test("the file is fetched only for Teacher mode, and a file that does not load is an error the page can retry", async () => {
   const app = teaching(), s = surface("topic"), asked = [];
   app.loadData = async f => { asked.push(f); return false; };
   await s.need({ app, route: app.router.parse("#topic/t1"), exam: "e1" });
-  assert.deepEqual(asked, []);
+  await s.need({ app, route: app.router.parse("#topic/t1/revise"), exam: "e1" });
+  await s.need({ app, route: app.router.parse("#topic/t1/revise/flashcards"), exam: "e1" });
+  assert.deepEqual(asked.splice(0), ["js/data/cheat-data.js"]);
   await assert.rejects(s.need({ app, route: app.router.parse("#topic/t1/teacher"), exam: "e1" }), /teacher\.js/);
   assert.deepEqual(asked, ["js/data/teacher.js"]);
 });

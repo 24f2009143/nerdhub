@@ -243,8 +243,8 @@ test("a course with no flashcards gets one card a formula: asked by name or mean
   const reworded = noDeck();
   reworded.data.topics.t1.remember = { formulas: [{ tex: "$a = b$", means: "Said another way" }] };
   assert.equal(C.cardsOf(reworded, "t1")[0].id, cards[0].id, "the id follows the maths, so a student's box survives new wording");
-  const page = surface("topic").render(ctxFor(noDeck(), "#topic/t1/revise"));
-  assert.ok(page.html.includes("Quick recall") && page.html.includes("2 cards") && page.html.includes("Show the answer"));
+  const page = surface("topic").render(ctxFor(noDeck(), "#topic/t1/revise/flashcards"));
+  assert.ok(page.html.includes("Formula flashcards (2)") && page.html.includes("Show the answer"));
   assert.equal(C.html(noDeck(), "t2"), "", "a topic with nothing to recall shows no empty panel");
 });
 test("a deck the course wrote is used as it is, and no formula card is added to it", () => {

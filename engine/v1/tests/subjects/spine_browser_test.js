@@ -36,7 +36,7 @@ const BAD = `(()=>{const r=document.querySelector("#nh-main"),bad=[...r.querySel
   const on = () => c.run("[...document.querySelectorAll('.nh-fs')].findIndex(f=>!f.hidden)");
   const load = async (to, ready) => { await c.goto(to, ready); c.errors.length = 0; };
   /* a fresh browser that has done the Quiz 2 lesson */
-  const fresh = async () => { await c.goto("/404.html"); await c.run(`(localStorage.clear(),localStorage.setItem(${JSON.stringify(OLD)},${JSON.stringify(READ)}),true)`); await load(LESSON, "document.querySelector('[data-recall] form')"); };
+  const fresh = async () => { await c.goto("/404.html"); await c.run(`(localStorage.clear(),localStorage.setItem(${JSON.stringify(OLD)},${JSON.stringify(READ)}),true)`); await load(LESSON + "/recall", "document.querySelector('[data-recall] form')"); };
   const step = async i => { for (let k = 0; k < 40 && await on() < i; k++) { const was = await on(); await c.run("([...document.querySelectorAll('button')].find(b=>b.textContent.trim()==='Continue'&&b.offsetParent).click(),true)"); await c.until(`[...document.querySelectorAll('.nh-fs')].findIndex(f=>!f.hidden)!==${was}`); } };
   /** answers the newest card in `box`: a number by typing, a choice through the order this student sees */
   const answer = (box, right) => c.run(`(()=>{const card=[...${box}.querySelectorAll(".nh-q")].at(-1),f=card.querySelector("form"),Q=NHEngine.quiz,q=nhApp.findQuestion(card.dataset.uid);
@@ -45,10 +45,10 @@ const BAD = `(()=>{const r=document.querySelector("#nh-main"),bad=[...r.querySel
     else{const t=f.querySelector("input[type=text]");t.value=${right}?String([].concat(q.key)[0]):"-98765";t.dispatchEvent(new Event("input",{bubbles:true}))}
     f.requestSubmit();return true})()`);
   const BOX = "document.querySelector('[data-recall]')", SAY = BOX + ".querySelector('[data-r=recall-say]')";
-  const asked = n => c.until(`${BOX}.querySelectorAll(".nh-q").length===${n}`);
+  const asked = n => c.until(`${BOX} && ${BOX}.querySelectorAll(".nh-q").length===${n}`);
 
   try {
-    for (const [w, h, dark] of [[360, 740, true], [1280, 800, false]]) {
+    for (const [w, h] of [[360, 740], [1280, 800]]) for (const dark of [true, false]) {
       const size = w + (dark ? " dark" : " light");
       await c.size(w, h); await c.dark(dark);
 
@@ -58,7 +58,18 @@ const BAD = `(()=>{const r=document.querySelector("#nh-main"),bad=[...r.querySel
       ok(await c.run(`localStorage.getItem(${JSON.stringify(OLD)})`) === READ, "the Quiz 2 store was changed");
 
       where = size + " cold check";
-      ok(await on() === 0, "the lesson does not open on it");
+      await c.run("document.querySelector('.nh-cold [data-jump]').click()");
+      await c.until("!document.querySelectorAll('.nh-fs')[1].hidden");
+      await load(LESSON, "document.querySelector('.nh-flow')");
+      ok(await c.run(`!!${STEP}.querySelector('.nh-lead') && !document.querySelector('.nh-cold') && !document.querySelector('#nh-pace').offsetHeight && !document.querySelector('.fp-wrap')?.offsetHeight`), "direct lesson should teach first with no pace or invites");
+      await c.run("document.querySelector('[data-flow=all]').click()");
+      ok(await c.run("!!document.querySelector('.nh-flow[data-view=all]') && !document.querySelector('.nh-flow').textContent.includes('Press Continue')"), "Read all gives step-only directions");
+      await load(EXAM + "#topic/pd-paths", "document.querySelector('[data-recall-offer]')");
+      ok(await c.run("document.querySelector('[data-recall-offer]').textContent.includes('Test out in 3 questions')"), "overview offers three checks");
+      await c.run("document.querySelector('[data-recall-offer] a').click()");
+      await asked(1);
+      ok(await on() === 0, "the explicit check starts cold");
+
       await clean("first question"); await shot("recall-" + w);
       for (let i = 0; i < cold.length; i++) { await asked(i + 1); await answer(BOX, true); }
       await c.until(`${SAY}.querySelector("[data-jump]")`);
@@ -97,10 +108,17 @@ const BAD = `(()=>{const r=document.querySelector("#nh-main"),bad=[...r.querySel
       where = size + " today";
       await fresh();
       await load(EXAM + "#today", "document.querySelector('#nh-main h1')");
-      ok(await c.run("!!document.querySelector('#nh-main a[href*=\"pd-paths/lesson/sp-neg\"]')"), "the cold check is not offered");
+      ok(await c.run("!!document.querySelector('#nh-main a[href*=\"pd-paths/lesson/sp-neg/recall\"]')"), "the cold check is not offered");
+      await load(EXAM + "#topic/pd-paths", "document.querySelector('[data-dismiss-recall]')");
+      await c.run("document.querySelector('[data-dismiss-recall]').click()");
+      ok(await c.run("!document.querySelector('[data-recall-offer]')"), "offer dismissed");
+      await clean("Overview");
+      await load(EXAM + "#today", "document.querySelector('.nh-recalls')");
       await clean("Today"); await shot("today-" + w);
     }
 
+    // Reset the local test origin before each tree lesson boots, without loading a separate reset page.
+    await c.send("Page.addScriptToEvaluateOnNewDocument", { source: `if (location.origin === ${JSON.stringify(c.origin)} && self === top) localStorage.clear()` });
     for (const e of catalog.ready.filter(x => x.engine !== "legacy" && fs.existsSync(path.join(data(x.dir), "toc.js")))) {
       for (const l of lessonsOf(readCourse(data(e.dir))).filter(x => (x.s.core || []).some(b => b.t === "tree"))) {
         const [topic, id] = l.at.split("/"), tree = l.s.core.find(b => b.t === "tree");
@@ -108,7 +126,6 @@ const BAD = `(()=>{const r=document.querySelector("#nh-main"),bad=[...r.querySel
         for (const [w, h] of [[360, 740], [1280, 800]]) for (const dark of [true, false]) {
           where = e.id + " " + l.at + " " + w;
           await c.size(w, h); await c.dark(dark);
-          await c.goto("/404.html"); await c.run("(localStorage.clear(),true)");
           await load("/" + e.dir.replace(/^\/|\/$/g, "") + "/#topic/" + topic + "/lesson/" + id, "document.querySelector('.nh-fs')");
           await step(await c.run("[...document.querySelectorAll('.nh-fs')].findIndex(f=>f.querySelector('.nh-tree'))"));
           const T = STEP + ".querySelector('.nh-tree')";

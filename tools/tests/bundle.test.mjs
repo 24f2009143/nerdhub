@@ -50,6 +50,7 @@ test("every file a page can ask for is in exactly one bundle", () => {
   vm.runInContext(read("engine/v1/boot.js"), box);
   assert.deepEqual([...new Set(Object.values(box.NHEngine.FILES).flat())].filter(f => !all.includes(f)), []);
   for (const f of all) assert.ok(fs.existsSync(path.join(root, p.at(f))), f);
+  assert.ok(!p.engine.includes("_qcard") && p.topic.includes("_qcard"), "a fresh Home loads no question renderer");
   assert.equal(p.core[0], "engine/v1/core/data.js", "the data files register into it");
 });
 

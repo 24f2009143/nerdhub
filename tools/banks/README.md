@@ -42,7 +42,7 @@ be a list, a block needs a known type with what it is drawn from, and a `flow` s
 A full re-parse also fails on: header count differing from parsed blocks, leftover or unplaceable lines, a failed round trip, unbalanced `$`, duplicate ids, missing sidecar keys, `sidecar.options_count` differing from the parsed options, an answer outside the options, a sidecar id of a shipped paper missing from the bank, and fingerprint drift against the committed manifest. Each problem has a code (`OPTIONS_COUNT_MISMATCH`, `DROP_UNLISTED`, ...) that the tests name.
 
 ## Packs (`emit`)
-The [final exam compiler](../lib/compile-exams.js) applies [ET lesson additions](lib/et-lessons.js) after joining the pinned halves. A lesson without a spare study question can bind `goalCheck` to a graded local quiz in its last step. It earns no past-question coverage. [Structural tests](tests/et-lessons.test.js) check both targets.
+The [final exam compiler](../lib/compile-exams.js) applies [ET lesson additions](lib/et-lessons.js) after joining the pinned halves. SC reads [revision data](../../sc/et/revision.json) and [slide comparisons](../../sc/et/contrasts.json) by topic and lesson ID. A lesson without a spare study question can bind `goalCheck` to a graded local quiz in its last step. It earns no past-question coverage. [Structural tests](tests/et-lessons.test.js) check both targets.
 
 `lib/emit.js` writes what the v1 engine loads for a subject page: `manifest.js`, `counts.js`, `toc.js`, one `topic-<id>.js` and one `pyqs/<exam>/<id>.js` per topic. For `mlt-et` that is `mlt/endterm/js/data/`. It refuses to run unless the sources match the committed bank manifest, and it throws if a graded question would not land in exactly one pack. A whole-line `\[Image Description: ...\]` becomes `figureNote` (with `figureAfter` when text follows it); a parent travels with each child as `parent: {id, text, figureNote?}`. A concept is the bank's question pattern.
 
@@ -62,7 +62,7 @@ Two more files per bank:
 
 The emitter uses the official dates across the whole exam to set `counts.exams[exam].reservedPaper` when there are at least two sittings. `reservedPaper` in `catalog.json` names another paper to reserve instead. The full packs and `topics` totals serve mocks and progress. Use `studyTopics` and the public concept marks in `toc.js` for recommendations, even after personal reveal.
 
-Each `topic-<id>.js` carries the topic's revision notes, which Panic mode, the Revise tab and search read:
+Each `topic-<id>.js` carries the topic's revision notes, which Panic mode, the Cheat sheet and search read:
 
 - `remember.formulas`: copied from that topic in `site.json`, as `"remember": { "formulas": [{ "tex": "$...$", "means": "...", "breaksWhen": "optional" }] }`. `means` is plain words with no TeX. List the most important first.
 - `remember.traps` and `methodCards`: collected from the `trap` and `rule` of each solved question outside the exam’s reserved newest paper (when there are at least two papers). A repeat is listed once; a method card is named after the question's pattern.
@@ -95,7 +95,7 @@ section IDs for lessons and existing concept IDs for tags.
 
 - A story string or an object with just `one` uses lesson summaries as its timeline. Branches may omit `kids` and `sec`. A custom `roadmap` is a list of `[headline, sectionId]` pairs. Remaining lessons follow in section order.
 - Clips require `lang` (`hinglish` or `english`), an 11-character YouTube `videoId` and `title`. Replace the example ID with a verified clip. Times are whole seconds. Optional fields include `channel`, `label`, `about`, `trap` and `misses`. The same list works on a section.
-- Teacher mode loads the generated `teacher.js` on demand. Only topics with a board show its tab. Each slide requires `sec`, `title`, `ask`, `plain` and `rule`. The other slide fields and `opening` are optional. Details come from the lesson.
+- Quick slides loads the generated `teacher.js` on demand. Only topics with a board show its chip. Each slide requires `sec`, `title`, `ask`, `plain` and `rule`. The other slide fields and `opening` are optional. Details come from the lesson.
 - Marks and roadmap appear automatically for lessons with public PYQs. A question goes to the first matching lesson in roadmap order unless the topic has a `primaryLesson` entry such as `{"6406531862057":"weights"}`. Use the bare public question ID. Its lesson must cover the same concept. The emitter writes `q.sec` and preserves the official record and concept.
 - Use fresh examples. Keep the reserved paper and its derivatives out of all fields. Then run `node tools/ship.mjs mlt-et`.
 
@@ -134,7 +134,7 @@ A section with a `flow` is taught one idea to a screen, with Back, Continue, a R
 - `check` is the id of one of the section's `quiz` questions. `remember` shows the section's `remember` lines, `goal` its past question. Put `goal` last.
 - `pyq` is the id of a past question the lesson asks on the way: `{"title": "Past question: Rank", "pyq": "640653000000"}`. **Leave it out as a rule**: `emit` places two or three (the `goal` included; fewer where the papers ask fewer), never the same question twice in a course, never the reserved paper, and leaves the rest unseen for practice. Write one only to insist on a question. Lesson files hold the id alone; the words come from the packs, and a page without the packs leaves the step out.
 - Set `"words": true` on one naming step after a teaching step to place the terms table. See [lesson order](../../engine/v1/README.md) for first visits, flat lessons and resume.
-- `recall` (`{"ask": ["check id", ...]}`) opens a lesson met on an earlier exam's page: up to three cold checks. All right goes to the past question, one miss shows `plain` and `remember` on one screen, two open the lesson. `emit` writes it from the spine (below), and Today offers it again after 1, 2, 4, 8 and 16 days.
+- `recall` (`{"ask": ["check id", ...]}`) offers up to three optional checks from the overview of a previously read topic. All right goes to the past question, one miss shows `plain` and `remember` on one screen, two open the lesson. `emit` writes it from the spine (below), and Today offers it again after 1, 2, 4, 8 and 16 days.
 - `"steps": "auto"` in `site.json` teaches lessons that have no `flow` in steps, one block to a screen. A lesson with its own `flow` is left as written.
 - What no step names (blocks, `diagnostic`, checks, clips, `deep`) waits under More. Nothing is dropped.
 - A check there is answered once. After a miss the page shows why, the one step that was missed, and "Try one like it". For that, give it two or more `steps`, a `step` in each `optionNotes` entry or `slips` for a typed answer (below), and `again`: a whole question with the same idea and new numbers, which is never counted.

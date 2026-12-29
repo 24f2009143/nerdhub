@@ -388,8 +388,8 @@
   function paint() {
     if (!pill) return;
     var v = fresh(st);
-    pill.textContent = v ? "Passes · " + v.passesEarned + "/" + MAX : "Founding Pass";
-    pill.setAttribute("aria-label", v ? "Founding Pass: " + v.passesEarned + " of " + MAX + " passes" : "Founding Pass");
+    pill.textContent = "Invites · " + (v ? v.passesEarned : 0) + "/" + MAX;
+    pill.setAttribute("aria-label", pill.textContent + " · Founding Pass");
   }
   function mount() {
     if (wrap || !document.body) return;

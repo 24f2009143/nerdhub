@@ -42,7 +42,7 @@ A data file calls `APP.registerTopic(id, topic)`, `patchTopic`, `registerPack(ex
 | Route | File | What it is |
 |---|---|---|
 | `#home`, `#exam/<exam>`, `#today` | `home.js`, `today.js` | cover, one next step, topic map and cards; the day's plan from the exam date |
-| `#topic/<id>` and `/lesson/<section>`, `/teacher`, `/pyqs`, `/test`, `/revise` | `topic.js` | a topic's tabs. `/sub/<sub>`, `#pyq/<id>` and `#class/<token>` are answered here too |
+| `#topic/<id>` and `/lesson/<section>`, `/teacher`, `/pyqs`, `/test`, `/revise` | `topic.js` | Lessons, PYQs, Test and Cheat sheet. Quick slides keeps the teacher URL and Flashcards adds `/revise/flashcards`. `/sub/<sub>`, `#pyq/<id>` and `#class/<token>` are answered here too |
 | `#upsolve`, `#upsolve/<topic>` | `upsolve.js` | original harder problems, when `manifest.upsolve` is set |
 | `#practice`, `#mock`, `#mistakes`, `#sprint`, `#tonight`, `#paper/<paper>` | `practice.js`, `mock.js`, `mistakes.js`, `run.js` | past questions chosen, timed, repeated |
 | `#panic`, `#cheat`, `#proof`, `#pinned`, `#glossary` | same names | last days: 24h Panic, cheat sheet, PYQ Proof, pins, terms |
@@ -90,15 +90,15 @@ The hub uses the catalog directory for visits and the subject-exam ID for ordina
 
 ## Revision
 
-Open card links stay in the same topic. Both note and formula cards drill only their own study questions, even after reveal. If none are available the card says so.
+Cards show curated notes first and keep extra traps and methods in a disclosure. Quick slides loads the board on demand. Flashcards uses an authored deck or labels formula cards with their count. Open card links stay in the same topic. Both note and formula cards drill only their own study questions, even after reveal. If none are available the card says so.
 
 ## First visit
 
-The lesson order above applies to Continue and Read all. A saved first visit belongs to one lesson key. Read lessons, including reads imported from a sibling, keep their authored revisit order.
+The lesson order above applies to Continue and Read all. A saved first visit belongs to one lesson key. Direct lesson links teach first even after a shared read. Only the dismissible overview offer and Today link to the optional `/lesson/:section/recall` check. Skip to lesson jumps to the teaching step. See [lesson tests](tests/lesson_steps.test.js).
 
 ## Recap
 
-`#topic/:id/recap` opens the topic summary between practice and Revise. Without data the tab stays hidden and a bookmark links back to lessons. On a mapped course, Home links earlier weeks directly and marks topics that intersect the new weeks. Each exam serves only its own questions.
+`#topic/:id/recap` opens the topic summary under Lessons. Without data a bookmark links back to lessons. On a mapped course, Home links earlier weeks directly and marks topics that intersect the new weeks. Each exam serves only its own questions.
 
 At 30 days since the newest dated read or answer for that topic, the overview leads with Recap. A read imported by the spine retains its timestamp. Opening the summary records no progress. Optional checks use the existing lesson recall box, with a link to the lesson after a miss. See [consumer tests](tests/recap.test.js).
 

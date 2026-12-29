@@ -293,6 +293,7 @@ const MATHS = `(function(){var m=document.getElementById('nh-main'),raw='',n;
   where = "start";
   await view(1280, false);
   if (!await open("?at=2026-12-10T10:00:00%2B05:30")) { ch.proc.kill(); srv.close(); console.log("could not start"); problems.forEach(p => console.log("  " + p)); process.exit(1); }
+  ok(await ev(`!!document.querySelector('.nh-nav > a[href="#cheat"]') && !document.querySelector('.nh-nav details,.nh-nav a[href="#proof"],.nh-nav a[href="#pinned"]') && !!document.querySelector('#nh-menu a[href="#pinned"]') && !!document.querySelector('.nh-foot a[href="#proof"]') && !!document.querySelector('#nh-main a[href="#proof"]')`), "flat Cheat sheet, Pinned in More, PYQ Proof on Home and footer");
   const LOADED = `performance.getEntriesByType('resource').map(function(r){return r.name})`;
   ok(!(await ev(LOADED)).some(n => /upsolve/.test(n)), "the front page asks for Upsolve files");
   const weight = [...SENT.values()].reduce((a, b) => a + b, 0);
@@ -381,8 +382,9 @@ const MATHS = `(function(){var m=document.getElementById('nh-main'),raw='',n;
   /* ======== formulas, traps and the cheat sheet, at phone width ======== */
   where = "revision notes";
   const OPEN_ALL = `(function(){[].forEach.call(document.querySelectorAll('#nh-main details'),function(d){d.open=true});return true})()`;
-  const noted = async (hash, label) => {
+  const noted = async (hash, label, beforeOpen) => {
     await go(hash);
+    if (beforeOpen) await beforeOpen();
     await ev(OPEN_ALL);
     await sleep(400);   /* a fold draws its table when it opens */
     const m = await ev(MATHS);
@@ -395,10 +397,16 @@ const MATHS = `(function(){var m=document.getElementById('nh-main'),raw='',n;
   await noted("#panic", "Panic Mode");
   const formulas = await ev(`nhApp.manifest.topics.reduce(function(n,t){return n+(((nhApp.data.topics[t.id]||{}).remember||{}).formulas||[]).length},0)`), strip = await ev(`document.querySelectorAll('#nh-main .nh-fstrip li').length`);
   ok(formulas > 40 && strip === formulas, "the formula strip lists every formula of the lessons: " + strip + " of " + formulas);
-  await noted("#topic/et-regression/revise", "Revise");
-  /* where a topic has cheat cards they stand in for the separate lists of traps, rules and methods */
-  ok(await ev(`document.querySelectorAll('#nh-main [data-card^="et-regression:"]').length`) >= 5 && await ev(`document.querySelectorAll('#nh-main .nh-bc-note[data-kind=trap]').length`) >= 5, "Revise has the topic's cards, and their traps");
-  ok(/If the question says/.test(await text()), "Revise has the first moves");
+  await noted("#topic/et-regression/revise", "Cheat sheet", async () => {
+    ok(await ev(`(() => {
+      const t = nhApp.data.topics["et-regression"], n = t.remember.traps.length + t.methodCards.length;
+      const drawer = [...document.querySelectorAll("#nh-main details")].find(d => d.querySelector("summary")?.textContent === "More traps & methods (" + n + ")");
+      return !!drawer && !drawer.open && drawer.querySelectorAll("li").length >= t.remember.traps.length && !!drawer.querySelector("table");
+    })()`), "the counted drawer starts closed with extra traps and methods");
+  });
+  ok(await ev(`document.querySelectorAll('.nh-tabs').length===1 && document.querySelectorAll('.nh-tabs a').length===4 && document.querySelector('.nh-sheet-views [aria-current]').textContent==='Cards'`), "four tabs with Cards selected");
+  ok(await ev(`document.querySelectorAll('#nh-main [data-card^="et-regression:"]').length`) >= 5 && await ev(`document.querySelectorAll('#nh-main .nh-bc-note[data-kind=trap]').length`) >= 5, "Cheat sheet has the topic's cards, and their traps");
+  ok(/If the question says/.test(await text()), "Cheat sheet has the first moves");
 
   await go("#paper/13%20Sep%202026");
   await click("[data-a=show]");
@@ -800,8 +808,8 @@ const MATHS = `(function(){var m=document.getElementById('nh-main'),raw='',n;
     ok(await has(".nh-ask[data-ask=parked] .nh-q", "the parked question"), "the parked question comes back");
     ok(await has(".nh-ask[data-ask=comeback]", "the comeback"), "the missed idea comes back");
     ok(await ev(`!!document.querySelector('.nh-ask[data-ask=parked] .nh-veil')&&!document.querySelector('.nh-ask[data-ask=parked] [data-act=cover]')`), "the parked question hides its options");
-    ok(/Covered .* questions · Demonstrated .* marks · Needs revision /.test(await ev(`document.querySelector('.nh-score-lead').textContent`)), "attempts, correct marks and mistakes are separate");
-    ok(/of 600 marks.*of \d+ today/.test(await ev(`document.getElementById('nh-pace').textContent`)), "marks covered and today's share under the header: " + await ev(`document.getElementById('nh-pace').textContent`));
+    ok(/Covered .* questions · Solved .* marks · Needs revision /.test(await ev(`document.querySelector('.nh-score-lead').textContent`)), "attempts, correct marks and mistakes are separate");
+    ok(/Solved \d+ of 600 past-paper marks.*of \d+ PYQs today/.test(await ev(`document.getElementById('nh-pace').textContent`)), "marks covered and today's share under the header: " + await ev(`document.getElementById('nh-pace').textContent`));
     await click(".nh-ask[data-ask=comeback] [data-ask-a=try]");
     ok(await ev(`!!document.querySelector('.nh-ask[data-ask=comeback] .nh-q input')`), "Try it opens the question right there");
     await calm("home");
@@ -1306,6 +1314,8 @@ const MATHS = `(function(){var m=document.getElementById('nh-main'),raw='',n;
     const press = sel => ev(`(function(){var e=document.querySelector(${JSON.stringify(sel)});if(e)e.click();return !!e})()`).then(drawn);
     await view(360, true);
     await open("");
+    await go("#practice");
+    ok(await ev(`[...document.querySelectorAll('.nh-tabs a')].map(a=>a.firstChild.textContent).join('|')==='Next question|My mistakes|Timed paper|Upsolve'`), "Practice includes Upsolve");
     ok((await ev(LOADED)).every(n => !/upsolve/.test(n)), "Upsolve is fetched before it is opened");
     await go("#upsolve");
     ok(await until(`!!document.querySelector('[data-up-q] [data-act=submit]')`, "the first problem draws"), "no problem");
@@ -1339,7 +1349,7 @@ const MATHS = `(function(){var m=document.getElementById('nh-main'),raw='',n;
     await go("#upsolve/et-svm");
     const svm = list.filter(p => p.topic === "et-svm").length;
     ok(svm > 0 && await until(`document.querySelectorAll('.nh-qmap button').length===${svm}`, "one topic"), "the topic filter");
-    ok(await ev(`!!document.querySelector('.nh-tabs [data-tab=upsolve][aria-current=page]')&&!document.querySelector('[data-up=twist]')`), "a topic's problems are its Upsolve tab, with nothing to filter");
+    ok(await ev(`document.querySelectorAll('.nh-tabs a').length===4&&!!document.querySelector('.nh-tabs [data-tab=pyqs][aria-current=page]')&&!document.querySelector('[data-up=twist]')`), "topic Upsolve is linked from PYQs, with nothing to filter");
     await go("#upsolve");
     await until(`!!document.querySelector('[data-up=twist]')`, "the whole set");
     const twist = await ev(`document.querySelector('[data-up=twist] option:nth-child(2)').value`);

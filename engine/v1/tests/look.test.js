@@ -100,7 +100,7 @@ test("videos in two languages get a switch that shows one language at a time; on
   assert.ok(!draw().includes("data-vlang"));
 });
 
-test("Practice is one page in three parts, and each part shows where it is", () => {
+test("Practice shows three parts when a course has no Upsolve set", () => {
   for (const [hash, cur] of [["#practice", "Next question"], ["#mistakes", "My mistakes"], ["#mock", "Timed paper"]]) {
     const app = makeApp(), html = surface(hash.slice(1)).render({ app, route: app.router.parse(hash), exam: "e1", state: app.store.get(), now: NOW }).html;
     assert.ok(html.includes("<h1>Practice</h1>"), hash);
@@ -110,10 +110,14 @@ test("Practice is one page in three parts, and each part shows where it is", () 
   }
 });
 
-test("a topic's Revise tab holds that topic's cheat sheet, and only that topic's", () => {
+test("a topic's Cheat sheet tab holds that topic’s cards, and only that topic's", () => {
   const app = makeApp();
+  app.data.topics.t1.remember = { traps: [{ text: "Extra trap" }] };
+  app.data.topics.t1.methodCards = [{ qType: "Extra method", recipe: "Work it out" }];
   app.data.cheat = { t1: { lookup: [["it says one", "do this", "", "c1"]], cards: [{ id: "c1", title: "Card of one", formula: "a", parts: [["a", "what a is", 1]] }] }, t2: { cards: [{ id: "c2", title: "Card of two", parts: [["b", "b"]] }] } };
   const html = surface("topic").render({ app, route: app.router.parse("#topic/t1/revise"), exam: "e1", state: app.store.get(), now: NOW }).html;
   assert.ok(html.includes("Card of one") && html.includes("it says one") && !html.includes("Card of two"));
+  assert.deepEqual([...html.matchAll(/<a [^>]*data-tab="[^"]+"[^>]*>([^<]+)/g)].map(m => m[1]), ["Lessons", "PYQs", "Test", "Cheat sheet"]);
+  assert.match(html, /Card of one[\s\S]*<details class="nh-fold"><summary>More traps &amp; methods \(2\)<\/summary>[\s\S]*Extra trap[\s\S]*Extra method/);
   assert.equal((html.match(/class="nh-tabs"/g) || []).length, 1, "one row of tabs, never a second bar under it");
 });

@@ -1,7 +1,7 @@
 {
   "routes": {
     "home":"entry", "exam":"exam-switcher", "week":"week-map", "topic":"lessons", "topic.sub":"lessons",
-    "topic.lesson":"lesson-rail", "topic.teacher":"teacher-board", "topic.pyqs":"bank", "topic.test":"topic-test",
+    "topic.lesson":"lesson-rail", "topic.recall":"cold-recall", "topic.flashcards":"recall", "topic.teacher":"teacher-board", "topic.pyqs":"bank", "topic.test":"topic-test",
     "topic.recap":"recap", "topic.revise":"revise", "classroom":"classroom", "upsolve.topic":"problem-link", "pyq":"question-link",
     "paper":"paper", "paper.topic":"paper", "sprint":"sprint", "tonight":"tonight", "upsolve":"upsolve",
     "practice":"practice", "mock":"mock", "mistakes":"mistakes", "cards":"practice", "glossary":"glossary",

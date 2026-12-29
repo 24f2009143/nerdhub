@@ -77,6 +77,7 @@
       if (app.data.refreshers.length) h += '<h2>Short refreshers</h2><ul class="nh-list">' + app.data.refreshers.map(r => '<li><b>' + esc(r.title) + "</b><br><span class=\"nh-muted\">" + R.inline(r.summary || "") + "</span>" + (r.upgradesTo && S.isReady(app.data.topicMeta(r.upgradesTo)) ? ' <a href="' + esc(app.href("topic", { id: r.upgradesTo })) + '">Read the full lesson</a>' : "") + "</li>").join("") + "</ul>";
       const chart = C.bars(rows.map(r => ({ name: r.name, marks: r.marks, pyqs: r.pyqs, href: U.topicHref(app, r.id) })));
       if (chart) h += "<h2>Marks by topic</h2>" + chart + blocks(app, exam);
+      if (asked && !(man.coming || []).includes("proof")) h += '<p><a href="' + esc(app.href("proof")) + '">PYQ Proof</a> · See which ideas from the newest paper appeared before.</p>';
       h += '<section data-r="heat"></section>';
 
       return {

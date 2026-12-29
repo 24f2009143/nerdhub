@@ -108,14 +108,14 @@
   const guessing = app => !!app.pref && app.pref("teachGuess", false) === true;
   /** the page under the topic's heading and tabs: the numbered strip, the slide, and the bar that moves between them */
   function page(app, m, entry, board) {
-    return '<section class="nh-deck" aria-label="Teacher mode">'
-      + (entry && entry.opening ? '<p class="nh-sub nh-deck-open">' + inline(entry.opening) + "</p>" : "")
+    return '<section class="nh-deck" aria-label="Quick slides">'
       + '<div class="nh-deck-nav"><button type="button" class="nh-btn" data-a="prev"><span aria-hidden="true">←</span> Back</button>'
       + '<span class="nh-deck-where"><b data-r="count" aria-live="polite"></b><span class="nh-small nh-muted"><span class="nh-wide-only">Arrow keys work too</span><span class="nh-narrow-only">or swipe</span></span></span>'
       + '<button type="button" class="nh-btn nh-btn-primary" data-a="next">Next <span aria-hidden="true">→</span></button>'
       + '<a class="nh-btn nh-btn-primary" data-r="end" href="' + esc(app.href("topic.pyqs", { id: m.id })) + '" hidden>All questions <span aria-hidden="true">→</span></a></div>'
       + '<div data-r="slide"></div>'
       + '<div class="nh-deck-strip" role="group" aria-label="Jump to an idea">' + board.map((s, i) => '<button type="button" data-go="' + i + '" aria-label="Idea ' + (i + 1) + ": " + esc(R.plain(normalise(s).title)) + '">' + (i + 1) + "</button>").join("") + "</div>"
+      + (entry && entry.opening ? '<p class="nh-sub nh-deck-open">' + inline(entry.opening) + "</p>" : "")
       + (app.setPref ? '<button type="button" class="nh-switch nh-no-print" role="switch" data-a="cover" aria-checked="' + guessing(app) + '">Ask me before showing the answer</button>' : "")
       + '</section>';
   }

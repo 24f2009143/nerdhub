@@ -166,7 +166,7 @@ class CDP {
 
       /* --- anonymous visitor with an invite link and a #hash deep link --- */
       await nav(base + "?inv=" + CODE + "&sub=mlt" + hash);
-      ok(await ev("document.querySelector('.fp-pill').textContent") === "Founding Pass", "pill says Founding Pass when signed out");
+      ok(await ev("document.querySelector('.fp-pill').textContent") === "Invites · 0/25", "signed-out invite pill");
       ok(await ev("!!document.querySelector('.fp-share')"), "Share button present");
       ok(await ev("location.search") === "?inv=" + CODE + "&sub=mlt" && await ev("location.hash") === hash, "address bar left alone");
       let inv = JSON.parse(await ev("localStorage.getItem('nh:fp:inv')") || "null");
@@ -214,7 +214,7 @@ class CDP {
       await ev(`localStorage.setItem('nh:fp:v1', ${JSON.stringify(JSON.stringify(cache))}),true`);
       strict = false;
       await nav(base + hash);
-      ok(await ev("document.querySelector('.fp-pill').textContent") === "Passes · 3/25", "pill shows the passes: " + await ev("document.querySelector('.fp-pill').textContent"));
+      ok(await ev("document.querySelector('.fp-pill').textContent") === "Invites · 3/25", "pill shows the passes: " + await ev("document.querySelector('.fp-pill').textContent"));
       geometry(await ev(GEO), "signed-in pill");
       const mine = await ev("NH_FP.shareUrl()");
       ok(mine.includes("inv=" + OWN) && !/utm_source/.test(mine) && mine.endsWith(hash) && !/sub=/.test(mine) && mine.includes(base), "signed-in share link is this page + #hash + ?inv, never ?sub: " + mine);

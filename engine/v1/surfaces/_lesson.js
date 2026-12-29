@@ -134,7 +134,7 @@
     if (!box) return () => {};
     const win = app.win, steps = Array.from(box.querySelectorAll(".nh-fs")), go = Array.from(box.querySelectorAll("[data-go]")), last = steps.length - 1;
     const on = box.querySelector('[data-flow="on"]'), back = box.querySelector('[data-flow="back"]'), end = box.querySelector(".nh-flow-end");
-    let at = stepAt(app.pref("lessonStep", null), o.key, steps.length), all = box.dataset.view === "all", timer = 0, told = -1;
+    let at = o.recall ? 0 : stepAt(app.pref("lessonStep", null), o.key, steps.length), all = box.dataset.view === "all", timer = 0, told = -1;
     const card = () => (all ? null : o.cards().find(c => steps[at].contains(c.host)) || null);
     /* a similar question opened under the first one is the one in hand; its own button answers it */
     const open = () => { const c = card(); return c && c.state.phase !== "done" ? c : null; };
@@ -167,7 +167,7 @@
       if (i < 0) return;
       if (i > last) { app.setPref("lessonStep", null); win.location.hash = o.next.slice(o.next.indexOf("#")); return; }
       at = i;
-      app.setPref("lessonStep", at ? { k: o.key, i: at, first: !!o.first } : null);
+      if (!o.recall) app.setPref("lessonStep", at ? { k: o.key, i: at, first: !!o.first } : null);
       paint(); show(at);
     }
     box.addEventListener("click", e => {
@@ -206,8 +206,8 @@
     const every = all.concat(all.map(q => q.again).filter(q => q && typeof q === "object"));
     return (ids || []).map(id => every.find(q => q.id === id)).filter(Boolean);
   }
-  const recallHtml = n => '<section class="nh-cold" data-recall><p>Get ' + (n === 1 ? "this" : n) + ' right, cold, and skip ahead.</p><div data-r="recall-q"></div><div data-r="recall-say" role="status"></div>'
-    + '<p class="nh-small nh-muted">New to you? Press Continue.</p></section>';
+  const recallHtml = (n, start) => '<section class="nh-cold" data-recall><p>Get ' + (n === 1 ? "this" : n) + ' right, cold, and skip ahead.</p><div data-r="recall-q"></div><div data-r="recall-say" role="status"></div>'
+    + '<button type="button" class="nh-btn" data-jump="' + start + '">Skip to lesson</button></section>';
   /**
    * One question at a time. All right: on to the past question. One miss: what to remember, on one screen, then the rest. Two: the lesson.
    * @param {Element} root @param {object} app

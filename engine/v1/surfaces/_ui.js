@@ -21,8 +21,12 @@
   /** @param {{href: string, label: string, current?: boolean}[]} items */
   const tabs = (items, label) => '<nav class="nh-tabs" aria-label="' + esc(label || "Sections") + '">' + items.map(t => '<a href="' + esc(t.href) + '"' + (t.key ? ' data-tab="' + t.key + '"' : "") + (t.current ? ' aria-current="page"' : "") + ">" + esc(t.label) + (t.more ? "<span>" + esc(t.more) + "</span>" : "") + "</a>").join("") + "</nav>";
 
-  /** Practice is one page in three parts: the next question, what went wrong, and a paper against the clock. `say` is the line under them. */
-  const practiceHead = (app, cur, say, wrong) => head("Practice") + tabs([["practice", "Next question"], ["mistakes", "My mistakes", wrong], ["mock", "Timed paper"]].map(t => ({ href: app.href(t[0]), label: t[1], more: t[2] ? " (" + t[2] + ")" : "", current: t[0] === cur })), "Practice") + '<p class="nh-sub">' + esc(say) + "</p>";
+  function practiceHead(app, cur, say, wrong) {
+    const parts = [["practice", "Next question"], ["mistakes", "My mistakes", wrong], ["mock", "Timed paper"]];
+    if (app.manifest.upsolve?.file) parts.push(["upsolve", "Upsolve"]);
+    return head("Practice") + tabs(parts.map(t => ({ href: app.href(t[0]), label: t[1], more: t[2] ? " (" + t[2] + ")" : "", current: t[0] === cur })), "Practice")
+      + '<p class="nh-sub">' + esc(say) + "</p>";
+  }
 
   /** The exam switcher. An exam a student can open here is a chip. One that lives on another page (the manifest gives it a `url`) is a
    * chip that goes there. One marked `soon` is a plain label, never a link. Any other planned exam is not listed. "Full course" is left

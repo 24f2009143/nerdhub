@@ -87,18 +87,9 @@ mark { background: var(--nh-highlight); color: var(--nh-ink); padding: 0 .1em; }
 .nh-logo { display: grid; place-items: center; flex: none; width: 30px; height: 30px; border-radius: 10px; background: var(--nh-accent); color: var(--nh-paper); font-weight: 800; }
 .nh-brand svg { width: 26px; height: 26px; flex: none; }
 .nh-nav { display: flex; align-items: center; gap: 2px; }
-.nh-nav > a, .nh-dd > summary { display: inline-flex; align-items: center; gap: 5px; min-height: 40px; padding: 0 13px; border-radius: 999px; color: var(--nh-muted); text-decoration: none; white-space: nowrap; cursor: pointer; font-weight: 600; }
-.nh-nav > a:hover, .nh-dd > summary:hover { background: var(--nh-tint); color: var(--nh-ink); }
+.nh-nav > a { display: inline-flex; align-items: center; gap: 5px; min-height: 40px; padding: 0 13px; border-radius: 999px; color: var(--nh-muted); text-decoration: none; white-space: nowrap; cursor: pointer; font-weight: 600; }
+.nh-nav > a:hover { background: var(--nh-tint); color: var(--nh-ink); }
 .nh-nav > a[aria-current="page"] { color: var(--nh-accent); background: var(--nh-accent-soft); font-weight: 700; }
-.nh-dd { position: relative; }
-.nh-dd > summary { list-style: none; }
-.nh-dd > summary::-webkit-details-marker { display: none; }
-.nh-dd > summary .nh-ic { width: 15px; height: 15px; }
-.nh-dd[data-current] > summary { color: var(--nh-ink); background: var(--nh-tint); font-weight: 700; }
-.nh-dd-list { position: absolute; top: calc(100% + 8px); left: 0; z-index: 30; display: grid; min-width: 232px; padding: 6px; background: var(--nh-card); border: 1px solid var(--nh-edge); border-radius: var(--r); box-shadow: var(--nh-lift); }
-.nh-dd-list a { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 40px; padding: 0 12px; border-radius: var(--r); color: var(--nh-ink); text-decoration: none; }
-.nh-dd-list a:hover { background: var(--nh-tint); }
-.nh-dd-list a[aria-current="page"] { color: var(--nh-accent); background: var(--nh-tint); font-weight: 700; }
 .nh-top > .nh-search { display: flex; flex: 1 1 0; align-items: center; gap: 8px; min-width: 40px; max-width: 300px; min-height: 38px; margin-left: auto; padding: 0 8px 0 12px; overflow: hidden; border: 1px solid var(--nh-rule); border-radius: 999px; background: var(--nh-paper); color: var(--nh-muted); text-decoration: none; white-space: nowrap; }
 .nh-search span { overflow: hidden; text-overflow: ellipsis; }
 .nh-search kbd { margin-left: auto; }
@@ -169,7 +160,7 @@ mark { background: var(--nh-highlight); color: var(--nh-ink); padding: 0 .1em; }
 @media (min-width: 901px) and (max-width: 1279px) {
   .nh-top { gap: 6px; padding-right: 12px; padding-left: 12px; }
   .nh-top > .nh-brand { margin-right: 0; }
-  .nh-nav > a, .nh-dd > summary { padding: 0 8px; }
+  .nh-nav > a { padding: 0 8px; }
   .nh-top .nh-nav > a[aria-current="page"]::after { right: 8px; left: 8px; }
   .nh-top > .nh-cta { padding: 0 13px; }
   .nh-top > .nh-cta .nh-wide-only, .nh-guidebtn .nh-wide-only { display: none; }
@@ -182,7 +173,7 @@ mark { background: var(--nh-highlight); color: var(--nh-ink); padding: 0 .1em; }
 }
 @media (min-width: 901px) {
   html[data-size="xl"] .nh-top { gap: 4px; }
-  html[data-size="xl"] .nh-top .nh-nav > a, html[data-size="xl"] .nh-top .nh-dd > summary { padding: 0 4px; }
+  html[data-size="xl"] .nh-top .nh-nav > a { padding: 0 4px; }
   html[data-size="xl"] .nh-top .nh-nav > a[aria-current="page"]::after { right: 4px; left: 4px; }
 }
 @media (max-width: 900px) {
@@ -228,7 +219,7 @@ label.nh-row { min-height: 32px; }
 .nh-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 1.2em; font-family: var(--nh-font-ui); }
 .nh-chip { display: inline-flex; align-items: center; min-height: 40px; padding: 0 15px; border: 1px solid var(--nh-rule); border-radius: 2em; background: var(--nh-card); color: var(--nh-ink); text-decoration: none; font-size: var(--nh-t2); }
 .nh-chip:hover { background: var(--nh-tint); }
-.nh-chip[aria-current="true"], .nh-chip[aria-pressed="true"] { background: var(--nh-tint); border-color: var(--nh-ink); font-weight: 700; }
+.nh-chip:is([aria-current="true"], [aria-current="page"]), .nh-chip[aria-pressed="true"] { background: var(--nh-tint); border-color: var(--nh-ink); font-weight: 700; }
 /* an exam that is not open yet: a label, not something to press */
 .nh-chip-soon, .nh-chip-soon:hover { border-style: dashed; background: none; color: var(--nh-muted); }
 .nh-badge { display: inline-block; padding: 0 .5em; border: 1px solid var(--nh-rule-2); border-radius: var(--r-sm); background: var(--nh-tint); color: var(--nh-muted); font: 600 var(--nh-t1)/1.6 var(--nh-font-ui); vertical-align: .1em; }
@@ -1044,7 +1035,10 @@ mark { padding: .06em .3em; border-radius: .6em .2em .5em .25em; background: lin
 .nh-thead[data-tab="teacher"] .nh-sub, .nh-thead[data-tab="teacher"] .nh-rdy, .nh-thead[data-tab="teacher"] .nh-crumbs, .nh-thead[data-tab="teacher"] .nh-chips { display: none; }
 .nh-thead[data-tab="teacher"] .nh-th { align-items: center; }
 .nh-thead[data-tab="teacher"] h1 { margin: 0; font-size: var(--nh-t4); }
-.nh-thead[data-tab="teacher"] .nh-tabs { margin: .5em 0 .8em; }
+.nh-thead[data-tab="teacher"] .nh-tabs { margin: 2px 0 6px; }
+.nh-thead[data-tab="teacher"] .nh-tile { height: 32px; min-width: 32px; margin: 0; font-size: var(--nh-t3); }
+.nh-thead[data-tab="teacher"] + .nh-sheet-views { margin-bottom: 6px; }
+.nh-main:has(.nh-deck) { padding-top: 10px; }
 .nh-deck { font-family: var(--nh-font-ui); }
 .nh-deck-open { margin-bottom: .8em; }
 .nh-deck-strip { display: flex; flex-wrap: wrap; gap: 4px; margin: 0 0 14px; }
@@ -1117,7 +1111,7 @@ mark { padding: .06em .3em; border-radius: .6em .2em .5em .25em; background: lin
 /* on a phone the way on stays under the thumb, and the numbers sit above the board */
 @media (max-width: 899.98px) {
   .nh-deck { display: flex; flex-direction: column; }
-  .nh-deck-open, .nh-deck-strip { order: -1; }
+  .nh-deck-strip { order: -1; }
   .nh-deck-nav { order: 9; bottom: var(--nh-bar); }
 }
 html[data-focus="on"] .nh-deck-nav { bottom: 0; }
@@ -1377,8 +1371,16 @@ html[data-focus="on"] .nh-lwrap { grid-template-columns: minmax(0, 1fr); }
 @media (max-width: 700px) { .nh-thead:has(+ .nh-lwrap) :is(.nh-sub, .nh-rdy) { display: none; } }
 
 /* ---------- marks covered and today's share: a thin bar hanging under the header ---------- */
-.nh-app[data-pace="on"] { --nh-top: 76px; }
-.nh-app[data-pace="on"] .nh-top { padding-bottom: 21px; }
+.nh-app[data-pace="on"]:where(:not(:has(.nh-flow[data-view="steps"]))) { --nh-top: 76px; }
+.nh-app[data-pace="on"]:where(:not(:has(.nh-flow[data-view="steps"]))) .nh-top { padding-bottom: 21px; }
+.nh-app:has(.nh-flow[data-view="steps"]) #nh-pace, body:has(.nh-flow) .fp-wrap { display: none; }
+.nh-sheet-views { gap: 4px; margin-bottom: 12px; }
+.nh-sheet-views .nh-chip, [data-dismiss-recall] { min-height: 44px; }
+@media (max-width: 600px) {
+  .nh-sheet-views .nh-chip { padding: 0 7px; }
+  .nh-tabs[aria-label="Practice"] a { white-space: normal; text-align: center; line-height: 1.15; }
+  .nh-bottom { grid-template-columns: 1fr 1fr 1.15fr 1.5fr 1fr; }
+}
 .nh-pace { position: absolute; left: 16px; right: 16px; bottom: 4px; display: flex; align-items: center; gap: 10px; height: 16px; color: var(--nh-muted); font-size: var(--nh-t1); line-height: 16px; white-space: nowrap; }
 .nh-pace[hidden] { display: none; }
 .nh-pace b { color: var(--nh-ink); }
@@ -1386,7 +1388,7 @@ html[data-focus="on"] .nh-lwrap { grid-template-columns: minmax(0, 1fr); }
 .nh-pace-bar i { display: block; width: 0; height: 100%; border-radius: 3px; background: var(--nh-accent); transition: width .6s ease; }
 .nh-pace-text { display: flex; gap: 12px; min-width: 0; }
 .nh-pace-text > span { overflow: hidden; text-overflow: ellipsis; }
-@media (max-width: 420px) { html[data-size="xl"] .nh-pace-word { display: none; } }   /* the counts matter more than the word; the bar is labelled for screen readers */
+@media (max-width: 500px) { .nh-pace-word { display: none; } }   /* the counts matter more than the word; the bar is labelled for screen readers */
 .nh-pace[data-hit="true"] .nh-pace-bar i { background: var(--nh-good); }
 .nh-pace[data-hit="true"] .nh-pace-day { padding: 0 8px; border-radius: 2em; background: color-mix(in srgb, var(--nh-good) 18%, var(--nh-card)); color: var(--nh-ink); }
 .nh-pace-plus { position: absolute; right: 0; top: calc(100% + 10px); padding: 3px 11px; border: 1px solid var(--nh-good); border-radius: 2em; background: var(--nh-card); box-shadow: var(--nh-lift); color: var(--nh-ink); font-weight: 700; animation: nh-pulse 2.2s ease both; }
@@ -1905,14 +1907,13 @@ i:empty { font-style: normal; }   /* bars and swatches: an empty italic box woul
 .nh-logo { width: 28px; height: 28px; border-radius: 7px; background: var(--nh-gem), var(--nh-jewel-fill); box-shadow: var(--nh-lift); --nh-lift: var(--nh-key); color: var(--nh-jewel-ink); font: 800 var(--nh-t2)/1 var(--nh-font-mono); }   /* the one place in a course that keeps its subject's own colour */
 .nh-brand-name { font: 700 var(--nh-t3)/1 var(--nh-font-ui); letter-spacing: -.02em; }
 .nh-ic { stroke-width: 1.6; }
-.nh-nav > a, .nh-dd > summary { border-radius: var(--r-sm); }
-.nh-nav > a:hover, .nh-dd > summary:hover, .nh-iconbtn:hover, .nh-tools .nh-account:hover { background: var(--nh-hover); color: var(--nh-ink); }
-.nh-dd[data-current] > summary { background: none; color: var(--nh-ink); }
+.nh-nav > a { border-radius: var(--r-sm); }
+.nh-nav > a:hover, .nh-iconbtn:hover, .nh-tools .nh-account:hover { background: var(--nh-hover); color: var(--nh-ink); }
 .nh-top > .nh-search { border-color: transparent; border-radius: var(--r-sm); background: var(--nh-card); }
 .nh-top > .nh-search:hover { background: var(--nh-hover); color: var(--nh-ink); }
-:is(.nh-dd-list, .nh-menu, .nh-q-menu, .nh-pop, .nh-modal-box) { border-color: transparent; background: var(--nh-card); box-shadow: var(--nh-lift); }
-.nh-dd-list a, .nh-menu a, .nh-menu button { border-radius: var(--r-sm); }
-.nh-dd-list a:hover, .nh-menu a:hover, .nh-menu button:hover { background: var(--nh-hover); }
+:is(.nh-menu, .nh-q-menu, .nh-pop, .nh-modal-box) { border-color: transparent; background: var(--nh-card); box-shadow: var(--nh-lift); }
+.nh-menu a, .nh-menu button { border-radius: var(--r-sm); }
+.nh-menu a:hover, .nh-menu button:hover { background: var(--nh-hover); }
 .nh-bottom, .nh-app[data-qnav="on"]:not([data-chrome="mock"]) .nh-qnav { border-top: 1px solid var(--nh-line); background: var(--nh-canvas); }
 .nh-bottom a[aria-current="page"] { color: var(--nh-ink); }
 .nh-bottom a[aria-current="page"] .nh-ic { color: var(--nh-accent); }
@@ -1945,7 +1946,7 @@ i:empty { font-style: normal; }   /* bars and swatches: an empty italic box woul
 .nh-chip, .nh-pin, .nh-q-link, .nh-conf label { border-color: transparent; border-radius: var(--r-sm); background: var(--nh-hover); box-shadow: var(--nh-pick-off); font-weight: 550; }
 .nh-chip:hover, .nh-pin:hover, .nh-q-link:hover, .nh-conf label:hover { border-color: transparent; background: color-mix(in srgb, var(--nh-ink) 9%, var(--nh-hover)); }
 .nh-chip:active, .nh-pin:active, .nh-conf label:active, .nh-qmap button:active { transform: translateY(1px); }
-:is(.nh-chip, .nh-pin)[aria-pressed="true"], .nh-chip[aria-current="true"], .nh-conf label:has(input:checked) { border-color: transparent; background: var(--nh-accent-soft); box-shadow: var(--nh-pick); --nh-pick: inset 0 0 0 1px var(--nh-accent); color: var(--nh-ink); font-weight: 650; }
+:is(.nh-chip, .nh-pin)[aria-pressed="true"], .nh-chip:is([aria-current="true"], [aria-current="page"]), .nh-conf label:has(input:checked) { border-color: transparent; background: var(--nh-accent-soft); box-shadow: var(--nh-pick); --nh-pick: inset 0 0 0 1px var(--nh-accent); color: var(--nh-ink); font-weight: 650; }
 .nh-chip-soon, .nh-chip-soon:hover { border-color: var(--nh-line-2); background: none; box-shadow: none; }
 .nh-badge:not(.nh-badge-flag) { border-color: transparent; background: var(--nh-hover); color: var(--nh-ink-2, var(--nh-ink)); }
 .nh-input, .nh-select, .nh-report-note, .nh-q-linkbox input { border-color: transparent; border-radius: var(--r-sm); background: var(--nh-well); box-shadow: var(--nh-pick-off); --nh-pick-off: inset 0 0 0 1px var(--nh-line-2); }
@@ -2230,14 +2231,13 @@ html .nh-parts li { background: var(--nh-part); }
 }
 
 /* a line in a menu: icon, name, and one line that says what is behind it */
-.nh-dd-list { min-width: 316px; }
-.nh-dd-list a, .nh-menu > a, .nh-menu > button { display: grid; grid-template-columns: 22px minmax(0, 1fr); column-gap: 12px; align-items: center; justify-content: stretch; width: 100%; min-height: 54px; padding: 8px 12px; text-align: left; }
-.nh-dd-list .nh-ic, .nh-menu > :is(a, button) .nh-ic { width: 20px; height: 20px; color: var(--nh-muted); }
+.nh-menu > a, .nh-menu > button { display: grid; grid-template-columns: 22px minmax(0, 1fr); column-gap: 12px; align-items: center; justify-content: stretch; width: 100%; min-height: 54px; padding: 8px 12px; text-align: left; }
+.nh-menu > :is(a, button) .nh-ic { width: 20px; height: 20px; color: var(--nh-muted); }
 .nh-line { display: grid; gap: 1px; min-width: 0; }
 .nh-line b { font-weight: 650; line-height: 1.3; }
 .nh-line small { color: var(--nh-muted); font-size: var(--nh-t1); font-weight: 400; line-height: 1.35; }
-.nh-dd-list a[aria-current="page"], .nh-menu > a[aria-current="page"] { background: var(--nh-on-bg, var(--nh-hover)); color: var(--nh-ink); }
-:is(.nh-dd-list, .nh-menu) a[aria-current="page"] .nh-ic { color: var(--nh-accent); }
+.nh-menu > a[aria-current="page"] { background: var(--nh-on-bg, var(--nh-hover)); color: var(--nh-ink); }
+.nh-menu a[aria-current="page"] .nh-ic { color: var(--nh-accent); }
 .nh-menu { width: min(332px, calc(100vw - 24px)); }
 .nh-menu > .nh-phone { display: none; }
 @media (max-width: 1060px) { .nh-menu > .nh-phone:is([data-open="reading"], [data-open="theme"]) { display: grid; } }
@@ -2414,7 +2414,7 @@ html .nh-parts li { background: var(--nh-part); }
 
 /* Keep the paper shortcut in reach on a phone, including topics with long names. */
 .nh-thead[data-tab="recap"] :is(.nh-rdy, .nh-sub) { display: none; }
-.nh-thead .nh-tabs a[data-tab="recap"], .nh-recap :is(a.nh-btn, summary, button, .nh-opt), .nh-recap-links :is(summary, a) { min-height: 44px; min-width: 44px; }
+.nh-recap :is(a.nh-btn, summary, button, .nh-opt), .nh-recap-links :is(summary, a) { min-height: 44px; min-width: 44px; }
 .nh-recap { max-width: 44rem; overflow-wrap: anywhere; }
 .nh-recap .nh-fig { max-width: 28rem; margin-inline: auto; }
 .nh-recap pre { overflow-x: auto; }
