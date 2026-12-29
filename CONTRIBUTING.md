@@ -16,49 +16,21 @@ npm run build:oss
 python3 -m http.server -d dist 8123 --bind 127.0.0.1
 ```
 
-## Template 1: Adding an Original Lesson Section
+## Adding an original lesson
 
-For an Engine v1 subject under `tools/banks/<subject>-<exam>/`:
+Read the [study principles](PRODUCT.md) and the [lesson format and examples](tools/banks/README.md#available-blocks-and-visuals).
+Check the [step sequence](tools/banks/README.md#a-lesson-in-steps) and the [renderer](engine/v1/surfaces/_blocks.js) for the block you need.
+Identify the source through the course's `site.json`. Preserve saved IDs and keep the newest paper out of teaching material, including paraphrases.
+Change the source or generator. Never edit emitted lesson files by hand. If the source is private, propose an original example for review without copying private data here.
 
-```json
-{
-  "id": "example-concept",
-  "title": "Short, concrete lesson title",
-  "plain": "One-sentence intuition before any formula.",
-  "core": [
-    { "t": "p", "md": "Explain the intuition first, using small numbers." },
-    { "t": "co", "kind": "formula", "md": "State the formula and define every symbol." },
-    { "t": "ex", "title": "Worked example", "problem": "Small original problem.", "steps": ["Step 1", "Step 2"], "ans": "Final answer" }
-  ]
-}
-```
+## Adding an original OPPE problem
 
-## Template 2: Adding an Original OPPE Problem (`oppe/bank.json`)
-
-Every problem must be original and tagged `"source": "original:nerdhub-oss"`:
-
-```json
-{
-  "id": "nh-pdsa-s01-q4",
-  "set": 1,
-  "number": 4,
-  "title": "Problem title",
-  "source": "original:nerdhub-oss",
-  "statement": "Clear self-contained problem statement.",
-  "input_format": "Line 1: ...",
-  "output_format": "One line: ...",
-  "sample_input": "...",
-  "sample_output": "...",
-  "topic": "Graphs",
-  "pattern": "BFS / DFS",
-  "hint": "One concrete nudge without giving away the code.",
-  "extra": ["test input 2", "expected output 2"],
-  "check": ["test input 3", "expected output 3"]
-}
-```
+Use [the starter bank](oppe/bank.json) and its [executable checks](oppe/tests/bank.test.mjs) as the example.
+Keep a unique ID and three distinct input cases with verified outputs. Set `source` to `original:nerdhub-oss`.
+A position in a set cannot identify a worked program. Only attach a reviewed reference by problem ID.
 
 ## Before Opening a PR
 
-1. Run `npm run gate` and get a PASS. It needs no private files; rows that do say SKIP.
-2. Confirm no third-party URLs, exam images, or private tokens were introduced.
-3. For the lint row, install the linter once: `npm ci --prefix tools/lint`.
+1. Install the linter once with `npm ci --prefix tools/lint`. Start a topic branch and run the affected tests.
+2. Run `NERDHUB_PACKS_DIR= npm run gate` for the public checkout. Report skipped checks separately. With matching private packs, also run `npm run gate`.
+3. For UI changes, follow the [browser checks](tests/README.md). Keep private material, secrets and third-party exam images out of the diff and public test logs.

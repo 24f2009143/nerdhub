@@ -21,16 +21,12 @@ Every course gets its own **subject-native visual model** instead of generic PDF
 
 Students study **100% free, offline-capable, and signed out by default**, with optional Google sign-in for cloud sync and a bring-your-own-key (BYO-key) AI doubt drawer.
 
-## Curriculum Roadmap (Built vs. Planned)
+## Course coverage
 
-| Subject | Quiz 1 | Quiz 2 | End term | OPPE | Engine |
-|---|---|---|---|---|---|
-| **MLT** (Machine Learning Techniques) | Built | Built | Built | — | v1 (Q1, ET) + Legacy (Q2) |
-| **MLF** (Machine Learning Foundations) | Built | Built | Built | — | v1 (Q1, ET) + Legacy (Q2) |
-| **PDSA** (Data Structures & Algorithms) | Planned | Built | Planned | Starter (3 original) | Legacy + Pyodide |
-| **MAD 1** (Modern App Dev I) | Planned | Built | Planned | Planned | Legacy |
-| **Java** (Programming Concepts in Java) | Planned | Built | Planned | Planned | Legacy |
-| **Remaining IITM BS DS courses** | Planned | Planned | Planned | Planned | Engine v1 |
+[The catalog](catalog.json) lists written exams by subject and the separate OPPE workspaces.
+[The catalog reader](tools/lib/catalog.js) resolves routes, legacy engines and planned entries.
+Use the [study hub](https://nerdhub.tech/) to open available courses. A tier is a teaching target.
+The [tier checks](tools/lib/tiers.js) report gaps in the attached content.
 
 ## Architecture & Dual-Mode Build
 
@@ -41,7 +37,7 @@ This repository uses a clean **hybrid architecture** so the public codebase stay
   npm run build:oss
   python3 -m http.server -d dist 8123 --bind 127.0.0.1
   ```
-  Builds the full study engine, original lessons, visual assets, OPPE Pyodide sandbox (3 original PDSA problems), and a **0-PYQ lesson-only search index**. Question/PYQ tabs hide cleanly when no packs are attached.
+  Builds the full study engine, original lessons, visual assets, OPPE Pyodide sandbox and a public search index. Past questions require private packs.
 
 - **Hybrid Production mode (private packs injected at build time):**
   ```sh
@@ -69,6 +65,6 @@ Signed-out progress lives locally in `localStorage` (`nerdhub:*`, `pdsa-q2-v1`).
 
 ## Contributing & License
 
-- See [CONTRIBUTING.md](CONTRIBUTING.md) for templates to add original lessons or original OPPE starter problems.
+- See [CONTRIBUTING.md](CONTRIBUTING.md) for original lessons and OPPE starter problems. The [operating router](CLAUDE.md) links each task to its governing files.
 - See [SECURITY.md](SECURITY.md) for vulnerability reporting and privacy details.
 - Dual licensed under **MIT** (code) and **CC BY-SA 4.0** (original educational content). See [LICENSE](LICENSE).
