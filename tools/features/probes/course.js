@@ -114,7 +114,8 @@ function course(out, entry, { APP, topics: data, packs }, tree) {
     const ids = (s.flow || []).map(f => f.pyq || (f.goal && s.goal)).filter(Boolean);
     return ids.length >= 2 && ids;
   });
-  lesson("goal", s => s.goal);
+  // checkView validates that a local goal is a graded final step, never counted as an embedded paper.
+  lesson("goal", s => s.goal || s.goalCheck);
   lesson("diagnostic", s => s.diagnostic);
   lesson("quiz", s => items(s.quiz));
   lesson("again", s => items((s.quiz || []).filter(q => q.again)));

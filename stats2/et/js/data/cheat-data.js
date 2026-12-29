@@ -362,7 +362,7 @@
       },
       "trick": "State the range of $Y$ before anything else.",
       "trap": "Forgetting both square roots when $X$ can be negative.",
-      "drill": []
+      "drill": ["640653611395"]
     }
   ]
 };
@@ -1117,7 +1117,7 @@
       },
       "trick": "A Gamma with shape $\\alpha\\ge1$ has mode $(\\alpha-1)/\\beta$.",
       "trap": "Reporting the mean when the mode was asked.",
-      "drill": []
+      "drill": ["640653565397"]
     }
   ]
 };

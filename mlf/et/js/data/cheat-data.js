@@ -376,7 +376,20 @@
       }
     ]
   };
-  A.cheat["et-convexity"] = { lookup: [], cards: [] };
+  A.cheat["et-convexity"] = {
+    lookup: [["Convex hull membership", "Find nonnegative weights summing to one.", "", "hull-weights"]],
+    cards: [{
+      id: "hull-weights", concept: ["convex-sets-convex-hulls"], tone: 2, title: "Is the point in the hull?",
+      spot: ["A finite set of vertices", "A point written as a weighted sum"],
+      formula: R`x=\sum_i \htmlClass{nh-i1}{w_i}\htmlClass{nh-i2}{v_i},\quad w_i\ge0,\quad\sum_i w_i=1`,
+      parts: [["Weight", "Each share is nonnegative. Together they sum to one.", 1], ["Vertex", "Use the same share for every coordinate.", 2]],
+      tiny: { ask: "Is (1, 2) in the hull of (0, 0), (4, 0) and (0, 4)?",
+        answer: "Yes. Use weights ¼, ¼ and ½ in that order. They add to one and reproduce both coordinates." },
+      trick: "For a triangle on the axes, recover the two nonzero vertex shares first. The origin takes the remainder.",
+      trap: "One negative representation does not rule out another valid representation when the vertices are affinely dependent.",
+      drill: ["6406531861962"]
+    }]
+  };
   A.cheat["et-probability"] = {
     lookup: [
       [R`"Are events independent?" or "P(A | B)"`, R`Check P(A ∩ B) = P(A)P(B); shrink space to B.`, "", "independence"],

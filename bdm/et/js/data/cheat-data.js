@@ -441,7 +441,7 @@
    "trick": "Put the new price in both equations; the two quantities must agree.",
    "trap": "Subtracting the full loss from the old quantity and leaving the price unchanged.",
    "tone": 1,
-   "drill": []
+   "drill": ["640653357114"]
   }
  ]
 };
@@ -1628,7 +1628,7 @@
    "trick": "Check the profit against its stated base: ₹20,000 is 10% of ₹200,000.",
    "trap": "Scaling fixed cost along with output, or taking profit on cost when the question says on sales.",
    "tone": 4,
-   "drill": []
+   "drill": ["640653358298"]
   },
   {
    "id": "integrated-p-l-and-balance-sheet-case",
@@ -1699,7 +1699,7 @@
    "trick": "Finish by testing that assets equal liabilities plus equity. A gap means one side of an event is missing.",
    "trap": "Putting a machine purchase or a loan into operating cash.",
    "tone": 5,
-   "drill": []
+   "drill": ["640653358299"]
   }
  ]
 };
@@ -3064,7 +3064,7 @@
    "trick": "Underline the verb: uses, advises, approves, orders or controls access.",
    "trap": "Calling the person who places the order the decider.",
    "tone": 4,
-   "drill": []
+   "drill": ["6406531862171"]
   }
  ]
 };

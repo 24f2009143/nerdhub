@@ -142,7 +142,8 @@ function checkTeaching() {
   const debt = debtOf(), errors = [], better = [], asks = [0, 0, 0, 0], owed = { clones: 0, uncovered: 0 };
   let lessons = 0;
   for (const e of coursePages()) {
-    const course = readCourse(path.join(ROOT, e.dir, "js/data")), found = review(course), c = compare(e.id, found, debt.courses);
+    const { APP, topics } = require("./compile-exams").compileExam(e, require("./tree").openTree(ROOT), false);
+    const course = { topics, toc: APP.toc }, found = review(course), c = compare(e.id, found, debt.courses);
     errors.push(...c.bad); better.push(...c.better);
     if (e.exam === "et") { lessons += found.lessons; for (const l of lessonsOf(course)) asks[Math.min(3, pyqsOf(l.s).length)]++; }
     for (const k of Object.keys(owed)) owed[k] += found[k].length;

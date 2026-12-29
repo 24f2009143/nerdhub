@@ -48,7 +48,7 @@
    },
    "trick": "Ask whether it is empty or zero.",
    "trap": "`'0'` is true.",
-   "drill": []
+   "drill": ["640653565458"]
   },
   {
    "id": "operators-and-precedence",
@@ -447,7 +447,7 @@
    },
    "trick": "Draw arrows from names to boxes.",
    "trap": "A slice does not copy inner lists.",
-   "drill": []
+   "drill": ["640653565443"]
   },
   {
    "id": "list-methods-slicing-and-sorting",

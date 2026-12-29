@@ -28,6 +28,10 @@ function checkView(entry, data, live) {
   for (const meta of m.topics) {
     const t = topics[meta.id], qs = packs[meta.id] || [];
     if (!t?.sections.length || !meta.weeks.length || !validRecap(t.recap, new Map(t.sections.map(s => [s.id, s])))) fail('incomplete topic ' + meta.id);
+    for (const s of t.sections) {
+      if (s.goalCheck && (s.goal || s.flow?.at(-1)?.check !== s.goalCheck ||
+          !s.quiz?.some(q => q.id === s.goalCheck && q.stem && q.key != null && !q.exam && !q.uid))) fail('invalid local goal');
+    }
     if (!live && t.test?.length) fail('private test in public build');
     if (!live) continue;
     if (!qs.length || !meta.packs[e]?.length || qs.length !== counts.topics[meta.id]?.pyqs) fail('missing topic bank');
@@ -52,7 +56,7 @@ function compileExam(entry, tree, live) {
   m.topics = selected;
   const files = new Map();
   if (exam === 'et') require('../banks/lib/et-dates').applyDates(id, data, files);
-  if (exam === 'et') require('../banks/lib/et-motion').addMotion(id, topics);
+  if (exam === 'et') require('../banks/lib/et-lessons').addLessons(id, data, files);
   const tests = live && exam === 'et' ? topicTests(data.packs, APP.counts.exams.et) : null;
   for (const meta of selected) {
     const t = topics[meta.id];

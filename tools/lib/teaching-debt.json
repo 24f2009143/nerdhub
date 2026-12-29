@@ -3,7 +3,7 @@
   "courses": {
     "mlt-et": {"short":4},
     "mad1-et": {"short":2},
-    "mlf-et": {"short":9,"prose":1},
+    "mlf-et": {"short":9},
     "java-et": {"short":1},
     "math2-et": {"short":2},
     "stats1-et": {"short":15},
@@ -14,7 +14,7 @@
     "ba-et": {"short":2},
     "bdm-et": {"short":1},
     "english1-et": {"short":1},
-    "english2-et": {"short":1,"uncovered":2,"untwinned":1}
+    "english2-et": {"short":1}
   },
   "archive": []
 }
