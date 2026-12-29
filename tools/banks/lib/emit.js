@@ -6,7 +6,7 @@ const { sha256 } = require('./hash');
 const { readSolutions } = require('./solutions');
 const { courseFields, refresherIds } = require('./course');
 const { readUpsolve } = require('./upsolve');
-const { placePyqs, textKey } = require('./inline-pyqs');
+const { askable, placePyqs, textKey } = require('./inline-pyqs');
 const { withRecall } = require('./spine');
 const { assertExam, scope } = require('./exam-compiler');
 const { unescapeMinus } = require('./text');
@@ -319,4 +319,32 @@ const emitRecord = (bankFp, files, solutionsText, site, typed) => ({
   ...typedPin(typed),
 });
 
-module.exports = { emitSite, emitRecord, plainName, slugify, splitFigure, typedPin, typePictures };
+// Final emission after joining the pinned halves. A public lesson never carries a test bank.
+// Protect reprints even when they sit in another topic. Pick a spread of concepts before repeats.
+function topicTests(packs, counts) {
+  const held = new Set(counts.reservedPapers || [counts.reservedPaper]);
+  const all = Object.values(packs).flat();
+  for (const q of all) assertExam('et', q);
+  const days = new Set(all.filter(q => held.has(q.paper)).map(q => q.date));
+  const blocked = new Set(all.filter(q => days.has(q.date)).map(textKey));
+  const tests = {};
+  for (const [topic, qs] of Object.entries(packs)) {
+    const seen = new Set(), groups = new Map();
+    const ordered = [...qs].sort((a, b) => b.date.localeCompare(a.date) || a.uid.localeCompare(b.uid));
+    for (const q of ordered) {
+      const key = textKey(q);
+      if (blocked.has(key) || seen.has(key) || !askable(q)) continue;
+      seen.add(key);
+      if (!groups.has(q.concept)) groups.set(q.concept, []);
+      groups.get(q.concept).push(q.uid);
+    }
+    const ids = [];
+    for (let i = 0; i < 5 && ids.length < 5; i++) {
+      for (const group of groups.values()) if (group[i] && ids.length < 5) ids.push(group[i]);
+    }
+    tests[topic] = ids;
+  }
+  return tests;
+}
+
+module.exports = { topicTests, emitSite, emitRecord, plainName, slugify, splitFigure, typedPin, typePictures };

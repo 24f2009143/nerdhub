@@ -106,3 +106,29 @@ test('a projection keeps its own delta and excludes every reserved sitting from 
   assert.equal(views.et[0].pyqs.length, 1);
   assert.equal(views.et[0].sections[0].goal, undefined);
 });
+
+test('ET tests reject foreign exams and exclude reserved sessions, reprints and duplicate stems', () => {
+  const { topicTests } = require('../lib/emit');
+  const make = id => record('et', id, 'one', 'a');
+  const q = make('1'), held = { ...make('2'), paper: 'AM', date: '2026-01-01' };
+  const pm = { ...held, id: '3', uid: 'et:3', paper: 'PM', stem: 'Session two' };
+  const other = { ...make('4'), stem: held.stem }, duplicate = { ...make('5'), stem: q.stem };
+  const pool = [q, duplicate, pm, other, make('6'), make('7'), make('8'), make('9'), { ...make('99'), concept: 'b' }];
+  const pick = one => topicTests({ one, two: [held] }, { reservedPaper: 'AM' });
+  const expected = { one: ['et:1', 'et:99', 'et:6', 'et:7', 'et:8'], two: [] };
+  assert.deepEqual(pick(pool), expected);
+  assert.deepEqual(pick(pool.reverse()), expected);
+  for (const bad of [record('q1', '1'), record('q2', '1'), { ...q, uid: 'q1:1' }]) {
+    assert.throws(() => pick([bad]), /Cross-exam/);
+  }
+});
+
+test('a substituted reserved or foreign test fails the assembled view audit', { skip: !tree.packs }, () => {
+  const e = entry('mlf-et'), data = compileExam(e, openTree(REPO, tree.packs), true);
+  const held = data.APP.counts.exams.et.reservedPaper;
+  const [id, qs] = Object.entries(data.packs).find(([, rows]) => rows.some(q => q.paper === held));
+  for (const bad of ['q2:1', qs.find(q => q.paper === held).uid]) {
+    data.topics[id].test[0] = bad;
+    assert.throws(() => checkView(e, data, true), /reserved topic test/);
+  }
+});

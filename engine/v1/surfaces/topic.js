@@ -37,7 +37,7 @@
   /* first: the topic's own front page, where a phone gets a tighter heading so the content starts higher */
   function header(ctx, m, t, tab, first) {
     const app = ctx.app, p = S.topicProgress(ctx.state, m.id, { toc: app.data.toc, counts: app.data.counts, exam: ctx.exam });
-    const pyqN = studyQuestions(app, m.id, ctx.exam).length, hasTest = !!(t && t.test && t.test.length);
+    const pyqN = studyQuestions(app, m.id, ctx.exam).length, hasTest = testQuestions(app, m.id, t, ctx.exam).length > 0;
     const only = questionsOnly(app, m, t || {}, ctx.exam);
     const tabs = (only ? [] : [{ href: app.href("topic", { id: m.id }), key: "learn", label: "Lessons", current: tab === "lessons" }])
       .concat(U.teacherFile(app.manifest, m.id) ? [{ href: app.href("topic.teacher", { id: m.id }), key: "teacher", label: "Teacher", more: " mode", current: tab === "teacher" }] : [])
@@ -478,8 +478,21 @@
   }
 
   /* ---------- the topic test ---------- */
+  function testQuestions(app, topic, t, exam) {
+    const refs = t?.test || [];
+    if (!refs.length) return [];
+    if (exam !== "et") return refs.filter(q => q && !q.exam && q.stem).map(q => U.prep(q, topic, "test"));
+    // Discovery can include a revealed mock. Always resolve against the permanent study pool.
+    if (!app.searchable || !app.reservedPapers || new Set(refs).size !== refs.length) return [];
+    const held = app.reservedPapers(exam);
+    const pool = new Map(app.searchable(topic, exam).filter(q => q.exam === exam && q.uid === exam + ":" + q.id &&
+      (!q.topic || q.topic === topic) && !held.includes(q.paper) && !Q.isDisputed(q) && !Q.isUnscored(q)).map(q => [q.uid, q]));
+    return refs.every(uid => pool.has(uid)) ? refs.map(uid => U.prep(pool.get(uid), topic)) : [];
+  }
+
   function testTab(ctx, m, t) {
-    const qs = (t.test || []).map(q => U.prep(q, m.id, "test"));
+    const qs = testQuestions(ctx.app, m.id, t, ctx.exam);
+    if (!qs.length) return { qs, html: header(ctx, m, t, "test") + U.notice("No topic test is available here.") };
     const best = ((ctx.state.steps || {})[S.testKey(m.id)] || {}).best;
     return { qs, html: header(ctx, m, t, "test") + '<p class="nh-sub">One attempt at each question; the answer shows straight away. ' + (best != null ? "Your best so far: " + best + "%." : "") + '</p><p class="nh-small" data-r="score" aria-live="polite"></p>' + qs.map((_, i) => U.slot(i)).join("") };
   }
@@ -542,7 +555,7 @@
   }
 
   return {
-    patternItems,
+    patternItems, testQuestions,
     routes: ["classroom", "topic", "topic.sub", "topic.lesson", "topic.teacher", "topic.pyqs", "topic.test", "topic.recap", "topic.revise", "upsolve.topic", "pyq", "week"],
     /** load the lesson file and the exam's packs for the topic; a past question needs the whole exam */
     async need(ctx) {
@@ -662,7 +675,7 @@
             mountScope(root);
             let done = 0, right = 0;
             const score = root.querySelector('[data-r="score"]');
-            U.mountAll(app, root, r.qs, { mode: "test", pyq: false, onDone: res => {
+            U.mountAll(app, root, r.qs, { mode: "test", pyq: ctx.exam === "et", onDone: res => {
               done++; if (res && res.ok) right++;
               score.textContent = done + " of " + r.qs.length + " answered, " + right + " right";
               if (done === r.qs.length) app.saveTest(m.id, Math.round(100 * right / r.qs.length));
