@@ -12,6 +12,38 @@ const { docs, roadmap } = require("../features/inventory");
 const clone = v => JSON.parse(JSON.stringify(v));
 const schema = load("schema");
 
+test("ET placements replace legacy clips and bind lessons, languages, windows and notes", () => {
+  const { prepare } = require("../banks/import-et-clips");
+  const { addClips } = require("../banks/lib/et-clips");
+  const old = { videoId: "abcdefghijk", lang: "english", tags: ["concept"], trap: "Manual trap", misses: "Specific note" };
+  const t = { sections: [{ id: "lesson", concepts: ["concept"] }], videos: [old, { channel: "IIT Madras" }] };
+  const APP = { manifest: { topics: [{ id: "topic" }] }, toc: { topic: { concepts: { concept: {} } } } };
+  const data = { APP, topics: { topic: t } };
+  for (const id of ["english1-et", "english2-et", "mlt-q2"]) addClips(id, data);
+  assert.equal(t.videos[0], old);
+  const clip = { topicId: "topic", title: "A lesson", channel: "Teacher", lesson: "lesson", tags: ["concept"],
+    videoId: old.videoId, lang: "english", startSec: 12, endSec: 102, misses: "Course note", _meta: { score: 1 } };
+  const input = { course: "mlt-et", schema: "codex-prep/matched-clips-v1", clipsCount: 2,
+    clips: [clip, { ...clip, lang: "hinglish", videoId: "12345678901" }] };
+  const load = changes => prepare(input.course, { ...input, clips: [{ ...clip, ...changes }, input.clips[1]] }, data);
+  for (const bad of [{ channel: "IIT Madras" }, { endSec: 101 }, { lesson: "other" }, { tags: ["bad"] }, input.clips[1]]) {
+    assert.throws(() => load(bad), /invalid|duplicate/i);
+  }
+  load({});
+  assert.equal(APP.manifest.topics[0].clips, true);
+  assert.equal(t.videos[0].trap, old.trap);
+  assert.equal(t.videos[0].misses, old.misses);
+  assert.equal(t.videos[1].misses, clip.misses);
+  assert.ok(t.videos.every(v => !("_meta" in v) && v.channel === "Teacher"));
+  const out = measure("mlt-et", "public");
+  clips(out, { manifest: APP.manifest, data: APP }, [{ id: "topic", t }],
+    [{ id: "topic/lesson", topic: "topic", t, s: t.sections[0] }], []);
+  for (const k of ["bilingual", "lesson-clips", "video-window", "misses"]) {
+    assert.deepEqual(out.cells[k].invalid, []);
+    assert.deepEqual(out.cells[k].covered, out.cells[k].eligible);
+  }
+});
+
 test("strict JSON parser rejects duplicate keys", () => {
   assert.throws(() => parse('{"a":1,"a":2}'), /duplicate JSON key a/);
   assert.deepEqual(parse('{"a":{"b":1},"c":{"b":2}}'), { a: { b: 1 }, c: { b: 2 } });

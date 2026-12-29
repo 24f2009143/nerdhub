@@ -1,0 +1,560 @@
+{
+  "m1-calculus": [
+    {
+      "lang": "english",
+      "videoId": "nRv1lPqrx3k",
+      "title": "Continuity and Differentiability EXPLAINED with Examples",
+      "channel": "Ace Tutors",
+      "lesson": "continuity",
+      "tags": [
+        "continuity"
+      ],
+      "startSec": 0,
+      "endSec": 166,
+      "misses": "Check domain restrictions, endpoints and sign changes carefully; calculators/visuals skip boundary cases."
+    },
+    {
+      "lang": "english",
+      "videoId": "xqS3aPw9K_k",
+      "title": "Find the Linear Approximation to the Multivariable Function Using the Tangent Plane and Estimate",
+      "channel": "The Math Sorcerer",
+      "lesson": "tangent",
+      "tags": [
+        "tangent-lines-and-linear-approximation"
+      ],
+      "startSec": 18,
+      "endSec": 351,
+      "misses": "Check domain restrictions, endpoints and sign changes carefully; calculators/visuals skip boundary cases."
+    },
+    {
+      "lang": "english",
+      "videoId": "nRv1lPqrx3k",
+      "title": "Continuity and Differentiability EXPLAINED with Examples",
+      "channel": "Ace Tutors",
+      "lesson": "differentiable",
+      "tags": [
+        "differentiability"
+      ],
+      "startSec": 166,
+      "endSec": 287,
+      "misses": "Check domain restrictions, endpoints and sign changes carefully; calculators/visuals skip boundary cases."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "89BWKNuV0UA",
+      "title": "Continuity, Differentiability & Uniformly Continuity | Real Analysis | Short Trick By Gp sir",
+      "channel": "MathsCare TGT-PGT By Dr.Gajendra Purohit",
+      "lesson": "continuity",
+      "tags": [
+        "continuity",
+        "differentiability"
+      ],
+      "startSec": 50,
+      "endSec": 218,
+      "misses": "Check domain restrictions, endpoints and sign changes carefully; calculators/visuals skip boundary cases."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "rpRJYguMGRw",
+      "title": "Differential Geometry | Curve in Space | Equation of Tangent Line & Normal by GP Sir",
+      "channel": "Dr.Gajendra Purohit",
+      "lesson": "tangent",
+      "tags": [
+        "tangent-lines-and-linear-approximation"
+      ],
+      "startSec": 57,
+      "endSec": 1154,
+      "misses": "Check domain restrictions, endpoints and sign changes carefully; calculators/visuals skip boundary cases."
+    }
+  ],
+  "m1-functions": [
+    {
+      "lang": "english",
+      "videoId": "ojHAAqgW1_M",
+      "title": "Functions, Domain, Codomain, Injective(one to one), Surjective(onto), Bijective Functions",
+      "channel": "The Math Sorcerer",
+      "lesson": "one-one-onto",
+      "tags": [
+        "one-one-onto-and-inverse-functions"
+      ],
+      "startSec": 185,
+      "endSec": 1044,
+      "misses": "Check domain restrictions, endpoints and sign changes carefully; calculators/visuals skip boundary cases."
+    },
+    {
+      "lang": "english",
+      "videoId": "1c7eILT2ELY",
+      "title": "Understand Domain and Range",
+      "channel": "TabletClass Math",
+      "lesson": "domain",
+      "tags": [
+        "domain-and-range"
+      ],
+      "startSec": 221,
+      "endSec": 721,
+      "misses": "Check domain restrictions, endpoints and sign changes carefully; calculators/visuals skip boundary cases."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "PaMvT74vEi4",
+      "title": "One of The Hardest Mathematical Question | Composition Function by Gp sir",
+      "channel": "MathsCare TGT-PGT By Dr.Gajendra Purohit",
+      "lesson": "composition",
+      "tags": [
+        "composition-of-functions"
+      ],
+      "startSec": 51,
+      "endSec": 270,
+      "misses": "Check domain restrictions, endpoints and sign changes carefully; calculators/visuals skip boundary cases."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "UCcaU7a5P-o",
+      "title": "Discrete Mathematics Lecture 8 | Domain & Range Of Function | One-One and Onto Function By GP Sir",
+      "channel": "Dr.Gajendra Purohit",
+      "lesson": "one-one-onto",
+      "tags": [
+        "one-one-onto-and-inverse-functions"
+      ],
+      "startSec": 585,
+      "endSec": 868,
+      "misses": "Check domain restrictions, endpoints and sign changes carefully; calculators/visuals skip boundary cases."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "UCcaU7a5P-o",
+      "title": "Discrete Mathematics Lecture 8 | Domain & Range Of Function | One-One and Onto Function By GP Sir",
+      "channel": "Dr.Gajendra Purohit",
+      "lesson": "domain",
+      "tags": [
+        "domain-and-range"
+      ],
+      "startSec": 868,
+      "endSec": 1214,
+      "misses": "Check domain restrictions, endpoints and sign changes carefully; calculators/visuals skip boundary cases."
+    }
+  ],
+  "m1-graphs": [
+    {
+      "lang": "english",
+      "videoId": "jmy0LaGET1I",
+      "title": "L4. Binary Tree Traversals in Binary Tree | BFS | DFS",
+      "channel": "take U forward",
+      "lesson": "bfs-dfs",
+      "tags": [
+        "breadth-first-and-depth-first-search"
+      ],
+      "startSec": 0,
+      "endSec": 598,
+      "misses": "Check domain restrictions, endpoints and sign changes carefully; calculators/visuals skip boundary cases."
+    },
+    {
+      "lang": "english",
+      "videoId": "mMUfbPUxfgE",
+      "title": "What is Graph Theory?",
+      "channel": "Rehm",
+      "lesson": "degrees-matrix",
+      "tags": [
+        "graph-basics-and-representations"
+      ],
+      "startSec": 0,
+      "endSec": 193,
+      "misses": "Check domain restrictions, endpoints and sign changes carefully; calculators/visuals skip boundary cases."
+    },
+    {
+      "lang": "english",
+      "videoId": "j8DgllDM25I",
+      "title": "What Are Spanning Trees?",
+      "channel": "Amour Learning",
+      "lesson": "spanning-trees",
+      "tags": [
+        "minimum-spanning-trees"
+      ],
+      "startSec": 67,
+      "endSec": 568,
+      "misses": "Check domain restrictions, endpoints and sign changes carefully; calculators/visuals skip boundary cases."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "3sZc4FV4bnw",
+      "title": "BFS (Breadth First Search) | Discrete Structures | Discrete Mathematics",
+      "channel": "Anchal Soni lectures",
+      "lesson": "bfs-dfs",
+      "tags": [
+        "breadth-first-and-depth-first-search"
+      ],
+      "startSec": 0,
+      "endSec": 327,
+      "misses": "Check domain restrictions, endpoints and sign changes carefully; calculators/visuals skip boundary cases."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "f30rxGvPWPo",
+      "title": "Graph Theory | Minimal Spanning Tree, Kruskal's & Prim's Algorithm | Discrete Mathematics by GP Sir",
+      "channel": "Dr.Gajendra Purohit",
+      "lesson": "spanning-trees",
+      "tags": [
+        "minimum-spanning-trees"
+      ],
+      "startSec": 44,
+      "endSec": 935,
+      "misses": "Check domain restrictions, endpoints and sign changes carefully; calculators/visuals skip boundary cases."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "HKRFK8W5JlE",
+      "title": "Graph Theory | Graph Coloring & Chromatic Number of Graph | Discrete Mathematics by GP Sir",
+      "channel": "Dr.Gajendra Purohit",
+      "lesson": "cover-colour",
+      "tags": [
+        "vertex-cover-independent-set-and-colouring"
+      ],
+      "startSec": 49,
+      "endSec": 713,
+      "misses": "Check domain restrictions, endpoints and sign changes carefully; calculators/visuals skip boundary cases."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "iOu3PXv5L6w",
+      "title": "Weighted Graph & Shortest Path | Graph Theory | Discrete Mathematics | By GP Sir",
+      "channel": "Dr.Gajendra Purohit",
+      "lesson": "shortest-paths",
+      "tags": [
+        "shortest-paths"
+      ],
+      "startSec": 110,
+      "endSec": 1325,
+      "misses": "Check domain restrictions, endpoints and sign changes carefully; calculators/visuals skip boundary cases."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "HHWy-qgR92Q",
+      "title": "Time Series | Least Square Method | Curve Fitting Straight Line & Second Degree Parabola | By GP Sir",
+      "channel": "Dr.Gajendra Purohit",
+      "lesson": "degrees-matrix",
+      "tags": [
+        "graph-basics-and-representations"
+      ],
+      "startSec": 1400,
+      "endSec": 1628,
+      "misses": "Check domain restrictions, endpoints and sign changes carefully; calculators/visuals skip boundary cases."
+    }
+  ],
+  "m1-integration": [
+    {
+      "lang": "english",
+      "videoId": "xec6HTcn2M8",
+      "title": "Finding the Area Between Two Curves by Integration",
+      "channel": "Professor Dave Explains",
+      "lesson": "area",
+      "tags": [
+        "area-under-and-between-curves"
+      ],
+      "startSec": 0,
+      "endSec": 471,
+      "misses": "Check domain restrictions, endpoints and sign changes carefully; calculators/visuals skip boundary cases."
+    },
+    {
+      "lang": "english",
+      "videoId": "CXCtqBlEZ7g",
+      "title": "Definite integral as the limit of a Riemann sum | AP Calculus AB | Khan Academy",
+      "channel": "Khan Academy",
+      "lesson": "riemann",
+      "tags": [
+        "riemann-sums"
+      ],
+      "startSec": 118,
+      "endSec": 256,
+      "misses": "Check domain restrictions, endpoints and sign changes carefully; calculators/visuals skip boundary cases."
+    },
+    {
+      "lang": "english",
+      "videoId": "rfG8ce4nNh0",
+      "title": "Integration and the fundamental theorem of calculus | Chapter 8, Essence of calculus",
+      "channel": "3Blue1Brown",
+      "lesson": "ftc",
+      "tags": [
+        "definite-integrals"
+      ],
+      "startSec": 678,
+      "endSec": 980,
+      "misses": "Check domain restrictions, endpoints and sign changes carefully; calculators/visuals skip boundary cases."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "UOWPbxuaiAA",
+      "title": "Engineering Mathematics | Definite Integration | Calculus by GP Sir",
+      "channel": "Dr.Gajendra Purohit",
+      "lesson": "ftc",
+      "tags": [
+        "definite-integrals"
+      ],
+      "startSec": 0,
+      "endSec": 863,
+      "misses": "Check domain restrictions, endpoints and sign changes carefully; calculators/visuals skip boundary cases."
+    }
+  ],
+  "m1-lines": [
+    {
+      "lang": "english",
+      "videoId": "1bH_ukYn81c",
+      "title": "Calculus Is Overrated – It is Just Basic Math",
+      "channel": "Brain Station Advanced",
+      "lesson": "equations",
+      "tags": [
+        "equations-and-distances-of-lines"
+      ],
+      "startSec": 38,
+      "endSec": 151,
+      "misses": "Check domain restrictions, endpoints and sign changes carefully; calculators/visuals skip boundary cases."
+    },
+    {
+      "lang": "english",
+      "videoId": "3dhcmeOTZ_Q",
+      "title": "Linear Regression in 3 Minutes",
+      "channel": "3-Minute Data Science",
+      "lesson": "bestfit",
+      "tags": [
+        "line-of-best-fit-and-squared-error"
+      ],
+      "startSec": 62,
+      "endSec": 199,
+      "misses": "Check domain restrictions, endpoints and sign changes carefully; calculators/visuals skip boundary cases."
+    }
+  ],
+  "m1-logarithms": [
+    {
+      "lang": "english",
+      "videoId": "oqHJ5xQYTEI",
+      "title": "Logarithms Review - Exponential Form - Graphing Functions & Solving Equations - Algebra",
+      "channel": "The Organic Chemistry Tutor",
+      "lesson": "laws",
+      "tags": [
+        "exponential-and-logarithmic-equations"
+      ],
+      "startSec": 1369,
+      "endSec": 3379,
+      "misses": "Check domain restrictions, endpoints and sign changes carefully; calculators/visuals skip boundary cases."
+    }
+  ],
+  "m1-optimisation": [
+    {
+      "lang": "english",
+      "videoId": "QKT65uQgtBI",
+      "title": "Optimization Problem in Calculus - Super Simple Explanation",
+      "channel": "Brain Station Advanced",
+      "lesson": "context",
+      "tags": [
+        "optimisation-in-context"
+      ],
+      "startSec": 86,
+      "endSec": 458,
+      "misses": "Check domain restrictions, endpoints and sign changes carefully; calculators/visuals skip boundary cases."
+    },
+    {
+      "lang": "english",
+      "videoId": "lDY9JcFaRd4",
+      "title": "Critical points introduction | AP Calculus AB | Khan Academy",
+      "channel": "Khan Academy",
+      "lesson": "critical",
+      "tags": [
+        "critical-points-and-extrema"
+      ],
+      "startSec": 195,
+      "endSec": 472,
+      "misses": "Check domain restrictions, endpoints and sign changes carefully; calculators/visuals skip boundary cases."
+    }
+  ],
+  "m1-polynomials": [
+    {
+      "lang": "english",
+      "videoId": "nPPNgin7W7Y",
+      "title": "Introduction to Polynomials",
+      "channel": "Professor Dave Explains",
+      "lesson": "roots",
+      "tags": [
+        "degree-roots-and-multiplicity",
+        "reading-a-polynomials-graph"
+      ],
+      "startSec": 190,
+      "endSec": 312,
+      "misses": "Check domain restrictions, endpoints and sign changes carefully; calculators/visuals skip boundary cases."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "FAPShLAdkto",
+      "title": "Theory of Equation | Relation Between Roots & Coefficients | Examples",
+      "channel": "Dr.Gajendra Purohit",
+      "lesson": "roots",
+      "tags": [
+        "degree-roots-and-multiplicity"
+      ],
+      "startSec": 86,
+      "endSec": 545,
+      "misses": "Check domain restrictions, endpoints and sign changes carefully; calculators/visuals skip boundary cases."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "NPFLB0Xs8Kw",
+      "title": "QUADRATIC EQUATIONS in 90 Minutes | Full Chapter Revision | Class 11th JEE",
+      "channel": "JEE Wallah",
+      "lesson": "graphs",
+      "tags": [
+        "reading-a-polynomials-graph"
+      ],
+      "startSec": 97,
+      "endSec": 263,
+      "misses": "Check domain restrictions, endpoints and sign changes carefully; calculators/visuals skip boundary cases."
+    }
+  ],
+  "m1-quadratics": [
+    {
+      "lang": "english",
+      "videoId": "wVSWThWAKw8",
+      "title": "Simple Method for Solving Quadratic Equations",
+      "channel": "MIST Mathematical Insights",
+      "lesson": "vertex",
+      "tags": [
+        "vertex-maximum-and-minimum"
+      ],
+      "startSec": 0,
+      "endSec": 269,
+      "misses": "Check domain restrictions, endpoints and sign changes carefully; calculators/visuals skip boundary cases."
+    },
+    {
+      "lang": "english",
+      "videoId": "bOXCLR3Wric",
+      "title": "Olympiad level counting (Generating functions)",
+      "channel": "3Blue1Brown",
+      "lesson": "roots",
+      "tags": [
+        "roots-of-a-quadratic"
+      ],
+      "startSec": 1044,
+      "endSec": 1591,
+      "misses": "Check domain restrictions, endpoints and sign changes carefully; calculators/visuals skip boundary cases."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "FAPShLAdkto",
+      "title": "Theory of Equation | Relation Between Roots & Coefficients | Examples",
+      "channel": "Dr.Gajendra Purohit",
+      "lesson": "roots",
+      "tags": [
+        "roots-of-a-quadratic"
+      ],
+      "startSec": 86,
+      "endSec": 545,
+      "misses": "Check domain restrictions, endpoints and sign changes carefully; calculators/visuals skip boundary cases."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "HHWy-qgR92Q",
+      "title": "Time Series | Least Square Method | Curve Fitting Straight Line & Second Degree Parabola | By GP Sir",
+      "channel": "Dr.Gajendra Purohit",
+      "lesson": "context",
+      "tags": [
+        "parabolas-in-context",
+        "vertex-maximum-and-minimum"
+      ],
+      "startSec": 1400,
+      "endSec": 1628,
+      "misses": "Check domain restrictions, endpoints and sign changes carefully; calculators/visuals skip boundary cases."
+    }
+  ],
+  "m1-sequences": [
+    {
+      "lang": "english",
+      "videoId": "YNstP0ESndU",
+      "title": "Calculus 1 - Introduction to Limits",
+      "channel": "The Organic Chemistry Tutor",
+      "lesson": "function-limits",
+      "tags": [
+        "limits-of-functions"
+      ],
+      "startSec": 358,
+      "endSec": 1096,
+      "misses": "Check domain restrictions, endpoints and sign changes carefully; calculators/visuals skip boundary cases."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "89BWKNuV0UA",
+      "title": "Continuity, Differentiability & Uniformly Continuity | Real Analysis | Short Trick By Gp sir",
+      "channel": "MathsCare TGT-PGT By Dr.Gajendra Purohit",
+      "lesson": "function-limits",
+      "tags": [
+        "limits-of-functions"
+      ],
+      "startSec": 50,
+      "endSec": 218,
+      "misses": "Check domain restrictions, endpoints and sign changes carefully; calculators/visuals skip boundary cases."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "NCB-lM_link",
+      "title": "Time Series Analysis | Component Of Time Series | Moving Average Method Of Time Series",
+      "channel": "Dr.Gajendra Purohit",
+      "lesson": "sequences",
+      "tags": [
+        "limits-of-sequences"
+      ],
+      "startSec": 50,
+      "endSec": 805,
+      "misses": "Check domain restrictions, endpoints and sign changes carefully; calculators/visuals skip boundary cases."
+    }
+  ],
+  "m1-sets": [
+    {
+      "lang": "english",
+      "videoId": "wbBY2tTqXDA",
+      "title": "Relations and Functions | Algebra",
+      "channel": "The Organic Chemistry Tutor",
+      "lesson": "relations",
+      "tags": [
+        "relations-and-their-properties"
+      ],
+      "startSec": 0,
+      "endSec": 133,
+      "misses": "Check domain restrictions, endpoints and sign changes carefully; calculators/visuals skip boundary cases."
+    },
+    {
+      "lang": "english",
+      "videoId": "tyDKR4FG3Yw",
+      "title": "INTRODUCTION to SET THEORY - DISCRETE MATHEMATICS",
+      "channel": "TrevTutor",
+      "lesson": "operations",
+      "tags": [
+        "counting-with-sets"
+      ],
+      "startSec": 191,
+      "endSec": 401,
+      "misses": "Check domain restrictions, endpoints and sign changes carefully; calculators/visuals skip boundary cases."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "s-hRgTgdVe4",
+      "title": "Countability of Sets | Similar Sets, Finite Sets, Infinite Sets, Uncountable set | Real Analysis",
+      "channel": "Dr.Gajendra Purohit",
+      "lesson": "operations",
+      "tags": [
+        "counting-with-sets"
+      ],
+      "startSec": 76,
+      "endSec": 1032,
+      "misses": "Check domain restrictions, endpoints and sign changes carefully; calculators/visuals skip boundary cases."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "XDSO-lVDFxQ",
+      "title": "Discrete Mathematics Lecture 4 | Relation Concept | Principle of Inclusion & Exclusion | By GP Sir",
+      "channel": "Dr.Gajendra Purohit",
+      "lesson": "relations",
+      "tags": [
+        "relations-and-their-properties"
+      ],
+      "startSec": 687,
+      "endSec": 1182,
+      "misses": "Check domain restrictions, endpoints and sign changes carefully; calculators/visuals skip boundary cases."
+    }
+  ]
+}

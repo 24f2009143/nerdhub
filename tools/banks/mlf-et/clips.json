@@ -1,0 +1,954 @@
+{
+  "et-bounds": [
+    {
+      "lang": "english",
+      "videoId": "XxXlK_OMtm8",
+      "title": "Discrete Mathematics: Law of Large Numbers, Markov & Chebyshev Inequality, Covariance",
+      "channel": "Vykan Capital",
+      "lesson": "markov-chebyshev",
+      "tags": [
+        "markov-and-chebyshev-inequalities-the-weak-law"
+      ],
+      "startSec": 0,
+      "endSec": 1314,
+      "misses": "Verify matrix orientation and exact inequality/optimality conditions (KKT, positive definiteness, rank-nullity) by hand."
+    },
+    {
+      "lang": "english",
+      "videoId": "uN7yIhXxHHk",
+      "title": "Maximum Likelihood Estimation: Clear and Simple Explainer",
+      "channel": "RiskByNumbers",
+      "lesson": "mle-estimation",
+      "tags": [
+        "maximum-likelihood-estimation"
+      ],
+      "startSec": 0,
+      "endSec": 459,
+      "misses": "Verify matrix orientation and exact inequality/optimality conditions (KKT, positive definiteness, rank-nullity) by hand."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "8Cii75zyjs8",
+      "title": "Chebyshev's inequality | probability | btech ,BBA, Mtech, .| University.",
+      "channel": "Padhle Bhai -prashant shukla",
+      "lesson": "markov-chebyshev",
+      "tags": [
+        "markov-and-chebyshev-inequalities-the-weak-law"
+      ],
+      "startSec": 0,
+      "endSec": 1619,
+      "misses": "Verify matrix orientation and exact inequality/optimality conditions (KKT, positive definiteness, rank-nullity) by hand."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "6bXOo0sxY5c",
+      "title": "Logistic Regression Part 4 | Loss Function | Maximum Likelihood | Binary Cross Entropy",
+      "channel": "CampusX",
+      "lesson": "mle-estimation",
+      "tags": [
+        "maximum-likelihood-estimation"
+      ],
+      "startSec": 288,
+      "endSec": 1742,
+      "misses": "Verify matrix orientation and exact inequality/optimality conditions (KKT, positive definiteness, rank-nullity) by hand."
+    }
+  ],
+  "et-calculus": [
+    {
+      "lang": "english",
+      "videoId": "nRv1lPqrx3k",
+      "title": "Continuity and Differentiability EXPLAINED with Examples",
+      "channel": "Ace Tutors",
+      "lesson": "continuity",
+      "tags": [
+        "continuity-differentiability-of-functions"
+      ],
+      "startSec": 0,
+      "endSec": 287,
+      "misses": "Verify matrix orientation and exact inequality/optimality conditions (KKT, positive definiteness, rank-nullity) by hand."
+    },
+    {
+      "lang": "english",
+      "videoId": "kfF40MiS7zA",
+      "title": "Limits, L'Hôpital's rule, and epsilon delta definitions | Chapter 7, Essence of calculus",
+      "channel": "3Blue1Brown",
+      "lesson": "limits",
+      "tags": [
+        "sequences-limits"
+      ],
+      "startSec": 292,
+      "endSec": 593,
+      "misses": "Verify matrix orientation and exact inequality/optimality conditions (KKT, positive definiteness, rank-nullity) by hand."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "GrlqXl3xnPk",
+      "title": "Vector Calculus 2.O | Gradient - Directional Derivative | Concept & Questions by GP Sir",
+      "channel": "Dr.Gajendra Purohit",
+      "lesson": "continuity",
+      "tags": [
+        "continuity-differentiability-of-functions"
+      ],
+      "startSec": 52,
+      "endSec": 1047,
+      "misses": "Verify matrix orientation and exact inequality/optimality conditions (KKT, positive definiteness, rank-nullity) by hand."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "3d6DsjIBzJ4",
+      "title": "Taylor series | Chapter 11, Essence of calculus",
+      "channel": "3Blue1Brown",
+      "lesson": "limits",
+      "tags": [
+        "sequences-limits"
+      ],
+      "startSec": 1033,
+      "endSec": 1339,
+      "misses": "Verify matrix orientation and exact inequality/optimality conditions (KKT, positive definiteness, rank-nullity) by hand."
+    }
+  ],
+  "et-convexity": [
+    {
+      "lang": "english",
+      "videoId": "7XxCxuUuJ8Y",
+      "title": "Distance of a point from a Plane/Hyperplane, Half-Spaces",
+      "channel": "LEARN SOFTWARE",
+      "lesson": "convex-sets",
+      "tags": [
+        "convex-sets-convex-hulls"
+      ],
+      "startSec": 0,
+      "endSec": 603,
+      "misses": "Verify matrix orientation and exact inequality/optimality conditions (KKT, positive definiteness, rank-nullity) by hand."
+    },
+    {
+      "lang": "english",
+      "videoId": "nOFXLCCvtm0",
+      "title": "Understanding Concave and Convex Functions",
+      "channel": "EZ Economics",
+      "lesson": "convex-functions",
+      "tags": [
+        "convex-functions-curvature"
+      ],
+      "startSec": 0,
+      "endSec": 1344,
+      "misses": "Verify matrix orientation and exact inequality/optimality conditions (KKT, positive definiteness, rank-nullity) by hand."
+    },
+    {
+      "lang": "english",
+      "videoId": "oX_WK5co4HY",
+      "title": "Convex Sets | Introduction, Definition and Examples",
+      "channel": "Dr. Will Wood",
+      "lesson": "unconstrained-opt",
+      "tags": [
+        "unconstrained-optimization-optimality-conditions"
+      ],
+      "startSec": 0,
+      "endSec": 335,
+      "misses": "Verify matrix orientation and exact inequality/optimality conditions (KKT, positive definiteness, rank-nullity) by hand."
+    },
+    {
+      "lang": "english",
+      "videoId": "GR4ff0dTLTw",
+      "title": "Constrained Optimization: Intuition behind the Lagrangian",
+      "channel": "MATLAB",
+      "lesson": "constrained-opt",
+      "tags": [
+        "constrained-optimization-feasible-directions"
+      ],
+      "startSec": 307,
+      "endSec": 459,
+      "misses": "Verify matrix orientation and exact inequality/optimality conditions (KKT, positive definiteness, rank-nullity) by hand."
+    },
+    {
+      "lang": "english",
+      "videoId": "uh1Dk68cfWs",
+      "title": "The Karush–Kuhn–Tucker (KKT) Conditions and the Interior Point Method for Convex Optimization",
+      "channel": "Visually Explained",
+      "lesson": "kkt-conditions",
+      "tags": [
+        "kkt-conditions-stationarity-complementary"
+      ],
+      "startSec": 483,
+      "endSec": 900,
+      "misses": "Verify matrix orientation and exact inequality/optimality conditions (KKT, positive definiteness, rank-nullity) by hand."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "FZN7RElmWk8",
+      "title": "Karush-Kuhn-Tucker Conditions (KKT) | Necessary and Sufficient Conditions",
+      "channel": "Dr. Harish Garg",
+      "lesson": "kkt-conditions",
+      "tags": [
+        "kkt-conditions-stationarity-complementary"
+      ],
+      "startSec": 0,
+      "endSec": 1088,
+      "misses": "Verify matrix orientation and exact inequality/optimality conditions (KKT, positive definiteness, rank-nullity) by hand."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "SN67lGlID7M",
+      "title": "Lec-15 Primal to dual conversion || linear Programming || Operation Research || In Hindi || Part 1",
+      "channel": "Start Practicing",
+      "lesson": "linear-programming",
+      "tags": [
+        "linear-programming-objectives-constraints"
+      ],
+      "startSec": 0,
+      "endSec": 1272,
+      "misses": "Verify matrix orientation and exact inequality/optimality conditions (KKT, positive definiteness, rank-nullity) by hand."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "gcC9nZ3gnzM",
+      "title": "Convex Set in Hindi | Linear Programming | Operation research by Yash Vardhan#feelingwaliclass",
+      "channel": "Tengauriya Concept",
+      "lesson": "convex-sets",
+      "tags": [
+        "convex-sets-convex-hulls"
+      ],
+      "startSec": 0,
+      "endSec": 1462,
+      "misses": "Verify matrix orientation and exact inequality/optimality conditions (KKT, positive definiteness, rank-nullity) by hand."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "slM-BHyWY48",
+      "title": "Concavity - Inflection Points | Convex Function, Concave function | Calculus by GP Sir",
+      "channel": "Dr.Gajendra Purohit - GATE / IIT JAM / CSIR NET",
+      "lesson": "convex-functions",
+      "tags": [
+        "convex-functions-curvature"
+      ],
+      "startSec": 62,
+      "endSec": 1322,
+      "misses": "Verify matrix orientation and exact inequality/optimality conditions (KKT, positive definiteness, rank-nullity) by hand."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "slM-BHyWY48",
+      "title": "Concavity - Inflection Points | Convex Function, Concave function | Calculus by GP Sir",
+      "channel": "Dr.Gajendra Purohit - GATE / IIT JAM / CSIR NET",
+      "lesson": "unconstrained-opt",
+      "tags": [
+        "unconstrained-optimization-optimality-conditions"
+      ],
+      "startSec": 379,
+      "endSec": 1322,
+      "misses": "Verify matrix orientation and exact inequality/optimality conditions (KKT, positive definiteness, rank-nullity) by hand."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "LGZ1KezJF68",
+      "title": "Classical Optimization Technique | Direct Substitution Method | Maxima & Minima GP Sir",
+      "channel": "Dr.Gajendra Purohit",
+      "lesson": "constrained-opt",
+      "tags": [
+        "constrained-optimization-feasible-directions"
+      ],
+      "startSec": 732,
+      "endSec": 851,
+      "misses": "Verify matrix orientation and exact inequality/optimality conditions (KKT, positive definiteness, rank-nullity) by hand."
+    }
+  ],
+  "et-dimensionality": [
+    {
+      "lang": "english",
+      "videoId": "hZ4a4NgM3u0",
+      "title": "Autoencoders | Deep Learning Animated",
+      "channel": "Deepia",
+      "lesson": "encode-decode",
+      "tags": [
+        "encoder-decoder-models-reconstruction-error"
+      ],
+      "startSec": 50,
+      "endSec": 255,
+      "misses": "Verify matrix orientation and exact inequality/optimality conditions (KKT, positive definiteness, rank-nullity) by hand."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "q222maQaPYo",
+      "title": "Autoencoder Explained - Deep Neural Networks",
+      "channel": "AIEngineering",
+      "lesson": "encode-decode",
+      "tags": [
+        "encoder-decoder-models-reconstruction-error"
+      ],
+      "startSec": 0,
+      "endSec": 599,
+      "misses": "Verify matrix orientation and exact inequality/optimality conditions (KKT, positive definiteness, rank-nullity) by hand."
+    }
+  ],
+  "et-distributions": [
+    {
+      "lang": "english",
+      "videoId": "kYB8IZa5AuE",
+      "title": "Linear transformations and matrices | Chapter 3, Essence of linear algebra",
+      "channel": "3Blue1Brown",
+      "lesson": "gaussian-linear",
+      "tags": [
+        "gaussian-vectors-linear-transformations"
+      ],
+      "startSec": 0,
+      "endSec": 585,
+      "misses": "Verify matrix orientation and exact inequality/optimality conditions (KKT, positive definiteness, rank-nullity) by hand."
+    },
+    {
+      "lang": "english",
+      "videoId": "6FesMicc844",
+      "title": "The Jacobian Matrix - Explained",
+      "channel": "DataMListic",
+      "lesson": "change-of-variables",
+      "tags": [
+        "change-of-variables-support-jacobians"
+      ],
+      "startSec": 13,
+      "endSec": 268,
+      "misses": "Verify matrix orientation and exact inequality/optimality conditions (KKT, positive definiteness, rank-nullity) by hand."
+    },
+    {
+      "lang": "english",
+      "videoId": "L0zWnBrjhng",
+      "title": "Joint Probability Distribution , Joint PMF, Marginal PMF, Bivariate RV",
+      "channel": "Dr.Gajendra Purohit",
+      "lesson": "joint-marginals",
+      "tags": [
+        "joint-densities-marginals-conditional"
+      ],
+      "startSec": 100,
+      "endSec": 1245,
+      "misses": "Verify matrix orientation and exact inequality/optimality conditions (KKT, positive definiteness, rank-nullity) by hand."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "Th_oKIMl94Q",
+      "title": "Differential Calculus | Jacobian Example and Question | By GP Sir",
+      "channel": "Dr.Gajendra Purohit",
+      "lesson": "change-of-variables",
+      "tags": [
+        "change-of-variables-support-jacobians"
+      ],
+      "startSec": 67,
+      "endSec": 1024,
+      "misses": "Verify matrix orientation and exact inequality/optimality conditions (KKT, positive definiteness, rank-nullity) by hand."
+    }
+  ],
+  "et-eigen": [
+    {
+      "lang": "english",
+      "videoId": "nbBvuuNVfco",
+      "title": "Singular Value Decomposition (SVD): Mathematical Overview",
+      "channel": "Steve Brunton",
+      "lesson": "svd",
+      "tags": [
+        "singular-value-decomposition-fundamental"
+      ],
+      "startSec": 0,
+      "endSec": 770,
+      "misses": "Verify matrix orientation and exact inequality/optimality conditions (KKT, positive definiteness, rank-nullity) by hand."
+    },
+    {
+      "lang": "english",
+      "videoId": "ijGjvktg7vA",
+      "title": "Hermitian Matrix & Skew-Hermitian Matrix | Concept & Questions based on MSQs - MSQs Series By GP Sir",
+      "channel": "Dr.Gajendra Purohit - GATE / IIT JAM / CSIR NET",
+      "lesson": "special-matrices",
+      "tags": [
+        "symmetric-orthogonal-hermitian-unitary-matrices"
+      ],
+      "startSec": 41,
+      "endSec": 630,
+      "misses": "Verify matrix orientation and exact inequality/optimality conditions (KKT, positive definiteness, rank-nullity) by hand."
+    },
+    {
+      "lang": "english",
+      "videoId": "CgdJqxn0dlA",
+      "title": "Symmetric Matrices and the Positive Definiteness",
+      "channel": "DataMListic",
+      "lesson": "definiteness",
+      "tags": [
+        "quadratic-forms-definiteness-of-matrices"
+      ],
+      "startSec": 119,
+      "endSec": 230,
+      "misses": "Verify matrix orientation and exact inequality/optimality conditions (KKT, positive definiteness, rank-nullity) by hand."
+    },
+    {
+      "lang": "english",
+      "videoId": "hvGf1X-p6PM",
+      "title": "Unitary Diagonalization - The Whole Enchilada!",
+      "channel": "Andrew Misseldine",
+      "lesson": "eigen-basics",
+      "tags": [
+        "eigenvalues-eigenvectors-computation-and"
+      ],
+      "startSec": 171,
+      "endSec": 526,
+      "misses": "Verify matrix orientation and exact inequality/optimality conditions (KKT, positive definiteness, rank-nullity) by hand."
+    },
+    {
+      "lang": "english",
+      "videoId": "1wjXVdwzgX8",
+      "title": "Eigenvalues and Eigenvectors | Properties and Important Result | Matrices",
+      "channel": "Dr.Gajendra Purohit",
+      "lesson": "powers-diagonalisation",
+      "tags": [
+        "diagonalization-matrix-powers-similarity"
+      ],
+      "startSec": 737,
+      "endSec": 874,
+      "misses": "Verify matrix orientation and exact inequality/optimality conditions (KKT, positive definiteness, rank-nullity) by hand."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "ZX1Gt_3_4d4",
+      "title": "all the eigen values of hermitian matrix are real#eigenvalue#eigenvector#eigenvalueofhermitianmatrix",
+      "channel": "deft classes",
+      "lesson": "eigen-basics",
+      "tags": [
+        "eigenvalues-eigenvectors-computation-and"
+      ],
+      "startSec": 0,
+      "endSec": 522,
+      "misses": "Verify matrix orientation and exact inequality/optimality conditions (KKT, positive definiteness, rank-nullity) by hand."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "zpjDcJLGr4Q",
+      "title": "Singular Value Decomposition in Hindi SVD Rectangular Matrices Solved Example by Vidya Mahesh Huddar",
+      "channel": "Vidya Mahesh Huddar",
+      "lesson": "svd",
+      "tags": [
+        "singular-value-decomposition-fundamental"
+      ],
+      "startSec": 0,
+      "endSec": 957,
+      "misses": "Verify matrix orientation and exact inequality/optimality conditions (KKT, positive definiteness, rank-nullity) by hand."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "67L2wXdI9Rg",
+      "title": "Quadratic Form | Linear Algebra | Theorem & It's Proof By GP Sir",
+      "channel": "Dr.Gajendra Purohit",
+      "lesson": "definiteness",
+      "tags": [
+        "quadratic-forms-definiteness-of-matrices"
+      ],
+      "startSec": 16,
+      "endSec": 1359,
+      "misses": "Verify matrix orientation and exact inequality/optimality conditions (KKT, positive definiteness, rank-nullity) by hand."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "THONvuviGkc",
+      "title": "Diagonalization of Matrix | Algebraic Multiplicity and Geometric Multiplicity | Matrices",
+      "channel": "Dr.Gajendra Purohit",
+      "lesson": "powers-diagonalisation",
+      "tags": [
+        "diagonalization-matrix-powers-similarity"
+      ],
+      "startSec": 18,
+      "endSec": 1486,
+      "misses": "Verify matrix orientation and exact inequality/optimality conditions (KKT, positive definiteness, rank-nullity) by hand."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "ZnpvpFAhmx8",
+      "title": "What is Orthogonal matrix? | Concept & Questions based on MSQs - MSQs Series By GP Sir",
+      "channel": "Dr.Gajendra Purohit - GATE / IIT JAM / CSIR NET",
+      "lesson": "special-matrices",
+      "tags": [
+        "symmetric-orthogonal-hermitian-unitary-matrices"
+      ],
+      "startSec": 39,
+      "endSec": 566,
+      "misses": "Verify matrix orientation and exact inequality/optimality conditions (KKT, positive definiteness, rank-nullity) by hand."
+    }
+  ],
+  "et-learning": [
+    {
+      "lang": "english",
+      "videoId": "W01tIRP_Rqs",
+      "title": "Supervised vs. Unsupervised Learning",
+      "channel": "IBM Technology",
+      "lesson": "learning-from-examples",
+      "tags": [
+        "supervised-unsupervised-and-rule-based-learning"
+      ],
+      "startSec": 32,
+      "endSec": 195,
+      "misses": "Verify matrix orientation and exact inequality/optimality conditions (KKT, positive definiteness, rank-nullity) by hand."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "ahSZYsRF_ZA",
+      "title": "Learning Rate Explained in Hindi l Machine Learning Course",
+      "channel": "5 Minutes Engineering",
+      "lesson": "learning-from-examples",
+      "tags": [
+        "supervised-unsupervised-and-rule-based-learning"
+      ],
+      "startSec": 0,
+      "endSec": 471,
+      "misses": "Verify matrix orientation and exact inequality/optimality conditions (KKT, positive definiteness, rank-nullity) by hand."
+    }
+  ],
+  "et-multivariable": [
+    {
+      "lang": "english",
+      "videoId": "LbBcuZukCAw",
+      "title": "The Hessian matrix | Multivariable calculus | Khan Academy",
+      "channel": "Khan Academy",
+      "lesson": "hessian",
+      "tags": [
+        "hessians-second-partial-derivatives"
+      ],
+      "startSec": 0,
+      "endSec": 370,
+      "misses": "Verify matrix orientation and exact inequality/optimality conditions (KKT, positive definiteness, rank-nullity) by hand."
+    },
+    {
+      "lang": "english",
+      "videoId": "qg4PchTECck",
+      "title": "Gradient Descent in 3 minutes",
+      "channel": "Visually Explained",
+      "lesson": "gradient-descent",
+      "tags": [
+        "gradient-descent-algorithm"
+      ],
+      "startSec": 70,
+      "endSec": 186,
+      "misses": "Verify matrix orientation and exact inequality/optimality conditions (KKT, positive definiteness, rank-nullity) by hand."
+    },
+    {
+      "lang": "english",
+      "videoId": "9YAaCEA08yM",
+      "title": "Intro to Taylor Series: Approximations on Steroids",
+      "channel": "Dr. Trefor Bazett",
+      "lesson": "linear-approx",
+      "tags": [
+        "taylor-series-linear-quadratic-approximations"
+      ],
+      "startSec": 199,
+      "endSec": 648,
+      "misses": "Verify matrix orientation and exact inequality/optimality conditions (KKT, positive definiteness, rank-nullity) by hand."
+    },
+    {
+      "lang": "english",
+      "videoId": "IHZwWFHWa-w",
+      "title": "Gradient descent, how neural networks learn | Deep Learning Chapter 2",
+      "channel": "3Blue1Brown",
+      "lesson": "gradients-directional",
+      "tags": [
+        "gradients-directional-derivatives"
+      ],
+      "startSec": 415,
+      "endSec": 781,
+      "misses": "Verify matrix orientation and exact inequality/optimality conditions (KKT, positive definiteness, rank-nullity) by hand."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "GrlqXl3xnPk",
+      "title": "Vector Calculus 2.O | Gradient - Directional Derivative | Concept & Questions by GP Sir",
+      "channel": "Dr.Gajendra Purohit",
+      "lesson": "gradients-directional",
+      "tags": [
+        "gradients-directional-derivatives"
+      ],
+      "startSec": 52,
+      "endSec": 1047,
+      "misses": "Verify matrix orientation and exact inequality/optimality conditions (KKT, positive definiteness, rank-nullity) by hand."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "qLqbltyOV6Q",
+      "title": "Differential Calculus | Taylor Series For Function of Two Variables | By GP Sir",
+      "channel": "Dr.Gajendra Purohit",
+      "lesson": "linear-approx",
+      "tags": [
+        "taylor-series-linear-quadratic-approximations"
+      ],
+      "startSec": 66,
+      "endSec": 802,
+      "misses": "Verify matrix orientation and exact inequality/optimality conditions (KKT, positive definiteness, rank-nullity) by hand."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "Th_oKIMl94Q",
+      "title": "Differential Calculus | Jacobian Example and Question | By GP Sir",
+      "channel": "Dr.Gajendra Purohit",
+      "lesson": "hessian",
+      "tags": [
+        "hessians-second-partial-derivatives"
+      ],
+      "startSec": 67,
+      "endSec": 1024,
+      "misses": "Verify matrix orientation and exact inequality/optimality conditions (KKT, positive definiteness, rank-nullity) by hand."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "vtOI7NgXMQQ",
+      "title": "Introduction to Gradient Descent | How Models Minimize Loss",
+      "channel": "Gate Smashers",
+      "lesson": "gradient-descent",
+      "tags": [
+        "gradient-descent-algorithm"
+      ],
+      "startSec": 95,
+      "endSec": 443,
+      "misses": "Verify matrix orientation and exact inequality/optimality conditions (KKT, positive definiteness, rank-nullity) by hand."
+    }
+  ],
+  "et-pca": [
+    {
+      "lang": "english",
+      "videoId": "FD4DeN81ODY",
+      "title": "Principal Component Analysis (PCA)",
+      "channel": "Visually Explained",
+      "lesson": "principal-directions",
+      "tags": [
+        "pca-theory-variance-dual-space-concepts",
+        "principal-component-directions-projections"
+      ],
+      "startSec": 97,
+      "endSec": 388,
+      "misses": "Verify matrix orientation and exact inequality/optimality conditions (KKT, positive definiteness, rank-nullity) by hand."
+    },
+    {
+      "lang": "english",
+      "videoId": "fkf4IBRSeEc",
+      "title": "Principal Component Analysis (PCA)",
+      "channel": "Steve Brunton",
+      "lesson": "covariance-matrix",
+      "tags": [
+        "sample-mean-covariance-matrix-eigenvalues"
+      ],
+      "startSec": 108,
+      "endSec": 419,
+      "misses": "Verify matrix orientation and exact inequality/optimality conditions (KKT, positive definiteness, rank-nullity) by hand."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "Dv-Kk7PDEas",
+      "title": "Lec-46: Principal Component Analysis (PCA) Explained | Machine Learning",
+      "channel": "Gate Smashers",
+      "lesson": "principal-directions",
+      "tags": [
+        "pca-theory-variance-dual-space-concepts",
+        "principal-component-directions-projections"
+      ],
+      "startSec": 0,
+      "endSec": 846,
+      "misses": "Verify matrix orientation and exact inequality/optimality conditions (KKT, positive definiteness, rank-nullity) by hand."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "tXXnxjj2wM4",
+      "title": "Principle Component Analysis (PCA) | Part 2 | Problem Formulation and Step by Step Solution",
+      "channel": "CampusX",
+      "lesson": "covariance-matrix",
+      "tags": [
+        "sample-mean-covariance-matrix-eigenvalues"
+      ],
+      "startSec": 2135,
+      "endSec": 2621,
+      "misses": "Verify matrix orientation and exact inequality/optimality conditions (KKT, positive definiteness, rank-nullity) by hand."
+    }
+  ],
+  "et-probability": [
+    {
+      "lang": "english",
+      "videoId": "8idr1WZ1A7Q",
+      "title": "Binomial distributions | Probabilities of probabilities, part 1",
+      "channel": "3Blue1Brown",
+      "lesson": "continuous-densities",
+      "tags": [
+        "continuous-distributions-densities-cumulative"
+      ],
+      "startSec": 0,
+      "endSec": 754,
+      "misses": "Verify matrix orientation and exact inequality/optimality conditions (KKT, positive definiteness, rank-nullity) by hand."
+    },
+    {
+      "lang": "english",
+      "videoId": "D7B17klZmAU",
+      "title": "Grade 11: Conditional Probability",
+      "channel": "Brain Station Advanced",
+      "lesson": "events-independence",
+      "tags": [
+        "events-independence-conditional-probability"
+      ],
+      "startSec": 0,
+      "endSec": 104,
+      "misses": "Verify matrix orientation and exact inequality/optimality conditions (KKT, positive definiteness, rank-nullity) by hand."
+    },
+    {
+      "lang": "english",
+      "videoId": "nvJquB3Wtd0",
+      "title": "PCA: Eigenvalues & Eigenvectors: covariance, variance, reconstruction and whitening | Lesson 2.3",
+      "channel": "InferML",
+      "lesson": "expectation-variance",
+      "tags": [
+        "expectation-variance-covariance"
+      ],
+      "startSec": 0,
+      "endSec": 817,
+      "misses": "Verify matrix orientation and exact inequality/optimality conditions (KKT, positive definiteness, rank-nullity) by hand."
+    },
+    {
+      "lang": "english",
+      "videoId": "8idr1WZ1A7Q",
+      "title": "Binomial distributions | Probabilities of probabilities, part 1",
+      "channel": "3Blue1Brown",
+      "lesson": "bernoulli-binomial",
+      "tags": [
+        "bernoulli-binomial-random-variables"
+      ],
+      "startSec": 338,
+      "endSec": 534,
+      "misses": "Verify matrix orientation and exact inequality/optimality conditions (KKT, positive definiteness, rank-nullity) by hand."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "IFhvaO_b5ds",
+      "title": "Lec-18: Binomial or Bernoulli Distribution | Probability and Statistics",
+      "channel": "Gate Smashers",
+      "lesson": "bernoulli-binomial",
+      "tags": [
+        "bernoulli-binomial-random-variables"
+      ],
+      "startSec": 0,
+      "endSec": 1469,
+      "misses": "Verify matrix orientation and exact inequality/optimality conditions (KKT, positive definiteness, rank-nullity) by hand."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "VmocZzsrGAI",
+      "title": "Conditional Probability in 5 Minutes | Statistics and Probability | 5 Minutes Series By GP Sir",
+      "channel": "Dr.Gajendra Purohit",
+      "lesson": "events-independence",
+      "tags": [
+        "events-independence-conditional-probability"
+      ],
+      "startSec": 0,
+      "endSec": 231,
+      "misses": "Verify matrix orientation and exact inequality/optimality conditions (KKT, positive definiteness, rank-nullity) by hand."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "tXXnxjj2wM4",
+      "title": "Principle Component Analysis (PCA) | Part 2 | Problem Formulation and Step by Step Solution",
+      "channel": "CampusX",
+      "lesson": "expectation-variance",
+      "tags": [
+        "expectation-variance-covariance"
+      ],
+      "startSec": 2135,
+      "endSec": 2284,
+      "misses": "Verify matrix orientation and exact inequality/optimality conditions (KKT, positive definiteness, rank-nullity) by hand."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "ADqYqSdtyW8",
+      "title": "Session 41 - Normal Distribution | DSMP 2023",
+      "channel": "CampusX",
+      "lesson": "continuous-densities",
+      "tags": [
+        "continuous-distributions-densities-cumulative"
+      ],
+      "startSec": 6285,
+      "endSec": 6920,
+      "misses": "Verify matrix orientation and exact inequality/optimality conditions (KKT, positive definiteness, rank-nullity) by hand."
+    }
+  ],
+  "et-projections": [
+    {
+      "lang": "english",
+      "videoId": "t-n4a18AW08",
+      "title": "Projection into Subspaces",
+      "channel": "MIT OpenCourseWare",
+      "lesson": "projection-line",
+      "tags": [
+        "projections-onto-lines-subspaces"
+      ],
+      "startSec": 72,
+      "endSec": 590,
+      "misses": "Verify matrix orientation and exact inequality/optimality conditions (KKT, positive definiteness, rank-nullity) by hand."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "hqYFVQcj1ro",
+      "title": "Invariance And Projection | Linear Algebra | Theorem & It's Proof By GP Sir",
+      "channel": "Dr.Gajendra Purohit",
+      "lesson": "projection-line",
+      "tags": [
+        "projections-onto-lines-subspaces"
+      ],
+      "startSec": 61,
+      "endSec": 1667,
+      "misses": "Verify matrix orientation and exact inequality/optimality conditions (KKT, positive definiteness, rank-nullity) by hand."
+    }
+  ],
+  "et-spaces": [
+    {
+      "lang": "english",
+      "videoId": "7XxCxuUuJ8Y",
+      "title": "Distance of a point from a Plane/Hyperplane, Half-Spaces",
+      "channel": "LEARN SOFTWARE",
+      "lesson": "planes-distance",
+      "tags": [
+        "distance-to-a-plane"
+      ],
+      "startSec": 0,
+      "endSec": 603,
+      "misses": "Verify matrix orientation and exact inequality/optimality conditions (KKT, positive definiteness, rank-nullity) by hand."
+    },
+    {
+      "lang": "english",
+      "videoId": "jp13_ln1Cvc",
+      "title": "9-4. Inner Product & Vector Norm (Linear Algebra for Data Science)",
+      "channel": "Takuma Organizational & Data Analytics",
+      "lesson": "lengths-angles",
+      "tags": [
+        "vector-norms-inner-products"
+      ],
+      "startSec": 0,
+      "endSec": 748,
+      "misses": "Verify matrix orientation and exact inequality/optimality conditions (KKT, positive definiteness, rank-nullity) by hand."
+    },
+    {
+      "lang": "english",
+      "videoId": "VwrSPtC6TcI",
+      "title": "No One Taught Rank, Column Space, Null Space and Nullity of a Matrix Like This",
+      "channel": "Brain Station Advanced",
+      "lesson": "rank-subspaces",
+      "tags": [
+        "rank-nullity-fundamental-subspaces"
+      ],
+      "startSec": 37,
+      "endSec": 720,
+      "misses": "Verify matrix orientation and exact inequality/optimality conditions (KKT, positive definiteness, rank-nullity) by hand."
+    },
+    {
+      "lang": "english",
+      "videoId": "uQhTuRlWMxw",
+      "title": "Inverse matrices, column space and null space | Chapter 7, Essence of linear algebra",
+      "channel": "3Blue1Brown",
+      "lesson": "computing-spaces",
+      "tags": [
+        "null-space-column-space"
+      ],
+      "startSec": 447,
+      "endSec": 633,
+      "misses": "Verify matrix orientation and exact inequality/optimality conditions (KKT, positive definiteness, rank-nullity) by hand."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "ETcBeVWllRg",
+      "title": "Distance of Point From PLANE in 3D | PART-30 | PLANE Class-12 CBSE/JEE maths",
+      "channel": "mathskart By BPS Chauhan",
+      "lesson": "planes-distance",
+      "tags": [
+        "distance-to-a-plane"
+      ],
+      "startSec": 0,
+      "endSec": 1124,
+      "misses": "Verify matrix orientation and exact inequality/optimality conditions (KKT, positive definiteness, rank-nullity) by hand."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "oSadmniEgc0",
+      "title": "Norm of a Vector | Normed Linear Space | Inner Product Space",
+      "channel": "Ganitya",
+      "lesson": "lengths-angles",
+      "tags": [
+        "vector-norms-inner-products"
+      ],
+      "startSec": 0,
+      "endSec": 580,
+      "misses": "Verify matrix orientation and exact inequality/optimality conditions (KKT, positive definiteness, rank-nullity) by hand."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "y_PHA3szo5s",
+      "title": "Vector Subspace | Subspace Theorems & Examples | Linear Algebra",
+      "channel": "Dr.Gajendra Purohit",
+      "lesson": "computing-spaces",
+      "tags": [
+        "null-space-column-space"
+      ],
+      "startSec": 17,
+      "endSec": 1209,
+      "misses": "Verify matrix orientation and exact inequality/optimality conditions (KKT, positive definiteness, rank-nullity) by hand."
+    }
+  ],
+  "et-supervised": [
+    {
+      "lang": "english",
+      "videoId": "yIYKR4sgzI8",
+      "title": "StatQuest: Logistic Regression",
+      "channel": "StatQuest with Josh Starmer",
+      "lesson": "least-squares",
+      "tags": [
+        "least-squares-method"
+      ],
+      "startSec": 23,
+      "endSec": 486,
+      "misses": "Verify matrix orientation and exact inequality/optimality conditions (KKT, positive definiteness, rank-nullity) by hand."
+    },
+    {
+      "lang": "english",
+      "videoId": "yIYKR4sgzI8",
+      "title": "StatQuest: Logistic Regression",
+      "channel": "StatQuest with Josh Starmer",
+      "lesson": "zero-one-loss",
+      "tags": [
+        "linear-classifiers-step-functions"
+      ],
+      "startSec": 189,
+      "endSec": 486,
+      "misses": "Verify matrix orientation and exact inequality/optimality conditions (KKT, positive definiteness, rank-nullity) by hand."
+    },
+    {
+      "lang": "english",
+      "videoId": "GlYgs6v2YfU",
+      "title": "Cross-entropy: Compression ratios as loss functions | Compression is Intelligence, part 2",
+      "channel": "3Blue1Brown",
+      "lesson": "squared-loss",
+      "tags": [
+        "loss-functions-model-evaluation"
+      ],
+      "startSec": 320,
+      "endSec": 506,
+      "misses": "Verify matrix orientation and exact inequality/optimality conditions (KKT, positive definiteness, rank-nullity) by hand."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "UZPfbG0jNec",
+      "title": "Simple Linear Regression | Code + Intuition | Simplest Explanation in Hindi",
+      "channel": "CampusX",
+      "lesson": "least-squares",
+      "tags": [
+        "least-squares-method"
+      ],
+      "startSec": 15,
+      "endSec": 1027,
+      "misses": "Verify matrix orientation and exact inequality/optimality conditions (KKT, positive definiteness, rank-nullity) by hand."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "6bXOo0sxY5c",
+      "title": "Logistic Regression Part 4 | Loss Function | Maximum Likelihood | Binary Cross Entropy",
+      "channel": "CampusX",
+      "lesson": "zero-one-loss",
+      "tags": [
+        "linear-classifiers-step-functions",
+        "loss-functions-model-evaluation"
+      ],
+      "startSec": 30,
+      "endSec": 1742,
+      "misses": "Verify matrix orientation and exact inequality/optimality conditions (KKT, positive definiteness, rank-nullity) by hand."
+    }
+  ]
+}

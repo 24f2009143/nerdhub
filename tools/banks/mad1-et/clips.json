@@ -1,0 +1,764 @@
+{
+  "md-db": [
+    {
+      "lang": "english",
+      "videoId": "FsB_nRGdeLs",
+      "title": "API Security Explained: Rate Limiting, CORS, SQL Injection, CSRF, XSS & More",
+      "channel": "Hayk Simonyan",
+      "lesson": "db-sql",
+      "tags": [
+        "sql-queries"
+      ],
+      "startSec": 18,
+      "endSec": 521,
+      "misses": "Exam questions trace exact Flask/Jinja/SQLAlchemy execution and HTTP status codes rather than full project setup."
+    },
+    {
+      "lang": "english",
+      "videoId": "xsg9BDiwiJE",
+      "title": "Entity Relationship Diagram (ERD) Tutorial - Part 1",
+      "channel": "Lucid Software",
+      "lesson": "db-er",
+      "tags": [
+        "entity-relationship-diagrams"
+      ],
+      "startSec": 41,
+      "endSec": 370,
+      "misses": "Exam questions trace exact Flask/Jinja/SQLAlchemy execution and HTTP status codes rather than full project setup."
+    },
+    {
+      "lang": "english",
+      "videoId": "dam0GPOAvVI",
+      "title": "Python Website Full Tutorial - Flask, Authentication, Databases & More",
+      "channel": "Tech With Tim",
+      "lesson": "db-model",
+      "tags": [
+        "models-keys-and-relationships",
+        "querying-and-changing-rows-with-sqlalchemy"
+      ],
+      "startSec": 4362,
+      "endSec": 5350,
+      "misses": "Exam questions trace exact Flask/Jinja/SQLAlchemy execution and HTTP status codes rather than full project setup."
+    },
+    {
+      "lang": "english",
+      "videoId": "am7POvSZ4GE",
+      "title": "CS50x - Lecture 9 - Flask",
+      "channel": "CS50",
+      "lesson": "db-er",
+      "tags": [
+        "choosing-a-database"
+      ],
+      "startSec": 5470,
+      "endSec": 7025,
+      "misses": "Exam questions trace exact Flask/Jinja/SQLAlchemy execution and HTTP status codes rather than full project setup."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "9CQp7aoc1IU",
+      "title": "[Hindi] Flask SQLAlchemy Tutorial In Hindi - Web Development Using Flask and Python #9",
+      "channel": "CodeWithHarry",
+      "lesson": "db-model",
+      "tags": [
+        "models-keys-and-relationships",
+        "querying-and-changing-rows-with-sqlalchemy"
+      ],
+      "startSec": 0,
+      "endSec": 1477,
+      "misses": "Exam questions trace exact Flask/Jinja/SQLAlchemy execution and HTTP status codes rather than full project setup."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "hlGoQC332VM",
+      "title": "SQL - Complete Course in 3 Hours | SQL One Shot using MySQL",
+      "channel": "Apna College",
+      "lesson": "db-sql",
+      "tags": [
+        "sql-queries"
+      ],
+      "startSec": 1789,
+      "endSec": 2409,
+      "misses": "Exam questions trace exact Flask/Jinja/SQLAlchemy execution and HTTP status codes rather than full project setup."
+    }
+  ],
+  "md-flask": [
+    {
+      "lang": "english",
+      "videoId": "uZnp21fu8TQ",
+      "title": "Flask Tutorial #7 - Using SQLAlchemy Database",
+      "channel": "Tech With Tim",
+      "lesson": "fl-urlfor",
+      "tags": [
+        "building-addresses-with-url-for",
+        "responses-errors-and-redirects"
+      ],
+      "startSec": 0,
+      "endSec": 856,
+      "misses": "Exam questions trace exact Flask/Jinja/SQLAlchemy execution and HTTP status codes rather than full project setup."
+    },
+    {
+      "lang": "english",
+      "videoId": "0HXg9_r_7MM",
+      "title": "Flask in 6 Minutes",
+      "channel": "CodeWithHarry",
+      "lesson": "fl-request",
+      "tags": [
+        "reading-the-request",
+        "routes-and-url-variables"
+      ],
+      "startSec": 14,
+      "endSec": 394,
+      "misses": "Exam questions trace exact Flask/Jinja/SQLAlchemy execution and HTTP status codes rather than full project setup."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "oA8brF3w5XQ",
+      "title": "Python Flask Web Development Tutorial in Hindi",
+      "channel": "CodeWithHarry",
+      "lesson": "fl-urlfor",
+      "tags": [
+        "building-addresses-with-url-for",
+        "reading-the-request",
+        "responses-errors-and-redirects",
+        "routes-and-url-variables"
+      ],
+      "startSec": 559,
+      "endSec": 1083,
+      "misses": "Exam questions trace exact Flask/Jinja/SQLAlchemy execution and HTTP status codes rather than full project setup."
+    }
+  ],
+  "md-frontend": [
+    {
+      "lang": "english",
+      "videoId": "In0nB0ABaUk",
+      "title": "JavaScript Form Validation",
+      "channel": "Web Dev Simplified",
+      "lesson": "fe-js",
+      "tags": [
+        "form-validation-in-the-browser"
+      ],
+      "startSec": 15,
+      "endSec": 398,
+      "misses": "Exam questions trace exact Flask/Jinja/SQLAlchemy execution and HTTP status codes rather than full project setup."
+    },
+    {
+      "lang": "english",
+      "videoId": "y17RuWkWdn8",
+      "title": "Learn DOM Manipulation In 18 Minutes",
+      "channel": "Web Dev Simplified",
+      "lesson": "fe-js",
+      "tags": [
+        "javascript-and-the-document"
+      ],
+      "startSec": 61,
+      "endSec": 1117,
+      "misses": "Exam questions trace exact Flask/Jinja/SQLAlchemy execution and HTTP status codes rather than full project setup."
+    },
+    {
+      "lang": "english",
+      "videoId": "VyWRmepESoQ",
+      "title": "Web Accessibility Tutorial (A11y) - Keyboard Navigation, Aria Tags, Contrast, Semantics and more!",
+      "channel": "RoadsideCoder",
+      "lesson": "fe-a11y",
+      "tags": [
+        "accessibility-principles"
+      ],
+      "startSec": 611,
+      "endSec": 753,
+      "misses": "Exam questions trace exact Flask/Jinja/SQLAlchemy execution and HTTP status codes rather than full project setup."
+    },
+    {
+      "lang": "english",
+      "videoId": "dam0GPOAvVI",
+      "title": "Python Website Full Tutorial - Flask, Authentication, Databases & More",
+      "channel": "Tech With Tim",
+      "lesson": "fe-html",
+      "tags": [
+        "html-elements-attributes-and-forms"
+      ],
+      "startSec": 1310,
+      "endSec": 3271,
+      "misses": "Exam questions trace exact Flask/Jinja/SQLAlchemy execution and HTTP status codes rather than full project setup."
+    },
+    {
+      "lang": "english",
+      "videoId": "ix9cRaBkVe0",
+      "title": "Python Full Course for free",
+      "channel": "Bro Code",
+      "lesson": "fe-css",
+      "tags": [
+        "css-selectors-the-box-and-layout"
+      ],
+      "startSec": 37315,
+      "endSec": 37968,
+      "misses": "Exam questions trace exact Flask/Jinja/SQLAlchemy execution and HTTP status codes rather than full project setup."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "E3ByCRqE7Lo",
+      "title": "HTML 5 Tutorial For Beginners In Hindi - हिंदी में",
+      "channel": "CodeWithHarry",
+      "lesson": "fe-html",
+      "tags": [
+        "html-elements-attributes-and-forms"
+      ],
+      "startSec": 28,
+      "endSec": 357,
+      "misses": "Exam questions trace exact Flask/Jinja/SQLAlchemy execution and HTTP status codes rather than full project setup."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "kkOuRJ69BRY",
+      "title": "Learn HTML, CSS and JavaScript in Single Video | Basics of MERN Stack Development",
+      "channel": "Sheryians Coding School",
+      "lesson": "fe-css",
+      "tags": [
+        "css-selectors-the-box-and-layout"
+      ],
+      "startSec": 6086,
+      "endSec": 8227,
+      "misses": "Exam questions trace exact Flask/Jinja/SQLAlchemy execution and HTTP status codes rather than full project setup."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "kkOuRJ69BRY",
+      "title": "Learn HTML, CSS and JavaScript in Single Video | Basics of MERN Stack Development",
+      "channel": "Sheryians Coding School",
+      "lesson": "fe-js",
+      "tags": [
+        "javascript-and-the-document"
+      ],
+      "startSec": 11886,
+      "endSec": 13997,
+      "misses": "Exam questions trace exact Flask/Jinja/SQLAlchemy execution and HTTP status codes rather than full project setup."
+    }
+  ],
+  "md-perf": [
+    {
+      "lang": "english",
+      "videoId": "DntKZ9xJ1sM",
+      "title": "ASCII, Unicode, UTF-8: Explained Simply",
+      "channel": "LeetCoder",
+      "lesson": "perf-enc",
+      "tags": [
+        "bits-number-bases-and-text-encodings"
+      ],
+      "startSec": 0,
+      "endSec": 209,
+      "misses": "Exam questions trace exact Flask/Jinja/SQLAlchemy execution and HTTP status codes rather than full project setup."
+    },
+    {
+      "lang": "english",
+      "videoId": "KkSjQlW17Wk",
+      "title": "HTTPing Explained: Layer 7 Latency, TLS RTT & Web Server Diagnostics",
+      "channel": "NovatronIT",
+      "lesson": "perf-load",
+      "tags": [
+        "requests-per-second-and-round-trips"
+      ],
+      "startSec": 0,
+      "endSec": 200,
+      "misses": "Exam questions trace exact Flask/Jinja/SQLAlchemy execution and HTTP status codes rather than full project setup."
+    },
+    {
+      "lang": "english",
+      "videoId": "zwovvWfkuSg",
+      "title": "L-3.1: Memory Hierarchy in Computer Architecture | Access time, Speed, Size, Cost | All Imp Points",
+      "channel": "Gate Smashers",
+      "lesson": "perf-store",
+      "tags": [
+        "storage-devices-and-the-memory-hierarchy"
+      ],
+      "startSec": 26,
+      "endSec": 452,
+      "misses": "Exam questions trace exact Flask/Jinja/SQLAlchemy execution and HTTP status codes rather than full project setup."
+    },
+    {
+      "lang": "english",
+      "videoId": "5AVuUgEJu1E",
+      "title": "Network Performance",
+      "channel": "Neso Academy",
+      "lesson": "perf-speed",
+      "tags": [
+        "transfer-time-bandwidth-and-latency"
+      ],
+      "startSec": 30,
+      "endSec": 392,
+      "misses": "Exam questions trace exact Flask/Jinja/SQLAlchemy execution and HTTP status codes rather than full project setup."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "cDVNU2j26Bs",
+      "title": "Lec-98 : Bandwidth vs. Throughput vs. Latency | Computer Networks",
+      "channel": "Gate Smashers",
+      "lesson": "perf-load",
+      "tags": [
+        "requests-per-second-and-round-trips",
+        "transfer-time-bandwidth-and-latency"
+      ],
+      "startSec": 0,
+      "endSec": 376,
+      "misses": "Exam questions trace exact Flask/Jinja/SQLAlchemy execution and HTTP status codes rather than full project setup."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "uJMwE8Bz4GI",
+      "title": "Character Encoding क्या है? | ASCII, Unicode और UTF-8 Explained in Hindi | Class 11 & 12",
+      "channel": "CS Classroom Hindi",
+      "lesson": "perf-enc",
+      "tags": [
+        "bits-number-bases-and-text-encodings"
+      ],
+      "startSec": 0,
+      "endSec": 367,
+      "misses": "Exam questions trace exact Flask/Jinja/SQLAlchemy execution and HTTP status codes rather than full project setup."
+    }
+  ],
+  "md-python": [
+    {
+      "lang": "english",
+      "videoId": "708jFX5SGT0",
+      "title": "Command line arguments - SYS.ARGV( ) | Python Beginners Tutorial | An IT Professional",
+      "channel": "An IT Professional",
+      "lesson": "py-argv",
+      "tags": [
+        "command-line-arguments-and-program-flow"
+      ],
+      "startSec": 37,
+      "endSec": 202,
+      "misses": "Exam questions trace exact Flask/Jinja/SQLAlchemy execution and HTTP status codes rather than full project setup."
+    },
+    {
+      "lang": "english",
+      "videoId": "ix9cRaBkVe0",
+      "title": "Python Full Course for free",
+      "channel": "Bro Code",
+      "lesson": "py-lang",
+      "tags": [
+        "strings-collections-functions-and-decorators"
+      ],
+      "startSec": 29253,
+      "endSec": 29697,
+      "misses": "Exam questions trace exact Flask/Jinja/SQLAlchemy execution and HTTP status codes rather than full project setup."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "eN-sOhWP1lg",
+      "title": "Python Command Line Arguments in Hindi | sys.argv Explained | O Level M3-R5",
+      "channel": "APT INSTITUTE",
+      "lesson": "py-argv",
+      "tags": [
+        "command-line-arguments-and-program-flow"
+      ],
+      "startSec": 0,
+      "endSec": 816,
+      "misses": "Exam questions trace exact Flask/Jinja/SQLAlchemy execution and HTTP status codes rather than full project setup."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "VFsRLjSc8GA",
+      "title": "[Hindi] Python Matplotlib Tutorial - Python Data Science and Big Data Tutorials",
+      "channel": "CodeWithHarry",
+      "lesson": "py-file",
+      "tags": [
+        "files-csv-and-charts"
+      ],
+      "startSec": 61,
+      "endSec": 860,
+      "misses": "Exam questions trace exact Flask/Jinja/SQLAlchemy execution and HTTP status codes rather than full project setup."
+    }
+  ],
+  "md-rest": [
+    {
+      "lang": "english",
+      "videoId": "OX3iOsveqZQ",
+      "title": "Why am I unable to send HTTP Headers to Flask-RESTful reqparse module using add_argument()?",
+      "channel": "Roel Van de Paar",
+      "lesson": "re-resource",
+      "tags": [
+        "flask-restful-resources-and-routes",
+        "parsing-request-arguments",
+        "rest-constraints-and-resource-design"
+      ],
+      "startSec": 0,
+      "endSec": 157,
+      "misses": "Exam questions trace exact Flask/Jinja/SQLAlchemy execution and HTTP status codes rather than full project setup."
+    },
+    {
+      "lang": "english",
+      "videoId": "kCWhKEVizuI",
+      "title": "NestJS Swagger API Documentation | OpenAPI Step-by-Step #23",
+      "channel": "NestJS Simplified",
+      "lesson": "re-style",
+      "tags": [
+        "api-documentation-with-openapi"
+      ],
+      "startSec": 0,
+      "endSec": 725,
+      "misses": "Exam questions trace exact Flask/Jinja/SQLAlchemy execution and HTTP status codes rather than full project setup."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "A-lqrhhMEYY",
+      "title": "Documenting APIs using Swagger Step by Step | Backend Course in Hindi",
+      "channel": "Learn Code With Durgesh",
+      "lesson": "re-style",
+      "tags": [
+        "api-documentation-with-openapi"
+      ],
+      "startSec": 0,
+      "endSec": 1467,
+      "misses": "Exam questions trace exact Flask/Jinja/SQLAlchemy execution and HTTP status codes rather than full project setup."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "Jzv3G5iDLvw",
+      "title": "Creating a Rest API Using Flask and Jsonify in Python",
+      "channel": "CodeWithHarry",
+      "lesson": "re-resource",
+      "tags": [
+        "flask-restful-resources-and-routes",
+        "parsing-request-arguments"
+      ],
+      "startSec": 0,
+      "endSec": 1226,
+      "misses": "Exam questions trace exact Flask/Jinja/SQLAlchemy execution and HTTP status codes rather than full project setup."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "XGa4onZP66Q",
+      "title": "What is an API ? Simply Explained",
+      "channel": "Apna College",
+      "lesson": "re-style",
+      "tags": [
+        "rest-constraints-and-resource-design"
+      ],
+      "startSec": 0,
+      "endSec": 320,
+      "misses": "Exam questions trace exact Flask/Jinja/SQLAlchemy execution and HTTP status codes rather than full project setup."
+    }
+  ],
+  "md-security": [
+    {
+      "lang": "english",
+      "videoId": "FsB_nRGdeLs",
+      "title": "API Security Explained: Rate Limiting, CORS, SQL Injection, CSRF, XSS & More",
+      "channel": "Hayk Simonyan",
+      "lesson": "se-attack",
+      "tags": [
+        "common-attacks-and-defences"
+      ],
+      "startSec": 384,
+      "endSec": 521,
+      "misses": "Exam questions trace exact Flask/Jinja/SQLAlchemy execution and HTTP status codes rather than full project setup."
+    },
+    {
+      "lang": "english",
+      "videoId": "dam0GPOAvVI",
+      "title": "Python Website Full Tutorial - Flask, Authentication, Databases & More",
+      "channel": "Tech With Tim",
+      "lesson": "se-access",
+      "tags": [
+        "authentication-and-access-control"
+      ],
+      "startSec": 6557,
+      "endSec": 6963,
+      "misses": "Exam questions trace exact Flask/Jinja/SQLAlchemy execution and HTTP status codes rather than full project setup."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "q_0fdnSNXsU",
+      "title": "XSS | Cross-Site Scripting Explained | HINDI | by Animation | Enlight The Hack | For Beginners",
+      "channel": "Enlight The Hack",
+      "lesson": "se-attack",
+      "tags": [
+        "common-attacks-and-defences"
+      ],
+      "startSec": 0,
+      "endSec": 366,
+      "misses": "Exam questions trace exact Flask/Jinja/SQLAlchemy execution and HTTP status codes rather than full project setup."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "xrj3zzaqODw",
+      "title": "What is JWT token and JWT vs Sessions",
+      "channel": "Chai aur Code",
+      "lesson": "se-access",
+      "tags": [
+        "authentication-and-access-control"
+      ],
+      "startSec": 0,
+      "endSec": 1572,
+      "misses": "Exam questions trace exact Flask/Jinja/SQLAlchemy execution and HTTP status codes rather than full project setup."
+    }
+  ],
+  "md-template": [
+    {
+      "lang": "english",
+      "videoId": "0HXg9_r_7MM",
+      "title": "Flask in 6 Minutes",
+      "channel": "CodeWithHarry",
+      "lesson": "tp-flask",
+      "tags": [
+        "render-template-folders-and-static-files"
+      ],
+      "startSec": 207,
+      "endSec": 315,
+      "misses": "Exam questions trace exact Flask/Jinja/SQLAlchemy execution and HTTP status codes rather than full project setup."
+    },
+    {
+      "lang": "english",
+      "videoId": "QnDWIZuWYW0",
+      "title": "Python Flask Tutorial: Full-Featured Web App Part 2 - Templates",
+      "channel": "Corey Schafer",
+      "lesson": "tp-control",
+      "tags": [
+        "loops-conditions-and-filters-in-templates",
+        "what-a-template-renders"
+      ],
+      "startSec": 396,
+      "endSec": 798,
+      "misses": "Exam questions trace exact Flask/Jinja/SQLAlchemy execution and HTTP status codes rather than full project setup."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "SRUUe33nwXM",
+      "title": "[Hindi] Jinja Templating Basics - Web Development Using Flask and Python #5",
+      "channel": "CodeWithHarry",
+      "lesson": "tp-control",
+      "tags": [
+        "loops-conditions-and-filters-in-templates",
+        "render-template-folders-and-static-files",
+        "what-a-template-renders"
+      ],
+      "startSec": 0,
+      "endSec": 517,
+      "misses": "Exam questions trace exact Flask/Jinja/SQLAlchemy execution and HTTP status codes rather than full project setup."
+    }
+  ],
+  "md-testing": [
+    {
+      "lang": "english",
+      "videoId": "EgpLj86ZHFQ",
+      "title": "Please Learn How To Write Tests in Python… • Pytest Tutorial",
+      "channel": "Tech With Tim",
+      "lesson": "ts-kinds",
+      "tags": [
+        "levels-and-kinds-of-testing"
+      ],
+      "startSec": 0,
+      "endSec": 105,
+      "misses": "Exam questions trace exact Flask/Jinja/SQLAlchemy execution and HTTP status codes rather than full project setup."
+    },
+    {
+      "lang": "english",
+      "videoId": "-ARI4Cz-awo",
+      "title": "Python Tutorial: Logging Basics - Logging to Files, Setting Levels, and Formatting",
+      "channel": "Corey Schafer",
+      "lesson": "ts-ship",
+      "tags": [
+        "logging-and-monitoring"
+      ],
+      "startSec": 150,
+      "endSec": 453,
+      "misses": "Exam questions trace exact Flask/Jinja/SQLAlchemy execution and HTTP status codes rather than full project setup."
+    },
+    {
+      "lang": "english",
+      "videoId": "zTjRZNkhiEU",
+      "title": "Learn Git – Full Course for Beginners",
+      "channel": "freeCodeCamp.org",
+      "lesson": "ts-git",
+      "tags": [
+        "version-control-with-git"
+      ],
+      "startSec": 354,
+      "endSec": 2402,
+      "misses": "Exam questions trace exact Flask/Jinja/SQLAlchemy execution and HTTP status codes rather than full project setup."
+    },
+    {
+      "lang": "english",
+      "videoId": "6tNS--WetLI",
+      "title": "Python Tutorial: Unit Testing Your Code with the unittest Module",
+      "channel": "Corey Schafer",
+      "lesson": "ts-pytest",
+      "tags": [
+        "running-and-selecting-pytest-tests"
+      ],
+      "startSec": 507,
+      "endSec": 1336,
+      "misses": "Exam questions trace exact Flask/Jinja/SQLAlchemy execution and HTTP status codes rather than full project setup."
+    },
+    {
+      "lang": "english",
+      "videoId": "oQ5UfJqW5Jo",
+      "title": "Full Flask Course For Python - From Basics To Deployment",
+      "channel": "NeuralNine",
+      "lesson": "ts-ship",
+      "tags": [
+        "continuous-integration-deployment-and-cloud"
+      ],
+      "startSec": 12479,
+      "endSec": 13318,
+      "misses": "Exam questions trace exact Flask/Jinja/SQLAlchemy execution and HTTP status codes rather than full project setup."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "57dkyTmOCmE",
+      "title": "What is CI/CD Pipeline? (in Layman's terms)",
+      "channel": "CodeWithHarry",
+      "lesson": "ts-ship",
+      "tags": [
+        "continuous-integration-deployment-and-cloud"
+      ],
+      "startSec": 0,
+      "endSec": 445,
+      "misses": "Exam questions trace exact Flask/Jinja/SQLAlchemy execution and HTTP status codes rather than full project setup."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "leQOmxftqF8",
+      "title": "How to Test Python Code with pytest: A Step-by-Step Guide [ HINDI ]",
+      "channel": "Kritim Yantra",
+      "lesson": "ts-pytest",
+      "tags": [
+        "running-and-selecting-pytest-tests"
+      ],
+      "startSec": 0,
+      "endSec": 714,
+      "misses": "Exam questions trace exact Flask/Jinja/SQLAlchemy execution and HTTP status codes rather than full project setup."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "x__k1j8RwDA",
+      "title": "Unit, Integration, System and Acceptance Testing Explained with Example in Hindi | Software Testing",
+      "channel": "5 Minutes Engineering",
+      "lesson": "ts-kinds",
+      "tags": [
+        "levels-and-kinds-of-testing"
+      ],
+      "startSec": 0,
+      "endSec": 679,
+      "misses": "Exam questions trace exact Flask/Jinja/SQLAlchemy execution and HTTP status codes rather than full project setup."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "5o-ypyfrfMk",
+      "title": "Logging Configuration | Python Beginner to Advance | Python Tutorial",
+      "channel": "Euron (Hindi)",
+      "lesson": "ts-ship",
+      "tags": [
+        "logging-and-monitoring"
+      ],
+      "startSec": 119,
+      "endSec": 300,
+      "misses": "Exam questions trace exact Flask/Jinja/SQLAlchemy execution and HTTP status codes rather than full project setup."
+    }
+  ],
+  "md-web": [
+    {
+      "lang": "english",
+      "videoId": "KkSjQlW17Wk",
+      "title": "HTTPing Explained: Layer 7 Latency, TLS RTT & Web Server Diagnostics",
+      "channel": "NovatronIT",
+      "lesson": "web-url",
+      "tags": [
+        "addresses-dns-and-how-a-request-travels"
+      ],
+      "startSec": 0,
+      "endSec": 107,
+      "misses": "Exam questions trace exact Flask/Jinja/SQLAlchemy execution and HTTP status codes rather than full project setup."
+    },
+    {
+      "lang": "english",
+      "videoId": "OX3iOsveqZQ",
+      "title": "Why am I unable to send HTTP Headers to Flask-RESTful reqparse module using add_argument()?",
+      "channel": "Roel Van de Paar",
+      "lesson": "web-http",
+      "tags": [
+        "http-messages-methods-and-status-codes"
+      ],
+      "startSec": 0,
+      "endSec": 157,
+      "misses": "Exam questions trace exact Flask/Jinja/SQLAlchemy execution and HTTP status codes rather than full project setup."
+    },
+    {
+      "lang": "english",
+      "videoId": "DUg2SWWK18I",
+      "title": "MVC Explained in 4 Minutes",
+      "channel": "Web Dev Simplified",
+      "lesson": "web-mvc",
+      "tags": [
+        "model-view-and-controller"
+      ],
+      "startSec": 20,
+      "endSec": 222,
+      "misses": "Exam questions trace exact Flask/Jinja/SQLAlchemy execution and HTTP status codes rather than full project setup."
+    },
+    {
+      "lang": "english",
+      "videoId": "6_e1AiOZHC0",
+      "title": "10 Usability Heuristics Explained with Real UX Examples (Nielsen Norman Group)",
+      "channel": "AI Design Professor | Nehmat Gereige",
+      "lesson": "web-mvc",
+      "tags": [
+        "usability-and-design-heuristics"
+      ],
+      "startSec": 46,
+      "endSec": 786,
+      "misses": "Exam questions trace exact Flask/Jinja/SQLAlchemy execution and HTTP status codes rather than full project setup."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "JLtXoru-ipo",
+      "title": "Model View Controller in NodeJS | MVC Pattern",
+      "channel": "Piyush Garg",
+      "lesson": "web-mvc",
+      "tags": [
+        "model-view-and-controller"
+      ],
+      "startSec": 0,
+      "endSec": 1380,
+      "misses": "Exam questions trace exact Flask/Jinja/SQLAlchemy execution and HTTP status codes rather than full project setup."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "pNfNTgEVvQg",
+      "title": "26 How DNS works",
+      "channel": "Chai aur Code",
+      "lesson": "web-url",
+      "tags": [
+        "addresses-dns-and-how-a-request-travels"
+      ],
+      "startSec": 0,
+      "endSec": 1647,
+      "misses": "Exam questions trace exact Flask/Jinja/SQLAlchemy execution and HTTP status codes rather than full project setup."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "qgZiUvV41TI",
+      "title": "HTTP crash course | http Methods | http headers",
+      "channel": "Chai aur Code",
+      "lesson": "web-http",
+      "tags": [
+        "http-messages-methods-and-status-codes"
+      ],
+      "startSec": 0,
+      "endSec": 1458,
+      "misses": "Exam questions trace exact Flask/Jinja/SQLAlchemy execution and HTTP status codes rather than full project setup."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "wdTWuSaMs0k",
+      "title": "Usability Heuristics by Jakob Nielsen Usability testing ux design by graphics guruji",
+      "channel": "Skillsterr - formerly Graphics Guruji",
+      "lesson": "web-mvc",
+      "tags": [
+        "usability-and-design-heuristics"
+      ],
+      "startSec": 0,
+      "endSec": 1019,
+      "misses": "Exam questions trace exact Flask/Jinja/SQLAlchemy execution and HTTP status codes rather than full project setup."
+    }
+  ]
+}

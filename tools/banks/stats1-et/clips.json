@@ -1,0 +1,380 @@
+{
+  "s1-association": [
+    {
+      "lang": "english",
+      "videoId": "xZ_z8KWkhXE",
+      "title": "Pearson's Correlation, Clearly Explained!!!",
+      "channel": "StatQuest with Josh Starmer",
+      "lesson": "covariance",
+      "tags": [
+        "correlation-and-covariance"
+      ],
+      "startSec": 55,
+      "endSec": 1051,
+      "misses": "Watch sample (n − 1) vs population (n) variance and distinguish PMF/PDF values from cumulative CDF probabilities."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "1Cg9-KUqoUI",
+      "title": "Complete Statistics for Data Science in OneShot 4 Hours | Semester Exam | Hindi",
+      "channel": "5 Minutes Engineering",
+      "lesson": "covariance",
+      "tags": [
+        "correlation-and-covariance"
+      ],
+      "startSec": 13928,
+      "endSec": 14707,
+      "misses": "Watch sample (n − 1) vs population (n) variance and distinguish PMF/PDF values from cumulative CDF probabilities."
+    }
+  ],
+  "s1-counting": [
+    {
+      "lang": "english",
+      "videoId": "udyAvvaMjfM",
+      "title": "Fisher's Exact Test and the Hypergeometric Distribution",
+      "channel": "StatQuest with Josh Starmer",
+      "lesson": "combinations",
+      "tags": [
+        "combinations"
+      ],
+      "startSec": 202,
+      "endSec": 315,
+      "misses": "Watch sample (n − 1) vs population (n) variance and distinguish PMF/PDF values from cumulative CDF probabilities."
+    },
+    {
+      "lang": "english",
+      "videoId": "LZzq1zSL1bs",
+      "title": "Complete Statistics For Data Science In 6 hours By Krish Naik",
+      "channel": "Krish Naik",
+      "lesson": "permutations",
+      "tags": [
+        "permutations"
+      ],
+      "startSec": 10286,
+      "endSec": 10582,
+      "misses": "Watch sample (n − 1) vs population (n) variance and distinguish PMF/PDF values from cumulative CDF probabilities."
+    }
+  ],
+  "s1-descriptive": [
+    {
+      "lang": "english",
+      "videoId": "SzZ6GpcfoQY",
+      "title": "Calculating the Mean, Variance and Standard Deviation, Clearly Explained!!!",
+      "channel": "StatQuest with Josh Starmer",
+      "lesson": "spread",
+      "tags": [
+        "variance-standard-deviation-and-quartiles"
+      ],
+      "startSec": 236,
+      "endSec": 651,
+      "misses": "Watch sample (n − 1) vs population (n) variance and distinguish PMF/PDF values from cumulative CDF probabilities."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "keLk7odKCsE",
+      "title": "Lec-20: Mean, Median, Mode with Real Life examples | Machine Learning",
+      "channel": "Gate Smashers",
+      "lesson": "centre",
+      "tags": [
+        "mean-median-and-mode"
+      ],
+      "startSec": 55,
+      "endSec": 461,
+      "misses": "Watch sample (n − 1) vs population (n) variance and distinguish PMF/PDF values from cumulative CDF probabilities."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "Uv3Blie7F3g",
+      "title": "Session 38 - Descriptive Statistics Part 1 | DSMP 2023",
+      "channel": "CampusX",
+      "lesson": "spread",
+      "tags": [
+        "variance-standard-deviation-and-quartiles"
+      ],
+      "startSec": 2795,
+      "endSec": 3757,
+      "misses": "Watch sample (n − 1) vs population (n) variance and distinguish PMF/PDF values from cumulative CDF probabilities."
+    }
+  ],
+  "s1-distributions": [
+    {
+      "lang": "english",
+      "videoId": "m0o-585xwW0",
+      "title": "Introduction to Poisson Distribution - Probability & Statistics",
+      "channel": "The Organic Chemistry Tutor",
+      "lesson": "poisson",
+      "tags": [
+        "poisson"
+      ],
+      "startSec": 0,
+      "endSec": 149,
+      "misses": "Watch sample (n − 1) vs population (n) variance and distinguish PMF/PDF values from cumulative CDF probabilities."
+    },
+    {
+      "lang": "english",
+      "videoId": "p3T-_LMrvBc",
+      "title": "Maximum Likelihood for the Exponential Distribution, Clearly Explained!!!",
+      "channel": "StatQuest with Josh Starmer",
+      "lesson": "exponential",
+      "tags": [
+        "exponential-distribution"
+      ],
+      "startSec": 0,
+      "endSec": 579,
+      "misses": "Watch sample (n − 1) vs population (n) variance and distinguish PMF/PDF values from cumulative CDF probabilities."
+    },
+    {
+      "lang": "english",
+      "videoId": "J8jNoF-K8E8",
+      "title": "The Binomial Distribution and Test, Clearly Explained!!!",
+      "channel": "StatQuest with Josh Starmer",
+      "lesson": "binomial",
+      "tags": [
+        "binomial-and-bernoulli"
+      ],
+      "startSec": 19,
+      "endSec": 887,
+      "misses": "Watch sample (n − 1) vs population (n) variance and distinguish PMF/PDF values from cumulative CDF probabilities."
+    },
+    {
+      "lang": "english",
+      "videoId": "udyAvvaMjfM",
+      "title": "Fisher's Exact Test and the Hypergeometric Distribution",
+      "channel": "StatQuest with Josh Starmer",
+      "lesson": "binomial",
+      "tags": [
+        "hypergeometric-and-geometric"
+      ],
+      "startSec": 34,
+      "endSec": 315,
+      "misses": "Watch sample (n − 1) vs population (n) variance and distinguish PMF/PDF values from cumulative CDF probabilities."
+    },
+    {
+      "lang": "english",
+      "videoId": "YAlJCEDH2uY",
+      "title": "The Central Limit Theorem, Clearly Explained!!!",
+      "channel": "StatQuest with Josh Starmer",
+      "lesson": "uniform",
+      "tags": [
+        "uniform-distribution"
+      ],
+      "startSec": 67,
+      "endSec": 191,
+      "misses": "Watch sample (n − 1) vs population (n) variance and distinguish PMF/PDF values from cumulative CDF probabilities."
+    },
+    {
+      "lang": "english",
+      "videoId": "YXLVjCKVP7U",
+      "title": "Probability Distribution Functions (PMF, PDF, CDF)",
+      "channel": "zedstatistics",
+      "lesson": "pmf-cdf",
+      "tags": [
+        "pmf-pdf-and-cdf"
+      ],
+      "startSec": 144,
+      "endSec": 976,
+      "misses": "Watch sample (n − 1) vs population (n) variance and distinguish PMF/PDF values from cumulative CDF probabilities."
+    },
+    {
+      "lang": "english",
+      "videoId": "SzZ6GpcfoQY",
+      "title": "Calculating the Mean, Variance and Standard Deviation, Clearly Explained!!!",
+      "channel": "StatQuest with Josh Starmer",
+      "lesson": "expectation",
+      "tags": [
+        "expectation-and-variance"
+      ],
+      "startSec": 236,
+      "endSec": 651,
+      "misses": "Watch sample (n − 1) vs population (n) variance and distinguish PMF/PDF values from cumulative CDF probabilities."
+    },
+    {
+      "lang": "english",
+      "videoId": "LZzq1zSL1bs",
+      "title": "Complete Statistics For Data Science In 6 hours By Krish Naik",
+      "channel": "Krish Naik",
+      "lesson": "exponential",
+      "tags": [
+        "normal-distribution"
+      ],
+      "startSec": 5352,
+      "endSec": 7000,
+      "misses": "Watch sample (n − 1) vs population (n) variance and distinguish PMF/PDF values from cumulative CDF probabilities."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "EilYsrHZoEg",
+      "title": "Poisson Distribution|Probability Distribution|Statistics|BBA|BCA|BCOM|Dream Maths",
+      "channel": "Dream Maths",
+      "lesson": "poisson",
+      "tags": [
+        "poisson"
+      ],
+      "startSec": 0,
+      "endSec": 2336,
+      "misses": "Watch sample (n − 1) vs population (n) variance and distinguish PMF/PDF values from cumulative CDF probabilities."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "bcv61eKpYto",
+      "title": "Tutorial 9-Normal Distribution And Its Empirical Formula",
+      "channel": "Krish Naik Hindi",
+      "lesson": "exponential",
+      "tags": [
+        "normal-distribution"
+      ],
+      "startSec": 0,
+      "endSec": 647,
+      "misses": "Watch sample (n − 1) vs population (n) variance and distinguish PMF/PDF values from cumulative CDF probabilities."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "om2mxZa7Gg0",
+      "title": "Bernoulli Distributions | Binomial Distributions | Discrete Probability Distributions",
+      "channel": "Tech Classes",
+      "lesson": "binomial",
+      "tags": [
+        "binomial-and-bernoulli"
+      ],
+      "startSec": 0,
+      "endSec": 445,
+      "misses": "Watch sample (n − 1) vs population (n) variance and distinguish PMF/PDF values from cumulative CDF probabilities."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "C_QAURbgBqY",
+      "title": "Session 40 - Probability Distribution Functions - PDF, PMF & CDF | DSMP 2023",
+      "channel": "CampusX",
+      "lesson": "pmf-cdf",
+      "tags": [
+        "pmf-pdf-and-cdf"
+      ],
+      "startSec": 2342,
+      "endSec": 4456,
+      "misses": "Watch sample (n − 1) vs population (n) variance and distinguish PMF/PDF values from cumulative CDF probabilities."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "DUT4WEUngt0",
+      "title": "Master Probability in Data Science: The Ultimate Crash Course! | Part 1 | CampusX",
+      "channel": "CampusX",
+      "lesson": "expectation",
+      "tags": [
+        "expectation-and-variance"
+      ],
+      "startSec": 4398,
+      "endSec": 5645,
+      "misses": "Watch sample (n − 1) vs population (n) variance and distinguish PMF/PDF values from cumulative CDF probabilities."
+    }
+  ],
+  "s1-graphs": [
+    {
+      "lang": "english",
+      "videoId": "oI3hZJqXJuc",
+      "title": "The Main Ideas behind Probability Distributions",
+      "channel": "StatQuest with Josh Starmer",
+      "lesson": "charts",
+      "tags": [
+        "reading-charts-and-plots"
+      ],
+      "startSec": 38,
+      "endSec": 130,
+      "misses": "Watch sample (n − 1) vs population (n) variance and distinguish PMF/PDF values from cumulative CDF probabilities."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "Uv3Blie7F3g",
+      "title": "Session 38 - Descriptive Statistics Part 1 | DSMP 2023",
+      "channel": "CampusX",
+      "lesson": "frequency",
+      "tags": [
+        "frequency-and-relative-frequency-tables"
+      ],
+      "startSec": 4320,
+      "endSec": 5609,
+      "misses": "Watch sample (n − 1) vs population (n) variance and distinguish PMF/PDF values from cumulative CDF probabilities."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "Uv3Blie7F3g",
+      "title": "Session 38 - Descriptive Statistics Part 1 | DSMP 2023",
+      "channel": "CampusX",
+      "lesson": "charts",
+      "tags": [
+        "reading-charts-and-plots"
+      ],
+      "startSec": 6060,
+      "endSec": 6162,
+      "misses": "Watch sample (n − 1) vs population (n) variance and distinguish PMF/PDF values from cumulative CDF probabilities."
+    }
+  ],
+  "s1-probability": [
+    {
+      "lang": "english",
+      "videoId": "bddckR734aM",
+      "title": "Probability Formulas, Symbols & Notations - Marginal, Joint, & Conditional Probabilities",
+      "channel": "The Organic Chemistry Tutor",
+      "lesson": "events-overlap",
+      "tags": [
+        "events-and-their-probabilities"
+      ],
+      "startSec": 40,
+      "endSec": 1843,
+      "misses": "Watch sample (n − 1) vs population (n) variance and distinguish PMF/PDF values from cumulative CDF probabilities."
+    },
+    {
+      "lang": "english",
+      "videoId": "w4B_S_DFqfg",
+      "title": "Conditional Probability | By GP Sir",
+      "channel": "Dr.Gajendra Purohit",
+      "lesson": "total-bayes",
+      "tags": [
+        "total-probability-and-bayes-theorem"
+      ],
+      "startSec": 60,
+      "endSec": 937,
+      "misses": "Watch sample (n − 1) vs population (n) variance and distinguish PMF/PDF values from cumulative CDF probabilities."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "SktJqrYereQ",
+      "title": "Lec-48: Bayes Theorem & Total Probability with Examples",
+      "channel": "Gate Smashers",
+      "lesson": "total-bayes",
+      "tags": [
+        "total-probability-and-bayes-theorem"
+      ],
+      "startSec": 26,
+      "endSec": 435,
+      "misses": "Watch sample (n − 1) vs population (n) variance and distinguish PMF/PDF values from cumulative CDF probabilities."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "C_QAURbgBqY",
+      "title": "Session 40 - Probability Distribution Functions - PDF, PMF & CDF | DSMP 2023",
+      "channel": "CampusX",
+      "lesson": "events-overlap",
+      "tags": [
+        "events-and-their-probabilities"
+      ],
+      "startSec": 650,
+      "endSec": 3043,
+      "misses": "Watch sample (n − 1) vs population (n) variance and distinguish PMF/PDF values from cumulative CDF probabilities."
+    }
+  ],
+  "s1-scales": [
+    {
+      "lang": "english",
+      "videoId": "LuBD49SFpWs",
+      "title": "Scales of Measurement - Nominal, Ordinal, Interval, & Ratio Scale Data",
+      "channel": "The Organic Chemistry Tutor",
+      "lesson": "types",
+      "tags": [
+        "scales-of-measurement-and-types-of-data"
+      ],
+      "startSec": 36,
+      "endSec": 668,
+      "misses": "Watch sample (n − 1) vs population (n) variance and distinguish PMF/PDF values from cumulative CDF probabilities."
+    }
+  ]
+}

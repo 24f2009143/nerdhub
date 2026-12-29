@@ -1,0 +1,609 @@
+{
+  "sc-awk": [
+    {
+      "lang": "english",
+      "videoId": "dv4kmOydWyI",
+      "title": "sed, awk, and grep Unix Commands - Bash Scripting Course (pt28)",
+      "channel": "You Suck at Programming",
+      "lesson": "sc-awk-1",
+      "tags": [
+        "awk-arrays-grouping-and-summary-stats",
+        "awk-filtering-regex-and-end-blocks",
+        "awk-fnr-nr-joins-and-file-switching",
+        "awk-fs-ofs-nf-and-nr-behavior",
+        "awk-multi-file-join-and-bonus-aggregation"
+      ],
+      "startSec": 581,
+      "endSec": 805,
+      "misses": "POSIX/GNU flags, quoting rules (`'...'` vs `\"...\"`) and BRE vs ERE escaping decide exam outputs — test every character."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "F4Zo1NuE_rY",
+      "title": "Master Linux AWK: From Basics to Advanced Techniques | Hindi | MPrashant",
+      "channel": "M Prashant",
+      "lesson": "sc-awk-1",
+      "tags": [
+        "awk-arrays-grouping-and-summary-stats",
+        "awk-filtering-regex-and-end-blocks",
+        "awk-fnr-nr-joins-and-file-switching",
+        "awk-fs-ofs-nf-and-nr-behavior",
+        "awk-multi-file-join-and-bonus-aggregation"
+      ],
+      "startSec": 33,
+      "endSec": 2227,
+      "misses": "POSIX/GNU flags, quoting rules (`'...'` vs `\"...\"`) and BRE vs ERE escaping decide exam outputs — test every character."
+    }
+  ],
+  "sc-env": [
+    {
+      "lang": "hinglish",
+      "videoId": "4L7r-Y_OSyE",
+      "title": "How to set Environment Variables in Linux? [HINDI]",
+      "channel": "M Prashant",
+      "lesson": "sc-env-5",
+      "tags": [
+        "shell-environment-variables-and-ps1"
+      ],
+      "startSec": 0,
+      "endSec": 1181,
+      "misses": "POSIX/GNU flags, quoting rules (`'...'` vs `\"...\"`) and BRE vs ERE escaping decide exam outputs — test every character."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "Ync6SdB51Z4",
+      "title": "Understand Cron Job in Linux with Practical Example [HINDI] | MPrashant",
+      "channel": "M Prashant",
+      "lesson": "sc-env-2",
+      "tags": [
+        "environment-variable-export-and-child-scope"
+      ],
+      "startSec": 1016,
+      "endSec": 1138,
+      "misses": "POSIX/GNU flags, quoting rules (`'...'` vs `\"...\"`) and BRE vs ERE escaping decide exam outputs — test every character."
+    }
+  ],
+  "sc-files": [
+    {
+      "lang": "hinglish",
+      "videoId": "BTadtdrC1jU",
+      "title": "Absolute Path and Relative Path | Easy Explanation In Hindi | Rajnath Prasad |",
+      "channel": "Rajnath Prasad",
+      "lesson": "sc-files-3",
+      "tags": [
+        "relative-and-absolute-cd-paths"
+      ],
+      "startSec": 0,
+      "endSec": 380,
+      "misses": "POSIX/GNU flags, quoting rules (`'...'` vs `\"...\"`) and BRE vs ERE escaping decide exam outputs — test every character."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "djR1Q_bVHok",
+      "title": "Understand Linux Hard & Soft Links | Linux LN command [HINDI]",
+      "channel": "M Prashant",
+      "lesson": "sc-files-1",
+      "tags": [
+        "inodes-hard-links-and-symlinks"
+      ],
+      "startSec": 0,
+      "endSec": 921,
+      "misses": "POSIX/GNU flags, quoting rules (`'...'` vs `\"...\"`) and BRE vs ERE escaping decide exam outputs — test every character."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "qddo-_RorjA",
+      "title": "Changing File & Directory Permissions with Symbolic & Octal Methods | Master Linux in Hindi | Part 4",
+      "channel": "DevOps with Prashant",
+      "lesson": "sc-files-2",
+      "tags": [
+        "octal-and-symbolic-file-permissions"
+      ],
+      "startSec": 33,
+      "endSec": 1118,
+      "misses": "POSIX/GNU flags, quoting rules (`'...'` vs `\"...\"`) and BRE vs ERE escaping decide exam outputs — test every character."
+    }
+  ],
+  "sc-find": [
+    {
+      "lang": "english",
+      "videoId": "kkzB3vat31U",
+      "title": "Regular Expressions (regex) in pure Bash (no grep!) - Bash Scripting Course (pt47)",
+      "channel": "You Suck at Programming",
+      "lesson": "sc-find-1",
+      "tags": [
+        "find-filtering-and-grep-pipelines"
+      ],
+      "startSec": 93,
+      "endSec": 459,
+      "misses": "POSIX/GNU flags, quoting rules (`'...'` vs `\"...\"`) and BRE vs ERE escaping decide exam outputs — test every character."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "q7_kgvJsk0s",
+      "title": "Linux Compression: tar, gzip, and zip Commands Explained",
+      "channel": "M Prashant",
+      "lesson": "sc-find-4",
+      "tags": [
+        "tar-with-compression-pipelines"
+      ],
+      "startSec": 0,
+      "endSec": 674,
+      "misses": "POSIX/GNU flags, quoting rules (`'...'` vs `\"...\"`) and BRE vs ERE escaping decide exam outputs — test every character."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "n_tucYzJo7w",
+      "title": "How to Use Linux Grep Command? | 15 UseCases of Grep Command",
+      "channel": "MPrashant Academy",
+      "lesson": "sc-find-1",
+      "tags": [
+        "find-filtering-and-grep-pipelines"
+      ],
+      "startSec": 133,
+      "endSec": 918,
+      "misses": "POSIX/GNU flags, quoting rules (`'...'` vs `\"...\"`) and BRE vs ERE escaping decide exam outputs — test every character."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "uF7hFCThf4g",
+      "title": "How to Use Pipe in Linux | Linux TEE and XARGS Command [HINDI]",
+      "channel": "M Prashant",
+      "lesson": "sc-find-2",
+      "tags": [
+        "find-with-xargs-and-head"
+      ],
+      "startSec": 220,
+      "endSec": 479,
+      "misses": "POSIX/GNU flags, quoting rules (`'...'` vs `\"...\"`) and BRE vs ERE escaping decide exam outputs — test every character."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "uF7hFCThf4g",
+      "title": "How to Use Pipe in Linux | Linux TEE and XARGS Command [HINDI]",
+      "channel": "M Prashant",
+      "lesson": "sc-find-9",
+      "tags": [
+        "xargs-l-n-and-i-behavior"
+      ],
+      "startSec": 900,
+      "endSec": 1166,
+      "misses": "POSIX/GNU flags, quoting rules (`'...'` vs `\"...\"`) and BRE vs ERE escaping decide exam outputs — test every character."
+    }
+  ],
+  "sc-pipes": [
+    {
+      "lang": "english",
+      "videoId": "kkzB3vat31U",
+      "title": "Regular Expressions (regex) in pure Bash (no grep!) - Bash Scripting Course (pt47)",
+      "channel": "You Suck at Programming",
+      "lesson": "sc-pipes-1",
+      "tags": [
+        "cut-tr-sort-uniq-and-slicing-pipelines"
+      ],
+      "startSec": 93,
+      "endSec": 305,
+      "misses": "POSIX/GNU flags, quoting rules (`'...'` vs `\"...\"`) and BRE vs ERE escaping decide exam outputs — test every character."
+    },
+    {
+      "lang": "english",
+      "videoId": "FL7K2A2KH7g",
+      "title": "Linux SHELL SCRIPTING in ONE VIDEO For Beginners 2025 [ENGLISH] | MPrashant",
+      "channel": "MPrashant Academy",
+      "lesson": "sc-pipes-2",
+      "tags": [
+        "i-o-redirection-and-exit-status-chaining"
+      ],
+      "startSec": 7113,
+      "endSec": 7320,
+      "misses": "POSIX/GNU flags, quoting rules (`'...'` vs `\"...\"`) and BRE vs ERE escaping decide exam outputs — test every character."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "lRokPC5ZrPU",
+      "title": "Linux Redirects | Linux Stdin Stdout Stderr [HINDI]",
+      "channel": "M Prashant",
+      "lesson": "sc-pipes-2",
+      "tags": [
+        "i-o-redirection-and-exit-status-chaining",
+        "stdout-stderr-and-tee-pipelines"
+      ],
+      "startSec": 0,
+      "endSec": 853,
+      "misses": "POSIX/GNU flags, quoting rules (`'...'` vs `\"...\"`) and BRE vs ERE escaping decide exam outputs — test every character."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "qim565HAwCc",
+      "title": "Text Processing Commands - cut, tr, wc, sort, uniq | Master Linux in Hindi | Part 8",
+      "channel": "DevOps with Prashant",
+      "lesson": "sc-pipes-1",
+      "tags": [
+        "cut-tr-sort-uniq-and-slicing-pipelines"
+      ],
+      "startSec": 0,
+      "endSec": 618,
+      "misses": "POSIX/GNU flags, quoting rules (`'...'` vs `\"...\"`) and BRE vs ERE escaping decide exam outputs — test every character."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "uF7hFCThf4g",
+      "title": "How to Use Pipe in Linux | Linux TEE and XARGS Command [HINDI]",
+      "channel": "M Prashant",
+      "lesson": "sc-pipes-3",
+      "tags": [
+        "brace-expansion-and-downstream-filters"
+      ],
+      "startSec": 51,
+      "endSec": 220,
+      "misses": "POSIX/GNU flags, quoting rules (`'...'` vs `\"...\"`) and BRE vs ERE escaping decide exam outputs — test every character."
+    }
+  ],
+  "sc-procs": [
+    {
+      "lang": "english",
+      "videoId": "FL7K2A2KH7g",
+      "title": "Linux SHELL SCRIPTING in ONE VIDEO For Beginners 2025 [ENGLISH] | MPrashant",
+      "channel": "MPrashant Academy",
+      "lesson": "sc-procs-5",
+      "tags": [
+        "crontab-entry-with-redirection"
+      ],
+      "startSec": 7113,
+      "endSec": 7320,
+      "misses": "POSIX/GNU flags, quoting rules (`'...'` vs `\"...\"`) and BRE vs ERE escaping decide exam outputs — test every character."
+    },
+    {
+      "lang": "english",
+      "videoId": "FL7K2A2KH7g",
+      "title": "Linux SHELL SCRIPTING in ONE VIDEO For Beginners 2025 [ENGLISH] | MPrashant",
+      "channel": "MPrashant Academy",
+      "lesson": "sc-procs-2",
+      "tags": [
+        "background-jobs-pids-and-kill-signals"
+      ],
+      "startSec": 7396,
+      "endSec": 7586,
+      "misses": "POSIX/GNU flags, quoting rules (`'...'` vs `\"...\"`) and BRE vs ERE escaping decide exam outputs — test every character."
+    },
+    {
+      "lang": "english",
+      "videoId": "FL7K2A2KH7g",
+      "title": "Linux SHELL SCRIPTING in ONE VIDEO For Beginners 2025 [ENGLISH] | MPrashant",
+      "channel": "MPrashant Academy",
+      "lesson": "sc-procs-1",
+      "tags": [
+        "cron-expression-schedule-matching",
+        "file-watcher-and-cron-execution"
+      ],
+      "startSec": 7800,
+      "endSec": 8148,
+      "misses": "POSIX/GNU flags, quoting rules (`'...'` vs `\"...\"`) and BRE vs ERE escaping decide exam outputs — test every character."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "Ync6SdB51Z4",
+      "title": "Understand Cron Job in Linux with Practical Example [HINDI] | MPrashant",
+      "channel": "M Prashant",
+      "lesson": "sc-procs-1",
+      "tags": [
+        "cron-expression-schedule-matching",
+        "crontab-entry-with-redirection",
+        "file-watcher-and-cron-execution"
+      ],
+      "startSec": 0,
+      "endSec": 1138,
+      "misses": "POSIX/GNU flags, quoting rules (`'...'` vs `\"...\"`) and BRE vs ERE escaping decide exam outputs — test every character."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "kmk3_kEiJvk",
+      "title": "How to Manage Processes on Linux with nohup, nice, bg, fg, jobs Commands",
+      "channel": "M Prashant",
+      "lesson": "sc-procs-4",
+      "tags": [
+        "ps-top-pipeline-filtering-and-kill"
+      ],
+      "startSec": 32,
+      "endSec": 1056,
+      "misses": "POSIX/GNU flags, quoting rules (`'...'` vs `\"...\"`) and BRE vs ERE escaping decide exam outputs — test every character."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "kmk3_kEiJvk",
+      "title": "How to Manage Processes on Linux with nohup, nice, bg, fg, jobs Commands",
+      "channel": "M Prashant",
+      "lesson": "sc-procs-2",
+      "tags": [
+        "background-jobs-pids-and-kill-signals"
+      ],
+      "startSec": 714,
+      "endSec": 1056,
+      "misses": "POSIX/GNU flags, quoting rules (`'...'` vs `\"...\"`) and BRE vs ERE escaping decide exam outputs — test every character."
+    }
+  ],
+  "sc-regex": [
+    {
+      "lang": "english",
+      "videoId": "dv4kmOydWyI",
+      "title": "sed, awk, and grep Unix Commands - Bash Scripting Course (pt28)",
+      "channel": "You Suck at Programming",
+      "lesson": "sc-regex-2",
+      "tags": [
+        "grep-inside-conditionals-and-pipelines"
+      ],
+      "startSec": 0,
+      "endSec": 1018,
+      "misses": "POSIX/GNU flags, quoting rules (`'...'` vs `\"...\"`) and BRE vs ERE escaping decide exam outputs — test every character."
+    },
+    {
+      "lang": "english",
+      "videoId": "kkzB3vat31U",
+      "title": "Regular Expressions (regex) in pure Bash (no grep!) - Bash Scripting Course (pt47)",
+      "channel": "You Suck at Programming",
+      "lesson": "sc-regex-5",
+      "tags": [
+        "grep-egrep-options-and-line-counting"
+      ],
+      "startSec": 93,
+      "endSec": 459,
+      "misses": "POSIX/GNU flags, quoting rules (`'...'` vs `\"...\"`) and BRE vs ERE escaping decide exam outputs — test every character."
+    },
+    {
+      "lang": "english",
+      "videoId": "kkzB3vat31U",
+      "title": "Regular Expressions (regex) in pure Bash (no grep!) - Bash Scripting Course (pt47)",
+      "channel": "You Suck at Programming",
+      "lesson": "sc-regex-6",
+      "tags": [
+        "bre-character-classes-and-quantifiers",
+        "bre-ere-and-pcre-backreferences",
+        "ere-anchors-classes-and-alternation",
+        "regex-for-dates-ids-ips-and-tags"
+      ],
+      "startSec": 305,
+      "endSec": 459,
+      "misses": "POSIX/GNU flags, quoting rules (`'...'` vs `\"...\"`) and BRE vs ERE escaping decide exam outputs — test every character."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "gkQHAy6Zdrg",
+      "title": "What is Linux Pgrep, Fgrep, ZGrep, PDFGrep, Egrep, Grep Commands | MPrashant",
+      "channel": "M Prashant",
+      "lesson": "sc-regex-1",
+      "tags": [
+        "ere-anchors-classes-and-alternation"
+      ],
+      "startSec": 0,
+      "endSec": 482,
+      "misses": "POSIX/GNU flags, quoting rules (`'...'` vs `\"...\"`) and BRE vs ERE escaping decide exam outputs — test every character."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "n_tucYzJo7w",
+      "title": "How to Use Linux Grep Command? | 15 UseCases of Grep Command",
+      "channel": "MPrashant Academy",
+      "lesson": "sc-regex-6",
+      "tags": [
+        "bre-character-classes-and-quantifiers",
+        "grep-egrep-options-and-line-counting",
+        "grep-inside-conditionals-and-pipelines",
+        "regex-for-dates-ids-ips-and-tags"
+      ],
+      "startSec": 133,
+      "endSec": 918,
+      "misses": "POSIX/GNU flags, quoting rules (`'...'` vs `\"...\"`) and BRE vs ERE escaping decide exam outputs — test every character."
+    }
+  ],
+  "sc-scripting": [
+    {
+      "lang": "english",
+      "videoId": "FL7K2A2KH7g",
+      "title": "Linux SHELL SCRIPTING in ONE VIDEO For Beginners 2025 [ENGLISH] | MPrashant",
+      "channel": "MPrashant Academy",
+      "lesson": "sc-scripting-3",
+      "tags": [
+        "if-case-logic-and-file-tests"
+      ],
+      "startSec": 201,
+      "endSec": 416,
+      "misses": "POSIX/GNU flags, quoting rules (`'...'` vs `\"...\"`) and BRE vs ERE escaping decide exam outputs — test every character."
+    },
+    {
+      "lang": "english",
+      "videoId": "FL7K2A2KH7g",
+      "title": "Linux SHELL SCRIPTING in ONE VIDEO For Beginners 2025 [ENGLISH] | MPrashant",
+      "channel": "MPrashant Academy",
+      "lesson": "sc-scripting-1",
+      "tags": [
+        "for-while-loop-and-read-tracing",
+        "shell-script-output-and-bug-fixing"
+      ],
+      "startSec": 2724,
+      "endSec": 5092,
+      "misses": "POSIX/GNU flags, quoting rules (`'...'` vs `\"...\"`) and BRE vs ERE escaping decide exam outputs — test every character."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "CeCah9nD9XE",
+      "title": "Shell Scripting in 20 Minutes - Crash Course | In One Video for Beginners | MPrashant",
+      "channel": "M Prashant",
+      "lesson": "sc-scripting-1",
+      "tags": [
+        "for-while-loop-and-read-tracing"
+      ],
+      "startSec": 115,
+      "endSec": 209,
+      "misses": "POSIX/GNU flags, quoting rules (`'...'` vs `\"...\"`) and BRE vs ERE escaping decide exam outputs — test every character."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "CeCah9nD9XE",
+      "title": "Shell Scripting in 20 Minutes - Crash Course | In One Video for Beginners | MPrashant",
+      "channel": "M Prashant",
+      "lesson": "sc-scripting-4",
+      "tags": [
+        "shell-script-output-and-bug-fixing"
+      ],
+      "startSec": 333,
+      "endSec": 820,
+      "misses": "POSIX/GNU flags, quoting rules (`'...'` vs `\"...\"`) and BRE vs ERE escaping decide exam outputs — test every character."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "CeCah9nD9XE",
+      "title": "Shell Scripting in 20 Minutes - Crash Course | In One Video for Beginners | MPrashant",
+      "channel": "M Prashant",
+      "lesson": "sc-scripting-3",
+      "tags": [
+        "if-case-logic-and-file-tests"
+      ],
+      "startSec": 480,
+      "endSec": 791,
+      "misses": "POSIX/GNU flags, quoting rules (`'...'` vs `\"...\"`) and BRE vs ERE escaping decide exam outputs — test every character."
+    }
+  ],
+  "sc-sed": [
+    {
+      "lang": "english",
+      "videoId": "dv4kmOydWyI",
+      "title": "sed, awk, and grep Unix Commands - Bash Scripting Course (pt28)",
+      "channel": "You Suck at Programming",
+      "lesson": "sc-sed-3",
+      "tags": [
+        "sed-bre-ere-backreferences-and-swaps",
+        "sed-line-addressing-and-deletion",
+        "sed-n-p-d-hold-space-and-labels",
+        "sed-scripting-and-transformations",
+        "sed-substitution-flags-and-cleaning"
+      ],
+      "startSec": 387,
+      "endSec": 581,
+      "misses": "POSIX/GNU flags, quoting rules (`'...'` vs `\"...\"`) and BRE vs ERE escaping decide exam outputs — test every character."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "TITuj0awPy8",
+      "title": "How shell scripting works | How Bash Script write | Learn in Hindi / Urdu",
+      "channel": "Live with Shahid Khan",
+      "lesson": "sc-sed-5",
+      "tags": [
+        "sed-scripting-and-transformations"
+      ],
+      "startSec": 0,
+      "endSec": 550,
+      "misses": "POSIX/GNU flags, quoting rules (`'...'` vs `\"...\"`) and BRE vs ERE escaping decide exam outputs — test every character."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "SJTJVb5w45E",
+      "title": "Linux AWK vs SED vs GREP | Pro Commands Linux For DevOps (Day 5)",
+      "channel": "TrainWithShubham",
+      "lesson": "sc-sed-3",
+      "tags": [
+        "sed-bre-ere-backreferences-and-swaps",
+        "sed-line-addressing-and-deletion",
+        "sed-n-p-d-hold-space-and-labels",
+        "sed-substitution-flags-and-cleaning"
+      ],
+      "startSec": 1260,
+      "endSec": 1920,
+      "misses": "POSIX/GNU flags, quoting rules (`'...'` vs `\"...\"`) and BRE vs ERE escaping decide exam outputs — test every character."
+    }
+  ],
+  "sc-tools": [
+    {
+      "lang": "english",
+      "videoId": "9K8lB61dl3Y",
+      "title": "Lecture 5: Version Control and Git",
+      "channel": "Missing Semester",
+      "lesson": "sc-tools-1",
+      "tags": [
+        "git-status-and-staging-state"
+      ],
+      "startSec": 2085,
+      "endSec": 2317,
+      "misses": "POSIX/GNU flags, quoting rules (`'...'` vs `\"...\"`) and BRE vs ERE escaping decide exam outputs — test every character."
+    },
+    {
+      "lang": "english",
+      "videoId": "Wz50FvGG6xU",
+      "title": "Lecture 11: Q&A (2020)",
+      "channel": "Missing Semester",
+      "lesson": "sc-tools-4",
+      "tags": [
+        "nano-ed-vi-and-emacs-comparison",
+        "vi-vim-and-emacs-key-sequences"
+      ],
+      "startSec": 2473,
+      "endSec": 3041,
+      "misses": "POSIX/GNU flags, quoting rules (`'...'` vs `\"...\"`) and BRE vs ERE escaping decide exam outputs — test every character."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "YuTfG-mVRlA",
+      "title": "How to Use Linux Netstat Command to Troubleshoot Network Issues | Netstat Command In Hindi",
+      "channel": "M Prashant",
+      "lesson": "sc-tools-6",
+      "tags": [
+        "dns-ports-and-network-troubleshooting"
+      ],
+      "startSec": 0,
+      "endSec": 862,
+      "misses": "POSIX/GNU flags, quoting rules (`'...'` vs `\"...\"`) and BRE vs ERE escaping decide exam outputs — test every character."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "sUIoV48rxVE",
+      "title": "Learn How to use vi / vim editor in Linux with examples in Hindi | MPrashant",
+      "channel": "M Prashant",
+      "lesson": "sc-tools-4",
+      "tags": [
+        "nano-ed-vi-and-emacs-comparison",
+        "vi-vim-and-emacs-key-sequences"
+      ],
+      "startSec": 0,
+      "endSec": 1410,
+      "misses": "POSIX/GNU flags, quoting rules (`'...'` vs `\"...\"`) and BRE vs ERE escaping decide exam outputs — test every character."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "uwyP5SNlQAU",
+      "title": "Git and GitHUB For Beginners In One Video [HINDI] | MPrashant",
+      "channel": "M Prashant",
+      "lesson": "sc-tools-1",
+      "tags": [
+        "git-status-and-staging-state"
+      ],
+      "startSec": 271,
+      "endSec": 2614,
+      "misses": "POSIX/GNU flags, quoting rules (`'...'` vs `\"...\"`) and BRE vs ERE escaping decide exam outputs — test every character."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "AB3J8ufDYHQ",
+      "title": "Complete Git and GitHub Tutorial for Beginners in Hindi (2027) | Full Course",
+      "channel": "CodeWithHarry",
+      "lesson": "sc-tools-7",
+      "tags": [
+        "git-branching-and-merge-conflicts"
+      ],
+      "startSec": 3358,
+      "endSec": 4417,
+      "misses": "POSIX/GNU flags, quoting rules (`'...'` vs `\"...\"`) and BRE vs ERE escaping decide exam outputs — test every character."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "uwyP5SNlQAU",
+      "title": "Git and GitHUB For Beginners In One Video [HINDI] | MPrashant",
+      "channel": "M Prashant",
+      "lesson": "sc-tools-8",
+      "tags": [
+        "git-remotes-push-and-workflows"
+      ],
+      "startSec": 3583,
+      "endSec": 4337,
+      "misses": "POSIX/GNU flags, quoting rules (`'...'` vs `\"...\"`) and BRE vs ERE escaping decide exam outputs — test every character."
+    }
+  ]
+}

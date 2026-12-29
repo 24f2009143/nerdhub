@@ -1,0 +1,635 @@
+{
+  "bd-acct": [
+    {
+      "lang": "english",
+      "videoId": "ELddtcZouP0",
+      "title": "Business Budgeting 101 - Learn the basics of business budgeting",
+      "channel": "Financial Tech Lab by Clara CFO Group",
+      "lesson": "bd-acct-1",
+      "tags": [
+        "cost-sheets-classification-and-budgeting"
+      ],
+      "startSec": 0,
+      "endSec": 102,
+      "misses": "Double-check units, denominators (margin vs markup, average vs ending inventory) and exact Excel function syntax."
+    },
+    {
+      "lang": "english",
+      "videoId": "DiVPAjgmnj0",
+      "title": "The CASH FLOW STATEMENT for BEGINNERS",
+      "channel": "Accounting Stuff",
+      "lesson": "bd-acct-2",
+      "tags": [
+        "accounts-depreciation-and-cash-flow",
+        "integrated-p-l-and-balance-sheet-case"
+      ],
+      "startSec": 18,
+      "endSec": 910,
+      "misses": "Double-check units, denominators (margin vs markup, average vs ending inventory) and exact Excel function syntax."
+    },
+    {
+      "lang": "english",
+      "videoId": "CMv1zlZhb4Q",
+      "title": "The BALANCE SHEET for BEGINNERS (Full Example)",
+      "channel": "Accounting Stuff",
+      "lesson": "bd-acct-1",
+      "tags": [
+        "company-financial-table-analysis",
+        "income-statement-and-balance-sheet-items"
+      ],
+      "startSec": 33,
+      "endSec": 418,
+      "misses": "Double-check units, denominators (margin vs markup, average vs ending inventory) and exact Excel function syntax."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "P4kA96ficmg",
+      "title": "Trading A/c, Profit and Loss A/c and Balance Sheet | Numerical Problem",
+      "channel": "CWG for BCom",
+      "lesson": "bd-acct-3",
+      "tags": [
+        "income-statement-and-balance-sheet-items"
+      ],
+      "startSec": 0,
+      "endSec": 1696,
+      "misses": "Double-check units, denominators (margin vs markup, average vs ending inventory) and exact Excel function syntax."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "VCOiWLklgSw",
+      "title": "CA Explains: Detailed Analysis Of Financial Statements Of Company - How To Read Balance Sheet",
+      "channel": "CA Piyush Gupta Sir (Smartious)",
+      "lesson": "bd-acct-1",
+      "tags": [
+        "company-financial-table-analysis"
+      ],
+      "startSec": 0,
+      "endSec": 1201,
+      "misses": "Double-check units, denominators (margin vs markup, average vs ending inventory) and exact Excel function syntax."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "FQ1mjJPvCdM",
+      "title": "Cash Flow Statement Class 12 | L1 Complete Concept & All Adjustments | CA Parag Gupta",
+      "channel": "CA Parag Gupta",
+      "lesson": "bd-acct-2",
+      "tags": [
+        "accounts-depreciation-and-cash-flow"
+      ],
+      "startSec": 84,
+      "endSec": 1734,
+      "misses": "Double-check units, denominators (margin vs markup, average vs ending inventory) and exact Excel function syntax."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "LhX_9EB3Uew",
+      "title": "3 Financial Statements Explained | P&L, Balance Sheet and Cash Flow | Complete Guide by Kuldeep Sir",
+      "channel": "PW Skills - Finance",
+      "lesson": "bd-acct-2",
+      "tags": [
+        "integrated-p-l-and-balance-sheet-case"
+      ],
+      "startSec": 1869,
+      "endSec": 3859,
+      "misses": "Double-check units, denominators (margin vs markup, average vs ending inventory) and exact Excel function syntax."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "gaVikfOTpO4",
+      "title": "CA Inter Costing: Budget & Budgetary Control | One Shot | Revision | May 2026 | CA Sunil Keswani",
+      "channel": "CA Intermediate by PW",
+      "lesson": "bd-acct-1",
+      "tags": [
+        "cost-sheets-classification-and-budgeting"
+      ],
+      "startSec": 7878,
+      "endSec": 8156,
+      "misses": "Double-check units, denominators (margin vs markup, average vs ending inventory) and exact Excel function syntax."
+    }
+  ],
+  "bd-credit": [
+    {
+      "lang": "english",
+      "videoId": "AlcPw6hf35c",
+      "title": "Payment Fundamentals: Learn Fintech & Digital Payments",
+      "channel": "NextGen Learning",
+      "lesson": "bd-credit-1",
+      "tags": [
+        "digital-payments-and-fintech-metrics"
+      ],
+      "startSec": 0,
+      "endSec": 835,
+      "misses": "Double-check units, denominators (margin vs markup, average vs ending inventory) and exact Excel function syntax."
+    },
+    {
+      "lang": "english",
+      "videoId": "4_GoWaMLGHI",
+      "title": "3 Liquidity Ratios You Should Know",
+      "channel": "Accounting Stuff",
+      "lesson": "bd-credit-3",
+      "tags": [
+        "liquidity-and-working-capital-ratios"
+      ],
+      "startSec": 34,
+      "endSec": 258,
+      "misses": "Double-check units, denominators (margin vs markup, average vs ending inventory) and exact Excel function syntax."
+    },
+    {
+      "lang": "english",
+      "videoId": "vO_Ce1BdOro",
+      "title": "Credit Score Explained | How To Increase Credit Score | Case Study | Rahul Malodia",
+      "channel": "CA Rahul Malodia",
+      "lesson": "bd-credit-2",
+      "tags": [
+        "credit-scoring-approvals-and-risk-ranking"
+      ],
+      "startSec": 122,
+      "endSec": 999,
+      "misses": "Double-check units, denominators (margin vs markup, average vs ending inventory) and exact Excel function syntax."
+    },
+    {
+      "lang": "english",
+      "videoId": "3W_LwpeG8c8",
+      "title": "FINANCIAL RATIOS: How to Analyze Financial Statements",
+      "channel": "Accounting Stuff",
+      "lesson": "bd-credit-1",
+      "tags": [
+        "margins-roe-roa-and-turnover-ratios"
+      ],
+      "startSec": 227,
+      "endSec": 457,
+      "misses": "Double-check units, denominators (margin vs markup, average vs ending inventory) and exact Excel function syntax."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "28gvzJIaVIo",
+      "title": "Accounting Ratios Class 12 | L2 Activity & Profitability Ratios | CA Parag Gupta",
+      "channel": "CA Parag Gupta",
+      "lesson": "bd-credit-1",
+      "tags": [
+        "margins-roe-roa-and-turnover-ratios"
+      ],
+      "startSec": 750,
+      "endSec": 1050,
+      "misses": "Double-check units, denominators (margin vs markup, average vs ending inventory) and exact Excel function syntax."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "rlGEQc8P5vM",
+      "title": "Accounting Ratios Class 12 | L1 Liquidity & Solvency Ratios | CA Parag Gupta",
+      "channel": "CA Parag Gupta",
+      "lesson": "bd-credit-3",
+      "tags": [
+        "liquidity-and-working-capital-ratios"
+      ],
+      "startSec": 1890,
+      "endSec": 2940,
+      "misses": "Double-check units, denominators (margin vs markup, average vs ending inventory) and exact Excel function syntax."
+    }
+  ],
+  "bd-data": [
+    {
+      "lang": "english",
+      "videoId": "WpX2F2BS3Qc",
+      "title": "What is Data Cleaning? | Data Fundamentals for Beginners",
+      "channel": "Alex The Analyst",
+      "lesson": "bd-data-6",
+      "tags": [
+        "sql-joins-tidy-data-and-data-quality"
+      ],
+      "startSec": 27,
+      "endSec": 385,
+      "misses": "Double-check units, denominators (margin vs markup, average vs ending inventory) and exact Excel function syntax."
+    },
+    {
+      "lang": "english",
+      "videoId": "oCc6VU2kYQI",
+      "title": "Pareto Analysis (how to create a Pareto Chart, analyze results, and understand the 80 20 Rule)",
+      "channel": "RISR Careers",
+      "lesson": "bd-data-1",
+      "tags": [
+        "pareto-chart-and-80-20-interpretation"
+      ],
+      "startSec": 79,
+      "endSec": 723,
+      "misses": "Double-check units, denominators (margin vs markup, average vs ending inventory) and exact Excel function syntax."
+    },
+    {
+      "lang": "english",
+      "videoId": "gTK5rNhWJyA",
+      "title": "Full Project in Excel with Interactive Dashboard | Excel Tutorial for Beginners",
+      "channel": "Rishabh Mishra",
+      "lesson": "bd-data-3",
+      "tags": [
+        "chart-selection-and-dashboard-reading"
+      ],
+      "startSec": 1892,
+      "endSec": 2096,
+      "misses": "Double-check units, denominators (margin vs markup, average vs ending inventory) and exact Excel function syntax."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "GzOfchSQ-0Q",
+      "title": "CY: Pareto Analysis | 80/20 Rule | CA Final Costing",
+      "channel": "CA Yearners",
+      "lesson": "bd-data-1",
+      "tags": [
+        "pareto-chart-and-80-20-interpretation"
+      ],
+      "startSec": 0,
+      "endSec": 279,
+      "misses": "Double-check units, denominators (margin vs markup, average vs ending inventory) and exact Excel function syntax."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "FykypRgTdT8",
+      "title": "PG ONE SHOT Marketing Management | Class 12 Business Studies | Full Chapter | Boards 2027",
+      "channel": "CA Parag Gupta",
+      "lesson": "bd-data-5",
+      "tags": [
+        "distributions-outliers-and-simpson-paradox"
+      ],
+      "startSec": 2520,
+      "endSec": 2880,
+      "misses": "Double-check units, denominators (margin vs markup, average vs ending inventory) and exact Excel function syntax."
+    }
+  ],
+  "bd-econ": [
+    {
+      "lang": "english",
+      "videoId": "e_Lhe5NCdD8",
+      "title": "Income Elasticity of Demand | A-Level Business",
+      "channel": "Academic Plus",
+      "lesson": "bd-econ-3",
+      "tags": [
+        "price-and-income-elasticity-calculation"
+      ],
+      "startSec": 26,
+      "endSec": 209,
+      "misses": "Double-check units, denominators (margin vs markup, average vs ending inventory) and exact Excel function syntax."
+    },
+    {
+      "lang": "english",
+      "videoId": "C3m9FC3T3vw",
+      "title": "Short-Run Cost Curves (Part 3)- Micro Topic 3.2",
+      "channel": "Jacob Clifford",
+      "lesson": "bd-econ-1",
+      "tags": [
+        "cost-curves-and-atc-avc-mc-analysis"
+      ],
+      "startSec": 34,
+      "endSec": 185,
+      "misses": "Double-check units, denominators (margin vs markup, average vs ending inventory) and exact Excel function syntax."
+    },
+    {
+      "lang": "english",
+      "videoId": "BnrBRuoVefY",
+      "title": "GDP and the Circular Flow- Macro Topic 2.1",
+      "channel": "Jacob Clifford",
+      "lesson": "bd-econ-4",
+      "tags": [
+        "circular-flow-and-economic-indicators"
+      ],
+      "startSec": 49,
+      "endSec": 375,
+      "misses": "Double-check units, denominators (margin vs markup, average vs ending inventory) and exact Excel function syntax."
+    },
+    {
+      "lang": "english",
+      "videoId": "dtogEnIgjBg",
+      "title": "Supply, Demand and Market Equilibrium | Principles of Economics | From A Business Professor",
+      "channel": "Business School 101",
+      "lesson": "bd-econ-2",
+      "tags": [
+        "supply-demand-curves-and-equilibrium"
+      ],
+      "startSec": 156,
+      "endSec": 355,
+      "misses": "Double-check units, denominators (margin vs markup, average vs ending inventory) and exact Excel function syntax."
+    },
+    {
+      "lang": "english",
+      "videoId": "vnQQJrtiat8",
+      "title": "Production Possibility Curve/Frontier (PPC/PPF) Explained",
+      "channel": "Sanira Waas | Study Lab LK",
+      "lesson": "bd-econ-1",
+      "tags": [
+        "price-controls-taxes-and-ppf"
+      ],
+      "startSec": 262,
+      "endSec": 395,
+      "misses": "Double-check units, denominators (margin vs markup, average vs ending inventory) and exact Excel function syntax."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "F-f9j35DMA4",
+      "title": "Simple Applications of Tools of Demand and Supply Curves - Rationing, floors, ceiling and FAD Theory",
+      "channel": "CA Parag Gupta CUET",
+      "lesson": "bd-econ-2",
+      "tags": [
+        "supply-demand-curves-and-equilibrium"
+      ],
+      "startSec": 0,
+      "endSec": 582,
+      "misses": "Double-check units, denominators (margin vs markup, average vs ending inventory) and exact Excel function syntax."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "P_zOTCeGdGo",
+      "title": "Average Cost and Marginal Cost Class XII Economics by S K Agarwala",
+      "channel": "GBP - Higher Education (Classes 9 to 12)",
+      "lesson": "bd-econ-1",
+      "tags": [
+        "cost-curves-and-atc-avc-mc-analysis"
+      ],
+      "startSec": 0,
+      "endSec": 730,
+      "misses": "Double-check units, denominators (margin vs markup, average vs ending inventory) and exact Excel function syntax."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "QbDQvZtLfLs",
+      "title": "Circular Flow of Income | Chapter 1 | National Income | Macro Economics | Class 12",
+      "channel": "Rajat Arora",
+      "lesson": "bd-econ-4",
+      "tags": [
+        "circular-flow-and-economic-indicators"
+      ],
+      "startSec": 0,
+      "endSec": 1931,
+      "misses": "Double-check units, denominators (margin vs markup, average vs ending inventory) and exact Excel function syntax."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "om_4z3v2j0Q",
+      "title": "Price elasticity of demand. Types of price elasticity. ECONOMICS",
+      "channel": "ELECTRICAL HUB",
+      "lesson": "bd-econ-3",
+      "tags": [
+        "price-and-income-elasticity-calculation"
+      ],
+      "startSec": 0,
+      "endSec": 656,
+      "misses": "Double-check units, denominators (margin vs markup, average vs ending inventory) and exact Excel function syntax."
+    }
+  ],
+  "bd-excel": [
+    {
+      "lang": "english",
+      "videoId": "Y8xhrUa3KH4",
+      "title": "Excel Formulas and Functions | Full Course",
+      "channel": "Kevin Stratvert",
+      "lesson": "bd-excel-4",
+      "tags": [
+        "cell-referencing-and-formula-auditing"
+      ],
+      "startSec": 460,
+      "endSec": 586,
+      "misses": "Double-check units, denominators (margin vs markup, average vs ending inventory) and exact Excel function syntax."
+    },
+    {
+      "lang": "english",
+      "videoId": "m_SH0TOLsIc",
+      "title": "Excel for Accounting - 10 Excel Functions You NEED to KNOW!",
+      "channel": "Leila Gharani",
+      "lesson": "bd-excel-2",
+      "tags": [
+        "vlookup-index-match-and-lookups"
+      ],
+      "startSec": 882,
+      "endSec": 1099,
+      "misses": "Double-check units, denominators (margin vs markup, average vs ending inventory) and exact Excel function syntax."
+    },
+    {
+      "lang": "english",
+      "videoId": "SA_SDo-cqpg",
+      "title": "Excel Full Course for Data Analysis with Projects [ 2 Hours] | Excel Tutorial 2025",
+      "channel": "WsCube Tech",
+      "lesson": "bd-excel-1",
+      "tags": [
+        "if-subtotal-and-excel-function-tracing"
+      ],
+      "startSec": 3841,
+      "endSec": 4238,
+      "misses": "Double-check units, denominators (margin vs markup, average vs ending inventory) and exact Excel function syntax."
+    },
+    {
+      "lang": "english",
+      "videoId": "qrbf9DtR3_c",
+      "title": "Excel Data Analysis Full Course Tutorial (7+ Hours)",
+      "channel": "Learn Skills Daily",
+      "lesson": "bd-excel-5",
+      "tags": [
+        "pivottable-layout-and-aggregation"
+      ],
+      "startSec": 5045,
+      "endSec": 7104,
+      "misses": "Double-check units, denominators (margin vs markup, average vs ending inventory) and exact Excel function syntax."
+    }
+  ],
+  "bd-exp": [
+    {
+      "lang": "english",
+      "videoId": "mfreBNJCU2Y",
+      "title": "Small Lifts, Big Gains: Free Basket, Traffic, Conversion and GP Calculator for Retailers",
+      "channel": "newsXpress",
+      "lesson": "bd-exp-2",
+      "tags": [
+        "conversion-funnels-and-market-basket-lift"
+      ],
+      "startSec": 0,
+      "endSec": 317,
+      "misses": "Double-check units, denominators (margin vs markup, average vs ending inventory) and exact Excel function syntax."
+    },
+    {
+      "lang": "english",
+      "videoId": "eiIhTbFP0ls",
+      "title": "Simple explanation of A/B Testing",
+      "channel": "codebasics",
+      "lesson": "bd-exp-1",
+      "tags": [
+        "a-b-test-design-and-metric-evaluation"
+      ],
+      "startSec": 9,
+      "endSec": 349,
+      "misses": "Double-check units, denominators (margin vs markup, average vs ending inventory) and exact Excel function syntax."
+    }
+  ],
+  "bd-hr": [
+    {
+      "lang": "english",
+      "videoId": "hj7Kw3fDNaw",
+      "title": "SMART Goals (Explained) - Specific, Measurable, Attainable, Realistic, Time-Bound",
+      "channel": "Helpful Professor Explains!",
+      "lesson": "bd-hr-3",
+      "tags": [
+        "appraisals-smart-goals-and-hr-terminology"
+      ],
+      "startSec": 18,
+      "endSec": 243,
+      "misses": "Double-check units, denominators (margin vs markup, average vs ending inventory) and exact Excel function syntax."
+    },
+    {
+      "lang": "english",
+      "videoId": "3W_LwpeG8c8",
+      "title": "FINANCIAL RATIOS: How to Analyze Financial Statements",
+      "channel": "Accounting Stuff",
+      "lesson": "bd-hr-1",
+      "tags": [
+        "recruitment-channel-roi-and-yield"
+      ],
+      "startSec": 1277,
+      "endSec": 1379,
+      "misses": "Double-check units, denominators (margin vs markup, average vs ending inventory) and exact Excel function syntax."
+    }
+  ],
+  "bd-inv": [
+    {
+      "lang": "english",
+      "videoId": "yXK5pabFZRU",
+      "title": "Inventory Turnover Ratio | Understanding Accounting",
+      "channel": "Wild Accounting",
+      "lesson": "bd-inv-2",
+      "tags": [
+        "days-of-inventory-and-turnover-metrics"
+      ],
+      "startSec": 0,
+      "endSec": 115,
+      "misses": "Double-check units, denominators (margin vs markup, average vs ending inventory) and exact Excel function syntax."
+    },
+    {
+      "lang": "english",
+      "videoId": "0NOER-Lle-0",
+      "title": "Inventory Management in 11 minutes",
+      "channel": "Leaders Talk - ThinkEduca",
+      "lesson": "bd-inv-1",
+      "tags": [
+        "closing-stock-and-sku-sales-tracking"
+      ],
+      "startSec": 17,
+      "endSec": 558,
+      "misses": "Double-check units, denominators (margin vs markup, average vs ending inventory) and exact Excel function syntax."
+    },
+    {
+      "lang": "english",
+      "videoId": "fzY_wPtPkbM",
+      "title": "Inventory Control Technique: ABC Analysis",
+      "channel": "WIT Solapur - Professional Learning Community",
+      "lesson": "bd-inv-3",
+      "tags": [
+        "abc-analysis-and-sku-placement"
+      ],
+      "startSec": 33,
+      "endSec": 221,
+      "misses": "Double-check units, denominators (margin vs markup, average vs ending inventory) and exact Excel function syntax."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "hUSMHH2VjLI",
+      "title": "Practical Questions of Inventory Turnover Ratio & Return on Investment | Accounting Ratios Class 12",
+      "channel": "Commerce Classes Gourav Miglani Aol",
+      "lesson": "bd-inv-2",
+      "tags": [
+        "days-of-inventory-and-turnover-metrics"
+      ],
+      "startSec": 0,
+      "endSec": 537,
+      "misses": "Double-check units, denominators (margin vs markup, average vs ending inventory) and exact Excel function syntax."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "caX9v8HBf1s",
+      "title": "Financial Statements Class 11 | Part 1 Trading Account & Direct Expenses | Ch 18 Accountancy",
+      "channel": "CA Parag Gupta",
+      "lesson": "bd-inv-1",
+      "tags": [
+        "closing-stock-and-sku-sales-tracking"
+      ],
+      "startSec": 796,
+      "endSec": 1136,
+      "misses": "Double-check units, denominators (margin vs markup, average vs ending inventory) and exact Excel function syntax."
+    }
+  ],
+  "bd-ops": [
+    {
+      "lang": "english",
+      "videoId": "Bb4jVGiQKKA",
+      "title": "ERP Systems Explained in Under 8 Minutes",
+      "channel": "Software Connect",
+      "lesson": "bd-ops-4",
+      "tags": [
+        "erp-integration-and-operations-systems"
+      ],
+      "startSec": 26,
+      "endSec": 438,
+      "misses": "Double-check units, denominators (margin vs markup, average vs ending inventory) and exact Excel function syntax."
+    },
+    {
+      "lang": "english",
+      "videoId": "3W_LwpeG8c8",
+      "title": "FINANCIAL RATIOS: How to Analyze Financial Statements",
+      "channel": "Accounting Stuff",
+      "lesson": "bd-ops-2",
+      "tags": [
+        "production-orders-scrap-and-throughput"
+      ],
+      "startSec": 1277,
+      "endSec": 1379,
+      "misses": "Double-check units, denominators (margin vs markup, average vs ending inventory) and exact Excel function syntax."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "SqVE4VtzYoA",
+      "title": "Theory of Constraints/Throughput | Concept Videos By Manoj Sharma | CA Final | Unacademy CA Final",
+      "channel": "Unacademy CA Final",
+      "lesson": "bd-ops-2",
+      "tags": [
+        "production-orders-scrap-and-throughput"
+      ],
+      "startSec": 0,
+      "endSec": 441,
+      "misses": "Double-check units, denominators (margin vs markup, average vs ending inventory) and exact Excel function syntax."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "Hx5a6pMhIgU",
+      "title": "Chapter-3 Overview | Paper-6 IBS | Lean system and Innovation | Complete SCPM in 6 hrs | EP 03",
+      "channel": "CA Avishi Gupta",
+      "lesson": "bd-ops-1",
+      "tags": [
+        "oee-availability-performance-and-quality"
+      ],
+      "startSec": 1311,
+      "endSec": 1606,
+      "misses": "Double-check units, denominators (margin vs markup, average vs ending inventory) and exact Excel function syntax."
+    }
+  ],
+  "bd-sales": [
+    {
+      "lang": "english",
+      "videoId": "whJJeMiJnV0",
+      "title": "Market sizing is shockingly uncomplicated",
+      "channel": "Matt Huang",
+      "lesson": "bd-sales-3",
+      "tags": [
+        "market-sizing-segmentation-and-share"
+      ],
+      "startSec": 12,
+      "endSec": 140,
+      "misses": "Double-check units, denominators (margin vs markup, average vs ending inventory) and exact Excel function syntax."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "ZDhxj3b42LU",
+      "title": "Financial Management Class 12 | Part 2 Financing & Dividend Decision | BST Ch 9 | Board 2027",
+      "channel": "CA Parag Gupta",
+      "lesson": "bd-sales-2",
+      "tags": [
+        "churn-clv-and-service-recovery"
+      ],
+      "startSec": 1451,
+      "endSec": 1562,
+      "misses": "Double-check units, denominators (margin vs markup, average vs ending inventory) and exact Excel function syntax."
+    }
+  ]
+}

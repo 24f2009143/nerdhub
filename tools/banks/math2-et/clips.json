@@ -1,0 +1,584 @@
+{
+  "m2-gradients": [
+    {
+      "lang": "english",
+      "videoId": "wqtr4Udz8AY",
+      "title": "How to find the TANGENT PLANE | Linear approximation of multi-variable functions",
+      "channel": "Dr. Trefor Bazett",
+      "lesson": "tangent-plane",
+      "tags": [
+        "linear-approximation",
+        "tangent-planes-and-tangent-lines"
+      ],
+      "startSec": 69,
+      "endSec": 563,
+      "misses": "Keep row vs column convention consistent and verify basis/dimension checks before computing matrices or projections."
+    },
+    {
+      "lang": "english",
+      "videoId": "tDPp5uWSIiU",
+      "title": "Calculus 3 Lecture 13.6: Finding Directional Derivatives and Gradients",
+      "channel": "Professor Leonard",
+      "lesson": "direction-rate",
+      "tags": [
+        "directional-derivatives-and-steepest-change",
+        "gradient-and-partial-derivatives"
+      ],
+      "startSec": 5080,
+      "endSec": 6657,
+      "misses": "Keep row vs column convention consistent and verify basis/dimension checks before computing matrices or projections."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "sMFLOxBm4jg",
+      "title": "Differential Calculus | Partial Differentiation Example & Solution By GP Sir",
+      "channel": "Dr.Gajendra Purohit",
+      "lesson": "tangent-plane",
+      "tags": [
+        "linear-approximation"
+      ],
+      "startSec": 49,
+      "endSec": 1004,
+      "misses": "Keep row vs column convention consistent and verify basis/dimension checks before computing matrices or projections."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "GrlqXl3xnPk",
+      "title": "Vector Calculus 2.O | Gradient - Directional Derivative | Concept & Questions by GP Sir",
+      "channel": "Dr.Gajendra Purohit",
+      "lesson": "direction-rate",
+      "tags": [
+        "directional-derivatives-and-steepest-change"
+      ],
+      "startSec": 52,
+      "endSec": 1047,
+      "misses": "Keep row vs column convention consistent and verify basis/dimension checks before computing matrices or projections."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "GrlqXl3xnPk",
+      "title": "Vector Calculus 2.O | Gradient - Directional Derivative | Concept & Questions by GP Sir",
+      "channel": "Dr.Gajendra Purohit",
+      "lesson": "direction-rate",
+      "tags": [
+        "gradient-and-partial-derivatives"
+      ],
+      "startSec": 550,
+      "endSec": 1047,
+      "misses": "Keep row vs column convention consistent and verify basis/dimension checks before computing matrices or projections."
+    }
+  ],
+  "m2-hessians": [
+    {
+      "lang": "english",
+      "videoId": "LbBcuZukCAw",
+      "title": "The Hessian matrix | Multivariable calculus | Khan Academy",
+      "channel": "Khan Academy",
+      "lesson": "second-test",
+      "tags": [
+        "classifying-critical-points-with-the-hessian",
+        "hessian-matrix-and-second-partial-derivatives"
+      ],
+      "startSec": 14,
+      "endSec": 261,
+      "misses": "Keep row vs column convention consistent and verify basis/dimension checks before computing matrices or projections."
+    },
+    {
+      "lang": "english",
+      "videoId": "WsZj5Rb6do8",
+      "title": "Contour plots | Multivariable calculus | Khan Academy",
+      "channel": "Khan Academy",
+      "lesson": "flat-points",
+      "tags": [
+        "finding-critical-points"
+      ],
+      "startSec": 31,
+      "endSec": 335,
+      "misses": "Keep row vs column convention consistent and verify basis/dimension checks before computing matrices or projections."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "-uEDRqzesbE",
+      "title": "Hessian Matrix in Hindi | Operation Research Course | Lect.28",
+      "channel": "Blazengg Academy",
+      "lesson": "hessian",
+      "tags": [
+        "hessian-matrix-and-second-partial-derivatives"
+      ],
+      "startSec": 0,
+      "endSec": 743,
+      "misses": "Keep row vs column convention consistent and verify basis/dimension checks before computing matrices or projections."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "yppj3TMaXkI",
+      "title": "Local extreme Values | Maxima & Minima | Saddle Point | Critical Point | Numericals | Maths 1",
+      "channel": "Gautam Varde",
+      "lesson": "second-test",
+      "tags": [
+        "classifying-critical-points-with-the-hessian"
+      ],
+      "startSec": 0,
+      "endSec": 1371,
+      "misses": "Keep row vs column convention consistent and verify basis/dimension checks before computing matrices or projections."
+    }
+  ],
+  "m2-limits": [
+    {
+      "lang": "english",
+      "videoId": "tDPp5uWSIiU",
+      "title": "Calculus 3 Lecture 13.6: Finding Directional Derivatives and Gradients",
+      "channel": "Professor Leonard",
+      "lesson": "differentiable",
+      "tags": [
+        "differentiability"
+      ],
+      "startSec": 69,
+      "endSec": 384,
+      "misses": "Keep row vs column convention consistent and verify basis/dimension checks before computing matrices or projections."
+    },
+    {
+      "lang": "english",
+      "videoId": "AXH9Xm6Rbfc",
+      "title": "Partial Derivatives and the Gradient of a Function",
+      "channel": "Professor Dave Explains",
+      "lesson": "partials",
+      "tags": [
+        "partial-derivatives-at-a-point"
+      ],
+      "startSec": 130,
+      "endSec": 320,
+      "misses": "Keep row vs column convention consistent and verify basis/dimension checks before computing matrices or projections."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "9ReA_0S6x0k",
+      "title": "Directional Derivative | Function of two Variable | Real Analysis by GP sir",
+      "channel": "Dr.Gajendra Purohit",
+      "lesson": "differentiable",
+      "tags": [
+        "differentiability"
+      ],
+      "startSec": 52,
+      "endSec": 795,
+      "misses": "Keep row vs column convention consistent and verify basis/dimension checks before computing matrices or projections."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "gLIyYFPoXpc",
+      "title": "Differential Calculus | Maxima and Minima of Function of Two Variables | By GP Sir",
+      "channel": "Dr.Gajendra Purohit",
+      "lesson": "continuity",
+      "tags": [
+        "continuity-at-a-point"
+      ],
+      "startSec": 62,
+      "endSec": 1770,
+      "misses": "Keep row vs column convention consistent and verify basis/dimension checks before computing matrices or projections."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "Rms-kNWpaHE",
+      "title": "Partial Derivative | Function Of Two Variable | Examples By Limit Definition",
+      "channel": "Dr.Gajendra Purohit",
+      "lesson": "partials",
+      "tags": [
+        "partial-derivatives-at-a-point"
+      ],
+      "startSec": 96,
+      "endSec": 1232,
+      "misses": "Keep row vs column convention consistent and verify basis/dimension checks before computing matrices or projections."
+    }
+  ],
+  "m2-matrices": [
+    {
+      "lang": "english",
+      "videoId": "Ip3X9LOh2dk",
+      "title": "The determinant | Chapter 6, Essence of linear algebra",
+      "channel": "3Blue1Brown",
+      "lesson": "det-rules",
+      "tags": [
+        "determinants-and-their-properties"
+      ],
+      "startSec": 0,
+      "endSec": 558,
+      "misses": "Keep row vs column convention consistent and verify basis/dimension checks before computing matrices or projections."
+    },
+    {
+      "lang": "english",
+      "videoId": "ijGjvktg7vA",
+      "title": "Hermitian Matrix & Skew-Hermitian Matrix | Concept & Questions based on MSQs - MSQs Series By GP Sir",
+      "channel": "Dr.Gajendra Purohit - GATE / IIT JAM / CSIR NET",
+      "lesson": "products",
+      "tags": [
+        "matrix-operations-and-special-matrices"
+      ],
+      "startSec": 41,
+      "endSec": 630,
+      "misses": "Keep row vs column convention consistent and verify basis/dimension checks before computing matrices or projections."
+    },
+    {
+      "lang": "english",
+      "videoId": "eDb6iugi6Uk",
+      "title": "Gaussian Elimination & Row Echelon Form",
+      "channel": "The Organic Chemistry Tutor",
+      "lesson": "rank",
+      "tags": [
+        "rank-and-row-reduction"
+      ],
+      "startSec": 84,
+      "endSec": 365,
+      "misses": "Keep row vs column convention consistent and verify basis/dimension checks before computing matrices or projections."
+    },
+    {
+      "lang": "english",
+      "videoId": "PFDu9oVAE-g",
+      "title": "Eigenvectors and eigenvalues | Chapter 14, Essence of linear algebra",
+      "channel": "3Blue1Brown",
+      "lesson": "similar",
+      "tags": [
+        "similar-and-equivalent-matrices"
+      ],
+      "startSec": 897,
+      "endSec": 1035,
+      "misses": "Keep row vs column convention consistent and verify basis/dimension checks before computing matrices or projections."
+    },
+    {
+      "lang": "english",
+      "videoId": "TLRiju0jFEI",
+      "title": "Engineering Mathematics | Linear Algebra (Matrices) | GATE 2023 | For All Branches",
+      "channel": "GATE Wallah (English)",
+      "lesson": "inverse",
+      "tags": [
+        "inverse-adjugate-and-cramers-rule"
+      ],
+      "startSec": 6373,
+      "endSec": 6871,
+      "misses": "Keep row vs column convention consistent and verify basis/dimension checks before computing matrices or projections."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "GARl7AJEq0o",
+      "title": "Eigen Values and Eigen Vectors | Diagonalization of Matrix |Matrices|Linear Algebra|Lecture 06|Part1",
+      "channel": "Pradeep Giri Academy",
+      "lesson": "similar",
+      "tags": [
+        "similar-and-equivalent-matrices"
+      ],
+      "startSec": 0,
+      "endSec": 685,
+      "misses": "Keep row vs column convention consistent and verify basis/dimension checks before computing matrices or projections."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "heGf81kVM8s",
+      "title": "Engineering Mathematics | Trace & Determinant of Matrix | Linear Algebra by GP Sir",
+      "channel": "Dr.Gajendra Purohit",
+      "lesson": "det-rules",
+      "tags": [
+        "determinants-and-their-properties"
+      ],
+      "startSec": 0,
+      "endSec": 1952,
+      "misses": "Keep row vs column convention consistent and verify basis/dimension checks before computing matrices or projections."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "q0P5j1ti3tg",
+      "title": "Engineering Mathematics | Rank of Matrix | Linear Algebra by GP Sir",
+      "channel": "Dr.Gajendra Purohit",
+      "lesson": "rank",
+      "tags": [
+        "rank-and-row-reduction"
+      ],
+      "startSec": 0,
+      "endSec": 2329,
+      "misses": "Keep row vs column convention consistent and verify basis/dimension checks before computing matrices or projections."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "ZnpvpFAhmx8",
+      "title": "What is Orthogonal matrix? | Concept & Questions based on MSQs - MSQs Series By GP Sir",
+      "channel": "Dr.Gajendra Purohit - GATE / IIT JAM / CSIR NET",
+      "lesson": "products",
+      "tags": [
+        "matrix-operations-and-special-matrices"
+      ],
+      "startSec": 39,
+      "endSec": 566,
+      "misses": "Keep row vs column convention consistent and verify basis/dimension checks before computing matrices or projections."
+    }
+  ],
+  "m2-orthogonality": [
+    {
+      "lang": "english",
+      "videoId": "Y_Ac6KiQ1t0",
+      "title": "15. Projections onto Subspaces",
+      "channel": "MIT OpenCourseWare",
+      "lesson": "projection",
+      "tags": [
+        "projections"
+      ],
+      "startSec": 0,
+      "endSec": 1501,
+      "misses": "Keep row vs column convention consistent and verify basis/dimension checks before computing matrices or projections."
+    },
+    {
+      "lang": "english",
+      "videoId": "0MtwqhIwdrI",
+      "title": "17. Orthogonal Matrices and Gram-Schmidt",
+      "channel": "MIT OpenCourseWare",
+      "lesson": "bases",
+      "tags": [
+        "orthogonal-and-orthonormal-bases"
+      ],
+      "startSec": 1060,
+      "endSec": 1506,
+      "misses": "Keep row vs column convention consistent and verify basis/dimension checks before computing matrices or projections."
+    },
+    {
+      "lang": "english",
+      "videoId": "0MtwqhIwdrI",
+      "title": "17. Orthogonal Matrices and Gram-Schmidt",
+      "channel": "MIT OpenCourseWare",
+      "lesson": "gram-schmidt",
+      "tags": [
+        "gram-schmidt-process"
+      ],
+      "startSec": 1506,
+      "endSec": 2649,
+      "misses": "Keep row vs column convention consistent and verify basis/dimension checks before computing matrices or projections."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "ZnpvpFAhmx8",
+      "title": "What is Orthogonal matrix? | Concept & Questions based on MSQs - MSQs Series By GP Sir",
+      "channel": "Dr.Gajendra Purohit - GATE / IIT JAM / CSIR NET",
+      "lesson": "rotation",
+      "tags": [
+        "orthogonal-matrices-and-rotations"
+      ],
+      "startSec": 39,
+      "endSec": 566,
+      "misses": "Keep row vs column convention consistent and verify basis/dimension checks before computing matrices or projections."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "UOZjINOGLog",
+      "title": "Gram-Schmidt Orthogonalisation Process | Linear Algebra by GP Sir",
+      "channel": "Dr.Gajendra Purohit",
+      "lesson": "gram-schmidt",
+      "tags": [
+        "gram-schmidt-process"
+      ],
+      "startSec": 73,
+      "endSec": 1206,
+      "misses": "Keep row vs column convention consistent and verify basis/dimension checks before computing matrices or projections."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "2e03K_056t0",
+      "title": "Inner Product | Inner Product Space - Concept & Properties of Inner Product | Liner Algebra",
+      "channel": "Dr.Gajendra Purohit",
+      "lesson": "inner",
+      "tags": [
+        "inner-products-norms-and-angles"
+      ],
+      "startSec": 156,
+      "endSec": 296,
+      "misses": "Keep row vs column convention consistent and verify basis/dimension checks before computing matrices or projections."
+    }
+  ],
+  "m2-spaces": [
+    {
+      "lang": "english",
+      "videoId": "rDrQH9ma82o",
+      "title": "Vector Subspace | Linearly Independent | Linearly Dependents Vectors | Linear Algebra",
+      "channel": "Dr.Gajendra Purohit",
+      "lesson": "subspaces",
+      "tags": [
+        "vector-spaces-and-subspaces"
+      ],
+      "startSec": 13,
+      "endSec": 997,
+      "misses": "Keep row vs column convention consistent and verify basis/dimension checks before computing matrices or projections."
+    },
+    {
+      "lang": "english",
+      "videoId": "k7RM-ot2NWY",
+      "title": "Linear combinations, span, and basis vectors | Chapter 2, Essence of linear algebra",
+      "channel": "3Blue1Brown",
+      "lesson": "span",
+      "tags": [
+        "span-and-linear-dependence"
+      ],
+      "startSec": 185,
+      "endSec": 551,
+      "misses": "Keep row vs column convention consistent and verify basis/dimension checks before computing matrices or projections."
+    },
+    {
+      "lang": "english",
+      "videoId": "QL4_4GAWvPs",
+      "title": "ALL of linear algebra in 7 minutes.",
+      "channel": "KoothBrush",
+      "lesson": "basis",
+      "tags": [
+        "basis-and-dimension"
+      ],
+      "startSec": 212,
+      "endSec": 302,
+      "misses": "Keep row vs column convention consistent and verify basis/dimension checks before computing matrices or projections."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "qqLwi27BJSA",
+      "title": "Vector Space | Linear Algebra | Concept & Examples | By GP Sir",
+      "channel": "Dr.Gajendra Purohit",
+      "lesson": "basis",
+      "tags": [
+        "basis-and-dimension",
+        "vector-spaces-and-subspaces"
+      ],
+      "startSec": 50,
+      "endSec": 783,
+      "misses": "Keep row vs column convention consistent and verify basis/dimension checks before computing matrices or projections."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "AfTxIOIuisI",
+      "title": "Linear Dependence And Linear Independence | Linear Algebra | Concept & Examples | By GP Sir",
+      "channel": "Dr.Gajendra Purohit",
+      "lesson": "span",
+      "tags": [
+        "span-and-linear-dependence"
+      ],
+      "startSec": 285,
+      "endSec": 964,
+      "misses": "Keep row vs column convention consistent and verify basis/dimension checks before computing matrices or projections."
+    }
+  ],
+  "m2-systems": [
+    {
+      "lang": "english",
+      "videoId": "eDb6iugi6Uk",
+      "title": "Gaussian Elimination & Row Echelon Form",
+      "channel": "The Organic Chemistry Tutor",
+      "lesson": "echelon",
+      "tags": [
+        "gaussian-elimination-and-echelon-form"
+      ],
+      "startSec": 84,
+      "endSec": 365,
+      "misses": "Keep row vs column convention consistent and verify basis/dimension checks before computing matrices or projections."
+    },
+    {
+      "lang": "english",
+      "videoId": "uQhTuRlWMxw",
+      "title": "Inverse matrices, column space and null space | Chapter 7, Essence of linear algebra",
+      "channel": "3Blue1Brown",
+      "lesson": "count",
+      "tags": [
+        "solution-sets-and-free-variables"
+      ],
+      "startSec": 534,
+      "endSec": 633,
+      "misses": "Keep row vs column convention consistent and verify basis/dimension checks before computing matrices or projections."
+    }
+  ],
+  "m2-transformations": [
+    {
+      "lang": "english",
+      "videoId": "xKNX8BUWR0g",
+      "title": "Surjective (onto) and injective (one-to-one) functions | Linear Algebra | Khan Academy",
+      "channel": "Khan Academy",
+      "lesson": "injective",
+      "tags": [
+        "injective-surjective-and-isomorphism"
+      ],
+      "startSec": 58,
+      "endSec": 571,
+      "misses": "Keep row vs column convention consistent and verify basis/dimension checks before computing matrices or projections."
+    },
+    {
+      "lang": "english",
+      "videoId": "QL4_4GAWvPs",
+      "title": "ALL of linear algebra in 7 minutes.",
+      "channel": "KoothBrush",
+      "lesson": "linearity",
+      "tags": [
+        "linearity-of-a-map",
+        "matrix-of-a-map-in-given-bases"
+      ],
+      "startSec": 212,
+      "endSec": 302,
+      "misses": "Keep row vs column convention consistent and verify basis/dimension checks before computing matrices or projections."
+    },
+    {
+      "lang": "english",
+      "videoId": "uQhTuRlWMxw",
+      "title": "Inverse matrices, column space and null space | Chapter 7, Essence of linear algebra",
+      "channel": "3Blue1Brown",
+      "lesson": "kernel-image",
+      "tags": [
+        "kernel-image-rank-and-nullity-of-a-map"
+      ],
+      "startSec": 534,
+      "endSec": 633,
+      "misses": "Keep row vs column convention consistent and verify basis/dimension checks before computing matrices or projections."
+    },
+    {
+      "lang": "english",
+      "videoId": "PFDu9oVAE-g",
+      "title": "Eigenvectors and eigenvalues | Chapter 14, Essence of linear algebra",
+      "channel": "3Blue1Brown",
+      "lesson": "similar",
+      "tags": [
+        "similar-and-equivalent-matrices"
+      ],
+      "startSec": 897,
+      "endSec": 1035,
+      "misses": "Keep row vs column convention consistent and verify basis/dimension checks before computing matrices or projections."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "GARl7AJEq0o",
+      "title": "Eigen Values and Eigen Vectors | Diagonalization of Matrix |Matrices|Linear Algebra|Lecture 06|Part1",
+      "channel": "Pradeep Giri Academy",
+      "lesson": "similar",
+      "tags": [
+        "similar-and-equivalent-matrices"
+      ],
+      "startSec": 0,
+      "endSec": 685,
+      "misses": "Keep row vs column convention consistent and verify basis/dimension checks before computing matrices or projections."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "ImoKUiapTsQ",
+      "title": "Linear Transformation Kernel and Range Space | Linear Algebra | Concept & Examples By GP Sir",
+      "channel": "Dr.Gajendra Purohit",
+      "lesson": "kernel-image",
+      "tags": [
+        "kernel-image-rank-and-nullity-of-a-map"
+      ],
+      "startSec": 47,
+      "endSec": 229,
+      "misses": "Keep row vs column convention consistent and verify basis/dimension checks before computing matrices or projections."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "CeqNHmkLn2w",
+      "title": "Linear Algebra | Matrix Representation of Linear Transformation by GP Sir",
+      "channel": "Dr.Gajendra Purohit",
+      "lesson": "injective",
+      "tags": [
+        "injective-surjective-and-isomorphism",
+        "linearity-of-a-map",
+        "matrix-of-a-map-in-given-bases"
+      ],
+      "startSec": 53,
+      "endSec": 1027,
+      "misses": "Keep row vs column convention consistent and verify basis/dimension checks before computing matrices or projections."
+    }
+  ]
+}

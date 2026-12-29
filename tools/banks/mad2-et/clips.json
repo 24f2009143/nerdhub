@@ -1,0 +1,544 @@
+{
+  "md2-async": [
+    {
+      "lang": "english",
+      "videoId": "ap-6PPAuK1Y",
+      "title": "Promises | Ep 02 Season 02 - Namaste JavaScript",
+      "channel": "Akshay Saini",
+      "lesson": "md2-async-2",
+      "tags": [
+        "promise-resolution-catch-and-finally"
+      ],
+      "startSec": 50,
+      "endSec": 742,
+      "misses": "Check exact microtask vs macrotask order, Vue reactivity timing and `this` binding rules — trace every line instead of guessing."
+    },
+    {
+      "lang": "english",
+      "videoId": "A5PiecCRnE0",
+      "title": "JavaScript Promises in 8 Minutes",
+      "channel": "Coding2GO",
+      "lesson": "md2-async-3",
+      "tags": [
+        "async-function-execution-tracing"
+      ],
+      "startSec": 354,
+      "endSec": 522,
+      "misses": "Check exact microtask vs macrotask order, Vue reactivity timing and `this` binding rules — trace every line instead of guessing."
+    },
+    {
+      "lang": "english",
+      "videoId": "D2ewQ_Ych-o",
+      "title": "Stop Misunderstanding the JavaScript Event Loop!",
+      "channel": "Raheem's view",
+      "lesson": "md2-async-1",
+      "tags": [
+        "microtask-vs-macrotask-ordering"
+      ],
+      "startSec": 397,
+      "endSec": 1341,
+      "misses": "Check exact microtask vs macrotask order, Vue reactivity timing and `this` binding rules — trace every line instead of guessing."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "VLiE5tyfko4",
+      "title": "Promises in Javascript",
+      "channel": "Piyush Garg",
+      "lesson": "md2-async-2",
+      "tags": [
+        "promise-resolution-catch-and-finally"
+      ],
+      "startSec": 0,
+      "endSec": 623,
+      "misses": "Check exact microtask vs macrotask order, Vue reactivity timing and `this` binding rules — trace every line instead of guessing."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "8zKuNo4ay8E",
+      "title": "Asynchronous JavaScript & EVENT LOOP from scratch | Namaste JavaScript Ep.15",
+      "channel": "Akshay Saini",
+      "lesson": "md2-async-1",
+      "tags": [
+        "microtask-vs-macrotask-ordering"
+      ],
+      "startSec": 723,
+      "endSec": 2388,
+      "misses": "Check exact microtask vs macrotask order, Vue reactivity timing and `this` binding rules — trace every line instead of guessing."
+    }
+  ],
+  "md2-auth-api": [
+    {
+      "lang": "english",
+      "videoId": "9JPnN1Z_iSY",
+      "title": "Authentication Explained: When to Use Basic, Bearer, OAuth2, JWT & SSO",
+      "channel": "Hayk Simonyan",
+      "lesson": "md2-auth-api-2",
+      "tags": [
+        "jwt-issuance-expiry-and-verification"
+      ],
+      "startSec": 28,
+      "endSec": 197,
+      "misses": "Check exact microtask vs macrotask order, Vue reactivity timing and `this` binding rules — trace every line instead of guessing."
+    },
+    {
+      "lang": "english",
+      "videoId": "80S8h5hEwTY",
+      "title": "Your App Is NOT Secure If You Don’t Use CSRF Tokens",
+      "channel": "Web Dev Simplified",
+      "lesson": "md2-auth-api-3",
+      "tags": [
+        "auth-guards-cookies-and-vulnerabilities"
+      ],
+      "startSec": 162,
+      "endSec": 596,
+      "misses": "Check exact microtask vs macrotask order, Vue reactivity timing and `this` binding rules — trace every line instead of guessing."
+    },
+    {
+      "lang": "english",
+      "videoId": "BRNeUZI7woA",
+      "title": "JavaScript Closures, Promises, Async & DOM – Intermediate Course (2 Hours)",
+      "channel": "Hassan AI Labs",
+      "lesson": "md2-auth-api-1",
+      "tags": [
+        "http-methods-and-api-semantics"
+      ],
+      "startSec": 6691,
+      "endSec": 7173,
+      "misses": "Check exact microtask vs macrotask order, Vue reactivity timing and `this` binding rules — trace every line instead of guessing."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "H7p4Kc343GA",
+      "title": "Javascript tutorial in Hindi #89 Cookies Explained | Cookies vs LocalStorage vs SessionStorage",
+      "channel": "Code Step By Step",
+      "lesson": "md2-auth-api-3",
+      "tags": [
+        "auth-guards-cookies-and-vulnerabilities"
+      ],
+      "startSec": 0,
+      "endSec": 882,
+      "misses": "Check exact microtask vs macrotask order, Vue reactivity timing and `this` binding rules — trace every line instead of guessing."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "qgZiUvV41TI",
+      "title": "HTTP crash course | http Methods | http headers",
+      "channel": "Chai aur Code",
+      "lesson": "md2-auth-api-1",
+      "tags": [
+        "http-methods-and-api-semantics"
+      ],
+      "startSec": 0,
+      "endSec": 1458,
+      "misses": "Check exact microtask vs macrotask order, Vue reactivity timing and `this` binding rules — trace every line instead of guessing."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "iYR-m-pgDrk",
+      "title": "MERN Authentication Tutorial - Complete Guide with JWT, Refresh Tokens, 2FA, & More",
+      "channel": "Small Town Coder",
+      "lesson": "md2-auth-api-2",
+      "tags": [
+        "jwt-issuance-expiry-and-verification"
+      ],
+      "startSec": 18257,
+      "endSec": 19054,
+      "misses": "Check exact microtask vs macrotask order, Vue reactivity timing and `this` binding rules — trace every line instead of guessing."
+    }
+  ],
+  "md2-dom-web": [
+    {
+      "lang": "english",
+      "videoId": "XF1_MlZ5l6M",
+      "title": "Learn JavaScript Event Listeners In 18 Minutes",
+      "channel": "Web Dev Simplified",
+      "lesson": "md2-dom-web-1",
+      "tags": [
+        "event-bubbling-capturing-and-dom-apis"
+      ],
+      "startSec": 797,
+      "endSec": 1068,
+      "misses": "Check exact microtask vs macrotask order, Vue reactivity timing and `this` binding rules — trace every line instead of guessing."
+    },
+    {
+      "lang": "english",
+      "videoId": "BRNeUZI7woA",
+      "title": "JavaScript Closures, Promises, Async & DOM – Intermediate Course (2 Hours)",
+      "channel": "Hassan AI Labs",
+      "lesson": "md2-dom-web-2",
+      "tags": [
+        "localstorage-and-sessionstorage-behavior"
+      ],
+      "startSec": 5926,
+      "endSec": 6318,
+      "misses": "Check exact microtask vs macrotask order, Vue reactivity timing and `this` binding rules — trace every line instead of guessing."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "5dO_lRYVvTg",
+      "title": "JavaScript Tutorial in Hindi #68 Event Propagation | Bubbling, Capturing & stopPropagation()",
+      "channel": "Code Step By Step",
+      "lesson": "md2-dom-web-1",
+      "tags": [
+        "event-bubbling-capturing-and-dom-apis"
+      ],
+      "startSec": 0,
+      "endSec": 554,
+      "misses": "Check exact microtask vs macrotask order, Vue reactivity timing and `this` binding rules — trace every line instead of guessing."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "H7p4Kc343GA",
+      "title": "Javascript tutorial in Hindi #89 Cookies Explained | Cookies vs LocalStorage vs SessionStorage",
+      "channel": "Code Step By Step",
+      "lesson": "md2-dom-web-2",
+      "tags": [
+        "localstorage-and-sessionstorage-behavior"
+      ],
+      "startSec": 0,
+      "endSec": 882,
+      "misses": "Check exact microtask vs macrotask order, Vue reactivity timing and `this` binding rules — trace every line instead of guessing."
+    }
+  ],
+  "md2-jobs-perf": [
+    {
+      "lang": "english",
+      "videoId": "sFsRylCQblw",
+      "title": "Progressive Web Apps in 100 Seconds // Build a PWA from Scratch",
+      "channel": "Fireship",
+      "lesson": "md2-jobs-perf-2",
+      "tags": [
+        "caching-pwa-and-optimization"
+      ],
+      "startSec": 0,
+      "endSec": 489,
+      "misses": "Check exact microtask vs macrotask order, Vue reactivity timing and `this` binding rules — trace every line instead of guessing."
+    },
+    {
+      "lang": "english",
+      "videoId": "jgpVdJB2sKQ",
+      "title": "Redis Crash Course",
+      "channel": "Web Dev Simplified",
+      "lesson": "md2-jobs-perf-1",
+      "tags": [
+        "celery-redis-and-task-queues"
+      ],
+      "startSec": 35,
+      "endSec": 404,
+      "misses": "Check exact microtask vs macrotask order, Vue reactivity timing and `this` binding rules — trace every line instead of guessing."
+    },
+    {
+      "lang": "english",
+      "videoId": "4HlNv1qpZFY",
+      "title": "Server-Sent Events Crash Course",
+      "channel": "Hussein Nasser",
+      "lesson": "md2-jobs-perf-3",
+      "tags": [
+        "server-sent-events-and-webhooks"
+      ],
+      "startSec": 300,
+      "endSec": 1710,
+      "misses": "Check exact microtask vs macrotask order, Vue reactivity timing and `this` binding rules — trace every line instead of guessing."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "jXoOEfpgzF4",
+      "title": "Intern DELETED a Git Branch! How to Save Your Code in 2 Mins",
+      "channel": "Chai aur Code",
+      "lesson": "md2-jobs-perf-4",
+      "tags": [
+        "branching-merging-and-commits"
+      ],
+      "startSec": 0,
+      "endSec": 538,
+      "misses": "Check exact microtask vs macrotask order, Vue reactivity timing and `this` binding rules — trace every line instead of guessing."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "WS352jTTkPU",
+      "title": "WebSockets vs Polling vs Server Sent Events",
+      "channel": "Piyush Garg",
+      "lesson": "md2-jobs-perf-3",
+      "tags": [
+        "server-sent-events-and-webhooks"
+      ],
+      "startSec": 1404,
+      "endSec": 1540,
+      "misses": "Check exact microtask vs macrotask order, Vue reactivity timing and `this` binding rules — trace every line instead of guessing."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "Vx2zPMPvmug",
+      "title": "Redis Crash Course",
+      "channel": "Piyush Garg",
+      "lesson": "md2-jobs-perf-1",
+      "tags": [
+        "celery-redis-and-task-queues"
+      ],
+      "startSec": 2160,
+      "endSec": 4530,
+      "misses": "Check exact microtask vs macrotask order, Vue reactivity timing and `this` binding rules — trace every line instead of guessing."
+    }
+  ],
+  "md2-js-adv": [
+    {
+      "lang": "english",
+      "videoId": "1UTqFAjYx1k",
+      "title": "JavaScript Prototypal inheritance - Tutorial",
+      "channel": "ColorCode",
+      "lesson": "md2-js-adv-3",
+      "tags": [
+        "inheritance-super-and-prototype-chain"
+      ],
+      "startSec": 148,
+      "endSec": 928,
+      "misses": "Check exact microtask vs macrotask order, Vue reactivity timing and `this` binding rules — trace every line instead of guessing."
+    },
+    {
+      "lang": "english",
+      "videoId": "eBTBG4nda2A",
+      "title": "setTimeout + Closures Interview Question | Namaste JavaScript Ep. 11",
+      "channel": "Akshay Saini",
+      "lesson": "md2-js-adv-1",
+      "tags": [
+        "closures-copying-and-object-mutation"
+      ],
+      "startSec": 418,
+      "endSec": 615,
+      "misses": "Check exact microtask vs macrotask order, Vue reactivity timing and `this` binding rules — trace every line instead of guessing."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "9Aa25yV5rtc",
+      "title": "JavaScript Tutorial in Hindi #61 Prototype Explained | Prototype Inheritance + Interview Questions",
+      "channel": "Code Step By Step",
+      "lesson": "md2-js-adv-3",
+      "tags": [
+        "inheritance-super-and-prototype-chain"
+      ],
+      "startSec": 0,
+      "endSec": 588,
+      "misses": "Check exact microtask vs macrotask order, Vue reactivity timing and `this` binding rules — trace every line instead of guessing."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "WxYmFqHrf5o",
+      "title": "Closure in Javascript",
+      "channel": "Piyush Garg",
+      "lesson": "md2-js-adv-1",
+      "tags": [
+        "closures-copying-and-object-mutation"
+      ],
+      "startSec": 0,
+      "endSec": 895,
+      "misses": "Check exact microtask vs macrotask order, Vue reactivity timing and `this` binding rules — trace every line instead of guessing."
+    }
+  ],
+  "md2-js-basics": [
+    {
+      "lang": "english",
+      "videoId": "EvfRXyKa_GI",
+      "title": "Learn JavaScript Hoisting In 5 Minutes",
+      "channel": "Web Dev Simplified",
+      "lesson": "md2-js-basics-2",
+      "tags": [
+        "core-javascript-execution-tracing"
+      ],
+      "startSec": 30,
+      "endSec": 339,
+      "misses": "Check exact microtask vs macrotask order, Vue reactivity timing and `this` binding rules — trace every line instead of guessing."
+    },
+    {
+      "lang": "english",
+      "videoId": "BRNeUZI7woA",
+      "title": "JavaScript Closures, Promises, Async & DOM – Intermediate Course (2 Hours)",
+      "channel": "Hassan AI Labs",
+      "lesson": "md2-js-basics-1",
+      "tags": [
+        "map-filter-reduce-and-sort-tracing"
+      ],
+      "startSec": 1479,
+      "endSec": 2039,
+      "misses": "Check exact microtask vs macrotask order, Vue reactivity timing and `this` binding rules — trace every line instead of guessing."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "VoKFyB1q4fc",
+      "title": "JavaScript explained in just 7 Minutes!",
+      "channel": "GeeksforGeeks",
+      "lesson": "md2-js-basics-2",
+      "tags": [
+        "core-javascript-execution-tracing"
+      ],
+      "startSec": 239,
+      "endSec": 430,
+      "misses": "Check exact microtask vs macrotask order, Vue reactivity timing and `this` binding rules — trace every line instead of guessing."
+    }
+  ],
+  "md2-vue-adv": [
+    {
+      "lang": "english",
+      "videoId": "uTOUBMihVs8",
+      "title": "19. Send Data From parent to child components using Props - Vue3",
+      "channel": "Leela Web Dev",
+      "lesson": "md2-vue-adv-1",
+      "tags": [
+        "props-flow-and-emit-communication"
+      ],
+      "startSec": 30,
+      "endSec": 407,
+      "misses": "Check exact microtask vs macrotask order, Vue reactivity timing and `this` binding rules — trace every line instead of guessing."
+    },
+    {
+      "lang": "english",
+      "videoId": "UT8GnNPczfk",
+      "title": "34. Named Slots and the Scoped Slots in the Vue 3 Composition API - Vue 3",
+      "channel": "Leela Web Dev",
+      "lesson": "md2-vue-adv-3",
+      "tags": [
+        "default-named-and-scoped-slots"
+      ],
+      "startSec": 177,
+      "endSec": 671,
+      "misses": "Check exact microtask vs macrotask order, Vue reactivity timing and `this` binding rules — trace every line instead of guessing."
+    },
+    {
+      "lang": "english",
+      "videoId": "kAAEBHCrLko",
+      "title": "Vue 3 Full Course (Beginner to Advanced) – Composition API, Pinia & Router",
+      "channel": "Boiddutik",
+      "lesson": "md2-vue-adv-2",
+      "tags": [
+        "route-matching-params-and-guards"
+      ],
+      "startSec": 14453,
+      "endSec": 14656,
+      "misses": "Check exact microtask vs macrotask order, Vue reactivity timing and `this` binding rules — trace every line instead of guessing."
+    }
+  ],
+  "md2-vue-api": [
+    {
+      "lang": "english",
+      "videoId": "PNtFSVU-YTI",
+      "title": "Learn CORS In 6 Minutes",
+      "channel": "Web Dev Simplified",
+      "lesson": "md2-vue-api-2",
+      "tags": [
+        "origin-checks-and-cors-headers"
+      ],
+      "startSec": 24,
+      "endSec": 319,
+      "misses": "Check exact microtask vs macrotask order, Vue reactivity timing and `this` binding rules — trace every line instead of guessing."
+    },
+    {
+      "lang": "english",
+      "videoId": "A5PiecCRnE0",
+      "title": "JavaScript Promises in 8 Minutes",
+      "channel": "Coding2GO",
+      "lesson": "md2-vue-api-1",
+      "tags": [
+        "fetch-requests-json-and-errors"
+      ],
+      "startSec": 183,
+      "endSec": 314,
+      "misses": "Check exact microtask vs macrotask order, Vue reactivity timing and `this` binding rules — trace every line instead of guessing."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "WWnR4xptSRk",
+      "title": "CORS Explained - Cross-Origin Resource Sharing",
+      "channel": "Piyush Garg",
+      "lesson": "md2-vue-api-2",
+      "tags": [
+        "origin-checks-and-cors-headers"
+      ],
+      "startSec": 0,
+      "endSec": 1719,
+      "misses": "Check exact microtask vs macrotask order, Vue reactivity timing and `this` binding rules — trace every line instead of guessing."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "8zKuNo4ay8E",
+      "title": "Asynchronous JavaScript & EVENT LOOP from scratch | Namaste JavaScript Ep.15",
+      "channel": "Akshay Saini",
+      "lesson": "md2-vue-api-1",
+      "tags": [
+        "fetch-requests-json-and-errors"
+      ],
+      "startSec": 1649,
+      "endSec": 1826,
+      "misses": "Check exact microtask vs macrotask order, Vue reactivity timing and `this` binding rules — trace every line instead of guessing."
+    }
+  ],
+  "md2-vue-core": [
+    {
+      "lang": "english",
+      "videoId": "ZzmGhQequsM",
+      "title": "V-Model in Vue Simplified",
+      "channel": "LearnVue",
+      "lesson": "md2-vue-core-1",
+      "tags": [
+        "v-for-v-if-v-model-and-class-binding"
+      ],
+      "startSec": 74,
+      "endSec": 444,
+      "misses": "Check exact microtask vs macrotask order, Vue reactivity timing and `this` binding rules — trace every line instead of guessing."
+    },
+    {
+      "lang": "english",
+      "videoId": "kAAEBHCrLko",
+      "title": "Vue 3 Full Course (Beginner to Advanced) – Composition API, Pinia & Router",
+      "channel": "Boiddutik",
+      "lesson": "md2-vue-core-2",
+      "tags": [
+        "computed-caching-and-watch-behavior"
+      ],
+      "startSec": 4941,
+      "endSec": 5269,
+      "misses": "Check exact microtask vs macrotask order, Vue reactivity timing and `this` binding rules — trace every line instead of guessing."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "guHhW4lRb3Y",
+      "title": "Vue Js LifeCycle Hooks | LifeCycle Methods | Explaind In Hindi #10",
+      "channel": "CodeByKd",
+      "lesson": "md2-vue-core-3",
+      "tags": [
+        "lifecycle-execution-order-and-dom-access"
+      ],
+      "startSec": 0,
+      "endSec": 641,
+      "misses": "Check exact microtask vs macrotask order, Vue reactivity timing and `this` binding rules — trace every line instead of guessing."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "nlDlRmYLgDc",
+      "title": "How To Use Event Buses In Vue Js | Pass Data From One To Another Component | Event Bus In Hindi #7",
+      "channel": "CodeByKd",
+      "lesson": "md2-vue-core-1",
+      "tags": [
+        "v-for-v-if-v-model-and-class-binding"
+      ],
+      "startSec": 0,
+      "endSec": 742,
+      "misses": "Check exact microtask vs macrotask order, Vue reactivity timing and `this` binding rules — trace every line instead of guessing."
+    }
+  ],
+  "md2-vuex": [
+    {
+      "lang": "english",
+      "videoId": "brOWl-a0i8M",
+      "title": "Vuex Tutorial 2/3 – Mutators, Actions and Getters",
+      "channel": "Timo Ernst",
+      "lesson": "md2-vuex-2",
+      "tags": [
+        "action-dispatch-and-async-flow",
+        "mapstate-getters-mutations-actions",
+        "store-state-getters-and-mutations"
+      ],
+      "startSec": 0,
+      "endSec": 219,
+      "misses": "Check exact microtask vs macrotask order, Vue reactivity timing and `this` binding rules — trace every line instead of guessing."
+    }
+  ]
+}

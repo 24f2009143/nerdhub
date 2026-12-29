@@ -1,0 +1,503 @@
+{
+  "ct-dictionaries": [
+    {
+      "lang": "english",
+      "videoId": "qcbcxZOYtr4",
+      "title": "The Most Complete Tutorial on Python Dictionaries",
+      "channel": "Koolac",
+      "lesson": "ctf-dicts",
+      "tags": [
+        "counting-with-a-dictionary",
+        "dictionaries-that-hold-lists",
+        "maximum-and-minimum-by-group",
+        "what-a-dictionary-holds-at-the-end"
+      ],
+      "startSec": 276,
+      "endSec": 575,
+      "misses": "This course uses bespoke card-pile pseudocode (`isKey`, `length(keys(d))`, `Table 1`) — map global CS logic back to those exact primitives."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "ffRYYVyKN1k",
+      "title": "List, Set, Tuple and Dictionary in Python Explained in Hindi | Ultimate Data Science Series",
+      "channel": "5 Minutes Engineering",
+      "lesson": "ctd-dict-basics",
+      "tags": [
+        "dictionaries-that-hold-lists",
+        "what-a-dictionary-holds-at-the-end"
+      ],
+      "startSec": 0,
+      "endSec": 578,
+      "misses": "This course uses bespoke card-pile pseudocode (`isKey`, `length(keys(d))`, `Table 1`) — map global CS logic back to those exact primitives."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "Ocd_uHpsQyg",
+      "title": "DSA Python Course 2025 - Store Frequency in Dictionary - Part 10 [Hindi] | Code & Debug",
+      "channel": "Code and Debug",
+      "lesson": "ctf-dicts",
+      "tags": [
+        "counting-with-a-dictionary",
+        "maximum-and-minimum-by-group"
+      ],
+      "startSec": 53,
+      "endSec": 940,
+      "misses": "This course uses bespoke card-pile pseudocode (`isKey`, `length(keys(d))`, `Table 1`) — map global CS logic back to those exact primitives."
+    }
+  ],
+  "ct-filtering": [
+    {
+      "lang": "english",
+      "videoId": "ceiuLR2ysas",
+      "title": "If Else Conditional Statements in Python | Python Tutorial - Day #14",
+      "channel": "CodeWithHarry",
+      "lesson": "ctf-flags",
+      "tags": [
+        "flags",
+        "nested-tests-and-else-branches"
+      ],
+      "startSec": 0,
+      "endSec": 1167,
+      "misses": "This course uses bespoke card-pile pseudocode (`isKey`, `length(keys(d))`, `Table 1`) — map global CS logic back to those exact primitives."
+    },
+    {
+      "lang": "english",
+      "videoId": "19HBmVPGxBA",
+      "title": "CS50 AVERAGE TEMPERATURES | PRACTICE PROBLEMS | WEEK 3 | SOLUTION",
+      "channel": "Rasko",
+      "lesson": "ctf-flags",
+      "tags": [
+        "averages-maximums-and-codes"
+      ],
+      "startSec": 69,
+      "endSec": 1069,
+      "misses": "This course uses bespoke card-pile pseudocode (`isKey`, `length(keys(d))`, `Table 1`) — map global CS logic back to those exact primitives."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "9xiFcK3MRYA",
+      "title": "Lec-24: If else, elif in Python | Nested If | Python for Beginners",
+      "channel": "Gate Smashers",
+      "lesson": "ctf-flags",
+      "tags": [
+        "flags",
+        "nested-tests-and-else-branches"
+      ],
+      "startSec": 25,
+      "endSec": 566,
+      "misses": "This course uses bespoke card-pile pseudocode (`isKey`, `length(keys(d))`, `Table 1`) — map global CS logic back to those exact primitives."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "vLqTf2b6GZw",
+      "title": "Python Tutorial for Beginners | Learn Python in 1.5 Hours",
+      "channel": "Apna College",
+      "lesson": "ctf-flags",
+      "tags": [
+        "and-or-and-not"
+      ],
+      "startSec": 2345,
+      "endSec": 2436,
+      "misses": "This course uses bespoke card-pile pseudocode (`isKey`, `length(keys(d))`, `Table 1`) — map global CS logic back to those exact primitives."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "vLqTf2b6GZw",
+      "title": "Python Tutorial for Beginners | Learn Python in 1.5 Hours",
+      "channel": "Apna College",
+      "lesson": "ctf-flags",
+      "tags": [
+        "averages-maximums-and-codes"
+      ],
+      "startSec": 2936,
+      "endSec": 3674,
+      "misses": "This course uses bespoke card-pile pseudocode (`isKey`, `length(keys(d))`, `Table 1`) — map global CS logic back to those exact primitives."
+    }
+  ],
+  "ct-graphs": [
+    {
+      "lang": "english",
+      "videoId": "5hPfm_uqXmw",
+      "title": "6.1 Graph Representation in Data Structure(Graph Theory)|Adjacency Matrix and Adjacency List",
+      "channel": "Jenny's Lectures CS IT",
+      "lesson": "ctg-graph-degrees",
+      "tags": [
+        "paths-of-two-or-more-steps",
+        "reading-a-matrix-entry",
+        "several-matrices-together"
+      ],
+      "startSec": 0,
+      "endSec": 731,
+      "misses": "This course uses bespoke card-pile pseudocode (`isKey`, `length(keys(d))`, `Table 1`) — map global CS logic back to those exact primitives."
+    },
+    {
+      "lang": "english",
+      "videoId": "eQA-m22wjTQ",
+      "title": "Graph Theory Introduction",
+      "channel": "WilliamFiset",
+      "lesson": "ctg-graph-degrees",
+      "tags": [
+        "degrees-and-cliques"
+      ],
+      "startSec": 58,
+      "endSec": 848,
+      "misses": "This course uses bespoke card-pile pseudocode (`isKey`, `length(keys(d))`, `Table 1`) — map global CS logic back to those exact primitives."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "FoiLXsV-bnI",
+      "title": "Euler Graph in Graph Theory | Euler Path & Euler Circuit with examples",
+      "channel": "Gate Smashers",
+      "lesson": "ctg-graph-degrees",
+      "tags": [
+        "degrees-and-cliques"
+      ],
+      "startSec": 0,
+      "endSec": 405,
+      "misses": "This course uses bespoke card-pile pseudocode (`isKey`, `length(keys(d))`, `Table 1`) — map global CS logic back to those exact primitives."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "XMpdvwUObho",
+      "title": "Spiral Matrix | 2D Arrays - Part 3 | Leetcode 54 | DSA Series by Shradha Ma'am",
+      "channel": "Apna College",
+      "lesson": "ctd-graph-from-data",
+      "tags": [
+        "several-matrices-together"
+      ],
+      "startSec": 0,
+      "endSec": 1473,
+      "misses": "This course uses bespoke card-pile pseudocode (`isKey`, `length(keys(d))`, `Table 1`) — map global CS logic back to those exact primitives."
+    }
+  ],
+  "ct-lists": [
+    {
+      "lang": "english",
+      "videoId": "pcKY4hjDrxk",
+      "title": "5.1 Graph Traversals - BFS & DFS -Breadth First Search and Depth First Search",
+      "channel": "Abdul Bari",
+      "lesson": "ctn-list-building",
+      "tags": [
+        "flags-over-a-list"
+      ],
+      "startSec": 62,
+      "endSec": 324,
+      "misses": "This course uses bespoke card-pile pseudocode (`isKey`, `length(keys(d))`, `Table 1`) — map global CS logic back to those exact primitives."
+    },
+    {
+      "lang": "english",
+      "videoId": "N6dOwBde7-M",
+      "title": "Learn Linked Lists in 13 minutes",
+      "channel": "Bro Code",
+      "lesson": "ctn-list-building",
+      "tags": [
+        "faults-in-a-sorted-insert"
+      ],
+      "startSec": 104,
+      "endSec": 219,
+      "misses": "This course uses bespoke card-pile pseudocode (`isKey`, `length(keys(d))`, `Table 1`) — map global CS logic back to those exact primitives."
+    },
+    {
+      "lang": "english",
+      "videoId": "N6dOwBde7-M",
+      "title": "Learn Linked Lists in 13 minutes",
+      "channel": "Bro Code",
+      "lesson": "ctn-list-building",
+      "tags": [
+        "list-operations-and-tails"
+      ],
+      "startSec": 284,
+      "endSec": 619,
+      "misses": "This course uses bespoke card-pile pseudocode (`isKey`, `length(keys(d))`, `Table 1`) — map global CS logic back to those exact primitives."
+    },
+    {
+      "lang": "english",
+      "videoId": "eQA-m22wjTQ",
+      "title": "Graph Theory Introduction",
+      "channel": "WilliamFiset",
+      "lesson": "ctf-words",
+      "tags": [
+        "sentences-as-lists"
+      ],
+      "startSec": 682,
+      "endSec": 848,
+      "misses": "This course uses bespoke card-pile pseudocode (`isKey`, `length(keys(d))`, `Table 1`) — map global CS logic back to those exact primitives."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "bO5DasTsaRQ",
+      "title": "Doubly Linked List Tutorial",
+      "channel": "Shradha Khapra",
+      "lesson": "ctn-list-building",
+      "tags": [
+        "list-operations-and-tails"
+      ],
+      "startSec": 0,
+      "endSec": 1935,
+      "misses": "This course uses bespoke card-pile pseudocode (`isKey`, `length(keys(d))`, `Table 1`) — map global CS logic back to those exact primitives."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "qVyvmzFxF_o",
+      "title": "Lecture 3 : List & Tuple in Python | Python Full Course",
+      "channel": "Shradha Khapra",
+      "lesson": "ctf-words",
+      "tags": [
+        "sentences-as-lists"
+      ],
+      "startSec": 388,
+      "endSec": 1379,
+      "misses": "This course uses bespoke card-pile pseudocode (`isKey`, `length(keys(d))`, `Table 1`) — map global CS logic back to those exact primitives."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "qVyvmzFxF_o",
+      "title": "Lecture 3 : List & Tuple in Python | Python Full Course",
+      "channel": "Shradha Khapra",
+      "lesson": "ctn-list-building",
+      "tags": [
+        "flags-over-a-list"
+      ],
+      "startSec": 545,
+      "endSec": 1379,
+      "misses": "This course uses bespoke card-pile pseudocode (`isKey`, `length(keys(d))`, `Table 1`) — map global CS logic back to those exact primitives."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "1jCFUv-Xlqo",
+      "title": "Sorting Algorithms | Bubble Sort, Selection Sort & Insertion Sort | DSA Series by Shradha Ma'am",
+      "channel": "Apna College",
+      "lesson": "ctn-list-building",
+      "tags": [
+        "faults-in-a-sorted-insert"
+      ],
+      "startSec": 1208,
+      "endSec": 1901,
+      "misses": "This course uses bespoke card-pile pseudocode (`isKey`, `length(keys(d))`, `Table 1`) — map global CS logic back to those exact primitives."
+    }
+  ],
+  "ct-loops": [
+    {
+      "lang": "english",
+      "videoId": "ceiuLR2ysas",
+      "title": "If Else Conditional Statements in Python | Python Tutorial - Day #14",
+      "channel": "CodeWithHarry",
+      "lesson": "ctf-scan",
+      "tags": [
+        "ties-and-longest-gaps"
+      ],
+      "startSec": 0,
+      "endSec": 1167,
+      "misses": "This course uses bespoke card-pile pseudocode (`isKey`, `length(keys(d))`, `Table 1`) — map global CS logic back to those exact primitives."
+    },
+    {
+      "lang": "english",
+      "videoId": "CxGSnA-RTsA",
+      "title": "COMPUTER SCIENCE explained in 17 Minutes",
+      "channel": "Wacky Science",
+      "lesson": "ctf-scan",
+      "tags": [
+        "counting-and-collecting-in-one-pass"
+      ],
+      "startSec": 519,
+      "endSec": 609,
+      "misses": "This course uses bespoke card-pile pseudocode (`isKey`, `length(keys(d))`, `Table 1`) — map global CS logic back to those exact primitives."
+    },
+    {
+      "lang": "english",
+      "videoId": "IJDJ0kBx2LM",
+      "title": "Recursion in Programming - Full Course",
+      "channel": "freeCodeCamp.org",
+      "lesson": "ctf-scan",
+      "tags": [
+        "running-totals-and-maximums"
+      ],
+      "startSec": 2073,
+      "endSec": 2331,
+      "misses": "This course uses bespoke card-pile pseudocode (`isKey`, `length(keys(d))`, `Table 1`) — map global CS logic back to those exact primitives."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "0Fxc_jKj2vo",
+      "title": "Two Sum | Find Duplicate | Find Repeating & Missing Values | Hashing Problems",
+      "channel": "Apna College",
+      "lesson": "ctf-scan",
+      "tags": [
+        "running-totals-and-maximums"
+      ],
+      "startSec": 32,
+      "endSec": 1321,
+      "misses": "This course uses bespoke card-pile pseudocode (`isKey`, `length(keys(d))`, `Table 1`) — map global CS logic back to those exact primitives."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "vLqTf2b6GZw",
+      "title": "Python Tutorial for Beginners | Learn Python in 1.5 Hours",
+      "channel": "Apna College",
+      "lesson": "ctf-scan",
+      "tags": [
+        "counting-and-collecting-in-one-pass",
+        "ties-and-longest-gaps"
+      ],
+      "startSec": 2936,
+      "endSec": 3674,
+      "misses": "This course uses bespoke card-pile pseudocode (`isKey`, `length(keys(d))`, `Table 1`) — map global CS logic back to those exact primitives."
+    }
+  ],
+  "ct-nested": [
+    {
+      "lang": "english",
+      "videoId": "BWG3UmJry-4",
+      "title": "Similarities / matrix.html",
+      "channel": "CS50",
+      "lesson": "ctn-binning",
+      "tags": [
+        "comparing-every-pair"
+      ],
+      "startSec": 0,
+      "endSec": 143,
+      "misses": "This course uses bespoke card-pile pseudocode (`isKey`, `length(keys(d))`, `Table 1`) — map global CS logic back to those exact primitives."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "XMpdvwUObho",
+      "title": "Spiral Matrix | 2D Arrays - Part 3 | Leetcode 54 | DSA Series by Shradha Ma'am",
+      "channel": "Apna College",
+      "lesson": "ctn-binning",
+      "tags": [
+        "comparing-every-pair"
+      ],
+      "startSec": 0,
+      "endSec": 1473,
+      "misses": "This course uses bespoke card-pile pseudocode (`isKey`, `length(keys(d))`, `Table 1`) — map global CS logic back to those exact primitives."
+    }
+  ],
+  "ct-procedures": [
+    {
+      "lang": "english",
+      "videoId": "qfckDdsEIq8",
+      "title": "What is Pseudocode Explained | How to Write Pseudocode Algorithm | Examples, Benefits & Steps",
+      "channel": "Learn with Whiteboard",
+      "lesson": "ctn-procedures",
+      "tags": [
+        "what-a-procedure-computes"
+      ],
+      "startSec": 12,
+      "endSec": 243,
+      "misses": "This course uses bespoke card-pile pseudocode (`isKey`, `length(keys(d))`, `Table 1`) — map global CS logic back to those exact primitives."
+    },
+    {
+      "lang": "english",
+      "videoId": "hd2kYMij1ns",
+      "title": "CS50 PSet 5 - Speller Walkthrough (Step by Step for Beginners).mp4",
+      "channel": "Suraj Chaudhary",
+      "lesson": "ctn-procedures",
+      "tags": [
+        "flags-set-inside-a-procedure"
+      ],
+      "startSec": 604,
+      "endSec": 1154,
+      "misses": "This course uses bespoke card-pile pseudocode (`isKey`, `length(keys(d))`, `Table 1`) — map global CS logic back to those exact primitives."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "jpqi_HRdpGA",
+      "title": "Lec-42: Function in Python | How Function works | Python for beginners",
+      "channel": "Gate Smashers",
+      "lesson": "ctn-procedures",
+      "tags": [
+        "flags-set-inside-a-procedure",
+        "what-a-procedure-computes"
+      ],
+      "startSec": 0,
+      "endSec": 494,
+      "misses": "This course uses bespoke card-pile pseudocode (`isKey`, `length(keys(d))`, `Table 1`) — map global CS logic back to those exact primitives."
+    }
+  ],
+  "ct-recursion": [
+    {
+      "lang": "english",
+      "videoId": "7fujbpJ0LB4",
+      "title": "Depth First Search Algorithm | Graph Theory",
+      "channel": "WilliamFiset",
+      "lesson": "ctd-graph-dfs",
+      "tags": [
+        "depth-first-search"
+      ],
+      "startSec": 0,
+      "endSec": 620,
+      "misses": "This course uses bespoke card-pile pseudocode (`isKey`, `length(keys(d))`, `Table 1`) — map global CS logic back to those exact primitives."
+    },
+    {
+      "lang": "english",
+      "videoId": "6x2ISjBxesA",
+      "title": "CS50 ATOI, TEMPS, MAX, SNACKBAR - PRACTICE PROBLEMS WEEK 3 | SOLUTIONS",
+      "channel": "Dors Coding School",
+      "lesson": "ctf-recursion-lists",
+      "tags": [
+        "recursive-sums-and-products"
+      ],
+      "startSec": 29,
+      "endSec": 843,
+      "misses": "This course uses bespoke card-pile pseudocode (`isKey`, `length(keys(d))`, `Table 1`) — map global CS logic back to those exact primitives."
+    },
+    {
+      "lang": "english",
+      "videoId": "IJDJ0kBx2LM",
+      "title": "Recursion in Programming - Full Course",
+      "channel": "freeCodeCamp.org",
+      "lesson": "ctf-recursion-numbers",
+      "tags": [
+        "counting-recursive-calls",
+        "palindromes",
+        "recursion-that-builds-or-searches-a-list"
+      ],
+      "startSec": 50,
+      "endSec": 657,
+      "misses": "This course uses bespoke card-pile pseudocode (`isKey`, `length(keys(d))`, `Table 1`) — map global CS logic back to those exact primitives."
+    },
+    {
+      "lang": "english",
+      "videoId": "mz6tAJMVmfM",
+      "title": "Recursion - CS50 Shorts",
+      "channel": "CS50",
+      "lesson": "ctf-recursion-numbers",
+      "tags": [
+        "recursion-on-numbers"
+      ],
+      "startSec": 70,
+      "endSec": 516,
+      "misses": "This course uses bespoke card-pile pseudocode (`isKey`, `length(keys(d))`, `Table 1`) — map global CS logic back to those exact primitives."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "3czYbhac160",
+      "title": "DFS Traversal in Graphs | Data Structure & Algorithms",
+      "channel": "Shradha Khapra",
+      "lesson": "ctd-graph-dfs",
+      "tags": [
+        "depth-first-search"
+      ],
+      "startSec": 0,
+      "endSec": 842,
+      "misses": "This course uses bespoke card-pile pseudocode (`isKey`, `length(keys(d))`, `Table 1`) — map global CS logic back to those exact primitives."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "9OsMG4fI4OY",
+      "title": "Recursion Tutorial - Basics to Advanced | Part 1",
+      "channel": "Apna College",
+      "lesson": "ctf-recursion-numbers",
+      "tags": [
+        "counting-recursive-calls",
+        "palindromes",
+        "recursion-on-numbers",
+        "recursion-that-builds-or-searches-a-list",
+        "recursive-sums-and-products"
+      ],
+      "startSec": 50,
+      "endSec": 2256,
+      "misses": "This course uses bespoke card-pile pseudocode (`isKey`, `length(keys(d))`, `Table 1`) — map global CS logic back to those exact primitives."
+    }
+  ]
+}

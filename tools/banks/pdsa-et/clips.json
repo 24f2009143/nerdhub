@@ -1,0 +1,1284 @@
+{
+  "pd-analysis": [
+    {
+      "lang": "english",
+      "videoId": "1OTX-WXQHCQ",
+      "title": "Asymptotic Notations: Big O, Big Omega and Big Theta Explained (With Notes)",
+      "channel": "CodeWithHarry",
+      "lesson": "an-count",
+      "tags": [
+        "growth-rates-and-asymptotic-bounds"
+      ],
+      "startSec": 0,
+      "endSec": 2022,
+      "misses": "Trace edge cases (ties, negative edges, 0-based vs 1-based indexing, loop bounds) and check exact Big-O assumptions."
+    },
+    {
+      "lang": "english",
+      "videoId": "XMUe3zFhM5c",
+      "title": "Learn Big O notation in 6 minutes",
+      "channel": "Bro Code",
+      "lesson": "an-count",
+      "tags": [
+        "counting-the-cost-of-code"
+      ],
+      "startSec": 14,
+      "endSec": 155,
+      "misses": "Trace edge cases (ties, negative edges, 0-based vs 1-based indexing, loop bounds) and check exact Big-O assumptions."
+    },
+    {
+      "lang": "english",
+      "videoId": "4V30R3I1vLI",
+      "title": "2.1.1 Recurrence Relation (T(n)= T(n-1) + 1) #1",
+      "channel": "Abdul Bari",
+      "lesson": "an-rec",
+      "tags": [
+        "solving-recurrences"
+      ],
+      "startSec": 273,
+      "endSec": 822,
+      "misses": "Trace edge cases (ties, negative edges, 0-based vs 1-based indexing, loop bounds) and check exact Big-O assumptions."
+    },
+    {
+      "lang": "english",
+      "videoId": "Lrd1QaKyok4",
+      "title": "L-3.8: Selection Sort | Time Complexity(Best, Avg & Worst) Analysis | Stable or Not | Inplace or Not",
+      "channel": "Gate Smashers",
+      "lesson": "an-py",
+      "tags": [
+        "reading-python-behaviour"
+      ],
+      "startSec": 361,
+      "endSec": 697,
+      "misses": "Trace edge cases (ties, negative edges, 0-based vs 1-based indexing, loop bounds) and check exact Big-O assumptions."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "NNn1Xtxcejw",
+      "title": "Asymptotic Notation | Big O Notation | Omega Notation | Big Theta Notation | Most Imp. in Algorithm",
+      "channel": "KnowledgeGATE by Sanchit Sir",
+      "lesson": "an-count",
+      "tags": [
+        "growth-rates-and-asymptotic-bounds"
+      ],
+      "startSec": 0,
+      "endSec": 1059,
+      "misses": "Trace edge cases (ties, negative edges, 0-based vs 1-based indexing, loop bounds) and check exact Big-O assumptions."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "9OsMG4fI4OY",
+      "title": "Recursion Tutorial - Basics to Advanced | Part 1",
+      "channel": "Apna College",
+      "lesson": "an-rec",
+      "tags": [
+        "solving-recurrences"
+      ],
+      "startSec": 678,
+      "endSec": 1316,
+      "misses": "Trace edge cases (ties, negative edges, 0-based vs 1-based indexing, loop bounds) and check exact Big-O assumptions."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "KEs5UyBJ39g",
+      "title": "Hashing | Maps | Time Complexity | Collisions | Division Rule of Hashing | Strivers A2Z DSA Course",
+      "channel": "take U forward",
+      "lesson": "an-count",
+      "tags": [
+        "counting-the-cost-of-code",
+        "reading-python-behaviour"
+      ],
+      "startSec": 2521,
+      "endSec": 2620,
+      "misses": "Trace edge cases (ties, negative edges, 0-based vs 1-based indexing, loop bounds) and check exact Big-O assumptions."
+    }
+  ],
+  "pd-divide": [
+    {
+      "lang": "english",
+      "videoId": "x9TOP6fO13k",
+      "title": "Count Inversions in an Array | Explained with Animation | Merge Sort Method",
+      "channel": "Shreyaans Jain",
+      "lesson": "dc-inv",
+      "tags": [
+        "counting-inversions"
+      ],
+      "startSec": 0,
+      "endSec": 279,
+      "misses": "Trace edge cases (ties, negative edges, 0-based vs 1-based indexing, loop bounds) and check exact Big-O assumptions."
+    },
+    {
+      "lang": "english",
+      "videoId": "2Rr2tW9zvRg",
+      "title": "2 Divide And Conquer",
+      "channel": "Abdul Bari",
+      "lesson": "dc-inv",
+      "tags": [
+        "divide-solve-and-combine"
+      ],
+      "startSec": 19,
+      "endSec": 315,
+      "misses": "Trace edge cases (ties, negative edges, 0-based vs 1-based indexing, loop bounds) and check exact Big-O assumptions."
+    },
+    {
+      "lang": "english",
+      "videoId": "FKvzjLWqoDw",
+      "title": "“Master Median Finding in O(n)! | Quickselect Algorithm Tutorial”",
+      "channel": "HeadEasyLabs",
+      "lesson": "dc-select",
+      "tags": [
+        "selection-and-medians"
+      ],
+      "startSec": 65,
+      "endSec": 535,
+      "misses": "Trace edge cases (ties, negative edges, 0-based vs 1-based indexing, loop bounds) and check exact Big-O assumptions."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "lm4WEMpc5p0",
+      "title": "Count Inversions in an Array Using Merge Sort | Java | Divide & Conquer",
+      "channel": "ShashCode",
+      "lesson": "dc-inv",
+      "tags": [
+        "counting-inversions"
+      ],
+      "startSec": 0,
+      "endSec": 633,
+      "misses": "Trace edge cases (ties, negative edges, 0-based vs 1-based indexing, loop bounds) and check exact Big-O assumptions."
+    }
+  ],
+  "pd-dp": [
+    {
+      "lang": "english",
+      "videoId": "pGMsrvt0fpk",
+      "title": "Minimum Path Sum - Dynamic Programming - Leetcode 64 - Python",
+      "channel": "NeetCode",
+      "lesson": "dp-rec",
+      "tags": [
+        "grid-paths"
+      ],
+      "startSec": 0,
+      "endSec": 535,
+      "misses": "Trace edge cases (ties, negative edges, 0-based vs 1-based indexing, loop bounds) and check exact Big-O assumptions."
+    },
+    {
+      "lang": "english",
+      "videoId": "prx1psByp7U",
+      "title": "4.3 Matrix Chain Multiplication - Dynamic Programming",
+      "channel": "Abdul Bari",
+      "lesson": "dp-mcm",
+      "tags": [
+        "matrix-chain-multiplication"
+      ],
+      "startSec": 0,
+      "endSec": 146,
+      "misses": "Trace edge cases (ties, negative edges, 0-based vs 1-based indexing, loop bounds) and check exact Big-O assumptions."
+    },
+    {
+      "lang": "english",
+      "videoId": "sSno9rV8Rhg",
+      "title": "4.9 Longest Common Subsequence (LCS) - Recursion and Dynamic Programming",
+      "channel": "Abdul Bari",
+      "lesson": "dp-str",
+      "tags": [
+        "common-subsequences-and-substrings"
+      ],
+      "startSec": 0,
+      "endSec": 1415,
+      "misses": "Trace edge cases (ties, negative edges, 0-based vs 1-based indexing, loop bounds) and check exact Big-O assumptions."
+    },
+    {
+      "lang": "english",
+      "videoId": "We3YDTzNXEk",
+      "title": "Minimum Edit Distance Dynamic Programming",
+      "channel": "Tushar Roy - Coding Made Simple",
+      "lesson": "dp-str",
+      "tags": [
+        "edit-distance"
+      ],
+      "startSec": 73,
+      "endSec": 586,
+      "misses": "Trace edge cases (ties, negative edges, 0-based vs 1-based indexing, loop bounds) and check exact Big-O assumptions."
+    },
+    {
+      "lang": "english",
+      "videoId": "koE9ly1CFDc",
+      "title": "Coin Change - Leetcode 322 - Dynamic Programming (Python)",
+      "channel": "Greg Hogg",
+      "lesson": "dp-rec",
+      "tags": [
+        "designing-a-recurrence"
+      ],
+      "startSec": 147,
+      "endSec": 724,
+      "misses": "Trace edge cases (ties, negative edges, 0-based vs 1-based indexing, loop bounds) and check exact Big-O assumptions."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "8HEjwf28LyE",
+      "title": "Lecture 137: EDIT Distance || DP on Strings",
+      "channel": "CodeHelp - by Babbar",
+      "lesson": "dp-str",
+      "tags": [
+        "edit-distance"
+      ],
+      "startSec": 0,
+      "endSec": 1803,
+      "misses": "Trace edge cases (ties, negative edges, 0-based vs 1-based indexing, loop bounds) and check exact Big-O assumptions."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "OnuQ_7I6Ik0",
+      "title": "Matrix Chain Multiplication using Dynamic Programming || GATECSE || DAA",
+      "channel": "THE GATEHUB",
+      "lesson": "dp-mcm",
+      "tags": [
+        "matrix-chain-multiplication"
+      ],
+      "startSec": 0,
+      "endSec": 1609,
+      "misses": "Trace edge cases (ties, negative edges, 0-based vs 1-based indexing, loop bounds) and check exact Big-O assumptions."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "y1b8pObvndA",
+      "title": "Lecture 135: Longest Common Subsequence || DP on Strings",
+      "channel": "CodeHelp - by Babbar",
+      "lesson": "dp-str",
+      "tags": [
+        "common-subsequences-and-substrings"
+      ],
+      "startSec": 0,
+      "endSec": 1327,
+      "misses": "Trace edge cases (ties, negative edges, 0-based vs 1-based indexing, loop bounds) and check exact Big-O assumptions."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "P3MFBCZCGXs",
+      "title": "Dynamic Programming in one shot | shashcode dp | shashcode dynamic programming | dsa | dp hindi",
+      "channel": "ShashCode",
+      "lesson": "dp-rec",
+      "tags": [
+        "designing-a-recurrence"
+      ],
+      "startSec": 4888,
+      "endSec": 6916,
+      "misses": "Trace edge cases (ties, negative edges, 0-based vs 1-based indexing, loop bounds) and check exact Big-O assumptions."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "P3MFBCZCGXs",
+      "title": "Dynamic Programming in one shot | shashcode dp | shashcode dynamic programming | dsa | dp hindi",
+      "channel": "ShashCode",
+      "lesson": "dp-rec",
+      "tags": [
+        "grid-paths"
+      ],
+      "startSec": 19943,
+      "endSec": 21342,
+      "misses": "Trace edge cases (ties, negative edges, 0-based vs 1-based indexing, loop bounds) and check exact Big-O assumptions."
+    }
+  ],
+  "pd-flows": [
+    {
+      "lang": "english",
+      "videoId": "GhjwOiJ4SqU",
+      "title": "Unweighted Bipartite Matching | Network Flow | Graph Theory",
+      "channel": "WilliamFiset",
+      "lesson": "fl-flow",
+      "tags": [
+        "bipartite-matching"
+      ],
+      "startSec": 105,
+      "endSec": 252,
+      "misses": "Trace edge cases (ties, negative edges, 0-based vs 1-based indexing, loop bounds) and check exact Big-O assumptions."
+    },
+    {
+      "lang": "english",
+      "videoId": "GhjwOiJ4SqU",
+      "title": "Unweighted Bipartite Matching | Network Flow | Graph Theory",
+      "channel": "WilliamFiset",
+      "lesson": "fl-flow",
+      "tags": [
+        "maximum-flow-and-minimum-cut"
+      ],
+      "startSec": 385,
+      "endSec": 479,
+      "misses": "Trace edge cases (ties, negative edges, 0-based vs 1-based indexing, loop bounds) and check exact Big-O assumptions."
+    },
+    {
+      "lang": "english",
+      "videoId": "e2cF8a5aAhE",
+      "title": "8. NP-Hard and NP-Complete Problems",
+      "channel": "Abdul Bari",
+      "lesson": "fl-np",
+      "tags": [
+        "p-np-and-reductions"
+      ],
+      "startSec": 1234,
+      "endSec": 1913,
+      "misses": "Trace edge cases (ties, negative edges, 0-based vs 1-based indexing, loop bounds) and check exact Big-O assumptions."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "0PAOSZhwsnc",
+      "title": "Lec -6 Simplex Method Maximization Problem In Hindi || Solve an example || Operation Research",
+      "channel": "Start Practicing",
+      "lesson": "fl-lp",
+      "tags": [
+        "linear-programming"
+      ],
+      "startSec": 0,
+      "endSec": 2308,
+      "misses": "Trace edge cases (ties, negative edges, 0-based vs 1-based indexing, loop bounds) and check exact Big-O assumptions."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "7GiM_LlzYx0",
+      "title": "P NP NP-Hard NP-Complete problems in Urdu/Hindi",
+      "channel": "A Z Computing",
+      "lesson": "fl-np",
+      "tags": [
+        "p-np-and-reductions"
+      ],
+      "startSec": 0,
+      "endSec": 803,
+      "misses": "Trace edge cases (ties, negative edges, 0-based vs 1-based indexing, loop bounds) and check exact Big-O assumptions."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "NwenwITjMys",
+      "title": "Lec-40 Ford Fulkerson Algorithm For Max Flow | Hindi | Operation Research",
+      "channel": "Start Practicing",
+      "lesson": "fl-flow",
+      "tags": [
+        "maximum-flow-and-minimum-cut"
+      ],
+      "startSec": 0,
+      "endSec": 1052,
+      "misses": "Trace edge cases (ties, negative edges, 0-based vs 1-based indexing, loop bounds) and check exact Big-O assumptions."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "tfLuxPI-q8g",
+      "title": "Repeated String Match | 686 Leetcode | C++ | Rabin Karp Algorithm | String Matching",
+      "channel": "Study with Tanuja",
+      "lesson": "fl-flow",
+      "tags": [
+        "bipartite-matching"
+      ],
+      "startSec": 0,
+      "endSec": 753,
+      "misses": "Trace edge cases (ties, negative edges, 0-based vs 1-based indexing, loop bounds) and check exact Big-O assumptions."
+    }
+  ],
+  "pd-graphs": [
+    {
+      "lang": "english",
+      "videoId": "TXkDpqjDMHA",
+      "title": "Shortest/Longest path on a Directed Acyclic Graph (DAG) | Graph Theory",
+      "channel": "WilliamFiset",
+      "lesson": "gr-dag",
+      "tags": [
+        "longest-path-in-a-dag"
+      ],
+      "startSec": 65,
+      "endSec": 596,
+      "misses": "Trace edge cases (ties, negative edges, 0-based vs 1-based indexing, loop bounds) and check exact Big-O assumptions."
+    },
+    {
+      "lang": "english",
+      "videoId": "XEb7_z5dG3c",
+      "title": "Implement Dijkstra's Algorithm",
+      "channel": "NeetCodeIO",
+      "lesson": "gr-bfs",
+      "tags": [
+        "graph-representation"
+      ],
+      "startSec": 80,
+      "endSec": 199,
+      "misses": "Trace edge cases (ties, negative edges, 0-based vs 1-based indexing, loop bounds) and check exact Big-O assumptions."
+    },
+    {
+      "lang": "english",
+      "videoId": "96owfLr89Lk",
+      "title": "L-6.9:Kahn's Algorithm | Topological Sorting | DAA | Imp for Placements",
+      "channel": "Gate Smashers",
+      "lesson": "gr-dag",
+      "tags": [
+        "topological-ordering"
+      ],
+      "startSec": 85,
+      "endSec": 451,
+      "misses": "Trace edge cases (ties, negative edges, 0-based vs 1-based indexing, loop bounds) and check exact Big-O assumptions."
+    },
+    {
+      "lang": "english",
+      "videoId": "GhjwOiJ4SqU",
+      "title": "Unweighted Bipartite Matching | Network Flow | Graph Theory",
+      "channel": "WilliamFiset",
+      "lesson": "gr-dfs",
+      "tags": [
+        "graph-properties-and-modelling"
+      ],
+      "startSec": 105,
+      "endSec": 683,
+      "misses": "Trace edge cases (ties, negative edges, 0-based vs 1-based indexing, loop bounds) and check exact Big-O assumptions."
+    },
+    {
+      "lang": "english",
+      "videoId": "pcKY4hjDrxk",
+      "title": "5.1 Graph Traversals - BFS & DFS -Breadth First Search and Depth First Search",
+      "channel": "Abdul Bari",
+      "lesson": "gr-bfs",
+      "tags": [
+        "breadth-first-search"
+      ],
+      "startSec": 324,
+      "endSec": 733,
+      "misses": "Trace edge cases (ties, negative edges, 0-based vs 1-based indexing, loop bounds) and check exact Big-O assumptions."
+    },
+    {
+      "lang": "english",
+      "videoId": "pcKY4hjDrxk",
+      "title": "5.1 Graph Traversals - BFS & DFS -Breadth First Search and Depth First Search",
+      "channel": "Abdul Bari",
+      "lesson": "gr-dfs",
+      "tags": [
+        "depth-first-search"
+      ],
+      "startSec": 733,
+      "endSec": 1110,
+      "misses": "Trace edge cases (ties, negative edges, 0-based vs 1-based indexing, loop bounds) and check exact Big-O assumptions."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "0WIINUY12Yg",
+      "title": "Topological Sorting in Graph | using DFS | Lecture 117",
+      "channel": "Shradha Khapra",
+      "lesson": "gr-dfs",
+      "tags": [
+        "depth-first-search"
+      ],
+      "startSec": 0,
+      "endSec": 957,
+      "misses": "Trace edge cases (ties, negative edges, 0-based vs 1-based indexing, loop bounds) and check exact Big-O assumptions."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "BnQpaTZg6Sc",
+      "title": "Topological Sorting using Kahn's Algorithm | Graph - DSA Lecture 121",
+      "channel": "Shradha Khapra",
+      "lesson": "gr-dag",
+      "tags": [
+        "topological-ordering"
+      ],
+      "startSec": 0,
+      "endSec": 1126,
+      "misses": "Trace edge cases (ties, negative edges, 0-based vs 1-based indexing, loop bounds) and check exact Big-O assumptions."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "DxhywqR7MOg",
+      "title": "LeetCode 785 | Is Graph Bipartite? | BFS Explained in Hindi | C++",
+      "channel": "TakeUbackward",
+      "lesson": "gr-dfs",
+      "tags": [
+        "graph-properties-and-modelling"
+      ],
+      "startSec": 0,
+      "endSec": 902,
+      "misses": "Trace edge cases (ties, negative edges, 0-based vs 1-based indexing, loop bounds) and check exact Big-O assumptions."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "jSW-vjdi9gk",
+      "title": "[Hindi] 103. Binary Tree Zigzag Level Order Traversal | BFS | Leetcode",
+      "channel": "Pen Paper & Code",
+      "lesson": "gr-bfs",
+      "tags": [
+        "breadth-first-search"
+      ],
+      "startSec": 0,
+      "endSec": 835,
+      "misses": "Trace edge cases (ties, negative edges, 0-based vs 1-based indexing, loop bounds) and check exact Big-O assumptions."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "pto7ASeZwew",
+      "title": "Graph Traversal | Adjacency List | Adjacency Matrix | Graph 2 | Placement Preparation Series |",
+      "channel": "Bro Coders",
+      "lesson": "gr-bfs",
+      "tags": [
+        "graph-representation"
+      ],
+      "startSec": 93,
+      "endSec": 531,
+      "misses": "Trace edge cases (ties, negative edges, 0-based vs 1-based indexing, loop bounds) and check exact Big-O assumptions."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "ZUFQfFaU-8U",
+      "title": "G-27. Shortest Path in Directed Acyclic Graph - Topological Sort",
+      "channel": "take U forward",
+      "lesson": "gr-dag",
+      "tags": [
+        "longest-path-in-a-dag"
+      ],
+      "startSec": 269,
+      "endSec": 500,
+      "misses": "Trace edge cases (ties, negative edges, 0-based vs 1-based indexing, loop bounds) and check exact Big-O assumptions."
+    }
+  ],
+  "pd-greedy": [
+    {
+      "lang": "english",
+      "videoId": "0qdrDf9meJU",
+      "title": "Leetcode 56. Merge Intervals (Python)",
+      "channel": "Pseudocoder Ravina",
+      "lesson": "gd-sched",
+      "tags": [
+        "interval-scheduling"
+      ],
+      "startSec": 0,
+      "endSec": 594,
+      "misses": "Trace edge cases (ties, negative edges, 0-based vs 1-based indexing, loop bounds) and check exact Big-O assumptions."
+    },
+    {
+      "lang": "english",
+      "videoId": "zPtI8q9gvX8",
+      "title": "3.2 Job Sequencing with Deadlines - Greedy Method",
+      "channel": "Abdul Bari",
+      "lesson": "gd-sched",
+      "tags": [
+        "deadlines-and-lateness"
+      ],
+      "startSec": 0,
+      "endSec": 809,
+      "misses": "Trace edge cases (ties, negative edges, 0-based vs 1-based indexing, loop bounds) and check exact Big-O assumptions."
+    },
+    {
+      "lang": "english",
+      "videoId": "ARvQcqJ_-NY",
+      "title": "3. Greedy Method - Introduction",
+      "channel": "Abdul Bari",
+      "lesson": "gd-sched",
+      "tags": [
+        "when-a-greedy-choice-works"
+      ],
+      "startSec": 309,
+      "endSec": 456,
+      "misses": "Trace edge cases (ties, negative edges, 0-based vs 1-based indexing, loop bounds) and check exact Big-O assumptions."
+    },
+    {
+      "lang": "english",
+      "videoId": "co4_ahEDCho",
+      "title": "3.4 Huffman Coding - Greedy Method",
+      "channel": "Abdul Bari",
+      "lesson": "gd-huff",
+      "tags": [
+        "huffman-coding"
+      ],
+      "startSec": 517,
+      "endSec": 890,
+      "misses": "Trace edge cases (ties, negative edges, 0-based vs 1-based indexing, loop bounds) and check exact Big-O assumptions."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "TqdBI5wIl1s",
+      "title": "3.1 Introduction to Greedy Algorithm | Greedy Method | Data Structures and Algorithms",
+      "channel": "KnowledgeGATE by Sanchit Sir",
+      "lesson": "gd-sched",
+      "tags": [
+        "when-a-greedy-choice-works"
+      ],
+      "startSec": 0,
+      "endSec": 676,
+      "misses": "Trace edge cases (ties, negative edges, 0-based vs 1-based indexing, loop bounds) and check exact Big-O assumptions."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "-wqKvpYGg1I",
+      "title": "Greedy Algorithm From Basic To Advance",
+      "channel": "Coder Army",
+      "lesson": "gd-sched",
+      "tags": [
+        "deadlines-and-lateness"
+      ],
+      "startSec": 3972,
+      "endSec": 6182,
+      "misses": "Trace edge cases (ties, negative edges, 0-based vs 1-based indexing, loop bounds) and check exact Big-O assumptions."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "-wqKvpYGg1I",
+      "title": "Greedy Algorithm From Basic To Advance",
+      "channel": "Coder Army",
+      "lesson": "gd-sched",
+      "tags": [
+        "interval-scheduling"
+      ],
+      "startSec": 9289,
+      "endSec": 10030,
+      "misses": "Trace edge cases (ties, negative edges, 0-based vs 1-based indexing, loop bounds) and check exact Big-O assumptions."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "-wqKvpYGg1I",
+      "title": "Greedy Algorithm From Basic To Advance",
+      "channel": "Coder Army",
+      "lesson": "gd-huff",
+      "tags": [
+        "huffman-coding"
+      ],
+      "startSec": 14956,
+      "endSec": 15932,
+      "misses": "Trace edge cases (ties, negative edges, 0-based vs 1-based indexing, loop bounds) and check exact Big-O assumptions."
+    }
+  ],
+  "pd-heaps": [
+    {
+      "lang": "english",
+      "videoId": "nJ6FdAIr_6g",
+      "title": "L-3.18: Heap sort with Example | Heapify Method",
+      "channel": "Gate Smashers",
+      "lesson": "hp-ops",
+      "tags": [
+        "heap-sort-and-selection"
+      ],
+      "startSec": 0,
+      "endSec": 433,
+      "misses": "Trace edge cases (ties, negative edges, 0-based vs 1-based indexing, loop bounds) and check exact Big-O assumptions."
+    },
+    {
+      "lang": "english",
+      "videoId": "ZmGk7h8KZLs",
+      "title": "Kth Largest Element in an Array - Leetcode 215 - Heaps (Python)",
+      "channel": "Greg Hogg",
+      "lesson": "hp-ops",
+      "tags": [
+        "heap-insert-and-delete",
+        "heap-shape-and-heapify",
+        "using-a-priority-queue"
+      ],
+      "startSec": 83,
+      "endSec": 711,
+      "misses": "Trace edge cases (ties, negative edges, 0-based vs 1-based indexing, loop bounds) and check exact Big-O assumptions."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "Lk-WmNqMGQE",
+      "title": "Heap sort explain with example Data structure in Hindi | Sorting type",
+      "channel": "CS Engineering Gyan",
+      "lesson": "hp-ops",
+      "tags": [
+        "heap-sort-and-selection"
+      ],
+      "startSec": 0,
+      "endSec": 717,
+      "misses": "Trace edge cases (ties, negative edges, 0-based vs 1-based indexing, loop bounds) and check exact Big-O assumptions."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "NEtwJASLU8Q",
+      "title": "7.8 Max Heap Insertion and Deletion | Heap Tree Insertion and Deletion with example| Data Structure",
+      "channel": "Jenny's Lectures CS IT",
+      "lesson": "hp-ops",
+      "tags": [
+        "heap-insert-and-delete",
+        "heap-shape-and-heapify"
+      ],
+      "startSec": 0,
+      "endSec": 2067,
+      "misses": "Trace edge cases (ties, negative edges, 0-based vs 1-based indexing, loop bounds) and check exact Big-O assumptions."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "uqSGebXhvR4",
+      "title": "973. K Closest Points to Origin | Heap | Priority Queue",
+      "channel": "Tech Adora by Nivedita",
+      "lesson": "hp-ops",
+      "tags": [
+        "using-a-priority-queue"
+      ],
+      "startSec": 0,
+      "endSec": 537,
+      "misses": "Trace edge cases (ties, negative edges, 0-based vs 1-based indexing, loop bounds) and check exact Big-O assumptions."
+    }
+  ],
+  "pd-linear": [
+    {
+      "lang": "english",
+      "videoId": "DtJVwbbicjQ",
+      "title": "Monotonic Stack in 6 minutes | LeetCode Pattern",
+      "channel": "AlgoMasterIO",
+      "lesson": "li-lists",
+      "tags": [
+        "stacks"
+      ],
+      "startSec": 0,
+      "endSec": 397,
+      "misses": "Trace edge cases (ties, negative edges, 0-based vs 1-based indexing, loop bounds) and check exact Big-O assumptions."
+    },
+    {
+      "lang": "english",
+      "videoId": "akErwS16DUg",
+      "title": "11.1 : Linked List Introduction & Concepts | DSA [Abdul Bari]",
+      "channel": "Hacktrickz",
+      "lesson": "li-lists",
+      "tags": [
+        "arrays-and-linked-lists"
+      ],
+      "startSec": 0,
+      "endSec": 1627,
+      "misses": "Trace edge cases (ties, negative edges, 0-based vs 1-based indexing, loop bounds) and check exact Big-O assumptions."
+    },
+    {
+      "lang": "english",
+      "videoId": "eanwa3ht3YQ",
+      "title": "Implement Queue using Stacks - Leetcode 232 - Python",
+      "channel": "NeetCodeIO",
+      "lesson": "li-lists",
+      "tags": [
+        "queues"
+      ],
+      "startSec": 0,
+      "endSec": 922,
+      "misses": "Trace edge cases (ties, negative edges, 0-based vs 1-based indexing, loop bounds) and check exact Big-O assumptions."
+    },
+    {
+      "lang": "english",
+      "videoId": "qQ8vS2btsxI",
+      "title": "9.2 Rabin-Karp String Matching Algorithm",
+      "channel": "Abdul Bari",
+      "lesson": "li-lists",
+      "tags": [
+        "choosing-a-data-structure"
+      ],
+      "startSec": 28,
+      "endSec": 1242,
+      "misses": "Trace edge cases (ties, negative edges, 0-based vs 1-based indexing, loop bounds) and check exact Big-O assumptions."
+    },
+    {
+      "lang": "english",
+      "videoId": "mFY0J5W8Udk",
+      "title": "Hashing Technique - Simplified",
+      "channel": "Abdul Bari",
+      "lesson": "li-hash",
+      "tags": [
+        "hashing-and-dictionaries"
+      ],
+      "startSec": 122,
+      "endSec": 463,
+      "misses": "Trace edge cases (ties, negative edges, 0-based vs 1-based indexing, loop bounds) and check exact Big-O assumptions."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "Khf9v67Ya30",
+      "title": "New Chapter : Queue Data Structure",
+      "channel": "Shradha Khapra",
+      "lesson": "li-lists",
+      "tags": [
+        "queues"
+      ],
+      "startSec": 0,
+      "endSec": 1134,
+      "misses": "Trace edge cases (ties, negative edges, 0-based vs 1-based indexing, loop bounds) and check exact Big-O assumptions."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "0IE5T63qEHg",
+      "title": "DSA Python Course 2025 - Introduction to Hashing in Python - Part 11 [Hindi] | Code & Debug",
+      "channel": "Code and Debug",
+      "lesson": "li-hash",
+      "tags": [
+        "hashing-and-dictionaries"
+      ],
+      "startSec": 85,
+      "endSec": 1667,
+      "misses": "Trace edge cases (ties, negative edges, 0-based vs 1-based indexing, loop bounds) and check exact Big-O assumptions."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "7m1DMYAbdiY",
+      "title": "Stack Data Structure in One Video | Java Placement Course",
+      "channel": "Apna College",
+      "lesson": "li-lists",
+      "tags": [
+        "choosing-a-data-structure",
+        "stacks"
+      ],
+      "startSec": 615,
+      "endSec": 2205,
+      "misses": "Trace edge cases (ties, negative edges, 0-based vs 1-based indexing, loop bounds) and check exact Big-O assumptions."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "KEs5UyBJ39g",
+      "title": "Hashing | Maps | Time Complexity | Collisions | Division Rule of Hashing | Strivers A2Z DSA Course",
+      "channel": "take U forward",
+      "lesson": "li-lists",
+      "tags": [
+        "arrays-and-linked-lists"
+      ],
+      "startSec": 641,
+      "endSec": 1310,
+      "misses": "Trace edge cases (ties, negative edges, 0-based vs 1-based indexing, loop bounds) and check exact Big-O assumptions."
+    }
+  ],
+  "pd-mst": [
+    {
+      "lang": "english",
+      "videoId": "ZtZaR7EcI5Y",
+      "title": "6.5 Prim's Algorithm for Minimum Spanning Tree | Data Structures Tutorials",
+      "channel": "Jenny's Lectures CS IT",
+      "lesson": "ms-build",
+      "tags": [
+        "prims-algorithm",
+        "properties-of-spanning-trees"
+      ],
+      "startSec": 0,
+      "endSec": 622,
+      "misses": "Trace edge cases (ties, negative edges, 0-based vs 1-based indexing, loop bounds) and check exact Big-O assumptions."
+    },
+    {
+      "lang": "english",
+      "videoId": "JZBQLXgSGfs",
+      "title": "Union Find Kruskal's Algorithm",
+      "channel": "WilliamFiset",
+      "lesson": "ms-build",
+      "tags": [
+        "kruskals-algorithm"
+      ],
+      "startSec": 57,
+      "endSec": 328,
+      "misses": "Trace edge cases (ties, negative edges, 0-based vs 1-based indexing, loop bounds) and check exact Big-O assumptions."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "LdknY_dfTyo",
+      "title": "DSA in Python - Minimum Spanning Tree Using Kruskal’s Algorithm | GFG MST | Part 159 [Hindi]",
+      "channel": "Code and Debug",
+      "lesson": "ms-build",
+      "tags": [
+        "kruskals-algorithm",
+        "properties-of-spanning-trees"
+      ],
+      "startSec": 0,
+      "endSec": 970,
+      "misses": "Trace edge cases (ties, negative edges, 0-based vs 1-based indexing, loop bounds) and check exact Big-O assumptions."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "Sflh1z6cIMk",
+      "title": "Prim's Algorithm - Minimum Spanning Tree in Graph",
+      "channel": "Shradha Khapra",
+      "lesson": "ms-build",
+      "tags": [
+        "prims-algorithm"
+      ],
+      "startSec": 0,
+      "endSec": 1567,
+      "misses": "Trace edge cases (ties, negative edges, 0-based vs 1-based indexing, loop bounds) and check exact Big-O assumptions."
+    }
+  ],
+  "pd-paths": [
+    {
+      "lang": "english",
+      "videoId": "SiI03wnREt4",
+      "title": "L-4.13: Bellman Ford Algorithm | Dijkstra's Vs Bellman Ford | Single Source Shortest Path",
+      "channel": "Gate Smashers",
+      "lesson": "sp-neg",
+      "tags": [
+        "bellman-ford-and-negative-edges"
+      ],
+      "startSec": 0,
+      "endSec": 992,
+      "misses": "Trace edge cases (ties, negative edges, 0-based vs 1-based indexing, loop bounds) and check exact Big-O assumptions."
+    },
+    {
+      "lang": "english",
+      "videoId": "oNI0rf2P9gE",
+      "title": "4.2 All Pairs Shortest Path (Floyd-Warshall) - Dynamic Programming",
+      "channel": "Abdul Bari",
+      "lesson": "sp-neg",
+      "tags": [
+        "all-pairs-shortest-paths"
+      ],
+      "startSec": 0,
+      "endSec": 853,
+      "misses": "Trace edge cases (ties, negative edges, 0-based vs 1-based indexing, loop bounds) and check exact Big-O assumptions."
+    },
+    {
+      "lang": "english",
+      "videoId": "XB4MIexjvY0",
+      "title": "3.6 Dijkstra Algorithm - Single Source Shortest Path - Greedy Method",
+      "channel": "Abdul Bari",
+      "lesson": "sp-dij",
+      "tags": [
+        "properties-of-shortest-paths"
+      ],
+      "startSec": 189,
+      "endSec": 1065,
+      "misses": "Trace edge cases (ties, negative edges, 0-based vs 1-based indexing, loop bounds) and check exact Big-O assumptions."
+    },
+    {
+      "lang": "english",
+      "videoId": "XB4MIexjvY0",
+      "title": "3.6 Dijkstra Algorithm - Single Source Shortest Path - Greedy Method",
+      "channel": "Abdul Bari",
+      "lesson": "sp-dij",
+      "tags": [
+        "dijkstras-algorithm"
+      ],
+      "startSec": 567,
+      "endSec": 1065,
+      "misses": "Trace edge cases (ties, negative edges, 0-based vs 1-based indexing, loop bounds) and check exact Big-O assumptions."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "3rFHlbJ7qKc",
+      "title": "Bellman Ford Algorithm - Single Source Shortest Path - Dynamic Programming",
+      "channel": "Shradha Khapra",
+      "lesson": "sp-neg",
+      "tags": [
+        "bellman-ford-and-negative-edges"
+      ],
+      "startSec": 0,
+      "endSec": 1417,
+      "misses": "Trace edge cases (ties, negative edges, 0-based vs 1-based indexing, loop bounds) and check exact Big-O assumptions."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "8gYBHjtjWBI",
+      "title": "Dijkstra's Algorithm - Single Source Shortest Path - Greedy Method",
+      "channel": "Shradha Khapra",
+      "lesson": "sp-dij",
+      "tags": [
+        "properties-of-shortest-paths"
+      ],
+      "startSec": 0,
+      "endSec": 1310,
+      "misses": "Trace edge cases (ties, negative edges, 0-based vs 1-based indexing, loop bounds) and check exact Big-O assumptions."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "iZBXd-vjHUA",
+      "title": "Floyd Warshall Algorithm | All Pairs Shortest Path in Graph",
+      "channel": "Shradha Khapra",
+      "lesson": "sp-neg",
+      "tags": [
+        "all-pairs-shortest-paths"
+      ],
+      "startSec": 0,
+      "endSec": 1656,
+      "misses": "Trace edge cases (ties, negative edges, 0-based vs 1-based indexing, loop bounds) and check exact Big-O assumptions."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "jihfxiGmxGc",
+      "title": "Lec-42 Dijkstra Algorithm In Hindi | Single Source Shortest Path | Operation Research",
+      "channel": "Start Practicing",
+      "lesson": "sp-dij",
+      "tags": [
+        "dijkstras-algorithm"
+      ],
+      "startSec": 0,
+      "endSec": 916,
+      "misses": "Trace edge cases (ties, negative edges, 0-based vs 1-based indexing, loop bounds) and check exact Big-O assumptions."
+    }
+  ],
+  "pd-sorting": [
+    {
+      "lang": "english",
+      "videoId": "7h1s2SojIRw",
+      "title": "2.8.1 QuickSort Algorithm",
+      "channel": "Abdul Bari",
+      "lesson": "so-quick",
+      "tags": [
+        "quicksort-and-pivots"
+      ],
+      "startSec": 0,
+      "endSec": 822,
+      "misses": "Trace edge cases (ties, negative edges, 0-based vs 1-based indexing, loop bounds) and check exact Big-O assumptions."
+    },
+    {
+      "lang": "english",
+      "videoId": "oTICKmJhLXI",
+      "title": "Insertion Sort By Abdul Bari",
+      "channel": "MomoJoy Kids",
+      "lesson": "so-quad",
+      "tags": [
+        "selection-and-insertion-sort"
+      ],
+      "startSec": 0,
+      "endSec": 364,
+      "misses": "Trace edge cases (ties, negative edges, 0-based vs 1-based indexing, loop bounds) and check exact Big-O assumptions."
+    },
+    {
+      "lang": "english",
+      "videoId": "2Rr2tW9zvRg",
+      "title": "2 Divide And Conquer",
+      "channel": "Abdul Bari",
+      "lesson": "so-merge",
+      "tags": [
+        "merge-sort"
+      ],
+      "startSec": 19,
+      "endSec": 315,
+      "misses": "Trace edge cases (ties, negative edges, 0-based vs 1-based indexing, loop bounds) and check exact Big-O assumptions."
+    },
+    {
+      "lang": "english",
+      "videoId": "DE-ye0t0oxE",
+      "title": "#69 Python Tutorial for Beginners | Binary Search Using Python",
+      "channel": "Telusko",
+      "lesson": "so-quick",
+      "tags": [
+        "searching-a-sorted-list"
+      ],
+      "startSec": 26,
+      "endSec": 256,
+      "misses": "Trace edge cases (ties, negative edges, 0-based vs 1-based indexing, loop bounds) and check exact Big-O assumptions."
+    },
+    {
+      "lang": "english",
+      "videoId": "96owfLr89Lk",
+      "title": "L-6.9:Kahn's Algorithm | Topological Sorting | DAA | Imp for Placements",
+      "channel": "Gate Smashers",
+      "lesson": "so-merge",
+      "tags": [
+        "choosing-and-comparing-sorts"
+      ],
+      "startSec": 325,
+      "endSec": 451,
+      "misses": "Trace edge cases (ties, negative edges, 0-based vs 1-based indexing, loop bounds) and check exact Big-O assumptions."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "OxZj2S6bjS4",
+      "title": "Lec-51: Binary Search in Python | Complete DSA in Python",
+      "channel": "Gate Smashers",
+      "lesson": "so-quick",
+      "tags": [
+        "searching-a-sorted-list"
+      ],
+      "startSec": 0,
+      "endSec": 451,
+      "misses": "Trace edge cases (ties, negative edges, 0-based vs 1-based indexing, loop bounds) and check exact Big-O assumptions."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "QN9hnmAgmOc",
+      "title": "7.6 Quick Sort in Data Structure | Sorting Algorithm | DSA Full Course",
+      "channel": "Jenny's Lectures CS IT",
+      "lesson": "so-quick",
+      "tags": [
+        "quicksort-and-pivots"
+      ],
+      "startSec": 0,
+      "endSec": 1483,
+      "misses": "Trace edge cases (ties, negative edges, 0-based vs 1-based indexing, loop bounds) and check exact Big-O assumptions."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "lm4WEMpc5p0",
+      "title": "Count Inversions in an Array Using Merge Sort | Java | Divide & Conquer",
+      "channel": "ShashCode",
+      "lesson": "so-merge",
+      "tags": [
+        "merge-sort"
+      ],
+      "startSec": 0,
+      "endSec": 633,
+      "misses": "Trace edge cases (ties, negative edges, 0-based vs 1-based indexing, loop bounds) and check exact Big-O assumptions."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "1jCFUv-Xlqo",
+      "title": "Sorting Algorithms | Bubble Sort, Selection Sort & Insertion Sort | DSA Series by Shradha Ma'am",
+      "channel": "Apna College",
+      "lesson": "so-merge",
+      "tags": [
+        "choosing-and-comparing-sorts",
+        "selection-and-insertion-sort"
+      ],
+      "startSec": 36,
+      "endSec": 2073,
+      "misses": "Trace edge cases (ties, negative edges, 0-based vs 1-based indexing, loop bounds) and check exact Big-O assumptions."
+    }
+  ],
+  "pd-strings": [
+    {
+      "lang": "english",
+      "videoId": "j9ATLCZ8hVE",
+      "title": "String Matching 6. KMP Search Implementation",
+      "channel": "Computer Science Lessons",
+      "lesson": "st-bm",
+      "tags": [
+        "boyer-moore"
+      ],
+      "startSec": 48,
+      "endSec": 494,
+      "misses": "Trace edge cases (ties, negative edges, 0-based vs 1-based indexing, loop bounds) and check exact Big-O assumptions."
+    },
+    {
+      "lang": "english",
+      "videoId": "qQ8vS2btsxI",
+      "title": "9.2 Rabin-Karp String Matching Algorithm",
+      "channel": "Abdul Bari",
+      "lesson": "st-rk",
+      "tags": [
+        "rabin-karp"
+      ],
+      "startSec": 285,
+      "endSec": 444,
+      "misses": "Trace edge cases (ties, negative edges, 0-based vs 1-based indexing, loop bounds) and check exact Big-O assumptions."
+    },
+    {
+      "lang": "english",
+      "videoId": "j9ATLCZ8hVE",
+      "title": "String Matching 6. KMP Search Implementation",
+      "channel": "Computer Science Lessons",
+      "lesson": "st-kmp",
+      "tags": [
+        "knuth-morris-pratt"
+      ],
+      "startSec": 348,
+      "endSec": 494,
+      "misses": "Trace edge cases (ties, negative edges, 0-based vs 1-based indexing, loop bounds) and check exact Big-O assumptions."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "bPZtygliH6s",
+      "title": "KMP algorithm for string matching DAA in Hindi | Knuth-Morris-Pratt | Solved Example ADA | substring",
+      "channel": "CSE concepts with Parinita",
+      "lesson": "st-kmp",
+      "tags": [
+        "knuth-morris-pratt"
+      ],
+      "startSec": 0,
+      "endSec": 823,
+      "misses": "Trace edge cases (ties, negative edges, 0-based vs 1-based indexing, loop bounds) and check exact Big-O assumptions."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "l65QqDWD6xk",
+      "title": "LeetCode 169: Majority Element | Boyer-Moore Majority Voting Algorithm",
+      "channel": "Engineering Digest",
+      "lesson": "st-bm",
+      "tags": [
+        "boyer-moore"
+      ],
+      "startSec": 0,
+      "endSec": 502,
+      "misses": "Trace edge cases (ties, negative edges, 0-based vs 1-based indexing, loop bounds) and check exact Big-O assumptions."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "tfLuxPI-q8g",
+      "title": "Repeated String Match | 686 Leetcode | C++ | Rabin Karp Algorithm | String Matching",
+      "channel": "Study with Tanuja",
+      "lesson": "st-rk",
+      "tags": [
+        "rabin-karp"
+      ],
+      "startSec": 0,
+      "endSec": 753,
+      "misses": "Trace edge cases (ties, negative edges, 0-based vs 1-based indexing, loop bounds) and check exact Big-O assumptions."
+    }
+  ],
+  "pd-trees": [
+    {
+      "lang": "english",
+      "videoId": "3OXWEdlIGl4",
+      "title": "L19. Zig-Zag or Spiral Traversal in Binary Tree | C++ | Java",
+      "channel": "take U forward",
+      "lesson": "tr-bst",
+      "tags": [
+        "tree-traversals"
+      ],
+      "startSec": 0,
+      "endSec": 501,
+      "misses": "Trace edge cases (ties, negative edges, 0-based vs 1-based indexing, loop bounds) and check exact Big-O assumptions."
+    },
+    {
+      "lang": "english",
+      "videoId": "vEZ3-bdPdUQ",
+      "title": "Lec-59: How to Create AVL tree | LL, RR, LR, RL Rotation in AVL | Data Structure",
+      "channel": "Gate Smashers",
+      "lesson": "tr-avl",
+      "tags": [
+        "avl-balance-and-rotations"
+      ],
+      "startSec": 0,
+      "endSec": 645,
+      "misses": "Trace edge cases (ties, negative edges, 0-based vs 1-based indexing, loop bounds) and check exact Big-O assumptions."
+    },
+    {
+      "lang": "english",
+      "videoId": "sXABdGalFNg",
+      "title": "Lec-53: Binary Search Tree in Data Structure | Insertion and Traversal in BST",
+      "channel": "Gate Smashers",
+      "lesson": "tr-bst",
+      "tags": [
+        "binary-search-tree-operations"
+      ],
+      "startSec": 24,
+      "endSec": 661,
+      "misses": "Trace edge cases (ties, negative edges, 0-based vs 1-based indexing, loop bounds) and check exact Big-O assumptions."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "TytL24jNZ6k",
+      "title": "Lowest Common Ancestor of a Binary Search Tree | EPIC Tree Series | leetcode | DSA | Hindi",
+      "channel": "ShashCode",
+      "lesson": "tr-bst",
+      "tags": [
+        "binary-search-tree-operations"
+      ],
+      "startSec": 0,
+      "endSec": 528,
+      "misses": "Trace edge cases (ties, negative edges, 0-based vs 1-based indexing, loop bounds) and check exact Big-O assumptions."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "aJ6rdJfcyZ0",
+      "title": "AVL Tree Rotation | AVL Tree Part-2 | DSA full course in Hindi | DSA Python playlist",
+      "channel": "fourofour",
+      "lesson": "tr-avl",
+      "tags": [
+        "avl-balance-and-rotations"
+      ],
+      "startSec": 0,
+      "endSec": 1130,
+      "misses": "Trace edge cases (ties, negative edges, 0-based vs 1-based indexing, loop bounds) and check exact Big-O assumptions."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "jSW-vjdi9gk",
+      "title": "[Hindi] 103. Binary Tree Zigzag Level Order Traversal | BFS | Leetcode",
+      "channel": "Pen Paper & Code",
+      "lesson": "tr-bst",
+      "tags": [
+        "tree-traversals"
+      ],
+      "startSec": 0,
+      "endSec": 835,
+      "misses": "Trace edge cases (ties, negative edges, 0-based vs 1-based indexing, loop bounds) and check exact Big-O assumptions."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "z0Vnno96_MA",
+      "title": "Lec-52: Introduction to Trees | Binary Tree, Almost Complete Binary Tree, Full BT, Complete",
+      "channel": "Gate Smashers",
+      "lesson": "tr-avl",
+      "tags": [
+        "height-and-node-counts"
+      ],
+      "startSec": 0,
+      "endSec": 645,
+      "misses": "Trace edge cases (ties, negative edges, 0-based vs 1-based indexing, loop bounds) and check exact Big-O assumptions."
+    }
+  ]
+}

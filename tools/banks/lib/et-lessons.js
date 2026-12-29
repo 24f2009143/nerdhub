@@ -2,6 +2,7 @@
 const { english } = require('./et-english');
 const { mlf } = require('./et-mlf');
 const { addMotion } = require('./et-motion');
+const { addClips } = require('./et-clips');
 const { sectionProblems } = require('./lesson-schema');
 
 function closeWith(t, section, goal) {
@@ -38,6 +39,7 @@ function systemCommands({ APP, topics }) {
 function addLessons(id, data, files) {
   const { APP, topics } = data;
   addMotion(id, topics);
+  addClips(id, data);
   english(id, data);
   if (id === 'mlf-et') mlf(data);
   if (id === 'sc-et') systemCommands(data);

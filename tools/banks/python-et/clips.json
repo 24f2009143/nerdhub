@@ -1,0 +1,598 @@
+{
+  "py-dicts": [
+    {
+      "lang": "english",
+      "videoId": "daefaLgNkw0",
+      "title": "Python Tutorial for Beginners 5: Dictionaries - Working with Key-Value Pairs",
+      "channel": "Corey Schafer",
+      "lesson": "counting",
+      "tags": [
+        "counting-and-grouping-with-dictionaries"
+      ],
+      "startSec": 427,
+      "endSec": 546,
+      "misses": "Trace mutability, aliasing, slicing bounds and short-circuit return values line by line rather than relying on intuition."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "ihk_Xglr164",
+      "title": "Python Tutorial In Hindi",
+      "channel": "CodeWithHarry",
+      "lesson": "counting",
+      "tags": [
+        "counting-and-grouping-with-dictionaries"
+      ],
+      "startSec": 4635,
+      "endSec": 4890,
+      "misses": "Trace mutability, aliasing, slicing bounds and short-circuit return values line by line rather than relying on intuition."
+    }
+  ],
+  "py-errors": [
+    {
+      "lang": "english",
+      "videoId": "CqvZ3vGoGs0",
+      "title": "Python Tutorial for Beginners 9: Import Modules and Exploring The Standard Library",
+      "channel": "Corey Schafer",
+      "lesson": "modules",
+      "tags": [
+        "modules-and-libraries"
+      ],
+      "startSec": 0,
+      "endSec": 1317,
+      "misses": "Trace mutability, aliasing, slicing bounds and short-circuit return values line by line rather than relying on intuition."
+    },
+    {
+      "lang": "english",
+      "videoId": "V_NXT2-QIlE",
+      "title": "Learn Python EXCEPTION HANDLING in 5 minutes!",
+      "channel": "Bro Code",
+      "lesson": "raising",
+      "tags": [
+        "raising-and-handling-errors",
+        "try-except-else-and-finally"
+      ],
+      "startSec": 0,
+      "endSec": 348,
+      "misses": "Trace mutability, aliasing, slicing bounds and short-circuit return values line by line rather than relying on intuition."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "6mw_lWlHCYk",
+      "title": "Modules in Python | Packages & Libraries | Python Tutorial in Hindi 21",
+      "channel": "Rishabh Mishra",
+      "lesson": "modules",
+      "tags": [
+        "modules-and-libraries"
+      ],
+      "startSec": 0,
+      "endSec": 710,
+      "misses": "Trace mutability, aliasing, slicing bounds and short-circuit return values line by line rather than relying on intuition."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "A0hmk3wWTXI",
+      "title": "Try Except Exception Handling In Python | Python Tutorials For Absolute Beginners In Hindi #24",
+      "channel": "CodeWithHarry",
+      "lesson": "raising",
+      "tags": [
+        "raising-and-handling-errors"
+      ],
+      "startSec": 0,
+      "endSec": 426,
+      "misses": "Trace mutability, aliasing, slicing bounds and short-circuit return values line by line rather than relying on intuition."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "q1nUqsiYMqQ",
+      "title": "[Hindi] Try, Except, Else and Finally in python explained | Advanced python tutorials in Hindi",
+      "channel": "CodeWithHarry",
+      "lesson": "handling",
+      "tags": [
+        "try-except-else-and-finally"
+      ],
+      "startSec": 0,
+      "endSec": 541,
+      "misses": "Trace mutability, aliasing, slicing bounds and short-circuit return values line by line rather than relying on intuition."
+    }
+  ],
+  "py-files": [
+    {
+      "lang": "english",
+      "videoId": "eDBPlcWYses",
+      "title": "File IO in Python | Python Tutorial - Day #49",
+      "channel": "CodeWithHarry",
+      "lesson": "reading",
+      "tags": [
+        "reading-files"
+      ],
+      "startSec": 0,
+      "endSec": 773,
+      "misses": "Trace mutability, aliasing, slicing bounds and short-circuit return values line by line rather than relying on intuition."
+    },
+    {
+      "lang": "english",
+      "videoId": "0MKcCHrTo0c",
+      "title": "Reading, Writing, and Appending Files in Python | Python for Beginners",
+      "channel": "Alex The Analyst",
+      "lesson": "writing",
+      "tags": [
+        "writing-and-appending-files"
+      ],
+      "startSec": 36,
+      "endSec": 538,
+      "misses": "Trace mutability, aliasing, slicing bounds and short-circuit return values line by line rather than relying on intuition."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "UrsmFxEIp5k",
+      "title": "Python Tutorial For Beginners in Hindi | Complete Python Course",
+      "channel": "CodeWithHarry",
+      "lesson": "reading",
+      "tags": [
+        "reading-files",
+        "writing-and-appending-files"
+      ],
+      "startSec": 22444,
+      "endSec": 24142,
+      "misses": "Trace mutability, aliasing, slicing bounds and short-circuit return values line by line rather than relying on intuition."
+    }
+  ],
+  "py-flow": [
+    {
+      "lang": "english",
+      "videoId": "FvMPfrgGeKs",
+      "title": "If statements in Python are easy (if, elif, else)",
+      "channel": "Bro Code",
+      "lesson": "branches",
+      "tags": [
+        "choosing-with-if-elif-and-else"
+      ],
+      "startSec": 0,
+      "endSec": 483,
+      "misses": "Trace mutability, aliasing, slicing bounds and short-circuit return values line by line rather than relying on intuition."
+    },
+    {
+      "lang": "english",
+      "videoId": "yCZBnjF4_tU",
+      "title": "#22 Python Tutorial for Beginners | Break Continue Pass in Python",
+      "channel": "Telusko",
+      "lesson": "nested",
+      "tags": [
+        "nested-loops-break-and-continue"
+      ],
+      "startSec": 20,
+      "endSec": 593,
+      "misses": "Trace mutability, aliasing, slicing bounds and short-circuit return values line by line rather than relying on intuition."
+    },
+    {
+      "lang": "english",
+      "videoId": "6iF8Xb7Z3wQ",
+      "title": "Python Tutorial for Beginners 7: Loops and Iterations - For/While Loops",
+      "channel": "Corey Schafer",
+      "lesson": "loops",
+      "tags": [
+        "tracing-loops"
+      ],
+      "startSec": 227,
+      "endSec": 566,
+      "misses": "Trace mutability, aliasing, slicing bounds and short-circuit return values line by line rather than relying on intuition."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "7e-0_jLAI-s",
+      "title": "If else, elif in Python | Nested If | Python for Beginners",
+      "channel": "Techie Education",
+      "lesson": "branches",
+      "tags": [
+        "choosing-with-if-elif-and-else"
+      ],
+      "startSec": 0,
+      "endSec": 733,
+      "misses": "Trace mutability, aliasing, slicing bounds and short-circuit return values line by line rather than relying on intuition."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "aXGC1fx6QQo",
+      "title": "Break & Continue Statements In Python | Python Tutorials For Absolute Beginners In Hindi #18",
+      "channel": "CodeWithHarry",
+      "lesson": "nested",
+      "tags": [
+        "nested-loops-break-and-continue"
+      ],
+      "startSec": 0,
+      "endSec": 558,
+      "misses": "Trace mutability, aliasing, slicing bounds and short-circuit return values line by line rather than relying on intuition."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "UrsmFxEIp5k",
+      "title": "Python Tutorial For Beginners in Hindi | Complete Python Course",
+      "channel": "CodeWithHarry",
+      "lesson": "loops",
+      "tags": [
+        "tracing-loops"
+      ],
+      "startSec": 14297,
+      "endSec": 15793,
+      "misses": "Trace mutability, aliasing, slicing bounds and short-circuit return values line by line rather than relying on intuition."
+    }
+  ],
+  "py-functions": [
+    {
+      "lang": "english",
+      "videoId": "UfFWf-PXUqE",
+      "title": "Lambda functions in Python | Python Tutorial - Day #52",
+      "channel": "CodeWithHarry",
+      "lesson": "functional",
+      "tags": [
+        "lambda-map-filter-zip-and-enumerate"
+      ],
+      "startSec": 0,
+      "endSec": 557,
+      "misses": "Trace mutability, aliasing, slicing bounds and short-circuit return values line by line rather than relying on intuition."
+    },
+    {
+      "lang": "english",
+      "videoId": "9Os0o3wzS_I",
+      "title": "Python Tutorial for Beginners 8: Functions",
+      "channel": "Corey Schafer",
+      "lesson": "arguments",
+      "tags": [
+        "arguments-defaults-and-return-values"
+      ],
+      "startSec": 261,
+      "endSec": 421,
+      "misses": "Trace mutability, aliasing, slicing bounds and short-circuit return values line by line rather than relying on intuition."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "lPZn7zcGXQo",
+      "title": "String Slicing And Other Functions In Python | Python Tutorials For Absolute Beginners In Hindi #8",
+      "channel": "CodeWithHarry",
+      "lesson": "arguments",
+      "tags": [
+        "arguments-defaults-and-return-values"
+      ],
+      "startSec": 0,
+      "endSec": 1076,
+      "misses": "Trace mutability, aliasing, slicing bounds and short-circuit return values line by line rather than relying on intuition."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "UrsmFxEIp5k",
+      "title": "Python Tutorial For Beginners in Hindi | Complete Python Course",
+      "channel": "CodeWithHarry",
+      "lesson": "functional",
+      "tags": [
+        "lambda-map-filter-zip-and-enumerate"
+      ],
+      "startSec": 32271,
+      "endSec": 33417,
+      "misses": "Trace mutability, aliasing, slicing bounds and short-circuit return values line by line rather than relying on intuition."
+    }
+  ],
+  "py-lists": [
+    {
+      "lang": "english",
+      "videoId": "ajrtAuDg3yw",
+      "title": "Python Tutorial: Slicing Lists and Strings",
+      "channel": "Corey Schafer",
+      "lesson": "methods",
+      "tags": [
+        "list-methods-slicing-and-sorting"
+      ],
+      "startSec": 84,
+      "endSec": 644,
+      "misses": "Trace mutability, aliasing, slicing bounds and short-circuit return values line by line rather than relying on intuition."
+    },
+    {
+      "lang": "english",
+      "videoId": "3dt4OGnU5sM",
+      "title": "Python Tutorial: Comprehensions - How they work and why you should be using them",
+      "channel": "Corey Schafer",
+      "lesson": "comprehensions",
+      "tags": [
+        "list-comprehensions"
+      ],
+      "startSec": 86,
+      "endSec": 227,
+      "misses": "Trace mutability, aliasing, slicing bounds and short-circuit return values line by line rather than relying on intuition."
+    },
+    {
+      "lang": "english",
+      "videoId": "D3JvDWO-BY4",
+      "title": "Python Tutorial: Sorting Lists, Tuples, and Objects",
+      "channel": "Corey Schafer",
+      "lesson": "tuples",
+      "tags": [
+        "tuples"
+      ],
+      "startSec": 218,
+      "endSec": 313,
+      "misses": "Trace mutability, aliasing, slicing bounds and short-circuit return values line by line rather than relying on intuition."
+    },
+    {
+      "lang": "english",
+      "videoId": "SgUwPDT9tEs",
+      "title": "Shallow Copy Vs Deep Copy in Python",
+      "channel": "Krish Naik",
+      "lesson": "aliasing",
+      "tags": [
+        "aliasing-copying-and-mutation"
+      ],
+      "startSec": 223,
+      "endSec": 768,
+      "misses": "Trace mutability, aliasing, slicing bounds and short-circuit return values line by line rather than relying on intuition."
+    },
+    {
+      "lang": "english",
+      "videoId": "3dt4OGnU5sM",
+      "title": "Python Tutorial: Comprehensions - How they work and why you should be using them",
+      "channel": "Corey Schafer",
+      "lesson": "matrix",
+      "tags": [
+        "matrices-and-nested-lists"
+      ],
+      "startSec": 459,
+      "endSec": 641,
+      "misses": "Trace mutability, aliasing, slicing bounds and short-circuit return values line by line rather than relying on intuition."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "NjaKU7eEGt8",
+      "title": "Enumerate Function | Python Tutorials For Absolute Beginners In Hindi #44",
+      "channel": "CodeWithHarry",
+      "lesson": "searching",
+      "tags": [
+        "searching-filtering-and-combining-lists"
+      ],
+      "startSec": 0,
+      "endSec": 410,
+      "misses": "Trace mutability, aliasing, slicing bounds and short-circuit return values line by line rather than relying on intuition."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "scWc3F8LbOo",
+      "title": "List Methods in Python | Python Tutorial - Day #23",
+      "channel": "CodeWithHarry",
+      "lesson": "methods",
+      "tags": [
+        "list-methods-slicing-and-sorting"
+      ],
+      "startSec": 0,
+      "endSec": 571,
+      "misses": "Trace mutability, aliasing, slicing bounds and short-circuit return values line by line rather than relying on intuition."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "vu5-QWe_iLU",
+      "title": "shallow copy vs deep copy in python",
+      "channel": "Gyanipandit Geeky - Hindi",
+      "lesson": "aliasing",
+      "tags": [
+        "aliasing-copying-and-mutation"
+      ],
+      "startSec": 0,
+      "endSec": 550,
+      "misses": "Trace mutability, aliasing, slicing bounds and short-circuit return values line by line rather than relying on intuition."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "UrsmFxEIp5k",
+      "title": "Python Tutorial For Beginners in Hindi | Complete Python Course",
+      "channel": "CodeWithHarry",
+      "lesson": "tuples",
+      "tags": [
+        "tuples"
+      ],
+      "startSec": 6653,
+      "endSec": 8756,
+      "misses": "Trace mutability, aliasing, slicing bounds and short-circuit return values line by line rather than relying on intuition."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "UrsmFxEIp5k",
+      "title": "Python Tutorial For Beginners in Hindi | Complete Python Course",
+      "channel": "CodeWithHarry",
+      "lesson": "comprehensions",
+      "tags": [
+        "list-comprehensions"
+      ],
+      "startSec": 29738,
+      "endSec": 31742,
+      "misses": "Trace mutability, aliasing, slicing bounds and short-circuit return values line by line rather than relying on intuition."
+    }
+  ],
+  "py-oop": [
+    {
+      "lang": "english",
+      "videoId": "jCzT9XFZ5bw",
+      "title": "Python OOP Tutorial 6: Property Decorators - Getters, Setters, and Deleters",
+      "channel": "Corey Schafer",
+      "lesson": "objects",
+      "tags": [
+        "objects-attributes-and-methods"
+      ],
+      "startSec": 0,
+      "endSec": 572,
+      "misses": "Trace mutability, aliasing, slicing bounds and short-circuit return values line by line rather than relying on intuition."
+    },
+    {
+      "lang": "english",
+      "videoId": "RSl87lqOXDE",
+      "title": "Python OOP Tutorial 4: Inheritance - Creating Subclasses",
+      "channel": "Corey Schafer",
+      "lesson": "inheritance",
+      "tags": [
+        "inheritance-and-overriding"
+      ],
+      "startSec": 62,
+      "endSec": 1180,
+      "misses": "Trace mutability, aliasing, slicing bounds and short-circuit return values line by line rather than relying on intuition."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "UrsmFxEIp5k",
+      "title": "Python Tutorial For Beginners in Hindi | Complete Python Course",
+      "channel": "CodeWithHarry",
+      "lesson": "inheritance",
+      "tags": [
+        "inheritance-and-overriding"
+      ],
+      "startSec": 28087,
+      "endSec": 29325,
+      "misses": "Trace mutability, aliasing, slicing bounds and short-circuit return values line by line rather than relying on intuition."
+    }
+  ],
+  "py-recursion": [
+    {
+      "lang": "english",
+      "videoId": "m1Fjdnj_Mds",
+      "title": "Recursion Simply Explained with Code Examples - Python for Beginners",
+      "channel": "Python Simplified",
+      "lesson": "tracing",
+      "tags": [
+        "tracing-recursive-calls",
+        "writing-recursive-functions"
+      ],
+      "startSec": 15,
+      "endSec": 505,
+      "misses": "Trace mutability, aliasing, slicing bounds and short-circuit return values line by line rather than relying on intuition."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "Vw-XaLNU2hw",
+      "title": "Python Program to Print nth term of Fibonacci Series: Iterative vs Recursive approach",
+      "channel": "CodeWithHarry",
+      "lesson": "tracing",
+      "tags": [
+        "tracing-recursive-calls",
+        "writing-recursive-functions"
+      ],
+      "startSec": 0,
+      "endSec": 1174,
+      "misses": "Trace mutability, aliasing, slicing bounds and short-circuit return values line by line rather than relying on intuition."
+    }
+  ],
+  "py-strings": [
+    {
+      "lang": "english",
+      "videoId": "ajrtAuDg3yw",
+      "title": "Python Tutorial: Slicing Lists and Strings",
+      "channel": "Corey Schafer",
+      "lesson": "slicing",
+      "tags": [
+        "indexing-and-slicing-strings"
+      ],
+      "startSec": 84,
+      "endSec": 644,
+      "misses": "Trace mutability, aliasing, slicing bounds and short-circuit return values line by line rather than relying on intuition."
+    },
+    {
+      "lang": "english",
+      "videoId": "k9TUPpGqYTo",
+      "title": "Python Tutorial for Beginners 2: Strings - Working with Textual Data",
+      "channel": "Corey Schafer",
+      "lesson": "methods",
+      "tags": [
+        "string-methods"
+      ],
+      "startSec": 488,
+      "endSec": 649,
+      "misses": "Trace mutability, aliasing, slicing bounds and short-circuit return values line by line rather than relying on intuition."
+    },
+    {
+      "lang": "english",
+      "videoId": "k9TUPpGqYTo",
+      "title": "Python Tutorial for Beginners 2: Strings - Working with Textual Data",
+      "channel": "Corey Schafer",
+      "lesson": "building",
+      "tags": [
+        "building-and-transforming-strings"
+      ],
+      "startSec": 902,
+      "endSec": 1078,
+      "misses": "Trace mutability, aliasing, slicing bounds and short-circuit return values line by line rather than relying on intuition."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "lPZn7zcGXQo",
+      "title": "String Slicing And Other Functions In Python | Python Tutorials For Absolute Beginners In Hindi #8",
+      "channel": "CodeWithHarry",
+      "lesson": "slicing",
+      "tags": [
+        "indexing-and-slicing-strings"
+      ],
+      "startSec": 0,
+      "endSec": 1076,
+      "misses": "Trace mutability, aliasing, slicing bounds and short-circuit return values line by line rather than relying on intuition."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "UrsmFxEIp5k",
+      "title": "Python Tutorial For Beginners in Hindi | Complete Python Course",
+      "channel": "CodeWithHarry",
+      "lesson": "building",
+      "tags": [
+        "building-and-transforming-strings"
+      ],
+      "startSec": 4557,
+      "endSec": 6653,
+      "misses": "Trace mutability, aliasing, slicing bounds and short-circuit return values line by line rather than relying on intuition."
+    }
+  ],
+  "py-values": [
+    {
+      "lang": "english",
+      "videoId": "khKv-8q7YmY",
+      "title": "Python Tutorial for Beginners 3: Integers and Floats - Working with Numeric Data",
+      "channel": "Corey Schafer",
+      "lesson": "operators",
+      "tags": [
+        "operators-and-precedence"
+      ],
+      "startSec": 139,
+      "endSec": 275,
+      "misses": "Trace mutability, aliasing, slicing bounds and short-circuit return values line by line rather than relying on intuition."
+    },
+    {
+      "lang": "english",
+      "videoId": "khKv-8q7YmY",
+      "title": "Python Tutorial for Beginners 3: Integers and Floats - Working with Numeric Data",
+      "channel": "Corey Schafer",
+      "lesson": "types",
+      "tags": [
+        "types-conversion-and-truth-values"
+      ],
+      "startSec": 534,
+      "endSec": 715,
+      "misses": "Trace mutability, aliasing, slicing bounds and short-circuit return values line by line rather than relying on intuition."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "OlumSBDDR3U",
+      "title": "Operators In Python | Python Tutorials For Absolute Beginners In Hindi #21",
+      "channel": "CodeWithHarry",
+      "lesson": "operators",
+      "tags": [
+        "operators-and-precedence"
+      ],
+      "startSec": 0,
+      "endSec": 784,
+      "misses": "Trace mutability, aliasing, slicing bounds and short-circuit return values line by line rather than relying on intuition."
+    },
+    {
+      "lang": "hinglish",
+      "videoId": "ihk_Xglr164",
+      "title": "Python Tutorial In Hindi",
+      "channel": "CodeWithHarry",
+      "lesson": "types",
+      "tags": [
+        "types-conversion-and-truth-values"
+      ],
+      "startSec": 2372,
+      "endSec": 2657,
+      "misses": "Trace mutability, aliasing, slicing bounds and short-circuit return values line by line rather than relying on intuition."
+    }
+  ]
+}
