@@ -68,7 +68,15 @@ function course(out, entry, { APP, topics: data, packs }, tree) {
   flag("spine", m.spine?.views?.length, m.spine);
   flag("cold-recall", lessons.some(l => l.s.flow?.some(f => f.recall)));
   flag("full-course", m.fullCourse);
-  flag("week-map", m.weeks?.length);
+  topic("week-map", x => m.weekMap?.source && x.meta.weeks?.length && [exam.weeks, exam.newWeeks, x.meta.weeks, x.meta.fresh, x.meta.prior]);
+  topic("recap", x => x.meta.recap && x.t.recap);
+  lesson("canonical-lesson", s => s.canonical);
+  lesson("exam-delta", s => s.delta);
+  topic("pyq-injection", x => {
+    const own = packs[x.id] || [], allowed = new Set(own.filter(q => !reserved.has(q.paper)).flatMap(q => [q.id, q.uid]));
+    const refs = x.t.sections.flatMap(s => [s.goal, ...(s.flow || []).map(f => f.pyq)]).filter(Boolean);
+    return own.length && own.every(q => q.exam === entry.exam && q.uid === entry.exam + ":" + q.id) && refs.every(k => allowed.has(k)) && [entry.exam, refs];
+  });
   flag("week-marks", exam.newWeeks?.length && counts?.blocks);
   flag("conventions", m.conventions);
   flag("exam-date", exam.examDate, exam.examDate);

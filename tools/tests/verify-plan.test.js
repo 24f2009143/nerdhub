@@ -34,6 +34,12 @@ test("a change runs its own part, a core change the walk through the site", () =
   assert.ok(names("shared/sync-core.js", "java/js/sync.js").every(n => !n.endsWith("-java")), "one suite over all subjects, not that and one of its parts");
 });
 
+test("analytics builds its public and hybrid targets before any workspace merge", () => {
+  for (const suites of [plan.everything(), plan.planFor(["shared/analytics.js"]).suites]) {
+    assert.equal(suites.find(s => s.name === "hub-analytics_test").dist, true);
+  }
+});
+
 test("--full holds every browser suite there is, and each names a file that exists", () => {
   const all = plan.everything(), listed = new Set(all.map(s => path.posix.join(s.cwd, s.args[0])));
   for (const s of all) assert.ok(fs.existsSync(path.join(root, s.cwd, s.args[0])), s.name);

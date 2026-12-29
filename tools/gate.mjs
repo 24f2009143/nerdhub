@@ -280,6 +280,12 @@ row("no picture files", need(distRow, () => {
 }));
 const ossRow = row("build: public", async () => built(await build(OSS, { NERDHUB_PACKS_DIR: "" })));
 const both = Promise.all([distRow, ossRow]).then(([a, b]) => ({ ok: a.ok && b.ok }));
+row("exam partitions and Recap", need(both, () => {
+  const { audit } = require("./lib/compile-exams");
+  const publicView = audit(openTree(OSS), false), dist = audit(openTree(DIST), !!packs);
+  return problems(dist.total === publicView.total ? [] : ["topic count differs between builds"],
+    dist.total + " topics, " + dist.count + " v1 PYQs, zero cross-exam leakage");
+}));
 row("public build is public", need(both, publicOnly));
 const site = both.then(x => (x.ok ? siteChecks() : null));
 const none = { ok: false, detail: "no build to check", out: "" };

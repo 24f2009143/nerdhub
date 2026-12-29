@@ -27,6 +27,7 @@ function courseFields(t, study, concepts, refreshers) {
     if (!valid(t[key])) fail(key);
     fields[key] = t[key];
   }
+  field('recap', r => require('./recap').validRecap(r, sections));
   field('story', s => text(s) || (object(s) && text(s.one) && optional(s.steps, xs => list(xs, b => b && text(b.h) && text(b.t)))));
   field('mindmap', m => m && text(m.center) && list(m.branches, b => b && text(b.t) &&
     optional(b.sec, lesson) && optional(b.kids, xs => list(xs, text))));

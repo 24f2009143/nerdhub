@@ -1,0 +1,438 @@
+{
+  "schema": 1,
+  "generated": "2026-12-29",
+  "windows": {
+    "q1": {
+      "weeks": [1,2,3,4],
+      "newWeeks": [1,2,3,4],
+      "confidence": "needs-grading-doc-check"
+    },
+    "q2": {
+      "weeks": [1,2,3,4,5,6,7,8],
+      "newWeeks": [5,6,7,8],
+      "confidence": "needs-grading-doc-check"
+    },
+    "et": {
+      "weeks": [1,2,3,4,5,6,7,8,9,10,11,12],
+      "newWeeks": [9,10,11,12],
+      "confidence": "verified"
+    }
+  },
+  "courses": {
+    "ba-et": {
+      "weekMap": {
+        "source": "https://study.iitm.ac.in/ds/course_pages/BSMS2002.html",
+        "checked": "2026-12-29",
+        "confidence": "needs-grading-doc-check"
+      },
+      "topicWeeks": {
+        "ba-dashboards": [1],
+        "ba-eda": [2],
+        "ba-assoc": [3],
+        "ba-hypothesis": [3,7],
+        "ba-reg-basics": [4,5],
+        "ba-reg-diag": [5,6,7],
+        "ba-logreg": [6,7],
+        "ba-timeseries": [8],
+        "ba-dea": [8,9],
+        "ba-lp": [5,10,11],
+        "ba-conjoint": [10,11,12]
+      }
+    },
+    "bdm-et": {
+      "weekMap": {
+        "source": "https://study.iitm.ac.in/ds/course_pages/BSMS2001.html",
+        "checked": "2026-12-29",
+        "confidence": "needs-grading-doc-check"
+      },
+      "topicWeeks": {
+        "bd-econ": [1,2],
+        "bd-data": [1,4],
+        "bd-excel": [4],
+        "bd-acct": [5,6,9],
+        "bd-credit": [3,7,8],
+        "bd-ops": [7],
+        "bd-inv": [6,7],
+        "bd-sales": [5,10,11],
+        "bd-exp": [5,11,12],
+        "bd-hr": [11,12]
+      }
+    },
+    "ct-et": {
+      "weekMap": {
+        "source": "https://study.iitm.ac.in/ds/course_pages/BSCS1001.html",
+        "checked": "2026-12-29",
+        "confidence": "needs-grading-doc-check"
+      },
+      "topicWeeks": {
+        "ct-loops": [1,2],
+        "ct-filtering": [1,2],
+        "ct-procedures": [3,8],
+        "ct-nested": [4],
+        "ct-lists": [5,6],
+        "ct-dictionaries": [6,7],
+        "ct-graphs": [7,8,9,10],
+        "ct-recursion": [9,11]
+      }
+    },
+    "dbms-et": {
+      "weekMap": {
+        "source": "https://study.iitm.ac.in/ds/course_pages/BSCS2001.html",
+        "checked": "2026-12-29",
+        "confidence": "inferred-from-titles"
+      },
+      "topicWeeks": {
+        "db-model": [1,2],
+        "db-algebra": [4],
+        "db-sql-lang": [2,3],
+        "db-er": [4],
+        "db-fd": [5,6],
+        "db-normal": [5,6],
+        "db-storage": [8],
+        "db-index": [9],
+        "db-txn": [10],
+        "db-locks": [10],
+        "db-recovery": [11],
+        "db-query": [12]
+      }
+    },
+    "english1-et": {
+      "weekMap": {
+        "source": "https://study.iitm.ac.in/ds/course_pages/BSHS1001.html",
+        "checked": "2026-12-29",
+        "confidence": "inferred-from-titles"
+      },
+      "topicWeeks": {
+        "e1-phonetics": [1],
+        "e1-stress": [8],
+        "e1-pos": [2],
+        "e1-grammar": [5,10],
+        "e1-syntax": [2,5,10],
+        "e1-vocab": [3],
+        "e1-idioms": [3],
+        "e1-speaking": [4,9],
+        "e1-reading": [6],
+        "e1-writing": [7,10,11,12]
+      }
+    },
+    "english2-et": {
+      "weekMap": {
+        "source": "https://study.iitm.ac.in/ds/course_pages/BSHS1002.html",
+        "checked": "2026-12-29",
+        "confidence": "inferred-from-titles"
+      },
+      "topicWeeks": {
+        "e2-sentences": [1,2,3],
+        "e2-grammar": [1,2,3],
+        "e2-punctuation": [1,2,3,9,10],
+        "e2-vocab": [1,2,3,8],
+        "e2-idioms": [4,5,6,7],
+        "e2-speaking": [4,5,6,7],
+        "e2-reading": [8],
+        "e2-writing": [9,10],
+        "e2-social": [11,12]
+      }
+    },
+    "java-et": {
+      "weekMap": {
+        "source": "https://study.iitm.ac.in/ds/course_pages/BSCS2005.html",
+        "checked": "2026-12-29",
+        "confidence": "needs-grading-doc-check"
+      },
+      "topicWeeks": {
+        "jv-objects": [1,2],
+        "jv-dispatch": [3],
+        "jv-abstract": [4],
+        "jv-nested": [4,7],
+        "jv-generics": [5],
+        "jv-collections": [6],
+        "jv-streams": [8],
+        "jv-exceptions": [7],
+        "jv-cloning": [8],
+        "jv-io": [9],
+        "jv-threads": [10,11],
+        "jv-sync": [10,11],
+        "jv-events": [12]
+      }
+    },
+    "mad1-et": {
+      "weekMap": {
+        "source": "https://study.iitm.ac.in/ds/course_pages/BSCS2003.html",
+        "checked": "2026-12-29",
+        "confidence": "inferred-from-titles"
+      },
+      "topicWeeks": {
+        "md-web": [1,3],
+        "md-perf": [1,2,7],
+        "md-frontend": [2,3,8,11],
+        "md-python": [3],
+        "md-flask": [4,5],
+        "md-template": [3],
+        "md-rest": [6],
+        "md-db": [4,7],
+        "md-security": [9],
+        "md-testing": [9,10,12]
+      }
+    },
+    "mad2-et": {
+      "weekMap": {
+        "source": "https://study.iitm.ac.in/ds/course_pages/BSCS2006.html",
+        "checked": "2026-12-29",
+        "confidence": "inferred-from-titles"
+      },
+      "topicWeeks": {
+        "md2-js-basics": [1],
+        "md2-js-adv": [2],
+        "md2-async": [2,5],
+        "md2-dom-web": [3],
+        "md2-vue-core": [4,5],
+        "md2-vue-api": [5],
+        "md2-vue-adv": [6],
+        "md2-vuex": [7],
+        "md2-auth-api": [8],
+        "md2-jobs-perf": [9,10,11]
+      }
+    },
+    "math1-et": {
+      "weekMap": {
+        "source": "https://study.iitm.ac.in/ds/course_pages/BSMA1001.html",
+        "checked": "2026-12-29",
+        "confidence": "inferred-from-titles"
+      },
+      "topicWeeks": {
+        "m1-sets": [1],
+        "m1-functions": [1,5],
+        "m1-lines": [2],
+        "m1-quadratics": [3],
+        "m1-polynomials": [4],
+        "m1-logarithms": [6],
+        "m1-sequences": [7],
+        "m1-calculus": [8],
+        "m1-optimisation": [8],
+        "m1-integration": [9],
+        "m1-graphs": [10,11]
+      }
+    },
+    "math2-et": {
+      "weekMap": {
+        "source": "https://study.iitm.ac.in/ds/course_pages/BSMA1003.html",
+        "checked": "2026-12-29",
+        "confidence": "inferred-from-titles"
+      },
+      "topicWeeks": {
+        "m2-systems": [1,2],
+        "m2-matrices": [1,4,5],
+        "m2-spaces": [3,4],
+        "m2-transformations": [5,6],
+        "m2-affine": [7],
+        "m2-orthogonality": [7,8],
+        "m2-limits": [9,11],
+        "m2-gradients": [9,10],
+        "m2-hessians": [10,11]
+      }
+    },
+    "mlf-et": {
+      "weekMap": {
+        "source": "https://study.iitm.ac.in/ds/course_pages/BSCS2004.html",
+        "checked": "2026-12-29",
+        "confidence": "inferred-from-titles"
+      },
+      "topicWeeks": {
+        "et-learning": [1],
+        "et-supervised": [1,3,4],
+        "et-dimensionality": [1],
+        "et-spaces": [3],
+        "et-projections": [3],
+        "et-eigen": [4,5,6],
+        "et-calculus": [2],
+        "et-multivariable": [2,7],
+        "et-pca": [6],
+        "et-convexity": [8,9],
+        "et-probability": [10,11],
+        "et-distributions": [10,11,12],
+        "et-bounds": [12]
+      }
+    },
+    "mlf-q1": {
+      "weekMap": {
+        "source": "https://study.iitm.ac.in/ds/course_pages/BSCS2004.html",
+        "checked": "2026-12-29",
+        "confidence": "inferred-from-titles"
+      },
+      "topicWeeks": {
+        "q1-learning": [1],
+        "q1-supervised": [1,3,4],
+        "q1-dimensionality": [1],
+        "q1-spaces": [3],
+        "q1-projections": [3],
+        "q1-eigen": [4],
+        "q1-calculus": [2],
+        "q1-optimization": [2]
+      }
+    },
+    "mlp-et": {
+      "weekMap": {
+        "source": "https://study.iitm.ac.in/ds/course_pages/BSCS2008.html",
+        "checked": "2026-12-29",
+        "confidence": "needs-grading-doc-check"
+      },
+      "topicWeeks": {
+        "mp-data": [1],
+        "mp-prep": [1,2],
+        "mp-linear": [3,4],
+        "mp-eval": [3,4,6],
+        "mp-tune": [4,5,6],
+        "mp-linclass": [5,6,7,8],
+        "mp-metrics": [6,7],
+        "mp-knn": [6,7],
+        "mp-trees": [9],
+        "mp-ensembles": [10],
+        "mp-neural": [11],
+        "mp-cluster": [12],
+        "mp-text": [12]
+      }
+    },
+    "mlt-et": {
+      "weekMap": {
+        "source": "https://study.iitm.ac.in/ds/course_pages/BSCS2007.html",
+        "checked": "2026-12-29",
+        "confidence": "inferred-from-titles"
+      },
+      "topicWeeks": {
+        "et-pca": [1,2],
+        "et-clustering": [3,4],
+        "et-estimation": [4],
+        "et-regression": [5,6],
+        "et-naive-bayes": [8],
+        "et-linear-classifiers": [9],
+        "et-svm": [10],
+        "et-trees-knn": [7],
+        "et-ensembles": [11],
+        "et-neural-nets": [12]
+      }
+    },
+    "mlt-q1": {
+      "weekMap": {
+        "source": "https://study.iitm.ac.in/ds/course_pages/BSCS2007.html",
+        "checked": "2026-12-29",
+        "confidence": "inferred-from-titles"
+      },
+      "topicWeeks": {
+        "q1-t1": [1],
+        "q1-t2": [2],
+        "q1-t3": [3],
+        "q1-t4": [4]
+      }
+    },
+    "pdsa-et": {
+      "weekMap": {
+        "source": "https://study.iitm.ac.in/ds/course_pages/BSCS2002.html",
+        "checked": "2026-12-29",
+        "confidence": "inferred-from-titles"
+      },
+      "topicWeeks": {
+        "pd-analysis": [1,2,8],
+        "pd-sorting": [2,3],
+        "pd-linear": [3],
+        "pd-graphs": [4],
+        "pd-paths": [5],
+        "pd-mst": [5,6],
+        "pd-heaps": [6],
+        "pd-trees": [6,7],
+        "pd-greedy": [7],
+        "pd-divide": [8],
+        "pd-dp": [9],
+        "pd-strings": [10],
+        "pd-flows": [11]
+      }
+    },
+    "python-et": {
+      "weekMap": {
+        "source": "https://study.iitm.ac.in/ds/course_pages/BSCS1002.html",
+        "checked": "2026-12-29",
+        "confidence": "needs-grading-doc-check"
+      },
+      "topicWeeks": {
+        "py-values": [1],
+        "py-flow": [2,3,4,5],
+        "py-strings": [1,2,3],
+        "py-lists": [4,6,7],
+        "py-dicts": [7,8],
+        "py-functions": [5,6,7,8],
+        "py-recursion": [8,9,10],
+        "py-errors": [10,11],
+        "py-files": [9,10],
+        "py-oop": [11,12]
+      }
+    },
+    "sc-et": {
+      "weekMap": {
+        "source": "https://study.iitm.ac.in/ds/course_pages/BSSE2001.html",
+        "checked": "2026-12-29",
+        "confidence": "needs-grading-doc-check"
+      },
+      "topicWeeks": {
+        "sc-files": [1,2,3,8,10],
+        "sc-env": [1,2,3,5,10],
+        "sc-pipes": [3,4],
+        "sc-find": [4,7],
+        "sc-procs": [3,5],
+        "sc-regex": [4],
+        "sc-sed": [6,8],
+        "sc-awk": [6,9],
+        "sc-scripting": [5,6,7,8],
+        "sc-tools": [2,4,7,8]
+      }
+    },
+    "stats1-et": {
+      "weekMap": {
+        "source": "https://study.iitm.ac.in/ds/course_pages/BSMA1002.html",
+        "checked": "2026-12-29",
+        "confidence": "inferred-from-titles"
+      },
+      "topicWeeks": {
+        "s1-scales": [1],
+        "s1-descriptive": [3],
+        "s1-graphs": [2],
+        "s1-association": [4],
+        "s1-counting": [5,6],
+        "s1-probability": [7,8],
+        "s1-distributions": [9,10,11,12]
+      }
+    },
+    "stats2-et": {
+      "weekMap": {
+        "source": "https://study.iitm.ac.in/ds/course_pages/BSMA1004.html",
+        "checked": "2026-12-29",
+        "confidence": "inferred-from-titles"
+      },
+      "topicWeeks": {
+        "s2-joint": [1,2],
+        "s2-densities": [4],
+        "s2-joint-continuous": [5],
+        "s2-expectation": [3],
+        "s2-limits": [3,5],
+        "s2-estimation": [7,8],
+        "s2-bayes": [9],
+        "s2-testing": [10,11]
+      }
+    },
+    "tds-et": {
+      "weekMap": {
+        "source": "https://study.iitm.ac.in/ds/course_pages/BSSE2002.html",
+        "checked": "2026-12-29",
+        "confidence": "needs-grading-doc-check"
+      },
+      "topicWeeks": {
+        "td-dev": [1],
+        "td-deploy": [2],
+        "td-llm": [3,4,5,6,8],
+        "td-source": [1,3,4],
+        "td-prep": [2,3,4],
+        "td-analysis": [5,6],
+        "td-geo": [7,8],
+        "td-visual": [7,8,9]
+      }
+    }
+  }
+}

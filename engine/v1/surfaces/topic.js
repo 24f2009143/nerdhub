@@ -44,12 +44,51 @@
       .concat([{ href: app.href("topic.pyqs", { id: m.id }), key: "pyqs", label: "PYQs", more: " " + pyqN, current: tab === "pyqs" }])
       .concat(upsolveN(app, m.id) ? [{ href: app.href("upsolve.topic", { id: m.id }), key: "upsolve", label: "Upsolve", more: " " + upsolveN(app, m.id), current: tab === "upsolve" }] : [])
       .concat(hasTest ? [{ href: app.href("topic.test", { id: m.id }), key: "test", label: "Test", current: tab === "test" }] : [])
+      .concat(t?.recap ? [{ href: app.href("topic.recap", { id: m.id }), key: "recap", label: "Recap", current: tab === "recap" }] : [])
       .concat(only && !hasRevise(t) ? [] : [{ href: app.href("topic.revise", { id: m.id }), key: "revise", label: "Revise", current: tab === "revise" }]);
     const at = S.examTopics(app.manifest, ctx.exam).findIndex(x => x.id === m.id);
     const title = '<div class="nh-th">' + (at >= 0 ? '<span class="nh-tile" aria-hidden="true">' + (at + 1) + "</span>" : "") + "<div>" + U.head(m.name, (t && t.tagline) || m.why) + "</div></div>";
     return '<div class="nh-thead ' + U.hueClass(app.manifest, m.id) + '" data-tab="' + tab + '"' + (first ? ' data-first="1"' : "") + '><p class="nh-crumbs"><a href="' + esc(app.href("home")) + '">Course</a> / ' + esc(m.short || m.name) + "</p>" + title + ringHtml(p, app.data.sectionsOf(m.id).map(x => Object.prototype.hasOwnProperty.call(ctx.state.read || {}, S.readKey(m.id, x.id)))) + (tab === "lessons" || tab === "pyqs" ? U.learnFirst(m, false, !!(t && t.sections && t.sections.length)) : "") + U.scopePill(app, ctx.exam) + (tabs.length > 1 ? U.tabs(tabs, "Topic sections") : "") + "</div>";
   }
   const notBuilt = (ctx, m) => '<p class="nh-crumbs"><a href="' + esc(ctx.app.href("home")) + '">Course</a> / ' + esc(m.name) + "</p>" + U.head(m.name) + U.notice("This topic is coming soon. " + (m.why ? m.why : "")) + '<p><a class="nh-btn" href="' + esc(ctx.app.href("home")) + '">Back to the course</a></p>';
+
+  /* Recap uses the lesson's own checks. Only spacing is saved, even on a miss. */
+  function recap(ctx, m, t) {
+    const app = ctx.app, r = t.recap, h = header(ctx, m, t, "recap", true);
+    const back = '<a class="nh-btn" href="' + esc(app.href("topic", { id: m.id })) + '">All lessons</a>';
+    if (!r) return { title: m.name, html: h + U.notice("There is no recap for this topic yet.") + back };
+    const bctx = app.blockCtx(m.id), work = r.work;
+    const link = '<a class="nh-btn nh-btn-primary" href="' + esc(app.href("topic.pyqs", { id: m.id })) + '">Go to past questions →</a>';
+    const list = lines => '<ol>' + lines.map(line => "<li>" + inline(line) + "</li>").join("") + "</ol>";
+    const checks = r.checks.map(c => {
+      const s = t.sections.find(x => x.id === c.sec);
+      return { s, q: L().recallQs(s, [c.q])[0] };
+    });
+    const body = '<article class="nh-recap">' + link + '<h2>The idea</h2><p class="nh-lead">' + inline(r.idea) + "</p>"
+      + B().html({ t: "fig", svg: r.fig.svg, caption: r.fig.caption }, bctx)
+      + "<h2>Method</h2>" + list(r.moves)
+      + '<section class="nh-card"><h2>Worked example</h2>' + rich(work.problem)
+      + (work.code ? "<pre><code>" + esc(work.code) + "</code></pre>" : "") + list(work.lines) + "<strong>" + inline(work.answer) + "</strong></section>"
+      + "<h2>Traps</h2><ul>" + r.traps.map(pair => "<li>" + inline(pair[0]) + " → <b>" + inline(pair[1]) + "</b></li>").join("") + "</ul>"
+      + (checks.length ? '<details class="nh-fold"><summary>Check yourself (optional)</summary>' + checks.map(({ s }) =>
+        '<div data-quick-check><article class="nh-q"></article><a hidden class="nh-btn" href="' + esc(lessonHref(app, m.id, s.id)) + '">Review ' + inline(s.title) + "</a></div>").join("") + "</details>" : "")
+      + '<p class="nh-row">' + link + back + "</p></article>";
+    return { title: "Recap · " + m.name, html: h + body, mount(root) {
+      const panel = root.querySelector(".nh-recap details");
+      if (!panel) return;
+      panel.addEventListener("toggle", () => {
+        root.querySelectorAll("[data-quick-check]").forEach((host, i) => {
+          const { s, q } = checks[i];
+          U.mountQuestion(app, host.querySelector("article"), U.prep(q, m.id), {
+            mode: "practice", pyq: false, calm: true, record: false, onDone(result) {
+              core("spine").recallSave(app.store, m.id, s.id, !!result.ok, app.now());
+              host.querySelector("a.nh-btn").hidden = !!result.ok;
+            }
+          });
+        });
+      }, { once: true });
+    } };
+  }
 
   /* ---------- lessons ---------- */
   const lessonHref = (app, id, sec) => app.href("topic.lesson", { id, section: sec });
@@ -59,7 +98,9 @@
     const read = s => Object.prototype.hasOwnProperty.call(st.read || {}, S.readKey(m.id, s.id));
     const firstUnread = secs.find(s => !read(s)) || secs[0];
     let h = header(ctx, m, t, "lessons", true);
-    if (firstUnread) h += '<p><a class="nh-btn nh-btn-primary" href="' + esc(lessonHref(app, m.id, firstUnread.id)) + '">' + (secs.some(read) ? "Continue with " : "Start with ") + esc(R.plain(firstUnread.title)) + "</a></p>";
+    const due = t.recap && S.recapDue(st, m.id, ctx.exam, ctx.now);
+    if (due) h += '<p><a class="nh-btn nh-btn-primary" href="' + esc(app.href("topic.recap", { id: m.id })) + '">Recap in 3 minutes</a></p>';
+    else if (firstUnread) h += '<p><a class="nh-btn nh-btn-primary" href="' + esc(lessonHref(app, m.id, firstUnread.id)) + '">' + (secs.some(read) ? "Continue with " : "Start with ") + esc(R.plain(firstUnread.title)) + "</a></p>";
     h += V.drawer({ app, topicId: m.id, clips: V.clipsOf(app, m.id, t), pyqs, state: st });
     const big = O.panel(ctx, m, t, pyqs);
     h += big;
@@ -502,7 +543,7 @@
 
   return {
     patternItems,
-    routes: ["classroom", "topic", "topic.sub", "topic.lesson", "topic.teacher", "topic.pyqs", "topic.test", "topic.revise", "upsolve.topic", "pyq", "week"],
+    routes: ["classroom", "topic", "topic.sub", "topic.lesson", "topic.teacher", "topic.pyqs", "topic.test", "topic.recap", "topic.revise", "upsolve.topic", "pyq", "week"],
     /** load the lesson file and the exam's packs for the topic; a past question needs the whole exam */
     async need(ctx) {
       const n = ctx.route.name, id = ctx.route.params.id;
@@ -543,6 +584,7 @@
       if (!m) return { title: "Topic not found", html: U.head("Topic not found") + U.notice("There is no topic called " + esc(params.id) + ".", "alert") + '<p><a class="nh-btn" href="' + esc(app.href("home")) + '">Back to the course</a></p>' };
       const t = app.data.topics[m.id];
       if (!S.isReady(m) || !t) return { title: m.name, html: notBuilt(ctx, m) };
+      if (n === "topic.recap") return recap(ctx, m, t);
       const mountScope = root => U.bindScope(root, app);
       const asPyqs = n === "topic" && questionsOnly(app, m, t, ctx.exam);
       if (n === "topic" && !asPyqs) return { title: m.name, html: overview(ctx, m, t), mount: root => { mountScope(root); O.mount(root, app, m.id); V.mount(root, app); app.rememberPlace(app.href("topic", { id: m.id }), m.short || m.name); } };

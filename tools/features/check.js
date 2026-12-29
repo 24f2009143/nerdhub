@@ -51,8 +51,8 @@ function rules(m, roster = routes(), day = today(), review = load("review")) {
         if (d.ticket && review.tickets[d.ticket]?.owner !== d.owner) fail("unresolved ticket");
         if (d.approval && !Object.hasOwn(review.scopes, d.approval)) fail("unresolved scope");
         const applicable = ["entry", "resume", "hub", "signed-out"].includes(id) || (id === "samples" && !written) ||
-          (written && id === "dashboard") || (v1 && (id === "teach-before-ask" || (id === "problem-link" && cells.upsolve?.state === "live") ||
-          (target === "hybrid" && ["bank", "protected", "grading", "proof", "history"].includes(id))));
+          (written && id === "dashboard") || (v1 && (["teach-before-ask", "recap", "week-map"].includes(id) || (id === "problem-link" && cells.upsolve?.state === "live") ||
+          (target === "hybrid" && ["bank", "pyq-injection", "protected", "grading", "proof", "history"].includes(id))));
         if (applicable && (f.policy !== "required" || d.state !== "live")) fail("required capability");
         if (target === "public" && written && privateOnly.has(id) && d.surface !== "hidden") fail("private surface");
         if (d.approval === "single-exam" && roster.some(x => x.subject === e.subject && x.id !== e.id)) fail("sibling exists");

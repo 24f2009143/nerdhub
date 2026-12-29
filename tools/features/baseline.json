@@ -158,7 +158,11 @@
       "samples": "5f40d3e5827292a1f379cbeac0cdf2ba58af7b22de00001b7f61c54aaf2ede3a",
       "sets": "5f40d3e5827292a1f379cbeac0cdf2ba58af7b22de00001b7f61c54aaf2ede3a",
       "timed-code": "5f40d3e5827292a1f379cbeac0cdf2ba58af7b22de00001b7f61c54aaf2ede3a",
-      "distribution": "5f40d3e5827292a1f379cbeac0cdf2ba58af7b22de00001b7f61c54aaf2ede3a"
+      "distribution": "5f40d3e5827292a1f379cbeac0cdf2ba58af7b22de00001b7f61c54aaf2ede3a",
+      "recap": "5f40d3e5827292a1f379cbeac0cdf2ba58af7b22de00001b7f61c54aaf2ede3a",
+      "canonical-lesson": "5f40d3e5827292a1f379cbeac0cdf2ba58af7b22de00001b7f61c54aaf2ede3a",
+      "exam-delta": "5f40d3e5827292a1f379cbeac0cdf2ba58af7b22de00001b7f61c54aaf2ede3a",
+      "pyq-injection": "5f40d3e5827292a1f379cbeac0cdf2ba58af7b22de00001b7f61c54aaf2ede3a"
     },
     "pdsa-et": {
       "dashboard": "127338432a70c2632423439f0a051255e80c636801baec287564e3c9cda6b105",
@@ -166,7 +170,7 @@
       "spine": "2b9dd74610dcacb3f13f154456a9ffd16397a0e96c7a62b99bf5fc8852d936f4",
       "cold-recall": "f6f27595b60a3d4ca3c5094715b9fa9c00732cbcb06dc62bfa63c7b7d28c64f3",
       "full-course": "4b85c02cc59eeacf9e223a200e5b6a5ab2f92d33873d4c6a4aea8989338d84f0",
-      "week-map": "4b85c02cc59eeacf9e223a200e5b6a5ab2f92d33873d4c6a4aea8989338d84f0",
+      "week-map": "7510cd3b5647554772f0e2d18b302511ede3bc72b29e80fda413b89262e3f239",
       "week-marks": "4b85c02cc59eeacf9e223a200e5b6a5ab2f92d33873d4c6a4aea8989338d84f0",
       "conventions": "4b85c02cc59eeacf9e223a200e5b6a5ab2f92d33873d4c6a4aea8989338d84f0",
       "exam-date": "43a3e48e449aa3bb4591dcf5853dd5b3fe28868c6da59f71293e7073eb280d37",
@@ -318,7 +322,11 @@
       "samples": "4b85c02cc59eeacf9e223a200e5b6a5ab2f92d33873d4c6a4aea8989338d84f0",
       "sets": "4b85c02cc59eeacf9e223a200e5b6a5ab2f92d33873d4c6a4aea8989338d84f0",
       "timed-code": "4b85c02cc59eeacf9e223a200e5b6a5ab2f92d33873d4c6a4aea8989338d84f0",
-      "distribution": "4b85c02cc59eeacf9e223a200e5b6a5ab2f92d33873d4c6a4aea8989338d84f0"
+      "distribution": "4b85c02cc59eeacf9e223a200e5b6a5ab2f92d33873d4c6a4aea8989338d84f0",
+      "recap": "f77b37329d13b28589128424f74b813395eaaa55ff11395e7e05034a30bc502a",
+      "canonical-lesson": "d51038a2a751448c8e7ce6169782c47041345d4fa624737dcb5c673354e32dc7",
+      "exam-delta": "d51038a2a751448c8e7ce6169782c47041345d4fa624737dcb5c673354e32dc7",
+      "pyq-injection": "9d10e39f5869b768cec3e59d54d5c00298ada93014f443540c58441c41b0a6c6"
     },
     "mlt-q1": {
       "dashboard": "7b4de59067ef7bf4598c94d410c8b01ed2f212388301929ebe94588c643020ed",
@@ -326,7 +334,7 @@
       "spine": "d1d176cdfae3d13e01ad225ca8950857e99d4b21ee4071a3f74177736752c1c1",
       "cold-recall": "8a0358aaf98c06b707b95f3c375fed64f28d63a7abc29fb854b0fe313d732958",
       "full-course": "8a0358aaf98c06b707b95f3c375fed64f28d63a7abc29fb854b0fe313d732958",
-      "week-map": "8a0358aaf98c06b707b95f3c375fed64f28d63a7abc29fb854b0fe313d732958",
+      "week-map": "1760568381a3676ec42bc4c2a30f8cedb864717eea83361b3236631b6da8ceb7",
       "week-marks": "8a0358aaf98c06b707b95f3c375fed64f28d63a7abc29fb854b0fe313d732958",
       "conventions": "8a0358aaf98c06b707b95f3c375fed64f28d63a7abc29fb854b0fe313d732958",
       "exam-date": "8a0358aaf98c06b707b95f3c375fed64f28d63a7abc29fb854b0fe313d732958",
@@ -478,7 +486,11 @@
       "samples": "8a0358aaf98c06b707b95f3c375fed64f28d63a7abc29fb854b0fe313d732958",
       "sets": "8a0358aaf98c06b707b95f3c375fed64f28d63a7abc29fb854b0fe313d732958",
       "timed-code": "8a0358aaf98c06b707b95f3c375fed64f28d63a7abc29fb854b0fe313d732958",
-      "distribution": "8a0358aaf98c06b707b95f3c375fed64f28d63a7abc29fb854b0fe313d732958"
+      "distribution": "8a0358aaf98c06b707b95f3c375fed64f28d63a7abc29fb854b0fe313d732958",
+      "recap": "15c45e8dc783c4563422f97a9526750e998a0a1f15c586183d2d0da5823b73b7",
+      "canonical-lesson": "ce41ef674b75a2ab8e986dfe2c4e189a8b5c4cc8ed4c2387c9df21219ced318f",
+      "exam-delta": "ce41ef674b75a2ab8e986dfe2c4e189a8b5c4cc8ed4c2387c9df21219ced318f",
+      "pyq-injection": "3b2862ddeb29884e2efbf7d58faee2d6a5b3e59c48c5255b98646a655bc4ec5b"
     },
     "mlt-q2": {
       "dashboard": "e5d5d439c211f94b0c87b7ac72df949cba24243adf5eafb625ffed4aecd0e642",
@@ -638,7 +650,11 @@
       "samples": "993654f613764a0b7b8c393b6a70bc22359541ac65509e563e5944ffb2856a37",
       "sets": "993654f613764a0b7b8c393b6a70bc22359541ac65509e563e5944ffb2856a37",
       "timed-code": "993654f613764a0b7b8c393b6a70bc22359541ac65509e563e5944ffb2856a37",
-      "distribution": "993654f613764a0b7b8c393b6a70bc22359541ac65509e563e5944ffb2856a37"
+      "distribution": "993654f613764a0b7b8c393b6a70bc22359541ac65509e563e5944ffb2856a37",
+      "recap": "993654f613764a0b7b8c393b6a70bc22359541ac65509e563e5944ffb2856a37",
+      "canonical-lesson": "993654f613764a0b7b8c393b6a70bc22359541ac65509e563e5944ffb2856a37",
+      "exam-delta": "993654f613764a0b7b8c393b6a70bc22359541ac65509e563e5944ffb2856a37",
+      "pyq-injection": "993654f613764a0b7b8c393b6a70bc22359541ac65509e563e5944ffb2856a37"
     },
     "mlt-et": {
       "dashboard": "75ac232fd477644e6d733766da071ee1c6ea95b3e136f1dcb0123f3d8b4ff737",
@@ -646,7 +662,7 @@
       "spine": "781d23c12a8cc6bff5b5103dc1020c12f8372ea790373cb8a673cc190b7b71f0",
       "cold-recall": "dcf7a05aef00b1ca848981e89b117b14cb86d5c2e99f7e1221b97f85bbb904c8",
       "full-course": "b2ed14b54050c1923e2ab3f763e0a560e4b8c62779e65009ed662426df638a6b",
-      "week-map": "b2ed14b54050c1923e2ab3f763e0a560e4b8c62779e65009ed662426df638a6b",
+      "week-map": "f4ae24e9e08fd81f22fabd7085896b96b1b79388fd1e0bafc9744359dbc13102",
       "week-marks": "b2ed14b54050c1923e2ab3f763e0a560e4b8c62779e65009ed662426df638a6b",
       "conventions": "b2ed14b54050c1923e2ab3f763e0a560e4b8c62779e65009ed662426df638a6b",
       "exam-date": "4cfffe61a648a22e5c93bfd18e811d39dbeb6842be9efafb040b853035eed368",
@@ -798,7 +814,11 @@
       "samples": "b2ed14b54050c1923e2ab3f763e0a560e4b8c62779e65009ed662426df638a6b",
       "sets": "b2ed14b54050c1923e2ab3f763e0a560e4b8c62779e65009ed662426df638a6b",
       "timed-code": "b2ed14b54050c1923e2ab3f763e0a560e4b8c62779e65009ed662426df638a6b",
-      "distribution": "b2ed14b54050c1923e2ab3f763e0a560e4b8c62779e65009ed662426df638a6b"
+      "distribution": "b2ed14b54050c1923e2ab3f763e0a560e4b8c62779e65009ed662426df638a6b",
+      "recap": "b1da26efa98f95f1b846cfc894b4b74fa895ae0dba53fdce62f4b286cfd83e3b",
+      "canonical-lesson": "e55537bb4a62457e60db84206933e59b0d3cf89e2bdce3fd5ff8c60b8a0b7f5e",
+      "exam-delta": "e55537bb4a62457e60db84206933e59b0d3cf89e2bdce3fd5ff8c60b8a0b7f5e",
+      "pyq-injection": "16ff079c3eea4edd47c4f94fab0111ef9d35c33e6a29c739372627b0768adb84"
     },
     "mad1-q2": {
       "dashboard": "56d06ea9e5acea440c9c091f048e64a0b18f03ea2a16dcf1471458421396cac6",
@@ -958,7 +978,11 @@
       "samples": "8e37d6c9a4b19b6043d48612e2baef18531f95b1b15c691002b1fcfba2bb5336",
       "sets": "8e37d6c9a4b19b6043d48612e2baef18531f95b1b15c691002b1fcfba2bb5336",
       "timed-code": "8e37d6c9a4b19b6043d48612e2baef18531f95b1b15c691002b1fcfba2bb5336",
-      "distribution": "8e37d6c9a4b19b6043d48612e2baef18531f95b1b15c691002b1fcfba2bb5336"
+      "distribution": "8e37d6c9a4b19b6043d48612e2baef18531f95b1b15c691002b1fcfba2bb5336",
+      "recap": "8e37d6c9a4b19b6043d48612e2baef18531f95b1b15c691002b1fcfba2bb5336",
+      "canonical-lesson": "8e37d6c9a4b19b6043d48612e2baef18531f95b1b15c691002b1fcfba2bb5336",
+      "exam-delta": "8e37d6c9a4b19b6043d48612e2baef18531f95b1b15c691002b1fcfba2bb5336",
+      "pyq-injection": "8e37d6c9a4b19b6043d48612e2baef18531f95b1b15c691002b1fcfba2bb5336"
     },
     "mad1-et": {
       "dashboard": "ecf313727be9f4f7ee3f7ba614aaf10e53b318672322d7b5705d8e324544f315",
@@ -966,7 +990,7 @@
       "spine": "08bbb12b43255e37fd535eb311fea1b12b03e0fd355e41d2e9de6568c7f9881f",
       "cold-recall": "70c58fc7f476a9bc6e2c32d14ee12989911de749c42e74f64da03bfe25c68142",
       "full-course": "06a06c82b64a35a31ede1e8cec5cc2b39e5b6a5f817e6bdf8b3a35a12c77fcd6",
-      "week-map": "06a06c82b64a35a31ede1e8cec5cc2b39e5b6a5f817e6bdf8b3a35a12c77fcd6",
+      "week-map": "b4d301d91e0ec0449fcd470fc021356eb822a3d74c633971f84b5852d27ed68c",
       "week-marks": "06a06c82b64a35a31ede1e8cec5cc2b39e5b6a5f817e6bdf8b3a35a12c77fcd6",
       "conventions": "06a06c82b64a35a31ede1e8cec5cc2b39e5b6a5f817e6bdf8b3a35a12c77fcd6",
       "exam-date": "db90aeb1320fb167835ef78d8b5dd03630fa8c68574e0d0b5ee8fd64adcc1504",
@@ -1118,7 +1142,11 @@
       "samples": "06a06c82b64a35a31ede1e8cec5cc2b39e5b6a5f817e6bdf8b3a35a12c77fcd6",
       "sets": "06a06c82b64a35a31ede1e8cec5cc2b39e5b6a5f817e6bdf8b3a35a12c77fcd6",
       "timed-code": "06a06c82b64a35a31ede1e8cec5cc2b39e5b6a5f817e6bdf8b3a35a12c77fcd6",
-      "distribution": "06a06c82b64a35a31ede1e8cec5cc2b39e5b6a5f817e6bdf8b3a35a12c77fcd6"
+      "distribution": "06a06c82b64a35a31ede1e8cec5cc2b39e5b6a5f817e6bdf8b3a35a12c77fcd6",
+      "recap": "7d7b64a38b73b7bcf92beb10efd84775d117786013ae8757e826ee2d9b3cdbf6",
+      "canonical-lesson": "73deae2fa8ab4cb38541f3d51022a04b4d5c73c8e3c13c07682111430e73421c",
+      "exam-delta": "73deae2fa8ab4cb38541f3d51022a04b4d5c73c8e3c13c07682111430e73421c",
+      "pyq-injection": "d9c0adce05af4bc281ba281d7efa2041240de255d768ed2bfad9a2b3abf1a1f1"
     },
     "mlf-q1": {
       "dashboard": "4f18d62386bbda61ad574506a69b08393e65cc7721add62e2ab4ceab23913a55",
@@ -1126,7 +1154,7 @@
       "spine": "4a8fe8003fbb3ca09e8c86be1dfcc6ef32c93695bfabba2bf118ef2e641b7a30",
       "cold-recall": "86f6d1baf873eaffe2ab132f01e169eacc26e92dd5b6809f56b64baf3550f4e8",
       "full-course": "86f6d1baf873eaffe2ab132f01e169eacc26e92dd5b6809f56b64baf3550f4e8",
-      "week-map": "86f6d1baf873eaffe2ab132f01e169eacc26e92dd5b6809f56b64baf3550f4e8",
+      "week-map": "a8197f0db067e5211c99b6a50361026b8297013752c7e1f942f742b70d440ea7",
       "week-marks": "86f6d1baf873eaffe2ab132f01e169eacc26e92dd5b6809f56b64baf3550f4e8",
       "conventions": "86f6d1baf873eaffe2ab132f01e169eacc26e92dd5b6809f56b64baf3550f4e8",
       "exam-date": "86f6d1baf873eaffe2ab132f01e169eacc26e92dd5b6809f56b64baf3550f4e8",
@@ -1278,7 +1306,11 @@
       "samples": "86f6d1baf873eaffe2ab132f01e169eacc26e92dd5b6809f56b64baf3550f4e8",
       "sets": "86f6d1baf873eaffe2ab132f01e169eacc26e92dd5b6809f56b64baf3550f4e8",
       "timed-code": "86f6d1baf873eaffe2ab132f01e169eacc26e92dd5b6809f56b64baf3550f4e8",
-      "distribution": "86f6d1baf873eaffe2ab132f01e169eacc26e92dd5b6809f56b64baf3550f4e8"
+      "distribution": "86f6d1baf873eaffe2ab132f01e169eacc26e92dd5b6809f56b64baf3550f4e8",
+      "recap": "0934b5d164d930e2035f4dec6c92cfab499816b09be6d3362cdc14be981c263e",
+      "canonical-lesson": "0f449e3c9ac71325c23018b2307b874e82adeae660412850017046d73a181877",
+      "exam-delta": "0f449e3c9ac71325c23018b2307b874e82adeae660412850017046d73a181877",
+      "pyq-injection": "8b82c443094bfcd054b01e88f9814580f252412f8ba90eb2c93980f090ec589e"
     },
     "mlf-q2": {
       "dashboard": "6604ac7252f6a917447083d4532369f83e1724da68a5d0503ded34934fd58e3b",
@@ -1438,7 +1470,11 @@
       "samples": "559fd57e9fa81a2670d7288d3d587c444468ececf81a42e47dea8a02d6839f8d",
       "sets": "559fd57e9fa81a2670d7288d3d587c444468ececf81a42e47dea8a02d6839f8d",
       "timed-code": "559fd57e9fa81a2670d7288d3d587c444468ececf81a42e47dea8a02d6839f8d",
-      "distribution": "559fd57e9fa81a2670d7288d3d587c444468ececf81a42e47dea8a02d6839f8d"
+      "distribution": "559fd57e9fa81a2670d7288d3d587c444468ececf81a42e47dea8a02d6839f8d",
+      "recap": "559fd57e9fa81a2670d7288d3d587c444468ececf81a42e47dea8a02d6839f8d",
+      "canonical-lesson": "559fd57e9fa81a2670d7288d3d587c444468ececf81a42e47dea8a02d6839f8d",
+      "exam-delta": "559fd57e9fa81a2670d7288d3d587c444468ececf81a42e47dea8a02d6839f8d",
+      "pyq-injection": "559fd57e9fa81a2670d7288d3d587c444468ececf81a42e47dea8a02d6839f8d"
     },
     "mlf-et": {
       "dashboard": "1538e3bb9282b4d2acdabf0b88f9bf077e09e1f2f0999fbb7e535247beddaefc",
@@ -1446,7 +1482,7 @@
       "spine": "9ef32fa05a5169f456dfd97fea27fa0d66c4eb80ec4290cbf07192b0f48af898",
       "cold-recall": "7b63681df1c3955ed694954c415dee73d61a6c83d0bd02196f9a34de53681028",
       "full-course": "1c5c1b50851f79c204821d046096e5c1039383f482db68be1a684fe9bdad5e23",
-      "week-map": "1c5c1b50851f79c204821d046096e5c1039383f482db68be1a684fe9bdad5e23",
+      "week-map": "73119d13085b6b2c7ce22574b426d436f72df2f703e85a95f0ac3deeb5c547c1",
       "week-marks": "1c5c1b50851f79c204821d046096e5c1039383f482db68be1a684fe9bdad5e23",
       "conventions": "1c5c1b50851f79c204821d046096e5c1039383f482db68be1a684fe9bdad5e23",
       "exam-date": "c26b40e21fb9974e4b6f9b29ec0f212431e880fe2ae02abc399d6ee803d36581",
@@ -1598,7 +1634,11 @@
       "samples": "1c5c1b50851f79c204821d046096e5c1039383f482db68be1a684fe9bdad5e23",
       "sets": "1c5c1b50851f79c204821d046096e5c1039383f482db68be1a684fe9bdad5e23",
       "timed-code": "1c5c1b50851f79c204821d046096e5c1039383f482db68be1a684fe9bdad5e23",
-      "distribution": "1c5c1b50851f79c204821d046096e5c1039383f482db68be1a684fe9bdad5e23"
+      "distribution": "1c5c1b50851f79c204821d046096e5c1039383f482db68be1a684fe9bdad5e23",
+      "recap": "bed0c04891e64039b6940857a500c2e45449ac3402940376e5b85e39d8f08185",
+      "canonical-lesson": "201a5c7e745476318791d2cdf89fb741eaff81d49f8bddcda06b461246516f26",
+      "exam-delta": "201a5c7e745476318791d2cdf89fb741eaff81d49f8bddcda06b461246516f26",
+      "pyq-injection": "d7a0cb9cf652ed7fb75b7a65818a4844aa08e088e4beb5edbfab5718737484fb"
     },
     "java-q2": {
       "dashboard": "ca04f57cac05d6a9705f7e9bfb1ae694b1c6123f7820a09c14d4ae71bba01ee3",
@@ -1758,7 +1798,11 @@
       "samples": "8b0211a57ede2f15dbe1f40dcde558bb0dd5167da07dec788fcba2e0bf9e085c",
       "sets": "8b0211a57ede2f15dbe1f40dcde558bb0dd5167da07dec788fcba2e0bf9e085c",
       "timed-code": "8b0211a57ede2f15dbe1f40dcde558bb0dd5167da07dec788fcba2e0bf9e085c",
-      "distribution": "8b0211a57ede2f15dbe1f40dcde558bb0dd5167da07dec788fcba2e0bf9e085c"
+      "distribution": "8b0211a57ede2f15dbe1f40dcde558bb0dd5167da07dec788fcba2e0bf9e085c",
+      "recap": "8b0211a57ede2f15dbe1f40dcde558bb0dd5167da07dec788fcba2e0bf9e085c",
+      "canonical-lesson": "8b0211a57ede2f15dbe1f40dcde558bb0dd5167da07dec788fcba2e0bf9e085c",
+      "exam-delta": "8b0211a57ede2f15dbe1f40dcde558bb0dd5167da07dec788fcba2e0bf9e085c",
+      "pyq-injection": "8b0211a57ede2f15dbe1f40dcde558bb0dd5167da07dec788fcba2e0bf9e085c"
     },
     "java-et": {
       "dashboard": "98de7e6cfea67294d7c31128a118469c6f32e1ff981b1e42ca1fe663680d39ee",
@@ -1766,7 +1810,7 @@
       "spine": "afc282b44ab9fb5f7b80333987b85b7156deb45394f44dc9bb4fdf79ba905a89",
       "cold-recall": "abb4bd309ddb8ece8edca470266fdbd11ca50795deb6ea5273017bf467883edb",
       "full-course": "463327924084a301b711f62ca0ac142c8c54133c574f12a803b5e27f3e5cd379",
-      "week-map": "463327924084a301b711f62ca0ac142c8c54133c574f12a803b5e27f3e5cd379",
+      "week-map": "b9c6aac4c66ef7eb1cab8cd02b49ebaa147eb9c598ed883f223147bd702c0b62",
       "week-marks": "463327924084a301b711f62ca0ac142c8c54133c574f12a803b5e27f3e5cd379",
       "conventions": "463327924084a301b711f62ca0ac142c8c54133c574f12a803b5e27f3e5cd379",
       "exam-date": "37f14f04a14bc212a1a166cbc164708e9f1404711cb6e54a1a522ce5c6b5f3fa",
@@ -1918,7 +1962,11 @@
       "samples": "463327924084a301b711f62ca0ac142c8c54133c574f12a803b5e27f3e5cd379",
       "sets": "463327924084a301b711f62ca0ac142c8c54133c574f12a803b5e27f3e5cd379",
       "timed-code": "463327924084a301b711f62ca0ac142c8c54133c574f12a803b5e27f3e5cd379",
-      "distribution": "463327924084a301b711f62ca0ac142c8c54133c574f12a803b5e27f3e5cd379"
+      "distribution": "463327924084a301b711f62ca0ac142c8c54133c574f12a803b5e27f3e5cd379",
+      "recap": "2084392292dace45c228074ff4c5331ba54e5a7260076119b1082957f8bde3fc",
+      "canonical-lesson": "53e2e0cf6595cb6334e7a8d3441c7d15d50e750802907e507b2562856af99ec5",
+      "exam-delta": "53e2e0cf6595cb6334e7a8d3441c7d15d50e750802907e507b2562856af99ec5",
+      "pyq-injection": "cdac7b85ea4bf4411961dd4255dc9a37e42a58246cb089b5ad6fe081f89f895c"
     },
     "math2-et": {
       "dashboard": "42cfea98578dcadb0f6a8286ccb17ead73f4e684f78ecb3a38cdadf5dfd6ee00",
@@ -1926,7 +1974,7 @@
       "spine": "2838e49a5d38456d3c4f8c2788f7a50b20aa33fa9daf8859868fb9db89da6f03",
       "cold-recall": "2838e49a5d38456d3c4f8c2788f7a50b20aa33fa9daf8859868fb9db89da6f03",
       "full-course": "2838e49a5d38456d3c4f8c2788f7a50b20aa33fa9daf8859868fb9db89da6f03",
-      "week-map": "2838e49a5d38456d3c4f8c2788f7a50b20aa33fa9daf8859868fb9db89da6f03",
+      "week-map": "f6914b1ccc73e0885c0eec00038fdc110e03d8e156290ef275b94946ffea188c",
       "week-marks": "2838e49a5d38456d3c4f8c2788f7a50b20aa33fa9daf8859868fb9db89da6f03",
       "conventions": "2838e49a5d38456d3c4f8c2788f7a50b20aa33fa9daf8859868fb9db89da6f03",
       "exam-date": "7e2714ae7161068d25aa0133281de8a882a28ed35971656bf9e29d264865574a",
@@ -2078,7 +2126,11 @@
       "samples": "2838e49a5d38456d3c4f8c2788f7a50b20aa33fa9daf8859868fb9db89da6f03",
       "sets": "2838e49a5d38456d3c4f8c2788f7a50b20aa33fa9daf8859868fb9db89da6f03",
       "timed-code": "2838e49a5d38456d3c4f8c2788f7a50b20aa33fa9daf8859868fb9db89da6f03",
-      "distribution": "2838e49a5d38456d3c4f8c2788f7a50b20aa33fa9daf8859868fb9db89da6f03"
+      "distribution": "2838e49a5d38456d3c4f8c2788f7a50b20aa33fa9daf8859868fb9db89da6f03",
+      "recap": "74fb79471d1ac7424db375887653f2de08c7a8269454500f24765ceca100d22f",
+      "canonical-lesson": "a81d85c324b9d053566b9689aadefda9c9d52b9b992a67ea03257b278e883b87",
+      "exam-delta": "a81d85c324b9d053566b9689aadefda9c9d52b9b992a67ea03257b278e883b87",
+      "pyq-injection": "19e290d8e87490901c23af3f3625bee1445bdbea7ebd3b979d09cfe7a14915e5"
     },
     "stats1-et": {
       "dashboard": "9471467ef2e950152f5eeab6b9013bd59f5eaf3d694348c5e32f79368666f215",
@@ -2086,7 +2138,7 @@
       "spine": "2c51ea1b0301c9d3aa10ec76aa9c23a3ae31e267e7c6ba9dbef1dec1f447157e",
       "cold-recall": "2c51ea1b0301c9d3aa10ec76aa9c23a3ae31e267e7c6ba9dbef1dec1f447157e",
       "full-course": "2c51ea1b0301c9d3aa10ec76aa9c23a3ae31e267e7c6ba9dbef1dec1f447157e",
-      "week-map": "2c51ea1b0301c9d3aa10ec76aa9c23a3ae31e267e7c6ba9dbef1dec1f447157e",
+      "week-map": "f9cf32b2b0d75367b7c62dc8a2f13d01395f36ecc1b5538be6c292cf5fce273e",
       "week-marks": "2c51ea1b0301c9d3aa10ec76aa9c23a3ae31e267e7c6ba9dbef1dec1f447157e",
       "conventions": "2c51ea1b0301c9d3aa10ec76aa9c23a3ae31e267e7c6ba9dbef1dec1f447157e",
       "exam-date": "d9328f2803812f01640aab9800da09c9accc2f2633ef5c80aeb4df380d4598a7",
@@ -2238,7 +2290,11 @@
       "samples": "2c51ea1b0301c9d3aa10ec76aa9c23a3ae31e267e7c6ba9dbef1dec1f447157e",
       "sets": "2c51ea1b0301c9d3aa10ec76aa9c23a3ae31e267e7c6ba9dbef1dec1f447157e",
       "timed-code": "2c51ea1b0301c9d3aa10ec76aa9c23a3ae31e267e7c6ba9dbef1dec1f447157e",
-      "distribution": "2c51ea1b0301c9d3aa10ec76aa9c23a3ae31e267e7c6ba9dbef1dec1f447157e"
+      "distribution": "2c51ea1b0301c9d3aa10ec76aa9c23a3ae31e267e7c6ba9dbef1dec1f447157e",
+      "recap": "4f1ad006b5cc9e3ad8ce01b3854cec89a6e89282b3d391de5c5ebea83ca863d4",
+      "canonical-lesson": "0af06a5b89e93c57c3c5a73b0764e87331f7325244c1ce18779bdd32b31917de",
+      "exam-delta": "0af06a5b89e93c57c3c5a73b0764e87331f7325244c1ce18779bdd32b31917de",
+      "pyq-injection": "2b5d994afe6a26e2037bf5a4b5c2ff78f3923e2553f10ef1452dbe58a575c4e8"
     },
     "math1-et": {
       "dashboard": "f70623ccc875bd7f511166986e921aede660612f72c8c858210a0e115bb82864",
@@ -2246,7 +2302,7 @@
       "spine": "20931fceb39801f050d55f509412f6cbe4b71469110558841d5ea483ddcaf961",
       "cold-recall": "20931fceb39801f050d55f509412f6cbe4b71469110558841d5ea483ddcaf961",
       "full-course": "20931fceb39801f050d55f509412f6cbe4b71469110558841d5ea483ddcaf961",
-      "week-map": "20931fceb39801f050d55f509412f6cbe4b71469110558841d5ea483ddcaf961",
+      "week-map": "e38697c8026dfbcea338154e7f73c9839c93c995e276e599090b302c1741278d",
       "week-marks": "20931fceb39801f050d55f509412f6cbe4b71469110558841d5ea483ddcaf961",
       "conventions": "20931fceb39801f050d55f509412f6cbe4b71469110558841d5ea483ddcaf961",
       "exam-date": "ee0ed1477910da47aba27eb79343102891eef4d8aa60551127223d85b3332144",
@@ -2398,7 +2454,11 @@
       "samples": "20931fceb39801f050d55f509412f6cbe4b71469110558841d5ea483ddcaf961",
       "sets": "20931fceb39801f050d55f509412f6cbe4b71469110558841d5ea483ddcaf961",
       "timed-code": "20931fceb39801f050d55f509412f6cbe4b71469110558841d5ea483ddcaf961",
-      "distribution": "20931fceb39801f050d55f509412f6cbe4b71469110558841d5ea483ddcaf961"
+      "distribution": "20931fceb39801f050d55f509412f6cbe4b71469110558841d5ea483ddcaf961",
+      "recap": "d1d70541319c0ff729f0a99c332bf7609d5483ddca43c85486fbc17be7206f5f",
+      "canonical-lesson": "39e963af7ce17224a89bc868af1c8942083de5c7c9d3d8dbec24a4e5d6846608",
+      "exam-delta": "39e963af7ce17224a89bc868af1c8942083de5c7c9d3d8dbec24a4e5d6846608",
+      "pyq-injection": "4e35f0a0f05406f3aded39fd6fd93244b63cc6c0bf2208f0ed1ac8db213c51cd"
     },
     "stats2-et": {
       "dashboard": "264f3a463a93e6fea34f084c017fb491fb5ac73fdf1e3b54b765084ace7ce629",
@@ -2406,7 +2466,7 @@
       "spine": "966d0b1eff50fc95265a7000fa9cf32b2ed8f735334b2cdf800dd361a637eb02",
       "cold-recall": "966d0b1eff50fc95265a7000fa9cf32b2ed8f735334b2cdf800dd361a637eb02",
       "full-course": "966d0b1eff50fc95265a7000fa9cf32b2ed8f735334b2cdf800dd361a637eb02",
-      "week-map": "966d0b1eff50fc95265a7000fa9cf32b2ed8f735334b2cdf800dd361a637eb02",
+      "week-map": "0a1a20a9d937845f8de0f69232e6e032717881d9c59619cc3cda68d1c7952f57",
       "week-marks": "966d0b1eff50fc95265a7000fa9cf32b2ed8f735334b2cdf800dd361a637eb02",
       "conventions": "966d0b1eff50fc95265a7000fa9cf32b2ed8f735334b2cdf800dd361a637eb02",
       "exam-date": "d2ede1e87b6fa4440f44b03f6732d9248f16d2c9b932c09a0c95922a606f7cae",
@@ -2558,7 +2618,11 @@
       "samples": "966d0b1eff50fc95265a7000fa9cf32b2ed8f735334b2cdf800dd361a637eb02",
       "sets": "966d0b1eff50fc95265a7000fa9cf32b2ed8f735334b2cdf800dd361a637eb02",
       "timed-code": "966d0b1eff50fc95265a7000fa9cf32b2ed8f735334b2cdf800dd361a637eb02",
-      "distribution": "966d0b1eff50fc95265a7000fa9cf32b2ed8f735334b2cdf800dd361a637eb02"
+      "distribution": "966d0b1eff50fc95265a7000fa9cf32b2ed8f735334b2cdf800dd361a637eb02",
+      "recap": "ccf4bba2a310096c35af2b61d1ac6d531235e597d61656d4547446844bf30b0f",
+      "canonical-lesson": "d4b597143e8bcec60f598dd637bf2d724a687089691a69bcd23b4b115779e709",
+      "exam-delta": "d4b597143e8bcec60f598dd637bf2d724a687089691a69bcd23b4b115779e709",
+      "pyq-injection": "90ba035c938968448cf7a17729c143981be84e89453659795f29f49e9983b3b0"
     },
     "ct-et": {
       "dashboard": "044c196ddc6e3ebbea21dc75c3da61d53066f4385beaec81e3e03871401eadda",
@@ -2566,7 +2630,7 @@
       "spine": "1f18109a74d9b1b90cbacaadd073468ff7d8e82ba43460a19b94872e1179b8e4",
       "cold-recall": "1f18109a74d9b1b90cbacaadd073468ff7d8e82ba43460a19b94872e1179b8e4",
       "full-course": "1f18109a74d9b1b90cbacaadd073468ff7d8e82ba43460a19b94872e1179b8e4",
-      "week-map": "1f18109a74d9b1b90cbacaadd073468ff7d8e82ba43460a19b94872e1179b8e4",
+      "week-map": "2158e181a7b2d2a6580255e57e5918be435a6e213c2bf6b8b79f1bfbeda321b3",
       "week-marks": "1f18109a74d9b1b90cbacaadd073468ff7d8e82ba43460a19b94872e1179b8e4",
       "conventions": "1f18109a74d9b1b90cbacaadd073468ff7d8e82ba43460a19b94872e1179b8e4",
       "exam-date": "e956d9698c1f02c544b34ef39beb8b67ba0ac97586dc07ecc838805e5b394ef0",
@@ -2718,7 +2782,11 @@
       "samples": "1f18109a74d9b1b90cbacaadd073468ff7d8e82ba43460a19b94872e1179b8e4",
       "sets": "1f18109a74d9b1b90cbacaadd073468ff7d8e82ba43460a19b94872e1179b8e4",
       "timed-code": "1f18109a74d9b1b90cbacaadd073468ff7d8e82ba43460a19b94872e1179b8e4",
-      "distribution": "1f18109a74d9b1b90cbacaadd073468ff7d8e82ba43460a19b94872e1179b8e4"
+      "distribution": "1f18109a74d9b1b90cbacaadd073468ff7d8e82ba43460a19b94872e1179b8e4",
+      "recap": "a39c4d6ad88182770c53abb0610daa0153a85d5de563e2e2a25c9408119a140e",
+      "canonical-lesson": "a26024ec2771b09bf1be5a745ecfbe8956215c9e26f59d620d8734a6dc2bd67b",
+      "exam-delta": "a26024ec2771b09bf1be5a745ecfbe8956215c9e26f59d620d8734a6dc2bd67b",
+      "pyq-injection": "36eae28037735b43a52ea9961fb098bd41a2e554419e775129b439223b774c49"
     },
     "dbms-et": {
       "dashboard": "996394fec144c2abcac582fbd70166409aea2e56895de48ae3bf83b61cded2e5",
@@ -2726,7 +2794,7 @@
       "spine": "5b841d300771eb4023430f362ad38763ba97b42ac4c129fbf081fa35d8c915ba",
       "cold-recall": "5b841d300771eb4023430f362ad38763ba97b42ac4c129fbf081fa35d8c915ba",
       "full-course": "5b841d300771eb4023430f362ad38763ba97b42ac4c129fbf081fa35d8c915ba",
-      "week-map": "5b841d300771eb4023430f362ad38763ba97b42ac4c129fbf081fa35d8c915ba",
+      "week-map": "dcd85ed230ef273e15bf16b1c20a14b2768935b38a8491ec3975847a530012c5",
       "week-marks": "5b841d300771eb4023430f362ad38763ba97b42ac4c129fbf081fa35d8c915ba",
       "conventions": "5b841d300771eb4023430f362ad38763ba97b42ac4c129fbf081fa35d8c915ba",
       "exam-date": "508b25013544d3d3719916a991394d9780daf2a79712c42b163d67f83b307ab2",
@@ -2878,7 +2946,11 @@
       "samples": "5b841d300771eb4023430f362ad38763ba97b42ac4c129fbf081fa35d8c915ba",
       "sets": "5b841d300771eb4023430f362ad38763ba97b42ac4c129fbf081fa35d8c915ba",
       "timed-code": "5b841d300771eb4023430f362ad38763ba97b42ac4c129fbf081fa35d8c915ba",
-      "distribution": "5b841d300771eb4023430f362ad38763ba97b42ac4c129fbf081fa35d8c915ba"
+      "distribution": "5b841d300771eb4023430f362ad38763ba97b42ac4c129fbf081fa35d8c915ba",
+      "recap": "bd73048f2b52e0247da1d5112347a5e4032dfafe046dc2f444676b3c014f1f18",
+      "canonical-lesson": "474aa48f4363a7d019c997226ff9d024c920ff43c9f936346ef6db62035867bb",
+      "exam-delta": "474aa48f4363a7d019c997226ff9d024c920ff43c9f936346ef6db62035867bb",
+      "pyq-injection": "e83e4f98f050775149693b72fa192517ffa3f9e7daeeee7c57db948b0a5a37a4"
     },
     "python-et": {
       "dashboard": "e62f9652ee671dd8c9f3589a6e6bf979ebf3a85cfb766a8ea4414d208150e6fb",
@@ -2886,7 +2958,7 @@
       "spine": "261238195aedd2780646ba7c14bb71126a9d3d2b7cbea314b1f3765c3283786f",
       "cold-recall": "261238195aedd2780646ba7c14bb71126a9d3d2b7cbea314b1f3765c3283786f",
       "full-course": "261238195aedd2780646ba7c14bb71126a9d3d2b7cbea314b1f3765c3283786f",
-      "week-map": "261238195aedd2780646ba7c14bb71126a9d3d2b7cbea314b1f3765c3283786f",
+      "week-map": "74f1305ad016ea143be60ed8d728476df6d5d7dea94e079b1996b01127d58188",
       "week-marks": "261238195aedd2780646ba7c14bb71126a9d3d2b7cbea314b1f3765c3283786f",
       "conventions": "261238195aedd2780646ba7c14bb71126a9d3d2b7cbea314b1f3765c3283786f",
       "exam-date": "80f6be43518c61f5656a96e8b8f529cf810291855f4d75f4967af3904995b1b5",
@@ -3038,7 +3110,11 @@
       "samples": "261238195aedd2780646ba7c14bb71126a9d3d2b7cbea314b1f3765c3283786f",
       "sets": "261238195aedd2780646ba7c14bb71126a9d3d2b7cbea314b1f3765c3283786f",
       "timed-code": "261238195aedd2780646ba7c14bb71126a9d3d2b7cbea314b1f3765c3283786f",
-      "distribution": "261238195aedd2780646ba7c14bb71126a9d3d2b7cbea314b1f3765c3283786f"
+      "distribution": "261238195aedd2780646ba7c14bb71126a9d3d2b7cbea314b1f3765c3283786f",
+      "recap": "3eca982acc0ed3d11b615e9b7fbd1498f7f48a06faa10196d8cb1cfe011299f2",
+      "canonical-lesson": "d90a23b9896cced92e2c742aff5a83daab051dc74c3cd4227d6c57f00e5d3e63",
+      "exam-delta": "d90a23b9896cced92e2c742aff5a83daab051dc74c3cd4227d6c57f00e5d3e63",
+      "pyq-injection": "4518d9c2b91eb9b414bda87571a8916d7f5f3b52136860bbacd8774ccd569e94"
     },
     "tds-et": {
       "dashboard": "5f61143f311efd87e2cd0200fa68f5a2d4ffc9c28ea9ba037ef8ec7262dccad8",
@@ -3046,7 +3122,7 @@
       "spine": "1e6cf9344b478fd68109c74e6fd0855cb7634a21cc05f3d9b95872b6a27eb9c1",
       "cold-recall": "1e6cf9344b478fd68109c74e6fd0855cb7634a21cc05f3d9b95872b6a27eb9c1",
       "full-course": "1e6cf9344b478fd68109c74e6fd0855cb7634a21cc05f3d9b95872b6a27eb9c1",
-      "week-map": "1e6cf9344b478fd68109c74e6fd0855cb7634a21cc05f3d9b95872b6a27eb9c1",
+      "week-map": "a6cb4bcc089ca43c24b206e9a2570ea947f31ba3d5d2da0dae3c21420f006e05",
       "week-marks": "1e6cf9344b478fd68109c74e6fd0855cb7634a21cc05f3d9b95872b6a27eb9c1",
       "conventions": "1e6cf9344b478fd68109c74e6fd0855cb7634a21cc05f3d9b95872b6a27eb9c1",
       "exam-date": "8925d16e1746f25f78b03da07e9d46a91c65dbab6d1b399ced903891601ed7bb",
@@ -3198,7 +3274,11 @@
       "samples": "1e6cf9344b478fd68109c74e6fd0855cb7634a21cc05f3d9b95872b6a27eb9c1",
       "sets": "1e6cf9344b478fd68109c74e6fd0855cb7634a21cc05f3d9b95872b6a27eb9c1",
       "timed-code": "1e6cf9344b478fd68109c74e6fd0855cb7634a21cc05f3d9b95872b6a27eb9c1",
-      "distribution": "1e6cf9344b478fd68109c74e6fd0855cb7634a21cc05f3d9b95872b6a27eb9c1"
+      "distribution": "1e6cf9344b478fd68109c74e6fd0855cb7634a21cc05f3d9b95872b6a27eb9c1",
+      "recap": "c1fc8e64514b34b286398ac93fbb53eda39fe7b2a32b371ca1870df9676677cc",
+      "canonical-lesson": "522b72405f4cdf43bc24a12ff3dcee77062b5e4a7d5a70dea6773f0efa3c0d5d",
+      "exam-delta": "522b72405f4cdf43bc24a12ff3dcee77062b5e4a7d5a70dea6773f0efa3c0d5d",
+      "pyq-injection": "e592d7b5a7c7c670ffc1a23ea470a1c9f89891b55ce7e290315fc2b0f8aa94cc"
     },
     "sc-et": {
       "dashboard": "20f10738504432566888373b4d22118a33b42559dfa5b8f9fc38c4b89005bf2d",
@@ -3206,7 +3286,7 @@
       "spine": "6a2ecf0358cb9ed9f1e3c345d5214f39ac6c63b597e072043a2dd114d8945c58",
       "cold-recall": "6a2ecf0358cb9ed9f1e3c345d5214f39ac6c63b597e072043a2dd114d8945c58",
       "full-course": "6a2ecf0358cb9ed9f1e3c345d5214f39ac6c63b597e072043a2dd114d8945c58",
-      "week-map": "6a2ecf0358cb9ed9f1e3c345d5214f39ac6c63b597e072043a2dd114d8945c58",
+      "week-map": "38d1f0e3c512264b51f2cf50109c063c63e4783e477e21b00f01cd22b0da425b",
       "week-marks": "6a2ecf0358cb9ed9f1e3c345d5214f39ac6c63b597e072043a2dd114d8945c58",
       "conventions": "6a2ecf0358cb9ed9f1e3c345d5214f39ac6c63b597e072043a2dd114d8945c58",
       "exam-date": "6a2ecf0358cb9ed9f1e3c345d5214f39ac6c63b597e072043a2dd114d8945c58",
@@ -3358,7 +3438,11 @@
       "samples": "6a2ecf0358cb9ed9f1e3c345d5214f39ac6c63b597e072043a2dd114d8945c58",
       "sets": "6a2ecf0358cb9ed9f1e3c345d5214f39ac6c63b597e072043a2dd114d8945c58",
       "timed-code": "6a2ecf0358cb9ed9f1e3c345d5214f39ac6c63b597e072043a2dd114d8945c58",
-      "distribution": "6a2ecf0358cb9ed9f1e3c345d5214f39ac6c63b597e072043a2dd114d8945c58"
+      "distribution": "6a2ecf0358cb9ed9f1e3c345d5214f39ac6c63b597e072043a2dd114d8945c58",
+      "recap": "8fb251b7b774339c22d33304702d5a94a120847134ec365c6e8ccb68682bccc2",
+      "canonical-lesson": "70dc1beddf3a384f89990e3410665b5b8d22777d20cb9ce5f515b3e64b0f0bd2",
+      "exam-delta": "70dc1beddf3a384f89990e3410665b5b8d22777d20cb9ce5f515b3e64b0f0bd2",
+      "pyq-injection": "2bc7f416755136b1d2078ed7c07b8cce451b5c6aa9a5a4e04ff469581da6f00a"
     },
     "ba-et": {
       "dashboard": "e44a52f21b37e15b3c96cdfc98cb4814a21db472520e0e7c8a130103e2b866c5",
@@ -3366,7 +3450,7 @@
       "spine": "5f65ce8a1e5bb0ee5b79fc95e954e003b31381951cc32214ac23af355e1d928e",
       "cold-recall": "5f65ce8a1e5bb0ee5b79fc95e954e003b31381951cc32214ac23af355e1d928e",
       "full-course": "5f65ce8a1e5bb0ee5b79fc95e954e003b31381951cc32214ac23af355e1d928e",
-      "week-map": "5f65ce8a1e5bb0ee5b79fc95e954e003b31381951cc32214ac23af355e1d928e",
+      "week-map": "111d71498f4c445604b431794bd2b5dae87b19487b4ee7124c87015265c32071",
       "week-marks": "5f65ce8a1e5bb0ee5b79fc95e954e003b31381951cc32214ac23af355e1d928e",
       "conventions": "5f65ce8a1e5bb0ee5b79fc95e954e003b31381951cc32214ac23af355e1d928e",
       "exam-date": "5f65ce8a1e5bb0ee5b79fc95e954e003b31381951cc32214ac23af355e1d928e",
@@ -3518,7 +3602,11 @@
       "samples": "5f65ce8a1e5bb0ee5b79fc95e954e003b31381951cc32214ac23af355e1d928e",
       "sets": "5f65ce8a1e5bb0ee5b79fc95e954e003b31381951cc32214ac23af355e1d928e",
       "timed-code": "5f65ce8a1e5bb0ee5b79fc95e954e003b31381951cc32214ac23af355e1d928e",
-      "distribution": "5f65ce8a1e5bb0ee5b79fc95e954e003b31381951cc32214ac23af355e1d928e"
+      "distribution": "5f65ce8a1e5bb0ee5b79fc95e954e003b31381951cc32214ac23af355e1d928e",
+      "recap": "26189cc3494ff3962bd359c5d945d9ccd7144dea2cde2cf5c7b9e28800fdd799",
+      "canonical-lesson": "0dda5ca81ac4e73adf51f3fd8fab7f589ea45e7a062ed8e98a548469a834529b",
+      "exam-delta": "0dda5ca81ac4e73adf51f3fd8fab7f589ea45e7a062ed8e98a548469a834529b",
+      "pyq-injection": "24bb8f8f011da265d81adf69f2ef33a5d411554d1643455b5b0ba10f61af1d4f"
     },
     "bdm-et": {
       "dashboard": "767acc24ccc0a7b8c1e55ce89ee3e0fcf0f1f80cceed1e2eca7ca1de09c9c819",
@@ -3526,7 +3614,7 @@
       "spine": "c453748f0f774760c8dfa53e8c1550c915b3810698d1c4748194367096734fe3",
       "cold-recall": "c453748f0f774760c8dfa53e8c1550c915b3810698d1c4748194367096734fe3",
       "full-course": "c453748f0f774760c8dfa53e8c1550c915b3810698d1c4748194367096734fe3",
-      "week-map": "c453748f0f774760c8dfa53e8c1550c915b3810698d1c4748194367096734fe3",
+      "week-map": "7c77df901fa9afa0d7d832f02bebef33ec8bd23d5e4ff099fdf7d684edee4f4a",
       "week-marks": "c453748f0f774760c8dfa53e8c1550c915b3810698d1c4748194367096734fe3",
       "conventions": "c453748f0f774760c8dfa53e8c1550c915b3810698d1c4748194367096734fe3",
       "exam-date": "c453748f0f774760c8dfa53e8c1550c915b3810698d1c4748194367096734fe3",
@@ -3678,7 +3766,11 @@
       "samples": "c453748f0f774760c8dfa53e8c1550c915b3810698d1c4748194367096734fe3",
       "sets": "c453748f0f774760c8dfa53e8c1550c915b3810698d1c4748194367096734fe3",
       "timed-code": "c453748f0f774760c8dfa53e8c1550c915b3810698d1c4748194367096734fe3",
-      "distribution": "c453748f0f774760c8dfa53e8c1550c915b3810698d1c4748194367096734fe3"
+      "distribution": "c453748f0f774760c8dfa53e8c1550c915b3810698d1c4748194367096734fe3",
+      "recap": "d63c7f5c75744538ec44d85652677eea39a6cb5bff53ed160008c430d40b36e1",
+      "canonical-lesson": "b45b42f7d618aa9a035fab2b156763c8eb52ca7e918f8b5bedcef9da4afca5f9",
+      "exam-delta": "b45b42f7d618aa9a035fab2b156763c8eb52ca7e918f8b5bedcef9da4afca5f9",
+      "pyq-injection": "c4fd7087c3faedc49b8cac817c4bacfae108add30d192d7992b1e20cb6744156"
     },
     "english1-et": {
       "dashboard": "d4b4f0fa8b7aa3d21bf57f8783c7117787a2a80a602ffe3e3fcc423eae87c8ab",
@@ -3686,7 +3778,7 @@
       "spine": "6bea5ffbc7580c7666c70392ebadd8e32fb4ad0dc396f7dd1d33f40f923c2554",
       "cold-recall": "6bea5ffbc7580c7666c70392ebadd8e32fb4ad0dc396f7dd1d33f40f923c2554",
       "full-course": "6bea5ffbc7580c7666c70392ebadd8e32fb4ad0dc396f7dd1d33f40f923c2554",
-      "week-map": "6bea5ffbc7580c7666c70392ebadd8e32fb4ad0dc396f7dd1d33f40f923c2554",
+      "week-map": "bc9554da965bc3abffb0cbd6c5402a144f2990d6e552c622cfbe341ced1c739f",
       "week-marks": "6bea5ffbc7580c7666c70392ebadd8e32fb4ad0dc396f7dd1d33f40f923c2554",
       "conventions": "6bea5ffbc7580c7666c70392ebadd8e32fb4ad0dc396f7dd1d33f40f923c2554",
       "exam-date": "6bea5ffbc7580c7666c70392ebadd8e32fb4ad0dc396f7dd1d33f40f923c2554",
@@ -3838,7 +3930,11 @@
       "samples": "6bea5ffbc7580c7666c70392ebadd8e32fb4ad0dc396f7dd1d33f40f923c2554",
       "sets": "6bea5ffbc7580c7666c70392ebadd8e32fb4ad0dc396f7dd1d33f40f923c2554",
       "timed-code": "6bea5ffbc7580c7666c70392ebadd8e32fb4ad0dc396f7dd1d33f40f923c2554",
-      "distribution": "6bea5ffbc7580c7666c70392ebadd8e32fb4ad0dc396f7dd1d33f40f923c2554"
+      "distribution": "6bea5ffbc7580c7666c70392ebadd8e32fb4ad0dc396f7dd1d33f40f923c2554",
+      "recap": "d5d8603a077213013f96669b6ba0227d40548a43de40f024681259fb527b16d4",
+      "canonical-lesson": "32470be319f516b89e7a64af9e34ad7a773c9061d8f10e8afb8b94aa13ab797e",
+      "exam-delta": "32470be319f516b89e7a64af9e34ad7a773c9061d8f10e8afb8b94aa13ab797e",
+      "pyq-injection": "77b892e8501354f2e072712be06a3454d5a29aff1eeca0b3334dda05281f3cee"
     },
     "english2-et": {
       "dashboard": "f5db93c4ca9d206c43bdc97f303c1ce9fd8540ef393a5c212be35fc30f8d43da",
@@ -3846,7 +3942,7 @@
       "spine": "0e31d34e0f83dbc83794ec403158110accd6c706f4a4b2f80db840832ca2eab7",
       "cold-recall": "0e31d34e0f83dbc83794ec403158110accd6c706f4a4b2f80db840832ca2eab7",
       "full-course": "0e31d34e0f83dbc83794ec403158110accd6c706f4a4b2f80db840832ca2eab7",
-      "week-map": "0e31d34e0f83dbc83794ec403158110accd6c706f4a4b2f80db840832ca2eab7",
+      "week-map": "38541f66475cbe7c11d1c646f26c678481a2579d984abcc558f702e36f5866e3",
       "week-marks": "0e31d34e0f83dbc83794ec403158110accd6c706f4a4b2f80db840832ca2eab7",
       "conventions": "0e31d34e0f83dbc83794ec403158110accd6c706f4a4b2f80db840832ca2eab7",
       "exam-date": "0e31d34e0f83dbc83794ec403158110accd6c706f4a4b2f80db840832ca2eab7",
@@ -3998,7 +4094,11 @@
       "samples": "0e31d34e0f83dbc83794ec403158110accd6c706f4a4b2f80db840832ca2eab7",
       "sets": "0e31d34e0f83dbc83794ec403158110accd6c706f4a4b2f80db840832ca2eab7",
       "timed-code": "0e31d34e0f83dbc83794ec403158110accd6c706f4a4b2f80db840832ca2eab7",
-      "distribution": "0e31d34e0f83dbc83794ec403158110accd6c706f4a4b2f80db840832ca2eab7"
+      "distribution": "0e31d34e0f83dbc83794ec403158110accd6c706f4a4b2f80db840832ca2eab7",
+      "recap": "6a36976bb0105ac7af04f4deec525c5b58cf8445a6ef94908d4d84644734009c",
+      "canonical-lesson": "014270a54a30200455740e0e530386ba3eda2d95c086413f861e3410513e72e6",
+      "exam-delta": "014270a54a30200455740e0e530386ba3eda2d95c086413f861e3410513e72e6",
+      "pyq-injection": "8d737bae5587e460df4e59b0a9e5184c6882cf7ef2448481d0f6916b0a174602"
     },
     "mlp-et": {
       "dashboard": "f36a1037be9f1b096c249feea77c04cd6a44e9f597fa49583813a23185030da0",
@@ -4006,7 +4106,7 @@
       "spine": "f7c933d249320b3e63372ddbaa754cf512585cd293684922235996c687366651",
       "cold-recall": "f7c933d249320b3e63372ddbaa754cf512585cd293684922235996c687366651",
       "full-course": "f7c933d249320b3e63372ddbaa754cf512585cd293684922235996c687366651",
-      "week-map": "f7c933d249320b3e63372ddbaa754cf512585cd293684922235996c687366651",
+      "week-map": "420d77b7907d717edb6ffecab7ed4d10d1ae1741d3a70b4efbccbc467d3cee02",
       "week-marks": "f7c933d249320b3e63372ddbaa754cf512585cd293684922235996c687366651",
       "conventions": "f7c933d249320b3e63372ddbaa754cf512585cd293684922235996c687366651",
       "exam-date": "1430dde3f263dcd642bdd0468e7af8cc2d6b9a2b48d0c71d10c3d7ade7c4c6dc",
@@ -4158,7 +4258,11 @@
       "samples": "f7c933d249320b3e63372ddbaa754cf512585cd293684922235996c687366651",
       "sets": "f7c933d249320b3e63372ddbaa754cf512585cd293684922235996c687366651",
       "timed-code": "f7c933d249320b3e63372ddbaa754cf512585cd293684922235996c687366651",
-      "distribution": "f7c933d249320b3e63372ddbaa754cf512585cd293684922235996c687366651"
+      "distribution": "f7c933d249320b3e63372ddbaa754cf512585cd293684922235996c687366651",
+      "recap": "21963697bde31d2e584d4db710c5229ec3cd716efa8344beeb9196d86a62c00e",
+      "canonical-lesson": "1384655b883dcb045d10a92e6b508f059af113f4078fb7b018760113f94f567c",
+      "exam-delta": "1384655b883dcb045d10a92e6b508f059af113f4078fb7b018760113f94f567c",
+      "pyq-injection": "db512ff7cf902a58a9cb9fcdac41a114bfef396db9dc204b01b9cbfbcdce2def"
     },
     "mad2-et": {
       "dashboard": "b0c4fea9e650f8553360e748b72f8706ab1ac034e5e77f5e445604d8ece105cf",
@@ -4166,7 +4270,7 @@
       "spine": "b39abf5ee7ddf702a0213b43f1dd9cbc925cd474a89844918d90a118b61555b8",
       "cold-recall": "b39abf5ee7ddf702a0213b43f1dd9cbc925cd474a89844918d90a118b61555b8",
       "full-course": "b39abf5ee7ddf702a0213b43f1dd9cbc925cd474a89844918d90a118b61555b8",
-      "week-map": "b39abf5ee7ddf702a0213b43f1dd9cbc925cd474a89844918d90a118b61555b8",
+      "week-map": "84c1cebf206db77507258ff25880da1172b48d71cd6635d2343652332e6d4726",
       "week-marks": "b39abf5ee7ddf702a0213b43f1dd9cbc925cd474a89844918d90a118b61555b8",
       "conventions": "b39abf5ee7ddf702a0213b43f1dd9cbc925cd474a89844918d90a118b61555b8",
       "exam-date": "b39abf5ee7ddf702a0213b43f1dd9cbc925cd474a89844918d90a118b61555b8",
@@ -4318,7 +4422,11 @@
       "samples": "b39abf5ee7ddf702a0213b43f1dd9cbc925cd474a89844918d90a118b61555b8",
       "sets": "b39abf5ee7ddf702a0213b43f1dd9cbc925cd474a89844918d90a118b61555b8",
       "timed-code": "b39abf5ee7ddf702a0213b43f1dd9cbc925cd474a89844918d90a118b61555b8",
-      "distribution": "b39abf5ee7ddf702a0213b43f1dd9cbc925cd474a89844918d90a118b61555b8"
+      "distribution": "b39abf5ee7ddf702a0213b43f1dd9cbc925cd474a89844918d90a118b61555b8",
+      "recap": "067442114cb2aa8ab9e2b9b963202ddb56fd7e7679a68d0b34420ee26c547362",
+      "canonical-lesson": "270be5fd26f5d4758edaae4323f9d0f7f586d006ec388d00c07c97ce9d05095e",
+      "exam-delta": "270be5fd26f5d4758edaae4323f9d0f7f586d006ec388d00c07c97ce9d05095e",
+      "pyq-injection": "1b498944eb19b8e2643c2df748709c69687699d864aebfc7761af2aaed289669"
     },
     "pdsa-oppe": {
       "entry": "e39d9d55dfbb27abf99641533e33f1b4f8c3673d1c418cc571d6c155f5b02dd6",
@@ -4478,7 +4586,11 @@
       "things": "ee169204c34979e9ede1d68818fb13e89f705d554f31259c4d8b51e25cc3af73",
       "standalone-traps": "ee169204c34979e9ede1d68818fb13e89f705d554f31259c4d8b51e25cc3af73",
       "coverage": "ee169204c34979e9ede1d68818fb13e89f705d554f31259c4d8b51e25cc3af73",
-      "examday": "ee169204c34979e9ede1d68818fb13e89f705d554f31259c4d8b51e25cc3af73"
+      "examday": "ee169204c34979e9ede1d68818fb13e89f705d554f31259c4d8b51e25cc3af73",
+      "recap": "ee169204c34979e9ede1d68818fb13e89f705d554f31259c4d8b51e25cc3af73",
+      "canonical-lesson": "ee169204c34979e9ede1d68818fb13e89f705d554f31259c4d8b51e25cc3af73",
+      "exam-delta": "ee169204c34979e9ede1d68818fb13e89f705d554f31259c4d8b51e25cc3af73",
+      "pyq-injection": "ee169204c34979e9ede1d68818fb13e89f705d554f31259c4d8b51e25cc3af73"
     }
   },
   "hybrid": {
@@ -4640,7 +4752,11 @@
       "samples": "5f40d3e5827292a1f379cbeac0cdf2ba58af7b22de00001b7f61c54aaf2ede3a",
       "sets": "5f40d3e5827292a1f379cbeac0cdf2ba58af7b22de00001b7f61c54aaf2ede3a",
       "timed-code": "5f40d3e5827292a1f379cbeac0cdf2ba58af7b22de00001b7f61c54aaf2ede3a",
-      "distribution": "5f40d3e5827292a1f379cbeac0cdf2ba58af7b22de00001b7f61c54aaf2ede3a"
+      "distribution": "5f40d3e5827292a1f379cbeac0cdf2ba58af7b22de00001b7f61c54aaf2ede3a",
+      "recap": "5f40d3e5827292a1f379cbeac0cdf2ba58af7b22de00001b7f61c54aaf2ede3a",
+      "canonical-lesson": "5f40d3e5827292a1f379cbeac0cdf2ba58af7b22de00001b7f61c54aaf2ede3a",
+      "exam-delta": "5f40d3e5827292a1f379cbeac0cdf2ba58af7b22de00001b7f61c54aaf2ede3a",
+      "pyq-injection": "5f40d3e5827292a1f379cbeac0cdf2ba58af7b22de00001b7f61c54aaf2ede3a"
     },
     "pdsa-et": {
       "dashboard": "127338432a70c2632423439f0a051255e80c636801baec287564e3c9cda6b105",
@@ -4648,7 +4764,7 @@
       "spine": "2b9dd74610dcacb3f13f154456a9ffd16397a0e96c7a62b99bf5fc8852d936f4",
       "cold-recall": "f6f27595b60a3d4ca3c5094715b9fa9c00732cbcb06dc62bfa63c7b7d28c64f3",
       "full-course": "4b85c02cc59eeacf9e223a200e5b6a5ab2f92d33873d4c6a4aea8989338d84f0",
-      "week-map": "4b85c02cc59eeacf9e223a200e5b6a5ab2f92d33873d4c6a4aea8989338d84f0",
+      "week-map": "7510cd3b5647554772f0e2d18b302511ede3bc72b29e80fda413b89262e3f239",
       "week-marks": "4b85c02cc59eeacf9e223a200e5b6a5ab2f92d33873d4c6a4aea8989338d84f0",
       "conventions": "4b85c02cc59eeacf9e223a200e5b6a5ab2f92d33873d4c6a4aea8989338d84f0",
       "exam-date": "43a3e48e449aa3bb4591dcf5853dd5b3fe28868c6da59f71293e7073eb280d37",
@@ -4800,7 +4916,11 @@
       "samples": "4b85c02cc59eeacf9e223a200e5b6a5ab2f92d33873d4c6a4aea8989338d84f0",
       "sets": "4b85c02cc59eeacf9e223a200e5b6a5ab2f92d33873d4c6a4aea8989338d84f0",
       "timed-code": "4b85c02cc59eeacf9e223a200e5b6a5ab2f92d33873d4c6a4aea8989338d84f0",
-      "distribution": "4b85c02cc59eeacf9e223a200e5b6a5ab2f92d33873d4c6a4aea8989338d84f0"
+      "distribution": "4b85c02cc59eeacf9e223a200e5b6a5ab2f92d33873d4c6a4aea8989338d84f0",
+      "recap": "f77b37329d13b28589128424f74b813395eaaa55ff11395e7e05034a30bc502a",
+      "canonical-lesson": "d51038a2a751448c8e7ce6169782c47041345d4fa624737dcb5c673354e32dc7",
+      "exam-delta": "d51038a2a751448c8e7ce6169782c47041345d4fa624737dcb5c673354e32dc7",
+      "pyq-injection": "e99ce2f78ac1f16c89705fae501f7b0423902aaf2b38eb6016b23f2282fe7d5f"
     },
     "mlt-q1": {
       "dashboard": "7b4de59067ef7bf4598c94d410c8b01ed2f212388301929ebe94588c643020ed",
@@ -4808,7 +4928,7 @@
       "spine": "d1d176cdfae3d13e01ad225ca8950857e99d4b21ee4071a3f74177736752c1c1",
       "cold-recall": "8a0358aaf98c06b707b95f3c375fed64f28d63a7abc29fb854b0fe313d732958",
       "full-course": "8a0358aaf98c06b707b95f3c375fed64f28d63a7abc29fb854b0fe313d732958",
-      "week-map": "8a0358aaf98c06b707b95f3c375fed64f28d63a7abc29fb854b0fe313d732958",
+      "week-map": "1760568381a3676ec42bc4c2a30f8cedb864717eea83361b3236631b6da8ceb7",
       "week-marks": "8a0358aaf98c06b707b95f3c375fed64f28d63a7abc29fb854b0fe313d732958",
       "conventions": "8a0358aaf98c06b707b95f3c375fed64f28d63a7abc29fb854b0fe313d732958",
       "exam-date": "8a0358aaf98c06b707b95f3c375fed64f28d63a7abc29fb854b0fe313d732958",
@@ -4960,7 +5080,11 @@
       "samples": "8a0358aaf98c06b707b95f3c375fed64f28d63a7abc29fb854b0fe313d732958",
       "sets": "8a0358aaf98c06b707b95f3c375fed64f28d63a7abc29fb854b0fe313d732958",
       "timed-code": "8a0358aaf98c06b707b95f3c375fed64f28d63a7abc29fb854b0fe313d732958",
-      "distribution": "8a0358aaf98c06b707b95f3c375fed64f28d63a7abc29fb854b0fe313d732958"
+      "distribution": "8a0358aaf98c06b707b95f3c375fed64f28d63a7abc29fb854b0fe313d732958",
+      "recap": "15c45e8dc783c4563422f97a9526750e998a0a1f15c586183d2d0da5823b73b7",
+      "canonical-lesson": "ce41ef674b75a2ab8e986dfe2c4e189a8b5c4cc8ed4c2387c9df21219ced318f",
+      "exam-delta": "ce41ef674b75a2ab8e986dfe2c4e189a8b5c4cc8ed4c2387c9df21219ced318f",
+      "pyq-injection": "e49d61ec266597889e502690c1541952fc6ffd4115a0858057b4eb2d1602326e"
     },
     "mlt-q2": {
       "dashboard": "e5d5d439c211f94b0c87b7ac72df949cba24243adf5eafb625ffed4aecd0e642",
@@ -5120,7 +5244,11 @@
       "samples": "993654f613764a0b7b8c393b6a70bc22359541ac65509e563e5944ffb2856a37",
       "sets": "993654f613764a0b7b8c393b6a70bc22359541ac65509e563e5944ffb2856a37",
       "timed-code": "993654f613764a0b7b8c393b6a70bc22359541ac65509e563e5944ffb2856a37",
-      "distribution": "993654f613764a0b7b8c393b6a70bc22359541ac65509e563e5944ffb2856a37"
+      "distribution": "993654f613764a0b7b8c393b6a70bc22359541ac65509e563e5944ffb2856a37",
+      "recap": "993654f613764a0b7b8c393b6a70bc22359541ac65509e563e5944ffb2856a37",
+      "canonical-lesson": "993654f613764a0b7b8c393b6a70bc22359541ac65509e563e5944ffb2856a37",
+      "exam-delta": "993654f613764a0b7b8c393b6a70bc22359541ac65509e563e5944ffb2856a37",
+      "pyq-injection": "993654f613764a0b7b8c393b6a70bc22359541ac65509e563e5944ffb2856a37"
     },
     "mlt-et": {
       "dashboard": "75ac232fd477644e6d733766da071ee1c6ea95b3e136f1dcb0123f3d8b4ff737",
@@ -5128,7 +5256,7 @@
       "spine": "781d23c12a8cc6bff5b5103dc1020c12f8372ea790373cb8a673cc190b7b71f0",
       "cold-recall": "dcf7a05aef00b1ca848981e89b117b14cb86d5c2e99f7e1221b97f85bbb904c8",
       "full-course": "b2ed14b54050c1923e2ab3f763e0a560e4b8c62779e65009ed662426df638a6b",
-      "week-map": "b2ed14b54050c1923e2ab3f763e0a560e4b8c62779e65009ed662426df638a6b",
+      "week-map": "f4ae24e9e08fd81f22fabd7085896b96b1b79388fd1e0bafc9744359dbc13102",
       "week-marks": "b2ed14b54050c1923e2ab3f763e0a560e4b8c62779e65009ed662426df638a6b",
       "conventions": "b2ed14b54050c1923e2ab3f763e0a560e4b8c62779e65009ed662426df638a6b",
       "exam-date": "4cfffe61a648a22e5c93bfd18e811d39dbeb6842be9efafb040b853035eed368",
@@ -5280,7 +5408,11 @@
       "samples": "b2ed14b54050c1923e2ab3f763e0a560e4b8c62779e65009ed662426df638a6b",
       "sets": "b2ed14b54050c1923e2ab3f763e0a560e4b8c62779e65009ed662426df638a6b",
       "timed-code": "b2ed14b54050c1923e2ab3f763e0a560e4b8c62779e65009ed662426df638a6b",
-      "distribution": "b2ed14b54050c1923e2ab3f763e0a560e4b8c62779e65009ed662426df638a6b"
+      "distribution": "b2ed14b54050c1923e2ab3f763e0a560e4b8c62779e65009ed662426df638a6b",
+      "recap": "b1da26efa98f95f1b846cfc894b4b74fa895ae0dba53fdce62f4b286cfd83e3b",
+      "canonical-lesson": "e55537bb4a62457e60db84206933e59b0d3cf89e2bdce3fd5ff8c60b8a0b7f5e",
+      "exam-delta": "e55537bb4a62457e60db84206933e59b0d3cf89e2bdce3fd5ff8c60b8a0b7f5e",
+      "pyq-injection": "48db280dbed8184109d03b39122ac20ce741fe599e3a2f65da6aac473f8d5a20"
     },
     "mad1-q2": {
       "dashboard": "56d06ea9e5acea440c9c091f048e64a0b18f03ea2a16dcf1471458421396cac6",
@@ -5440,7 +5572,11 @@
       "samples": "8e37d6c9a4b19b6043d48612e2baef18531f95b1b15c691002b1fcfba2bb5336",
       "sets": "8e37d6c9a4b19b6043d48612e2baef18531f95b1b15c691002b1fcfba2bb5336",
       "timed-code": "8e37d6c9a4b19b6043d48612e2baef18531f95b1b15c691002b1fcfba2bb5336",
-      "distribution": "8e37d6c9a4b19b6043d48612e2baef18531f95b1b15c691002b1fcfba2bb5336"
+      "distribution": "8e37d6c9a4b19b6043d48612e2baef18531f95b1b15c691002b1fcfba2bb5336",
+      "recap": "8e37d6c9a4b19b6043d48612e2baef18531f95b1b15c691002b1fcfba2bb5336",
+      "canonical-lesson": "8e37d6c9a4b19b6043d48612e2baef18531f95b1b15c691002b1fcfba2bb5336",
+      "exam-delta": "8e37d6c9a4b19b6043d48612e2baef18531f95b1b15c691002b1fcfba2bb5336",
+      "pyq-injection": "8e37d6c9a4b19b6043d48612e2baef18531f95b1b15c691002b1fcfba2bb5336"
     },
     "mad1-et": {
       "dashboard": "ecf313727be9f4f7ee3f7ba614aaf10e53b318672322d7b5705d8e324544f315",
@@ -5448,7 +5584,7 @@
       "spine": "08bbb12b43255e37fd535eb311fea1b12b03e0fd355e41d2e9de6568c7f9881f",
       "cold-recall": "70c58fc7f476a9bc6e2c32d14ee12989911de749c42e74f64da03bfe25c68142",
       "full-course": "06a06c82b64a35a31ede1e8cec5cc2b39e5b6a5f817e6bdf8b3a35a12c77fcd6",
-      "week-map": "06a06c82b64a35a31ede1e8cec5cc2b39e5b6a5f817e6bdf8b3a35a12c77fcd6",
+      "week-map": "b4d301d91e0ec0449fcd470fc021356eb822a3d74c633971f84b5852d27ed68c",
       "week-marks": "06a06c82b64a35a31ede1e8cec5cc2b39e5b6a5f817e6bdf8b3a35a12c77fcd6",
       "conventions": "06a06c82b64a35a31ede1e8cec5cc2b39e5b6a5f817e6bdf8b3a35a12c77fcd6",
       "exam-date": "db90aeb1320fb167835ef78d8b5dd03630fa8c68574e0d0b5ee8fd64adcc1504",
@@ -5600,7 +5736,11 @@
       "samples": "06a06c82b64a35a31ede1e8cec5cc2b39e5b6a5f817e6bdf8b3a35a12c77fcd6",
       "sets": "06a06c82b64a35a31ede1e8cec5cc2b39e5b6a5f817e6bdf8b3a35a12c77fcd6",
       "timed-code": "06a06c82b64a35a31ede1e8cec5cc2b39e5b6a5f817e6bdf8b3a35a12c77fcd6",
-      "distribution": "06a06c82b64a35a31ede1e8cec5cc2b39e5b6a5f817e6bdf8b3a35a12c77fcd6"
+      "distribution": "06a06c82b64a35a31ede1e8cec5cc2b39e5b6a5f817e6bdf8b3a35a12c77fcd6",
+      "recap": "7d7b64a38b73b7bcf92beb10efd84775d117786013ae8757e826ee2d9b3cdbf6",
+      "canonical-lesson": "73deae2fa8ab4cb38541f3d51022a04b4d5c73c8e3c13c07682111430e73421c",
+      "exam-delta": "73deae2fa8ab4cb38541f3d51022a04b4d5c73c8e3c13c07682111430e73421c",
+      "pyq-injection": "5c2faf06790ffb45d06aa512a9ee270b7b0f95edac3d0f67fc2be2b4ba125239"
     },
     "mlf-q1": {
       "dashboard": "4f18d62386bbda61ad574506a69b08393e65cc7721add62e2ab4ceab23913a55",
@@ -5608,7 +5748,7 @@
       "spine": "4a8fe8003fbb3ca09e8c86be1dfcc6ef32c93695bfabba2bf118ef2e641b7a30",
       "cold-recall": "86f6d1baf873eaffe2ab132f01e169eacc26e92dd5b6809f56b64baf3550f4e8",
       "full-course": "86f6d1baf873eaffe2ab132f01e169eacc26e92dd5b6809f56b64baf3550f4e8",
-      "week-map": "86f6d1baf873eaffe2ab132f01e169eacc26e92dd5b6809f56b64baf3550f4e8",
+      "week-map": "a8197f0db067e5211c99b6a50361026b8297013752c7e1f942f742b70d440ea7",
       "week-marks": "86f6d1baf873eaffe2ab132f01e169eacc26e92dd5b6809f56b64baf3550f4e8",
       "conventions": "86f6d1baf873eaffe2ab132f01e169eacc26e92dd5b6809f56b64baf3550f4e8",
       "exam-date": "86f6d1baf873eaffe2ab132f01e169eacc26e92dd5b6809f56b64baf3550f4e8",
@@ -5760,7 +5900,11 @@
       "samples": "86f6d1baf873eaffe2ab132f01e169eacc26e92dd5b6809f56b64baf3550f4e8",
       "sets": "86f6d1baf873eaffe2ab132f01e169eacc26e92dd5b6809f56b64baf3550f4e8",
       "timed-code": "86f6d1baf873eaffe2ab132f01e169eacc26e92dd5b6809f56b64baf3550f4e8",
-      "distribution": "86f6d1baf873eaffe2ab132f01e169eacc26e92dd5b6809f56b64baf3550f4e8"
+      "distribution": "86f6d1baf873eaffe2ab132f01e169eacc26e92dd5b6809f56b64baf3550f4e8",
+      "recap": "0934b5d164d930e2035f4dec6c92cfab499816b09be6d3362cdc14be981c263e",
+      "canonical-lesson": "0f449e3c9ac71325c23018b2307b874e82adeae660412850017046d73a181877",
+      "exam-delta": "0f449e3c9ac71325c23018b2307b874e82adeae660412850017046d73a181877",
+      "pyq-injection": "19b8c53c954e0d9ad83e3aea088d04dd94831f22274999159d7fd0c98b0b8c0f"
     },
     "mlf-q2": {
       "dashboard": "6604ac7252f6a917447083d4532369f83e1724da68a5d0503ded34934fd58e3b",
@@ -5920,7 +6064,11 @@
       "samples": "559fd57e9fa81a2670d7288d3d587c444468ececf81a42e47dea8a02d6839f8d",
       "sets": "559fd57e9fa81a2670d7288d3d587c444468ececf81a42e47dea8a02d6839f8d",
       "timed-code": "559fd57e9fa81a2670d7288d3d587c444468ececf81a42e47dea8a02d6839f8d",
-      "distribution": "559fd57e9fa81a2670d7288d3d587c444468ececf81a42e47dea8a02d6839f8d"
+      "distribution": "559fd57e9fa81a2670d7288d3d587c444468ececf81a42e47dea8a02d6839f8d",
+      "recap": "559fd57e9fa81a2670d7288d3d587c444468ececf81a42e47dea8a02d6839f8d",
+      "canonical-lesson": "559fd57e9fa81a2670d7288d3d587c444468ececf81a42e47dea8a02d6839f8d",
+      "exam-delta": "559fd57e9fa81a2670d7288d3d587c444468ececf81a42e47dea8a02d6839f8d",
+      "pyq-injection": "559fd57e9fa81a2670d7288d3d587c444468ececf81a42e47dea8a02d6839f8d"
     },
     "mlf-et": {
       "dashboard": "1538e3bb9282b4d2acdabf0b88f9bf077e09e1f2f0999fbb7e535247beddaefc",
@@ -5928,7 +6076,7 @@
       "spine": "9ef32fa05a5169f456dfd97fea27fa0d66c4eb80ec4290cbf07192b0f48af898",
       "cold-recall": "7b63681df1c3955ed694954c415dee73d61a6c83d0bd02196f9a34de53681028",
       "full-course": "1c5c1b50851f79c204821d046096e5c1039383f482db68be1a684fe9bdad5e23",
-      "week-map": "1c5c1b50851f79c204821d046096e5c1039383f482db68be1a684fe9bdad5e23",
+      "week-map": "73119d13085b6b2c7ce22574b426d436f72df2f703e85a95f0ac3deeb5c547c1",
       "week-marks": "1c5c1b50851f79c204821d046096e5c1039383f482db68be1a684fe9bdad5e23",
       "conventions": "1c5c1b50851f79c204821d046096e5c1039383f482db68be1a684fe9bdad5e23",
       "exam-date": "c26b40e21fb9974e4b6f9b29ec0f212431e880fe2ae02abc399d6ee803d36581",
@@ -6080,7 +6228,11 @@
       "samples": "1c5c1b50851f79c204821d046096e5c1039383f482db68be1a684fe9bdad5e23",
       "sets": "1c5c1b50851f79c204821d046096e5c1039383f482db68be1a684fe9bdad5e23",
       "timed-code": "1c5c1b50851f79c204821d046096e5c1039383f482db68be1a684fe9bdad5e23",
-      "distribution": "1c5c1b50851f79c204821d046096e5c1039383f482db68be1a684fe9bdad5e23"
+      "distribution": "1c5c1b50851f79c204821d046096e5c1039383f482db68be1a684fe9bdad5e23",
+      "recap": "bed0c04891e64039b6940857a500c2e45449ac3402940376e5b85e39d8f08185",
+      "canonical-lesson": "201a5c7e745476318791d2cdf89fb741eaff81d49f8bddcda06b461246516f26",
+      "exam-delta": "201a5c7e745476318791d2cdf89fb741eaff81d49f8bddcda06b461246516f26",
+      "pyq-injection": "50e169c4df9266e09d92853f2e9d32229fa3683b41566bef9db39d52d1942ee6"
     },
     "java-q2": {
       "dashboard": "ca04f57cac05d6a9705f7e9bfb1ae694b1c6123f7820a09c14d4ae71bba01ee3",
@@ -6240,7 +6392,11 @@
       "samples": "8b0211a57ede2f15dbe1f40dcde558bb0dd5167da07dec788fcba2e0bf9e085c",
       "sets": "8b0211a57ede2f15dbe1f40dcde558bb0dd5167da07dec788fcba2e0bf9e085c",
       "timed-code": "8b0211a57ede2f15dbe1f40dcde558bb0dd5167da07dec788fcba2e0bf9e085c",
-      "distribution": "8b0211a57ede2f15dbe1f40dcde558bb0dd5167da07dec788fcba2e0bf9e085c"
+      "distribution": "8b0211a57ede2f15dbe1f40dcde558bb0dd5167da07dec788fcba2e0bf9e085c",
+      "recap": "8b0211a57ede2f15dbe1f40dcde558bb0dd5167da07dec788fcba2e0bf9e085c",
+      "canonical-lesson": "8b0211a57ede2f15dbe1f40dcde558bb0dd5167da07dec788fcba2e0bf9e085c",
+      "exam-delta": "8b0211a57ede2f15dbe1f40dcde558bb0dd5167da07dec788fcba2e0bf9e085c",
+      "pyq-injection": "8b0211a57ede2f15dbe1f40dcde558bb0dd5167da07dec788fcba2e0bf9e085c"
     },
     "java-et": {
       "dashboard": "98de7e6cfea67294d7c31128a118469c6f32e1ff981b1e42ca1fe663680d39ee",
@@ -6248,7 +6404,7 @@
       "spine": "afc282b44ab9fb5f7b80333987b85b7156deb45394f44dc9bb4fdf79ba905a89",
       "cold-recall": "abb4bd309ddb8ece8edca470266fdbd11ca50795deb6ea5273017bf467883edb",
       "full-course": "463327924084a301b711f62ca0ac142c8c54133c574f12a803b5e27f3e5cd379",
-      "week-map": "463327924084a301b711f62ca0ac142c8c54133c574f12a803b5e27f3e5cd379",
+      "week-map": "b9c6aac4c66ef7eb1cab8cd02b49ebaa147eb9c598ed883f223147bd702c0b62",
       "week-marks": "463327924084a301b711f62ca0ac142c8c54133c574f12a803b5e27f3e5cd379",
       "conventions": "463327924084a301b711f62ca0ac142c8c54133c574f12a803b5e27f3e5cd379",
       "exam-date": "37f14f04a14bc212a1a166cbc164708e9f1404711cb6e54a1a522ce5c6b5f3fa",
@@ -6400,7 +6556,11 @@
       "samples": "463327924084a301b711f62ca0ac142c8c54133c574f12a803b5e27f3e5cd379",
       "sets": "463327924084a301b711f62ca0ac142c8c54133c574f12a803b5e27f3e5cd379",
       "timed-code": "463327924084a301b711f62ca0ac142c8c54133c574f12a803b5e27f3e5cd379",
-      "distribution": "463327924084a301b711f62ca0ac142c8c54133c574f12a803b5e27f3e5cd379"
+      "distribution": "463327924084a301b711f62ca0ac142c8c54133c574f12a803b5e27f3e5cd379",
+      "recap": "2084392292dace45c228074ff4c5331ba54e5a7260076119b1082957f8bde3fc",
+      "canonical-lesson": "53e2e0cf6595cb6334e7a8d3441c7d15d50e750802907e507b2562856af99ec5",
+      "exam-delta": "53e2e0cf6595cb6334e7a8d3441c7d15d50e750802907e507b2562856af99ec5",
+      "pyq-injection": "dc0f288026244f458f02a8dd6a53b5d2adb3456856e4702d9a85f05157b513bf"
     },
     "math2-et": {
       "dashboard": "42cfea98578dcadb0f6a8286ccb17ead73f4e684f78ecb3a38cdadf5dfd6ee00",
@@ -6408,7 +6568,7 @@
       "spine": "2838e49a5d38456d3c4f8c2788f7a50b20aa33fa9daf8859868fb9db89da6f03",
       "cold-recall": "2838e49a5d38456d3c4f8c2788f7a50b20aa33fa9daf8859868fb9db89da6f03",
       "full-course": "2838e49a5d38456d3c4f8c2788f7a50b20aa33fa9daf8859868fb9db89da6f03",
-      "week-map": "2838e49a5d38456d3c4f8c2788f7a50b20aa33fa9daf8859868fb9db89da6f03",
+      "week-map": "f6914b1ccc73e0885c0eec00038fdc110e03d8e156290ef275b94946ffea188c",
       "week-marks": "2838e49a5d38456d3c4f8c2788f7a50b20aa33fa9daf8859868fb9db89da6f03",
       "conventions": "2838e49a5d38456d3c4f8c2788f7a50b20aa33fa9daf8859868fb9db89da6f03",
       "exam-date": "7e2714ae7161068d25aa0133281de8a882a28ed35971656bf9e29d264865574a",
@@ -6560,7 +6720,11 @@
       "samples": "2838e49a5d38456d3c4f8c2788f7a50b20aa33fa9daf8859868fb9db89da6f03",
       "sets": "2838e49a5d38456d3c4f8c2788f7a50b20aa33fa9daf8859868fb9db89da6f03",
       "timed-code": "2838e49a5d38456d3c4f8c2788f7a50b20aa33fa9daf8859868fb9db89da6f03",
-      "distribution": "2838e49a5d38456d3c4f8c2788f7a50b20aa33fa9daf8859868fb9db89da6f03"
+      "distribution": "2838e49a5d38456d3c4f8c2788f7a50b20aa33fa9daf8859868fb9db89da6f03",
+      "recap": "74fb79471d1ac7424db375887653f2de08c7a8269454500f24765ceca100d22f",
+      "canonical-lesson": "a81d85c324b9d053566b9689aadefda9c9d52b9b992a67ea03257b278e883b87",
+      "exam-delta": "a81d85c324b9d053566b9689aadefda9c9d52b9b992a67ea03257b278e883b87",
+      "pyq-injection": "78f43d9a441566b17cb570a8786e651a4a4f812f2751b851c2ec6804b62a3738"
     },
     "stats1-et": {
       "dashboard": "9471467ef2e950152f5eeab6b9013bd59f5eaf3d694348c5e32f79368666f215",
@@ -6568,7 +6732,7 @@
       "spine": "2c51ea1b0301c9d3aa10ec76aa9c23a3ae31e267e7c6ba9dbef1dec1f447157e",
       "cold-recall": "2c51ea1b0301c9d3aa10ec76aa9c23a3ae31e267e7c6ba9dbef1dec1f447157e",
       "full-course": "2c51ea1b0301c9d3aa10ec76aa9c23a3ae31e267e7c6ba9dbef1dec1f447157e",
-      "week-map": "2c51ea1b0301c9d3aa10ec76aa9c23a3ae31e267e7c6ba9dbef1dec1f447157e",
+      "week-map": "f9cf32b2b0d75367b7c62dc8a2f13d01395f36ecc1b5538be6c292cf5fce273e",
       "week-marks": "2c51ea1b0301c9d3aa10ec76aa9c23a3ae31e267e7c6ba9dbef1dec1f447157e",
       "conventions": "2c51ea1b0301c9d3aa10ec76aa9c23a3ae31e267e7c6ba9dbef1dec1f447157e",
       "exam-date": "d9328f2803812f01640aab9800da09c9accc2f2633ef5c80aeb4df380d4598a7",
@@ -6720,7 +6884,11 @@
       "samples": "2c51ea1b0301c9d3aa10ec76aa9c23a3ae31e267e7c6ba9dbef1dec1f447157e",
       "sets": "2c51ea1b0301c9d3aa10ec76aa9c23a3ae31e267e7c6ba9dbef1dec1f447157e",
       "timed-code": "2c51ea1b0301c9d3aa10ec76aa9c23a3ae31e267e7c6ba9dbef1dec1f447157e",
-      "distribution": "2c51ea1b0301c9d3aa10ec76aa9c23a3ae31e267e7c6ba9dbef1dec1f447157e"
+      "distribution": "2c51ea1b0301c9d3aa10ec76aa9c23a3ae31e267e7c6ba9dbef1dec1f447157e",
+      "recap": "4f1ad006b5cc9e3ad8ce01b3854cec89a6e89282b3d391de5c5ebea83ca863d4",
+      "canonical-lesson": "0af06a5b89e93c57c3c5a73b0764e87331f7325244c1ce18779bdd32b31917de",
+      "exam-delta": "0af06a5b89e93c57c3c5a73b0764e87331f7325244c1ce18779bdd32b31917de",
+      "pyq-injection": "7679ebfe68f11b4378ed9c81b75afedd7deb81b7ef04acccfc3cab70f9daa281"
     },
     "math1-et": {
       "dashboard": "f70623ccc875bd7f511166986e921aede660612f72c8c858210a0e115bb82864",
@@ -6728,7 +6896,7 @@
       "spine": "20931fceb39801f050d55f509412f6cbe4b71469110558841d5ea483ddcaf961",
       "cold-recall": "20931fceb39801f050d55f509412f6cbe4b71469110558841d5ea483ddcaf961",
       "full-course": "20931fceb39801f050d55f509412f6cbe4b71469110558841d5ea483ddcaf961",
-      "week-map": "20931fceb39801f050d55f509412f6cbe4b71469110558841d5ea483ddcaf961",
+      "week-map": "e38697c8026dfbcea338154e7f73c9839c93c995e276e599090b302c1741278d",
       "week-marks": "20931fceb39801f050d55f509412f6cbe4b71469110558841d5ea483ddcaf961",
       "conventions": "20931fceb39801f050d55f509412f6cbe4b71469110558841d5ea483ddcaf961",
       "exam-date": "ee0ed1477910da47aba27eb79343102891eef4d8aa60551127223d85b3332144",
@@ -6880,7 +7048,11 @@
       "samples": "20931fceb39801f050d55f509412f6cbe4b71469110558841d5ea483ddcaf961",
       "sets": "20931fceb39801f050d55f509412f6cbe4b71469110558841d5ea483ddcaf961",
       "timed-code": "20931fceb39801f050d55f509412f6cbe4b71469110558841d5ea483ddcaf961",
-      "distribution": "20931fceb39801f050d55f509412f6cbe4b71469110558841d5ea483ddcaf961"
+      "distribution": "20931fceb39801f050d55f509412f6cbe4b71469110558841d5ea483ddcaf961",
+      "recap": "d1d70541319c0ff729f0a99c332bf7609d5483ddca43c85486fbc17be7206f5f",
+      "canonical-lesson": "39e963af7ce17224a89bc868af1c8942083de5c7c9d3d8dbec24a4e5d6846608",
+      "exam-delta": "39e963af7ce17224a89bc868af1c8942083de5c7c9d3d8dbec24a4e5d6846608",
+      "pyq-injection": "bc03f05136c1a0831cabbcb17bcc89d33ac4341965ee2e5c4381ca2676d957bc"
     },
     "stats2-et": {
       "dashboard": "264f3a463a93e6fea34f084c017fb491fb5ac73fdf1e3b54b765084ace7ce629",
@@ -6888,7 +7060,7 @@
       "spine": "966d0b1eff50fc95265a7000fa9cf32b2ed8f735334b2cdf800dd361a637eb02",
       "cold-recall": "966d0b1eff50fc95265a7000fa9cf32b2ed8f735334b2cdf800dd361a637eb02",
       "full-course": "966d0b1eff50fc95265a7000fa9cf32b2ed8f735334b2cdf800dd361a637eb02",
-      "week-map": "966d0b1eff50fc95265a7000fa9cf32b2ed8f735334b2cdf800dd361a637eb02",
+      "week-map": "0a1a20a9d937845f8de0f69232e6e032717881d9c59619cc3cda68d1c7952f57",
       "week-marks": "966d0b1eff50fc95265a7000fa9cf32b2ed8f735334b2cdf800dd361a637eb02",
       "conventions": "966d0b1eff50fc95265a7000fa9cf32b2ed8f735334b2cdf800dd361a637eb02",
       "exam-date": "d2ede1e87b6fa4440f44b03f6732d9248f16d2c9b932c09a0c95922a606f7cae",
@@ -7040,7 +7212,11 @@
       "samples": "966d0b1eff50fc95265a7000fa9cf32b2ed8f735334b2cdf800dd361a637eb02",
       "sets": "966d0b1eff50fc95265a7000fa9cf32b2ed8f735334b2cdf800dd361a637eb02",
       "timed-code": "966d0b1eff50fc95265a7000fa9cf32b2ed8f735334b2cdf800dd361a637eb02",
-      "distribution": "966d0b1eff50fc95265a7000fa9cf32b2ed8f735334b2cdf800dd361a637eb02"
+      "distribution": "966d0b1eff50fc95265a7000fa9cf32b2ed8f735334b2cdf800dd361a637eb02",
+      "recap": "ccf4bba2a310096c35af2b61d1ac6d531235e597d61656d4547446844bf30b0f",
+      "canonical-lesson": "d4b597143e8bcec60f598dd637bf2d724a687089691a69bcd23b4b115779e709",
+      "exam-delta": "d4b597143e8bcec60f598dd637bf2d724a687089691a69bcd23b4b115779e709",
+      "pyq-injection": "b42632a58aa6121f419aebefc88f42d8eaa38e6cbe77cb88d0adccbccbb3b3e1"
     },
     "ct-et": {
       "dashboard": "044c196ddc6e3ebbea21dc75c3da61d53066f4385beaec81e3e03871401eadda",
@@ -7048,7 +7224,7 @@
       "spine": "1f18109a74d9b1b90cbacaadd073468ff7d8e82ba43460a19b94872e1179b8e4",
       "cold-recall": "1f18109a74d9b1b90cbacaadd073468ff7d8e82ba43460a19b94872e1179b8e4",
       "full-course": "1f18109a74d9b1b90cbacaadd073468ff7d8e82ba43460a19b94872e1179b8e4",
-      "week-map": "1f18109a74d9b1b90cbacaadd073468ff7d8e82ba43460a19b94872e1179b8e4",
+      "week-map": "2158e181a7b2d2a6580255e57e5918be435a6e213c2bf6b8b79f1bfbeda321b3",
       "week-marks": "1f18109a74d9b1b90cbacaadd073468ff7d8e82ba43460a19b94872e1179b8e4",
       "conventions": "1f18109a74d9b1b90cbacaadd073468ff7d8e82ba43460a19b94872e1179b8e4",
       "exam-date": "e956d9698c1f02c544b34ef39beb8b67ba0ac97586dc07ecc838805e5b394ef0",
@@ -7200,7 +7376,11 @@
       "samples": "1f18109a74d9b1b90cbacaadd073468ff7d8e82ba43460a19b94872e1179b8e4",
       "sets": "1f18109a74d9b1b90cbacaadd073468ff7d8e82ba43460a19b94872e1179b8e4",
       "timed-code": "1f18109a74d9b1b90cbacaadd073468ff7d8e82ba43460a19b94872e1179b8e4",
-      "distribution": "1f18109a74d9b1b90cbacaadd073468ff7d8e82ba43460a19b94872e1179b8e4"
+      "distribution": "1f18109a74d9b1b90cbacaadd073468ff7d8e82ba43460a19b94872e1179b8e4",
+      "recap": "a39c4d6ad88182770c53abb0610daa0153a85d5de563e2e2a25c9408119a140e",
+      "canonical-lesson": "a26024ec2771b09bf1be5a745ecfbe8956215c9e26f59d620d8734a6dc2bd67b",
+      "exam-delta": "a26024ec2771b09bf1be5a745ecfbe8956215c9e26f59d620d8734a6dc2bd67b",
+      "pyq-injection": "77f891a6f592bc88af4295d5b83caf7bdf322b45418780da24ccbba84c974697"
     },
     "dbms-et": {
       "dashboard": "996394fec144c2abcac582fbd70166409aea2e56895de48ae3bf83b61cded2e5",
@@ -7208,7 +7388,7 @@
       "spine": "5b841d300771eb4023430f362ad38763ba97b42ac4c129fbf081fa35d8c915ba",
       "cold-recall": "5b841d300771eb4023430f362ad38763ba97b42ac4c129fbf081fa35d8c915ba",
       "full-course": "5b841d300771eb4023430f362ad38763ba97b42ac4c129fbf081fa35d8c915ba",
-      "week-map": "5b841d300771eb4023430f362ad38763ba97b42ac4c129fbf081fa35d8c915ba",
+      "week-map": "dcd85ed230ef273e15bf16b1c20a14b2768935b38a8491ec3975847a530012c5",
       "week-marks": "5b841d300771eb4023430f362ad38763ba97b42ac4c129fbf081fa35d8c915ba",
       "conventions": "5b841d300771eb4023430f362ad38763ba97b42ac4c129fbf081fa35d8c915ba",
       "exam-date": "508b25013544d3d3719916a991394d9780daf2a79712c42b163d67f83b307ab2",
@@ -7360,7 +7540,11 @@
       "samples": "5b841d300771eb4023430f362ad38763ba97b42ac4c129fbf081fa35d8c915ba",
       "sets": "5b841d300771eb4023430f362ad38763ba97b42ac4c129fbf081fa35d8c915ba",
       "timed-code": "5b841d300771eb4023430f362ad38763ba97b42ac4c129fbf081fa35d8c915ba",
-      "distribution": "5b841d300771eb4023430f362ad38763ba97b42ac4c129fbf081fa35d8c915ba"
+      "distribution": "5b841d300771eb4023430f362ad38763ba97b42ac4c129fbf081fa35d8c915ba",
+      "recap": "bd73048f2b52e0247da1d5112347a5e4032dfafe046dc2f444676b3c014f1f18",
+      "canonical-lesson": "474aa48f4363a7d019c997226ff9d024c920ff43c9f936346ef6db62035867bb",
+      "exam-delta": "474aa48f4363a7d019c997226ff9d024c920ff43c9f936346ef6db62035867bb",
+      "pyq-injection": "0353d31cb81c5e7651e8f858e3ed8deccb12dda5e4332065ab053958c1a20605"
     },
     "python-et": {
       "dashboard": "e62f9652ee671dd8c9f3589a6e6bf979ebf3a85cfb766a8ea4414d208150e6fb",
@@ -7368,7 +7552,7 @@
       "spine": "261238195aedd2780646ba7c14bb71126a9d3d2b7cbea314b1f3765c3283786f",
       "cold-recall": "261238195aedd2780646ba7c14bb71126a9d3d2b7cbea314b1f3765c3283786f",
       "full-course": "261238195aedd2780646ba7c14bb71126a9d3d2b7cbea314b1f3765c3283786f",
-      "week-map": "261238195aedd2780646ba7c14bb71126a9d3d2b7cbea314b1f3765c3283786f",
+      "week-map": "74f1305ad016ea143be60ed8d728476df6d5d7dea94e079b1996b01127d58188",
       "week-marks": "261238195aedd2780646ba7c14bb71126a9d3d2b7cbea314b1f3765c3283786f",
       "conventions": "261238195aedd2780646ba7c14bb71126a9d3d2b7cbea314b1f3765c3283786f",
       "exam-date": "80f6be43518c61f5656a96e8b8f529cf810291855f4d75f4967af3904995b1b5",
@@ -7520,7 +7704,11 @@
       "samples": "261238195aedd2780646ba7c14bb71126a9d3d2b7cbea314b1f3765c3283786f",
       "sets": "261238195aedd2780646ba7c14bb71126a9d3d2b7cbea314b1f3765c3283786f",
       "timed-code": "261238195aedd2780646ba7c14bb71126a9d3d2b7cbea314b1f3765c3283786f",
-      "distribution": "261238195aedd2780646ba7c14bb71126a9d3d2b7cbea314b1f3765c3283786f"
+      "distribution": "261238195aedd2780646ba7c14bb71126a9d3d2b7cbea314b1f3765c3283786f",
+      "recap": "3eca982acc0ed3d11b615e9b7fbd1498f7f48a06faa10196d8cb1cfe011299f2",
+      "canonical-lesson": "d90a23b9896cced92e2c742aff5a83daab051dc74c3cd4227d6c57f00e5d3e63",
+      "exam-delta": "d90a23b9896cced92e2c742aff5a83daab051dc74c3cd4227d6c57f00e5d3e63",
+      "pyq-injection": "1503b493eb9831a462a301c2c6f4b7989dd238bfafd2956a92e4bab9d340ee0d"
     },
     "tds-et": {
       "dashboard": "5f61143f311efd87e2cd0200fa68f5a2d4ffc9c28ea9ba037ef8ec7262dccad8",
@@ -7528,7 +7716,7 @@
       "spine": "1e6cf9344b478fd68109c74e6fd0855cb7634a21cc05f3d9b95872b6a27eb9c1",
       "cold-recall": "1e6cf9344b478fd68109c74e6fd0855cb7634a21cc05f3d9b95872b6a27eb9c1",
       "full-course": "1e6cf9344b478fd68109c74e6fd0855cb7634a21cc05f3d9b95872b6a27eb9c1",
-      "week-map": "1e6cf9344b478fd68109c74e6fd0855cb7634a21cc05f3d9b95872b6a27eb9c1",
+      "week-map": "a6cb4bcc089ca43c24b206e9a2570ea947f31ba3d5d2da0dae3c21420f006e05",
       "week-marks": "1e6cf9344b478fd68109c74e6fd0855cb7634a21cc05f3d9b95872b6a27eb9c1",
       "conventions": "1e6cf9344b478fd68109c74e6fd0855cb7634a21cc05f3d9b95872b6a27eb9c1",
       "exam-date": "8925d16e1746f25f78b03da07e9d46a91c65dbab6d1b399ced903891601ed7bb",
@@ -7680,7 +7868,11 @@
       "samples": "1e6cf9344b478fd68109c74e6fd0855cb7634a21cc05f3d9b95872b6a27eb9c1",
       "sets": "1e6cf9344b478fd68109c74e6fd0855cb7634a21cc05f3d9b95872b6a27eb9c1",
       "timed-code": "1e6cf9344b478fd68109c74e6fd0855cb7634a21cc05f3d9b95872b6a27eb9c1",
-      "distribution": "1e6cf9344b478fd68109c74e6fd0855cb7634a21cc05f3d9b95872b6a27eb9c1"
+      "distribution": "1e6cf9344b478fd68109c74e6fd0855cb7634a21cc05f3d9b95872b6a27eb9c1",
+      "recap": "c1fc8e64514b34b286398ac93fbb53eda39fe7b2a32b371ca1870df9676677cc",
+      "canonical-lesson": "522b72405f4cdf43bc24a12ff3dcee77062b5e4a7d5a70dea6773f0efa3c0d5d",
+      "exam-delta": "522b72405f4cdf43bc24a12ff3dcee77062b5e4a7d5a70dea6773f0efa3c0d5d",
+      "pyq-injection": "c890fac20dbf8a8376ae093064aa22778568df1dab27a6cd656c87aae0ccd463"
     },
     "sc-et": {
       "dashboard": "20f10738504432566888373b4d22118a33b42559dfa5b8f9fc38c4b89005bf2d",
@@ -7688,7 +7880,7 @@
       "spine": "6a2ecf0358cb9ed9f1e3c345d5214f39ac6c63b597e072043a2dd114d8945c58",
       "cold-recall": "6a2ecf0358cb9ed9f1e3c345d5214f39ac6c63b597e072043a2dd114d8945c58",
       "full-course": "6a2ecf0358cb9ed9f1e3c345d5214f39ac6c63b597e072043a2dd114d8945c58",
-      "week-map": "6a2ecf0358cb9ed9f1e3c345d5214f39ac6c63b597e072043a2dd114d8945c58",
+      "week-map": "38d1f0e3c512264b51f2cf50109c063c63e4783e477e21b00f01cd22b0da425b",
       "week-marks": "6a2ecf0358cb9ed9f1e3c345d5214f39ac6c63b597e072043a2dd114d8945c58",
       "conventions": "6a2ecf0358cb9ed9f1e3c345d5214f39ac6c63b597e072043a2dd114d8945c58",
       "exam-date": "6a2ecf0358cb9ed9f1e3c345d5214f39ac6c63b597e072043a2dd114d8945c58",
@@ -7840,7 +8032,11 @@
       "samples": "6a2ecf0358cb9ed9f1e3c345d5214f39ac6c63b597e072043a2dd114d8945c58",
       "sets": "6a2ecf0358cb9ed9f1e3c345d5214f39ac6c63b597e072043a2dd114d8945c58",
       "timed-code": "6a2ecf0358cb9ed9f1e3c345d5214f39ac6c63b597e072043a2dd114d8945c58",
-      "distribution": "6a2ecf0358cb9ed9f1e3c345d5214f39ac6c63b597e072043a2dd114d8945c58"
+      "distribution": "6a2ecf0358cb9ed9f1e3c345d5214f39ac6c63b597e072043a2dd114d8945c58",
+      "recap": "8fb251b7b774339c22d33304702d5a94a120847134ec365c6e8ccb68682bccc2",
+      "canonical-lesson": "70dc1beddf3a384f89990e3410665b5b8d22777d20cb9ce5f515b3e64b0f0bd2",
+      "exam-delta": "70dc1beddf3a384f89990e3410665b5b8d22777d20cb9ce5f515b3e64b0f0bd2",
+      "pyq-injection": "606f2c01d7c129ac42585e96e92d4b28685196f3617e9981bb955bcd5bd11ad4"
     },
     "ba-et": {
       "dashboard": "e44a52f21b37e15b3c96cdfc98cb4814a21db472520e0e7c8a130103e2b866c5",
@@ -7848,7 +8044,7 @@
       "spine": "5f65ce8a1e5bb0ee5b79fc95e954e003b31381951cc32214ac23af355e1d928e",
       "cold-recall": "5f65ce8a1e5bb0ee5b79fc95e954e003b31381951cc32214ac23af355e1d928e",
       "full-course": "5f65ce8a1e5bb0ee5b79fc95e954e003b31381951cc32214ac23af355e1d928e",
-      "week-map": "5f65ce8a1e5bb0ee5b79fc95e954e003b31381951cc32214ac23af355e1d928e",
+      "week-map": "111d71498f4c445604b431794bd2b5dae87b19487b4ee7124c87015265c32071",
       "week-marks": "5f65ce8a1e5bb0ee5b79fc95e954e003b31381951cc32214ac23af355e1d928e",
       "conventions": "5f65ce8a1e5bb0ee5b79fc95e954e003b31381951cc32214ac23af355e1d928e",
       "exam-date": "5f65ce8a1e5bb0ee5b79fc95e954e003b31381951cc32214ac23af355e1d928e",
@@ -8000,7 +8196,11 @@
       "samples": "5f65ce8a1e5bb0ee5b79fc95e954e003b31381951cc32214ac23af355e1d928e",
       "sets": "5f65ce8a1e5bb0ee5b79fc95e954e003b31381951cc32214ac23af355e1d928e",
       "timed-code": "5f65ce8a1e5bb0ee5b79fc95e954e003b31381951cc32214ac23af355e1d928e",
-      "distribution": "5f65ce8a1e5bb0ee5b79fc95e954e003b31381951cc32214ac23af355e1d928e"
+      "distribution": "5f65ce8a1e5bb0ee5b79fc95e954e003b31381951cc32214ac23af355e1d928e",
+      "recap": "26189cc3494ff3962bd359c5d945d9ccd7144dea2cde2cf5c7b9e28800fdd799",
+      "canonical-lesson": "0dda5ca81ac4e73adf51f3fd8fab7f589ea45e7a062ed8e98a548469a834529b",
+      "exam-delta": "0dda5ca81ac4e73adf51f3fd8fab7f589ea45e7a062ed8e98a548469a834529b",
+      "pyq-injection": "ab500f38c68727141c1b14cab22d54750402c57b540a8eb7907c846c35e087f9"
     },
     "bdm-et": {
       "dashboard": "767acc24ccc0a7b8c1e55ce89ee3e0fcf0f1f80cceed1e2eca7ca1de09c9c819",
@@ -8008,7 +8208,7 @@
       "spine": "c453748f0f774760c8dfa53e8c1550c915b3810698d1c4748194367096734fe3",
       "cold-recall": "c453748f0f774760c8dfa53e8c1550c915b3810698d1c4748194367096734fe3",
       "full-course": "c453748f0f774760c8dfa53e8c1550c915b3810698d1c4748194367096734fe3",
-      "week-map": "c453748f0f774760c8dfa53e8c1550c915b3810698d1c4748194367096734fe3",
+      "week-map": "7c77df901fa9afa0d7d832f02bebef33ec8bd23d5e4ff099fdf7d684edee4f4a",
       "week-marks": "c453748f0f774760c8dfa53e8c1550c915b3810698d1c4748194367096734fe3",
       "conventions": "c453748f0f774760c8dfa53e8c1550c915b3810698d1c4748194367096734fe3",
       "exam-date": "c453748f0f774760c8dfa53e8c1550c915b3810698d1c4748194367096734fe3",
@@ -8160,7 +8360,11 @@
       "samples": "c453748f0f774760c8dfa53e8c1550c915b3810698d1c4748194367096734fe3",
       "sets": "c453748f0f774760c8dfa53e8c1550c915b3810698d1c4748194367096734fe3",
       "timed-code": "c453748f0f774760c8dfa53e8c1550c915b3810698d1c4748194367096734fe3",
-      "distribution": "c453748f0f774760c8dfa53e8c1550c915b3810698d1c4748194367096734fe3"
+      "distribution": "c453748f0f774760c8dfa53e8c1550c915b3810698d1c4748194367096734fe3",
+      "recap": "d63c7f5c75744538ec44d85652677eea39a6cb5bff53ed160008c430d40b36e1",
+      "canonical-lesson": "b45b42f7d618aa9a035fab2b156763c8eb52ca7e918f8b5bedcef9da4afca5f9",
+      "exam-delta": "b45b42f7d618aa9a035fab2b156763c8eb52ca7e918f8b5bedcef9da4afca5f9",
+      "pyq-injection": "e75ba218e4f67964776a53bbe75a42e5d986d0f804d6470b9cb1339fd194e656"
     },
     "english1-et": {
       "dashboard": "d4b4f0fa8b7aa3d21bf57f8783c7117787a2a80a602ffe3e3fcc423eae87c8ab",
@@ -8168,7 +8372,7 @@
       "spine": "6bea5ffbc7580c7666c70392ebadd8e32fb4ad0dc396f7dd1d33f40f923c2554",
       "cold-recall": "6bea5ffbc7580c7666c70392ebadd8e32fb4ad0dc396f7dd1d33f40f923c2554",
       "full-course": "6bea5ffbc7580c7666c70392ebadd8e32fb4ad0dc396f7dd1d33f40f923c2554",
-      "week-map": "6bea5ffbc7580c7666c70392ebadd8e32fb4ad0dc396f7dd1d33f40f923c2554",
+      "week-map": "bc9554da965bc3abffb0cbd6c5402a144f2990d6e552c622cfbe341ced1c739f",
       "week-marks": "6bea5ffbc7580c7666c70392ebadd8e32fb4ad0dc396f7dd1d33f40f923c2554",
       "conventions": "6bea5ffbc7580c7666c70392ebadd8e32fb4ad0dc396f7dd1d33f40f923c2554",
       "exam-date": "6bea5ffbc7580c7666c70392ebadd8e32fb4ad0dc396f7dd1d33f40f923c2554",
@@ -8320,7 +8524,11 @@
       "samples": "6bea5ffbc7580c7666c70392ebadd8e32fb4ad0dc396f7dd1d33f40f923c2554",
       "sets": "6bea5ffbc7580c7666c70392ebadd8e32fb4ad0dc396f7dd1d33f40f923c2554",
       "timed-code": "6bea5ffbc7580c7666c70392ebadd8e32fb4ad0dc396f7dd1d33f40f923c2554",
-      "distribution": "6bea5ffbc7580c7666c70392ebadd8e32fb4ad0dc396f7dd1d33f40f923c2554"
+      "distribution": "6bea5ffbc7580c7666c70392ebadd8e32fb4ad0dc396f7dd1d33f40f923c2554",
+      "recap": "d5d8603a077213013f96669b6ba0227d40548a43de40f024681259fb527b16d4",
+      "canonical-lesson": "32470be319f516b89e7a64af9e34ad7a773c9061d8f10e8afb8b94aa13ab797e",
+      "exam-delta": "32470be319f516b89e7a64af9e34ad7a773c9061d8f10e8afb8b94aa13ab797e",
+      "pyq-injection": "43abccba7cc290b386bc9f9b628a6f62c4143c5d0ea4c6655d161888b864a268"
     },
     "english2-et": {
       "dashboard": "f5db93c4ca9d206c43bdc97f303c1ce9fd8540ef393a5c212be35fc30f8d43da",
@@ -8328,7 +8536,7 @@
       "spine": "0e31d34e0f83dbc83794ec403158110accd6c706f4a4b2f80db840832ca2eab7",
       "cold-recall": "0e31d34e0f83dbc83794ec403158110accd6c706f4a4b2f80db840832ca2eab7",
       "full-course": "0e31d34e0f83dbc83794ec403158110accd6c706f4a4b2f80db840832ca2eab7",
-      "week-map": "0e31d34e0f83dbc83794ec403158110accd6c706f4a4b2f80db840832ca2eab7",
+      "week-map": "38541f66475cbe7c11d1c646f26c678481a2579d984abcc558f702e36f5866e3",
       "week-marks": "0e31d34e0f83dbc83794ec403158110accd6c706f4a4b2f80db840832ca2eab7",
       "conventions": "0e31d34e0f83dbc83794ec403158110accd6c706f4a4b2f80db840832ca2eab7",
       "exam-date": "0e31d34e0f83dbc83794ec403158110accd6c706f4a4b2f80db840832ca2eab7",
@@ -8480,7 +8688,11 @@
       "samples": "0e31d34e0f83dbc83794ec403158110accd6c706f4a4b2f80db840832ca2eab7",
       "sets": "0e31d34e0f83dbc83794ec403158110accd6c706f4a4b2f80db840832ca2eab7",
       "timed-code": "0e31d34e0f83dbc83794ec403158110accd6c706f4a4b2f80db840832ca2eab7",
-      "distribution": "0e31d34e0f83dbc83794ec403158110accd6c706f4a4b2f80db840832ca2eab7"
+      "distribution": "0e31d34e0f83dbc83794ec403158110accd6c706f4a4b2f80db840832ca2eab7",
+      "recap": "6a36976bb0105ac7af04f4deec525c5b58cf8445a6ef94908d4d84644734009c",
+      "canonical-lesson": "014270a54a30200455740e0e530386ba3eda2d95c086413f861e3410513e72e6",
+      "exam-delta": "014270a54a30200455740e0e530386ba3eda2d95c086413f861e3410513e72e6",
+      "pyq-injection": "3bfd6394da97e370e7774a5977560c888d5ec4045632b5972eaad93b8f82b761"
     },
     "mlp-et": {
       "dashboard": "f36a1037be9f1b096c249feea77c04cd6a44e9f597fa49583813a23185030da0",
@@ -8488,7 +8700,7 @@
       "spine": "f7c933d249320b3e63372ddbaa754cf512585cd293684922235996c687366651",
       "cold-recall": "f7c933d249320b3e63372ddbaa754cf512585cd293684922235996c687366651",
       "full-course": "f7c933d249320b3e63372ddbaa754cf512585cd293684922235996c687366651",
-      "week-map": "f7c933d249320b3e63372ddbaa754cf512585cd293684922235996c687366651",
+      "week-map": "420d77b7907d717edb6ffecab7ed4d10d1ae1741d3a70b4efbccbc467d3cee02",
       "week-marks": "f7c933d249320b3e63372ddbaa754cf512585cd293684922235996c687366651",
       "conventions": "f7c933d249320b3e63372ddbaa754cf512585cd293684922235996c687366651",
       "exam-date": "1430dde3f263dcd642bdd0468e7af8cc2d6b9a2b48d0c71d10c3d7ade7c4c6dc",
@@ -8640,7 +8852,11 @@
       "samples": "f7c933d249320b3e63372ddbaa754cf512585cd293684922235996c687366651",
       "sets": "f7c933d249320b3e63372ddbaa754cf512585cd293684922235996c687366651",
       "timed-code": "f7c933d249320b3e63372ddbaa754cf512585cd293684922235996c687366651",
-      "distribution": "f7c933d249320b3e63372ddbaa754cf512585cd293684922235996c687366651"
+      "distribution": "f7c933d249320b3e63372ddbaa754cf512585cd293684922235996c687366651",
+      "recap": "21963697bde31d2e584d4db710c5229ec3cd716efa8344beeb9196d86a62c00e",
+      "canonical-lesson": "1384655b883dcb045d10a92e6b508f059af113f4078fb7b018760113f94f567c",
+      "exam-delta": "1384655b883dcb045d10a92e6b508f059af113f4078fb7b018760113f94f567c",
+      "pyq-injection": "94af339fb919438f4e8ddd4825f3b86440e40a7409ee39336fddbf314daa3589"
     },
     "mad2-et": {
       "dashboard": "b0c4fea9e650f8553360e748b72f8706ab1ac034e5e77f5e445604d8ece105cf",
@@ -8648,7 +8864,7 @@
       "spine": "b39abf5ee7ddf702a0213b43f1dd9cbc925cd474a89844918d90a118b61555b8",
       "cold-recall": "b39abf5ee7ddf702a0213b43f1dd9cbc925cd474a89844918d90a118b61555b8",
       "full-course": "b39abf5ee7ddf702a0213b43f1dd9cbc925cd474a89844918d90a118b61555b8",
-      "week-map": "b39abf5ee7ddf702a0213b43f1dd9cbc925cd474a89844918d90a118b61555b8",
+      "week-map": "84c1cebf206db77507258ff25880da1172b48d71cd6635d2343652332e6d4726",
       "week-marks": "b39abf5ee7ddf702a0213b43f1dd9cbc925cd474a89844918d90a118b61555b8",
       "conventions": "b39abf5ee7ddf702a0213b43f1dd9cbc925cd474a89844918d90a118b61555b8",
       "exam-date": "b39abf5ee7ddf702a0213b43f1dd9cbc925cd474a89844918d90a118b61555b8",
@@ -8800,7 +9016,11 @@
       "samples": "b39abf5ee7ddf702a0213b43f1dd9cbc925cd474a89844918d90a118b61555b8",
       "sets": "b39abf5ee7ddf702a0213b43f1dd9cbc925cd474a89844918d90a118b61555b8",
       "timed-code": "b39abf5ee7ddf702a0213b43f1dd9cbc925cd474a89844918d90a118b61555b8",
-      "distribution": "b39abf5ee7ddf702a0213b43f1dd9cbc925cd474a89844918d90a118b61555b8"
+      "distribution": "b39abf5ee7ddf702a0213b43f1dd9cbc925cd474a89844918d90a118b61555b8",
+      "recap": "067442114cb2aa8ab9e2b9b963202ddb56fd7e7679a68d0b34420ee26c547362",
+      "canonical-lesson": "270be5fd26f5d4758edaae4323f9d0f7f586d006ec388d00c07c97ce9d05095e",
+      "exam-delta": "270be5fd26f5d4758edaae4323f9d0f7f586d006ec388d00c07c97ce9d05095e",
+      "pyq-injection": "c6f03f5d81cfb35ceb21b16fd9064c79a8868f1edd72f419b14db6c3c7b8692f"
     },
     "pdsa-oppe": {
       "entry": "e39d9d55dfbb27abf99641533e33f1b4f8c3673d1c418cc571d6c155f5b02dd6",
@@ -8960,7 +9180,11 @@
       "things": "ee169204c34979e9ede1d68818fb13e89f705d554f31259c4d8b51e25cc3af73",
       "standalone-traps": "ee169204c34979e9ede1d68818fb13e89f705d554f31259c4d8b51e25cc3af73",
       "coverage": "ee169204c34979e9ede1d68818fb13e89f705d554f31259c4d8b51e25cc3af73",
-      "examday": "ee169204c34979e9ede1d68818fb13e89f705d554f31259c4d8b51e25cc3af73"
+      "examday": "ee169204c34979e9ede1d68818fb13e89f705d554f31259c4d8b51e25cc3af73",
+      "recap": "ee169204c34979e9ede1d68818fb13e89f705d554f31259c4d8b51e25cc3af73",
+      "canonical-lesson": "ee169204c34979e9ede1d68818fb13e89f705d554f31259c4d8b51e25cc3af73",
+      "exam-delta": "ee169204c34979e9ede1d68818fb13e89f705d554f31259c4d8b51e25cc3af73",
+      "pyq-injection": "ee169204c34979e9ede1d68818fb13e89f705d554f31259c4d8b51e25cc3af73"
     }
   }
 }

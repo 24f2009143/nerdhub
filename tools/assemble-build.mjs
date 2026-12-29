@@ -284,6 +284,8 @@ function main() {
     execFileSync(process.execPath, [path.join(REPO, "tools/build-search.js"), "--root", OUT, "--public-only"], { stdio: "inherit", env: childEnvWithoutToken() });
   }
 
+  const tree = require("./lib/compile-exams").compileTree(require("./lib/tree").openTree(OUT), mode === "hybrid");
+  for (const [rel, make] of tree.overlay) fs.writeFileSync(safeJoin(OUT, rel), make());
   writeStudyPages(mode === "oss");
   const packed = bundle(OUT);
   console.log(`assemble-build [${mode}]: bundled the engine for ${packed.entries.length} entry pages into ${Object.keys(packed.files).length} files`);

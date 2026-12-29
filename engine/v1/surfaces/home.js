@@ -70,6 +70,9 @@
       h += '<div data-r="score"></div>';
 
       h += C.conceptMap(app, st, exam);
+      const earlier = built.filter(m => m.prior && m.recap);
+      if (earlier.length) h += '<details class="nh-fold nh-recap-links"><summary>Recap earlier weeks</summary><nav class="nh-row" aria-label="Earlier topics">'
+        + earlier.map(m => '<a class="nh-btn" href="' + esc(app.href("topic.recap", { id: m.id })) + '">' + esc(m.short || m.name) + '</a>').join("") + '</nav></details>';
       h += built.length ? '<h2>Topics</h2><ul class="nh-tcs nh-topics">' + built.map(m => U.topicCard(app, m, st, exam)).join("") + "</ul>" + (later ? '<p class="nh-facts">' + R.plural(later, "more topic") + " will be added here.</p>" : "") : U.empty("No topics for this exam yet.");
       if (app.data.refreshers.length) h += '<h2>Short refreshers</h2><ul class="nh-list">' + app.data.refreshers.map(r => '<li><b>' + esc(r.title) + "</b><br><span class=\"nh-muted\">" + R.inline(r.summary || "") + "</span>" + (r.upgradesTo && S.isReady(app.data.topicMeta(r.upgradesTo)) ? ' <a href="' + esc(app.href("topic", { id: r.upgradesTo })) + '">Read the full lesson</a>' : "") + "</li>").join("") + "</ul>";
       const chart = C.bars(rows.map(r => ({ name: r.name, marks: r.marks, pyqs: r.pyqs, href: U.topicHref(app, r.id) })));
