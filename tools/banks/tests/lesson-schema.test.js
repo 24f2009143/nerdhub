@@ -41,3 +41,11 @@ test('a flow step names blocks and checks that exist', () => {
   assert.match(only({ flow: [{ title: 'x', check: 'gone' }] })[0], /check names gone/);
   assert.match(only({ flow: [{ core: [0] }] })[0], /title must be text/);
 });
+
+test('one words flag after the intuition, never on a question', () => {
+  const intro = { title: 'Intuition', core: [0] }, name = { title: 'Name', words: true };
+  assert.deepEqual(only({ flow: [intro, name] }), []);
+  for (const flow of [[name], [intro, name, name], [intro, { ...name, words: 1 }], [intro, { ...name, goal: true }]]) {
+    assert.match(only({ flow }).join(), /words/);
+  }
+});

@@ -59,7 +59,7 @@ Without packs (`npm run build:oss`) the routes that need past questions are not 
 
 - **Question card.** Options are shuffled with a seed and lettered by position. After an answer each option has its status and its reason, then come the worked steps, the trap and the rule. The question id is behind **Report**, which opens the form (the older sites print it on the card). `drawButton()` puts the pencil at the end of the action row.
 - **Keys.** Marking follows the official key. `sol.keyNote = {official, verified, why?}` shows a **Verified Math Note** above the method. With `answer` (choices by their place in the bank, or typed keys; `[]` when no choice listed is right) the key itself is wrong or incomplete: the card marks the choices by the maths, names the official ones, and the question counts for nobody (`NHQuiz.isDisputed`), also for answers given before the note was written. With `hold: true` instead of `answer` the question is under review: shown with our working, never counted (`NHQuiz.isHeld`), and on no ledger. A question with no official answer is shown and not marked. The AI drawer is told both answers.
-- **Stepped lessons.** `section.flow` shows one idea at a time, everything else waits under More, and **Read all** shows the whole page. The check in it is answered once; a miss names the step that went wrong and offers `again`, which is not counted. From 1001 px up its type is a fifth larger, and the page is as wide as the lesson and its list, in the middle. Until a lesson is read it is shown for a first visit (`_lesson.js` `firstSteps`): its sentence and words first, no cold check, past questions after the teaching.
+- **Stepped lessons.** `section.flow` shows one idea at a time, everything else waits under More, and **Read all** shows the whole page. The check in it is answered once; a miss names the step that went wrong and offers `again`, which is not counted. From 1001 px up its type is a fifth larger, and the page is as wide as the lesson and its list, in the middle. Until a lesson is read it is shown for a first visit (`_lesson.js` `firstSteps`): its plain sentence first, no cold check, past questions after the teaching. On every visit the word list follows the intuition, on the authored name step or after the first teaching block for older flows. Flat lessons teach the core before the word list and the ungraded question preview. An interrupted first visit keeps its order until the saved lesson changes.
 - **Teacher board.** Everything on a slide is in sight at once: question, chain, contrast, rule, cue, trap. Holding the answer back is a switch the student may turn on.
 - **Timed paper.** The running mock is data (`core/session.js`) in `prefs.mockRun`, so a closed tab can go on. Times go to `core/pacing.js`. The menus step aside; the pencil is in its top bar.
 - **Drawing on the page.** `shared/writing.js` does it. `NHWriting.pencil()` gives the older sites the same button. Keys: D to draw, F to focus on the question.
@@ -83,3 +83,15 @@ Without packs (`npm run build:oss`) the routes that need past questions are not 
 
 Each file works as a Node module and as a plain script, and `boot.js` loads what a page left out. When a file is added, add it to `CORE` or `FILES`
 there: `tools/bundle.mjs` packs from those lists.
+
+## Progress
+
+The hub uses the catalog directory for visits and the subject-exam ID for ordinary v1 stores. The original own-page pilot keeps its subject store. Each ready exam gets one meter. Only past-question attempts count and an unscored answer never increases solved. Format links using the most specific route that accepts the supplied parameters.
+
+## Revision
+
+Open card links stay in the same topic. Both note and formula cards drill only their own study questions, even after reveal. If none are available the card says so.
+
+## First visit
+
+The lesson order above applies to Continue and Read all. A saved first visit belongs to one lesson key. Read lessons, including reads imported from a sibling, keep their authored revisit order.

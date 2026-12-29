@@ -34,13 +34,14 @@ test("without the packs, or with a question kept for the mock, the step is left 
 
 const LONG = [FLOW[0], FLOW[1], FLOW[2], { title: "More of it", core: [0] }, FLOW[3]];
 
-test("a first visit opens on the words, asks nothing cold, and keeps the past question until the teaching is done", () => {
+test("a first visit teaches before new words, asks nothing cold, and keeps the past question until the teaching is done", () => {
   const html = lesson(app(LONG)), step = n => html.indexOf('data-step="' + n + '"');
   assert.deepEqual(titles(html), ["In plain words", "The idea", "More of it", "Past question", "Real"]);
   assert.ok(!html.includes("data-recall"));
   for (const text of ["nh-lead", "nh-words"]) {
     assert.equal(html.split(text).length, 2, text + " stands once");
-    assert.ok(html.indexOf(text) > step(0) && html.indexOf(text) < step(1), text + " opens the lesson");
+    const i = text === "nh-lead" ? 0 : 1;
+    assert.ok(html.indexOf(text) > step(i) && html.indexOf(text) < step(i + 1), text);
   }
   clean(html);
 });
@@ -84,4 +85,17 @@ test("Today offers the cold checks that are due, and nothing when none is", () =
   assert.ok(!today().includes("Still remember these?"));
   a.store.update(s => { s.read["t1:s1"] = NOW - 5 * 864e5; });
   assert.match(today(), /Still remember these\?/);
+});
+
+test("the naming step owns the single table even without an introduction or a goal", () => {
+  for (const revisit of [false, true]) {
+    const a = app([FLOW[1], { title: "Give it a name", words: true }]);
+    delete a.data.topics.t1.sections[0].plain;
+    if (revisit) read(a);
+    a.setPref("readAll", true);
+    const html = lesson(a);
+    assert.deepEqual(titles(html), ["The idea", "Give it a name"]);
+    assert.ok(html.indexOf("nh-words") > html.indexOf('data-step="1"'));
+    assert.equal(html.split("nh-words").length, 2);
+  }
 });
