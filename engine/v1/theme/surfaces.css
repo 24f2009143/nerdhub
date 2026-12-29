@@ -2411,3 +2411,14 @@ html .nh-parts li { background: var(--nh-part); }
 @media (max-width: 720px) { .nh-app[data-qnav="on"] .nh-up-go { display: none; } }   /* the bar has it */
 /* the other paper is offered once this one has been tried, so the last step still fits a phone */
 [data-goal="end"]:has(.nh-goal-said:empty) + .nh-bridge { display: none; }
+
+/* Keep the paper shortcut in reach on a phone, including topics with long names. */
+.nh-thead[data-tab="recap"] :is(.nh-rdy, .nh-sub) { display: none; }
+.nh-thead .nh-tabs a[data-tab="recap"], .nh-recap :is(a.nh-btn, summary, button, .nh-opt), .nh-recap-links :is(summary, a) { min-height: 44px; min-width: 44px; }
+.nh-recap { max-width: 44rem; overflow-wrap: anywhere; }
+.nh-recap .nh-fig { max-width: 28rem; margin-inline: auto; }
+.nh-recap pre { overflow-x: auto; }
+.nh-recap li + li { margin-top: .5em; }
+.nh-recap [hidden] { display: none; }
+.nh-recap :is(ol, ul) { padding-inline-start: 1.4em; }
+.nh-recap-links nav { padding-block: .5em; }

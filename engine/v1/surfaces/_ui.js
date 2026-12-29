@@ -74,7 +74,7 @@
   /** "ET PYQs only" / "All course PYQs": shown for an exam that re-tests earlier weeks (M-2.2) */
   function scopePill(app, exam) {
     const info = (app.manifest.exams || {})[exam];
-    if (!info || !info.newWeeks || !info.newWeeks.length || info.newWeeks.length >= (info.weeks || []).length) return "";
+    if (app.manifest.weekMap || !info || !info.newWeeks || !info.newWeeks.length || info.newWeeks.length >= (info.weeks || []).length) return "";
     const scope = app.scope(), copy = (app.theme && app.theme.copy) || {};
     return '<div class="nh-chips" role="group" aria-label="Which past questions"><button type="button" class="nh-chip" data-scope="exam" aria-pressed="' + (scope === "exam") + '">' + esc(copy.scopeEt || info.label + " past questions only") + '</button>'
       + '<button type="button" class="nh-chip" data-scope="all" aria-pressed="' + (scope === "all") + '">All course past questions</button></div>';
@@ -104,7 +104,7 @@
     const p = built ? S.topicProgress(state, m.id, { toc: app.data.toc, counts: app.data.counts, exam }) : { pct: 0, parts: [] };
     const mins = sections.reduce((a, s) => a + (s.mins || 0), 0), at = all.findIndex(t => t.id === m.id), here = S.examTopics(app.manifest, exam).findIndex(t => t.id === m.id);
     return V.card({ id: m.id, num: (here >= 0 ? here : at) + 1, name: m.name, whyHtml: R.inline(m.why || ""), href: topicHref(app, m.id), color: "var(--nh-topic-" + (Math.max(0, at) % 13 + 1) + ")", pct: p.pct, ready: built,
-      read: sections.map(s => Object.prototype.hasOwnProperty.call(state.read || {}, S.readKey(m.id, s.id))), solved: (p.parts.find(x => x.key === "pyqs") || {}).done, pyqs: c.pyqs, marks: c.marks, more: built && mins ? mins + " min" : "" });
+      read: sections.map(s => Object.prototype.hasOwnProperty.call(state.read || {}, S.readKey(m.id, s.id))), solved: (p.parts.find(x => x.key === "pyqs") || {}).done, pyqs: c.pyqs, marks: c.marks, more: m.fresh && m.weeks?.length ? "New · W" + m.weeks.filter(w => app.manifest.exams[exam].newWeeks.includes(w)).join(", ") : built && mins ? mins + " min" : "" });
   }
 
   /* ---------- questions on a page ---------- */

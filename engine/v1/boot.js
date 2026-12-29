@@ -26,13 +26,13 @@
 (function (root) {
   "use strict";
   const NH = root.NHEngine = root.NHEngine || {};
-  const VERSION = "1.41.0";   /* bumped on every engine change (M-2.1 rule 4) */
+  const VERSION = "1.42.0";   /* bumped on every engine change (M-2.1 rule 4) */
   const SELF = typeof document !== "undefined" && document.currentScript ? document.currentScript.src : "";
   const CORE = ["adapt", "merge", "quiz", "router", "store", "bank", "render", "select", "data", "plugins", "theme", "exam", "momentum", "pacing", "session", "share", "reading", "report", "topicmap", "spine"];
   /* a route name -> the surface that draws it; the files each surface needs, in the order they must load */
   const OWNER = {
     home: "home", exam: "home",
-    classroom: "topic", topic: "topic", "topic.sub": "topic", "topic.lesson": "topic", "topic.teacher": "topic", "topic.pyqs": "topic", "topic.test": "topic", "topic.revise": "topic", pyq: "topic", week: "topic",
+    classroom: "topic", topic: "topic", "topic.sub": "topic", "topic.lesson": "topic", "topic.teacher": "topic", "topic.pyqs": "topic", "topic.test": "topic", "topic.recap": "topic", "topic.revise": "topic", pyq: "topic", week: "topic",
     practice: "practice", mock: "mock", mistakes: "mistakes", panic: "panic", proof: "proof", pinned: "pinned", cheat: "cheat", glossary: "glossary", search: "search", settings: "settings",
     upsolve: "upsolve", "upsolve.topic": "topic",
     today: "today", share: "share", pack: "share", paper: "run", "paper.topic": "run", sprint: "run", tonight: "run"

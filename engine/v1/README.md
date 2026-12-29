@@ -95,3 +95,9 @@ Open card links stay in the same topic. Both note and formula cards drill only t
 ## First visit
 
 The lesson order above applies to Continue and Read all. A saved first visit belongs to one lesson key. Read lessons, including reads imported from a sibling, keep their authored revisit order.
+
+## Recap
+
+`#topic/:id/recap` opens the topic summary between practice and Revise. Without data the tab stays hidden and a bookmark links back to lessons. On a mapped course, Home links earlier weeks directly and marks topics that intersect the new weeks. Each exam serves only its own questions.
+
+At 30 days since the newest dated read or answer for that topic, the overview leads with Recap. A read imported by the spine retains its timestamp. Opening the summary records no progress. Optional checks use the existing lesson recall box, with a link to the lesson after a miss. See [consumer tests](tests/recap.test.js).

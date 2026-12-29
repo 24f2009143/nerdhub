@@ -44,6 +44,15 @@
     if (!W.length) return topics.filter(t => !!(t.packs && t.packs[exam] && t.packs[exam].length));
     return topics.filter(t => (t.weeks || []).some(w => W.indexOf(w) >= 0));
   }
+  function recapDue(state, topic, exam, now) {
+    let last = 0;
+    for (const [key, time] of Object.entries(state.read || {})) {
+      if (key.startsWith(topic + ":")) last = Math.max(last, num(time));
+    }
+    for (const { rec } of answers(state, { topic, exam })) last = Math.max(last, num(rec.t));
+    // Older stores use 1 for "read" without a date. It cannot establish an absence.
+    return last > 1 && now - last >= 30 * DAY;
+  }
   const isReady = t => !!t && t.status === "ready";
   /** the exam a record belongs to: its own field, else the prefix of its uid ("et:123" -> "et") */
   const examOf = (uid, rec) => (rec && rec.exam) || (String(uid).indexOf(":") > 0 ? String(uid).split(":")[0] : null);
@@ -389,5 +398,5 @@
     return d >= 0 ? d : null;
   }
 
-  return { examList, examTopics, isReady, examOf, isPyqRec, isWrong, isRight, similar, answers, mistakes, mistakeCount, patternLedger, calibration, interleave, drillPlan, stats, readKey, testKey, topicProgress, conceptRows, weakConcepts, paperTime, prep, parseUid, papersOf, pickPractice, sampleMock, panicRanking, proofEstimate, BOX_DAYS, isDue, nextBox, search, daysLeft, pct };
+  return { examList, examTopics, recapDue, isReady, examOf, isPyqRec, isWrong, isRight, similar, answers, mistakes, mistakeCount, patternLedger, calibration, interleave, drillPlan, stats, readKey, testKey, topicProgress, conceptRows, weakConcepts, paperTime, prep, parseUid, papersOf, pickPractice, sampleMock, panicRanking, proofEstimate, BOX_DAYS, isDue, nextBox, search, daysLeft, pct };
 });

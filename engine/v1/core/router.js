@@ -16,7 +16,7 @@
   const ROUTES = [
     ["home", "home"], ["exam", "exam/:exam"], ["week", "week/:n"],
     ["topic", "topic/:id"], ["topic.sub", "topic/:id/sub/:sub"], ["topic.lesson", "topic/:id/lesson/:section"],
-    ["topic.teacher", "topic/:id/teacher"], ["topic.pyqs", "topic/:id/pyqs"], ["topic.test", "topic/:id/test"], ["topic.revise", "topic/:id/revise"],
+    ["topic.teacher", "topic/:id/teacher"], ["topic.pyqs", "topic/:id/pyqs"], ["topic.test", "topic/:id/test"], ["topic.recap", "topic/:id/recap"], ["topic.revise", "topic/:id/revise"],
     ["classroom", "class/:token"], ["upsolve.topic", "upsolve/:id"], ["upsolve.topic", "upsolve/:id/:problem"], ["pyq", "pyq/:id"], ["paper", "paper/:paper"], ["paper.topic", "paper/:paper/:id"], ["sprint", "sprint"], ["tonight", "tonight"]
   ].concat(["upsolve", "practice", "mock", "mistakes", "cards", "glossary", "plan", "things", "traps", "coverage", "examday", "cheat", "board", "search", "settings", "panic", "proof", "pinned", "today", "sheet", "pack"].map(p => [p, p]), [["share", "share/:token"]]);
 
