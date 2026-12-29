@@ -10,13 +10,15 @@ const clean = html => assert.ok(!/<img|<script|<[^>]+ on\w+=/i.test(html.replace
 const check = (id, again) => ({ id, type: "MCQ", stem: "Pick " + EVIL, options: ["a", "b"], key: "B", hints: ["h"], sol: { steps: ["one", "two"] }, ...(again ? { again: check(again) } : {}) });
 function app(flow) {
   const a = makeApp(), s = a.data.topics.t1.sections[0];
-  Object.assign(s, { plain: "Plainly", remember: ["Keep"], concepts: ["c1"], goal: "1", quiz: [check("s1-a", "s1-a2")], flow });
+  Object.assign(s, { plain: "Plainly", terms: [["Word", "Meaning"]], remember: ["Keep"], concepts: ["c1"], goal: "1", quiz: [check("s1-a", "s1-a2")], flow });
   return a;
 }
+const read = a => (a.store.update(s => { s.read["t1:s1"] = NOW; }), a);
+const titles = html => [...html.matchAll(/<h3 id="nh-fs-\d+" tabindex="-1">([^<]*)<\/h3>/g)].map(m => m[1]);
 const FLOW = [{ title: "Still remember it?", recall: { ask: ["s1-a2", "s1-a"] } }, { title: "The idea", core: [0] }, { title: "Past question", pyq: "2" }, { title: "Real", remember: true, goal: true }];
 
 test("a pyq step asks the question the packs hold, and the lesson's own data holds only its id", () => {
-  const a = app(FLOW), html = lesson(a);
+  const a = read(app(FLOW)), html = lesson(a);
   assert.equal((html.match(/data-paperq="/g) || []).length, 1);
   assert.equal((html.match(/data-step="/g) || []).length, 4);
   assert.equal(JSON.stringify(a.data.topics.t1.sections[0].flow[2]), '{"title":"Past question","pyq":"2"}');
@@ -30,8 +32,28 @@ test("without the packs, or with a question kept for the mock, the step is left 
   assert.equal(L.pyqOf("x", []), null);
 });
 
-test("a recall step opens the lesson, and the plain sentence waits for the first step of the lesson itself", () => {
-  const html = lesson(app(FLOW));
+const LONG = [FLOW[0], FLOW[1], FLOW[2], { title: "More of it", core: [0] }, FLOW[3]];
+
+test("a first visit opens on the words, asks nothing cold, and keeps the past question until the teaching is done", () => {
+  const html = lesson(app(LONG)), step = n => html.indexOf('data-step="' + n + '"');
+  assert.deepEqual(titles(html), ["In plain words", "The idea", "More of it", "Past question", "Real"]);
+  assert.ok(!html.includes("data-recall"));
+  for (const text of ["nh-lead", "nh-words"]) {
+    assert.equal(html.split(text).length, 2, text + " stands once");
+    assert.ok(html.indexOf(text) > step(0) && html.indexOf(text) < step(1), text + " opens the lesson");
+  }
+  clean(html);
+});
+
+test("left part way through a first visit, a lesson keeps that order although its last step has counted it read", () => {
+  const a = read(app(LONG)), leftIn = k => (a.setPref("lessonStep", { k, i: 4, first: true }), titles(lesson(a))[0]);
+  assert.equal(leftIn("t1/s1"), "In plain words");
+  assert.equal(leftIn("t1/another"), "Still remember it?");
+});
+
+test("a lesson already read opens on its cold check, in the order it was written, and the plain sentence waits for the lesson itself", () => {
+  const html = lesson(read(app(LONG)));
+  assert.deepEqual(titles(html), ["Still remember it?", "The idea", "Past question", "More of it", "Real"]);
   assert.match(html, /data-recall/);
   assert.match(html, /Get 2 right, cold/);
   assert.ok(html.indexOf("data-recall") < html.indexOf("nh-lead"));

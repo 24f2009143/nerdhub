@@ -131,7 +131,8 @@ const STEP = `document.querySelector('.nh-fs:not([hidden])')`;
       for (const topic of topics) {
         await c.run(`(location.hash="#topic/${topic}",true)`);
         await c.until(`nhApp.data.topics["${topic}"]`);   /* its lessons, not only the outline */
-        for (const s of await c.run(`nhApp.data.sectionsOf("${topic}").map(s=>({id:s.id,steps:(s.flow||[]).length}))`)) {
+        /* a lesson not read yet has a step of words in place of its cold check (surfaces/_lesson.js firstSteps) */
+        for (const s of await c.run(`nhApp.data.sectionsOf("${topic}").map(s=>{const f=s.flow||[],read=nhApp.store.get().read["${topic}:"+s.id];return {id:s.id,steps:read?f.length:f.filter(x=>!x.recall).length+1}})`)) {
           where = topic + "/" + s.id + " at " + width; lessons++;
           ok(s.steps > 1, "not a lesson in steps");
           if (s.steps < 2) continue;
