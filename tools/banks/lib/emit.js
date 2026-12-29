@@ -8,6 +8,7 @@ const { courseFields, refresherIds } = require('./course');
 const { readUpsolve } = require('./upsolve');
 const { placePyqs, textKey } = require('./inline-pyqs');
 const { withRecall } = require('./spine');
+const { assertExam, scope } = require('./exam-compiler');
 const { unescapeMinus } = require('./text');
 
 const CHOICE = new Set(['MCQ', 'MSQ']);
@@ -162,6 +163,10 @@ function record({ typed, block, meta, sidecar, parent, conceptId, subId, toleran
 function emitSite({ bank, built, sidecarRows, site, solutions, typed, recordOf }) {
   const { manifest: m, graded, parentBlocks } = built;
   const exam = bank.exam;
+  if (bank.status === 'planned' || site.exams[exam]?.status === 'planned') throw Error('No live emission for a planned exam');
+  if (!m.questions.length || !m.topics.length || m.exam !== exam) throw Error('Empty or wrong exam bank');
+  const mapped = site.exams[exam]?.weeks?.length ? scope(bank.id, exam, site.topics, site, site.exams[exam]) : null;
+  if (mapped && mapped.length !== site.topics.length) throw Error('Topic outside exam weeks');
   const head = banner(bank.id);
   const sidecar = new Map(sidecarRows.map((r) => [r.id, r]));
   const blockOf = new Map(graded.map((b) => [b.id, b]));
@@ -241,6 +246,7 @@ function emitSite({ bank, built, sidecarRows, site, solutions, typed, recordOf }
       }
       return record({ typed, block, meta: q, sidecar: sidecar.get(q.id), parent, ...extra });
     });
+    for (const r of records) assertExam(exam, r);
     cs.share = Number((cs.marks / totalMarks).toFixed(6));
     countTopics[t.id] = cs;
     const study = records.filter(r => !reserved.includes(r.paper));
@@ -266,7 +272,7 @@ function emitSite({ bank, built, sidecarRows, site, solutions, typed, recordOf }
       if (!l || !l.title || !/^\.\.?\//.test(String(l.url))) throw new Error(`site.json ${t.id}: a related lesson needs a "title" and a relative "url" (starting ./ or ../)`);
     }
     manifestTopics.push({
-      id: t.id, name: t.name, short: t.short, why: t.why, status: 'ready', weeks: [], ...(related.length ? { relatedLessons: related } : {}),
+      id: t.id, name: t.name, short: t.short, why: t.why, status: 'ready', weeks: mapped ? site.topicWeeks[t.id] : [], ...(related.length ? { relatedLessons: related } : {}),
       ...(!sections.length && Object.keys(course).some(k => k !== 'videos') ? { overview: true } : {}),
       ...(course.videos || sections.some(s => s.videos) ? { clips: true } : {}),
       subs: subs.map((s) => ({ id: subIds.get(s.index), name: s.title })),

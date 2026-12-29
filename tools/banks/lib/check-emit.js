@@ -111,7 +111,9 @@ function dataOf(out, packs = packsDir()) {
 /** where a bank's pack files go, from its site.json and any topics/<id>.json (null for a bank with no site yet) */
 function siteOf(bank) {
   if (!fs.existsSync(path.join(bank.publicDir, 'site.json'))) return null;
-  const site = readSite(bank.publicDir, bank.dir), spine = spineOf(bank.id, site.topics || []);
+  const site = readSite(bank.publicDir, bank.dir);
+  if (bank.dir !== bank.publicDir) require('./canonical').bindLessons(site, bank, path.resolve(bank.dir, '../..'));
+  const spine = spineOf(bank.id, site.topics || []);
   if (spine) site.spine = spine;
   const emittedFile = path.join(bank.dir, 'emitted.json');
   return { site, typed: readTyped(bank), emittedFile, emitted: fs.existsSync(emittedFile) ? JSON.parse(fs.readFileSync(emittedFile, 'utf8')) : null, ...dataOf(site.out, bank.dir === bank.publicDir ? null : packsDir()) };

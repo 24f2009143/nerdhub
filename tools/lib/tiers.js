@@ -16,7 +16,7 @@ const NAMES = { A: "past questions, keys, patterns", B: "A + solutions, cheat sh
 /** everything an exam's data files register */
 function readExam(entry, tree) {
   const topics = {}, packs = {}, dir = entry.dir + "/js/data/";
-  const APP = { topics, registerTopic: (id, t) => { topics[id] = t; }, registerPack: (exam, id, p) => { if (exam === entry.exam) (packs[id] ||= []).push(...p.pyqs); } };
+  const APP = { topics, registerTopic: (id, t) => { topics[id] = t; }, registerPack: (exam, id, p) => { if (exam !== entry.exam) throw Error(entry.id + ": cross-exam pack registration"); (packs[id] ||= []).push(...p.pyqs); } };
   const box = vm.createContext({ APP });
   box.window = box;
   const run = f => vm.runInContext(tree.read(f), box, { filename: f });

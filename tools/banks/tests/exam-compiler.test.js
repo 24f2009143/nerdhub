@@ -1,0 +1,108 @@
+'use strict';
+const test = require('node:test'), assert = require('node:assert/strict');
+const { scope, partition, assertLive, compileCourse, windows, courses, applyDelta } = require('../lib/exam-compiler');
+const { canonical, binding } = require('../lib/canonical');
+const { readExam } = require('../../lib/tiers');
+const { REPO, packsDir } = require('../../lib/packs');
+const { exam: entry } = require('../../lib/catalog');
+const { openTree } = require('../../lib/tree');
+const { checkView, compileExam } = require('../../lib/compile-exams');
+const { firstSteps, flowOf } = require('../../../engine/v1/surfaces/_lesson');
+const tree = openTree(REPO, packsDir());
+const record = (exam, id, topic, concept) => ({ exam, id, uid: exam + ':' + id, paper: 'practice', topic, concept,
+  type: 'SA', key: ['3'], stem: 'Synthetic ' + id, marks: 1, date: '2025-01-01' });
+
+for (const [subject, expected] of [['mlf', [8, 10, 13]], ['java', [4, 9, 13]], ['mad1', [7, 8, 10]]]) {
+  test(subject + ' compiles one course into three non-empty, isolated windows', () => {
+    const e = entry(subject + '-et'), { APP, topics } = readExam(e, tree);
+    const source = APP.manifest.topics.map(m => ({ id: m.id, sections: topics[m.id].sections }));
+    const first = source[0], s = first.sections[0];
+    const keys = ['q1', 'q2', 'et'];
+    const supply = keys.map((k, i) => record(k, String(i + 1), first.id, s.concepts[0]));
+    const views = compileCourse(e.id, source, supply);
+    keys.forEach((exam, i) => {
+      const rows = views[exam];
+      assert.equal(rows.length, expected[i]);
+      assert.ok(rows.every(t => t.sections.length && t.weeks.every(w => w <= 4 * (i + 1))));
+      assert.deepEqual(rows.flatMap(t => t.pyqs), [supply[i]]);
+      const lessons = rows.flatMap(t => t.sections);
+      assert.deepEqual(lessons.flatMap(l => [l.goal, ...l.flow.map(f => f.pyq)]).filter(Boolean), [supply[i].id]);
+      assert.equal(rows.find(t => t.id === first.id).sections[0].core, s.core);
+      assert.deepEqual(windows[exam].newWeeks, [1, 2, 3, 4].map(w => w + 4 * i));
+    });
+    assert.throws(() => compileCourse(e.id, source, [record('q1', '9', 'late', 'x')]), /outside exam/);
+    if (subject === 'java') {
+      const weeks = Object.fromEntries(views.et.map(t => [t.id, t.weeks]));
+      for (const [id, value] of Object.entries({ generics: [5], collections: [6], exceptions: [7], cloning: [8],
+        streams: [8], io: [9], threads: [10, 11], sync: [10, 11], events: [12] })) assert.deepEqual(weeks['jv-' + id], value);
+    }
+  });
+}
+
+test('bad windows, missing topics, mixed PYQs, missing banks and planned or legacy live routes fail closed', () => {
+  const id = 'java-et', e = entry(id), m = { defaultExam: 'et', exams: { et: { status: 'ready' } } };
+  for (const w of [[], [0], [13], [2, 1], [1, 1], ['1']]) {
+    assert.throws(() => scope(id, 'et', [{ id: 'a' }], { ...courses[id], topicWeeks: { a: w } }), /invalid weeks/);
+  }
+  assert.throws(() => scope(id, 'q1', [{ id: 'jv-io' }]), /empty/);
+  assert.throws(() => scope(id, 'et', [{ id: 'missing' }]), /invalid weeks/);
+  assert.throws(() => scope(id, 'et', [], undefined, { weeks: [1], newWeeks: [2] }), /outside/);
+  assert.throws(() => assertLive(e, m, 0), /bank/);
+  assert.throws(() => assertLive({ ...e, status: 'planned' }, m, e.questions), /planned/);
+  assert.throws(() => assertLive({ ...e, engine: 'legacy' }, m, e.questions), /non-v1/);
+  m.exams.et.status = 'planned';
+  assert.throws(() => assertLive(e, m, e.questions), /planned/);
+  assert.throws(() => partition([{ ...record('q1', '1'), uid: 'q2:1' }]), /Cross-exam/);
+  assert.throws(() => partition([record('q1', '1'), record('et', '1')]), /Duplicate/);
+});
+
+test('a fully relabelled foreign question, a foreign lesson link or an empty pack fails the build guard', { skip: !tree.packs }, () => {
+  const e = entry('mlf-et'), data = compileExam(e, openTree(REPO, tree.packs), true);
+  const id = data.APP.manifest.topics[0].id, q = data.packs[id][0];
+  const old = q.uid;
+  q.exam = 'q2'; q.uid = 'q2:' + q.id;
+  assert.throws(() => checkView(e, data, true), /cross-exam/);
+  q.exam = 'et'; q.uid = old;
+  const s = data.topics[id].sections[0], goal = s.goal;
+  s.goal = 'q1:1';
+  assert.throws(() => checkView(e, data, true), /foreign/);
+  s.goal = goal;
+  data.packs[id] = [];
+  assert.throws(() => checkView(e, data, true), /bank/);
+});
+
+test('reviewed stages, additive depth and a single teaching-first check survive the real loader', () => {
+  const stage = block => ({ title: 'Teaching', blocks: [block] }), p = { t: 'p', text: 'First' };
+  const check = { id: 'c', type: 'SA', stem: 'One plus two?', key: '3', sol: { steps: ['One', 'Three'], trap: 'Count twice' } };
+  const source = { schema: 1, id: 'sum', title: 'Sum', plain: 'Put together', terms: [['sum', 'total']], concepts: { et: ['a'] },
+    stages: { intuition: stage(p), visual: stage({ t: 'table', head: ['x'], rows: [['1']] }), name: stage(p),
+      worked: stage({ t: 'ex', problem: 'One more', steps: ['Add'] }) }, check: { ...check, again: { ...check, id: 'b', stem: 'Two plus one?' } } };
+  const delta = { schema: 1, kind: 'depth', why: 'Extra example', exam: 'et', lesson: 'sum', add: [{ after: 'worked', title: 'More', blocks: [p] }] };
+  assert.equal(canonical(source, 'et', 's', delta), null);
+  source.provenance = { reviewedBy: 'fixture', reviewedOn: '2026-12-29' };
+  const s = canonical(source, 'et', 's', delta);
+  const steps = firstSteps(flowOf({ manifest: {} }, 't', s).steps.filter(f => !f.recall), true);
+  assert.deepEqual(steps.filter(f => f.check).map(f => f.check), ['s-c']);
+  assert.equal(s.quiz[0].again.id, 's-b');
+  assert.ok(steps.findIndex(f => f.words) > steps.findIndex(f => f.blocks.length));
+  assert.equal(steps[5].title, 'More');
+  for (const bad of [{ core: [] }, { add: Array(3).fill(delta.add[0]) }, { exam: 'q1' }, { goal: '1' }]) {
+    assert.throws(() => applyDelta(s, { ...delta, ...bad }, 'et', 'sum'), /delta/);
+  }
+  assert.throws(() => canonical({ ...source, pyq: '123' }, 'et', 's'), /source/);
+  assert.throws(() => binding({ views: { et: {} }, lessons: [{ id: 'a', et: ['t:s'] }, { id: 'b', et: ['t:s'] }] }, 'a', 'et'), /ambiguous/);
+});
+
+test('a projection keeps its own delta and excludes every reserved sitting from teaching', () => {
+  const section = { id: 's', title: 'Demo', concepts: { q1: ['x'], q2: ['y'], et: ['z'] },
+    core: [{ t: 'p', text: 'Teach' }], flow: [{ title: 'Teach', core: [0] }] };
+  const topic = { id: 'et-learning', sections: [section] }, key = topic.id + ':s';
+  const extra = { schema: 1, kind: 'edge', why: 'An extra case', lesson: key, exam: 'q2', remember: ['Check this'] };
+  const views = compileCourse('mlf-et', [topic], [record('et', 'x', topic.id, 'z')], { q2: { [key]: extra } }, { et: new Set(['practice']) });
+  assert.equal(views.q1[0].sections[0].remember, undefined);
+  assert.deepEqual(views.q2[0].sections[0].remember, ['Check this']);
+  assert.equal(views.et[0].sections[0].remember, undefined);
+  assert.deepEqual(views.et[0].noSupply, ['s']);
+  assert.equal(views.et[0].pyqs.length, 1);
+  assert.equal(views.et[0].sections[0].goal, undefined);
+});

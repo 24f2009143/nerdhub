@@ -231,3 +231,19 @@ shows the official key and says that its solution is not written yet.
 - After any change: `node tools/banks/cli.js emit mlt-et` (add `--from-packs` where the sources are not to hand), then `node --test tools/banks/tests/*.test.js`. `check` fails if the sidecar and
   the packs are out of step.
 - Recompute every number in the private `solutions.test.js` or a script of its own before adding it.
+
+## Week map
+[syllabus-week-map.json](syllabus-week-map.json) normalizes the 29 December audit to one cumulative window per exam. Quiz cutoffs are study defaults pending grading documents. Java follows portal order (Streams W8, Swing W12), MLT neural networks follows the W12 site syllabus. Every topic needs sorted weeks in 1–12. A mixed topic is both new and available for review.
+
+## Canonical lesson
+Run `node tools/lib/compile-exams.js` for the nine in-memory views. Shared sections come from one course, with paper links removed before projection. Only ready v1 banks reach production. The final build adds weeks and Recap after joining the pinned halves, preserving the original lesson, check and paper IDs.
+Private `courses/<subject>/lessons/<id>.json` uses schema 1, reviewed provenance, exam concepts, plain, terms, stages (intuition, visual, name, worked), check with twin, and remember. Bind through a unique one-to-one spine row. Unreviewed files leave existing sections alone.
+
+## Exam delta
+Private `courses/<subject>/deltas/<exam>/<id>.json` supplies schema, lesson, exam, kind (edge or depth), why and optional add, deep, checks or remember. At most two screens may follow name, worked or check. See [compiler tests](tests/exam-compiler.test.js).
+
+## Past questions
+Partition by exam before placement. The build and gate reject foreign registrations, record IDs, folders, lesson references and reserved-paper joins. A dry run may lack questions. Production requires a complete bank.
+
+## Recap
+The topic file holds idea (40 words), fig, moves (up to five), work, traps (up to four) and up to three local check IDs. The compiler uses existing lesson material when no explicit recap is supplied. Keep prose within 350 words and SVG within 4 KiB.
