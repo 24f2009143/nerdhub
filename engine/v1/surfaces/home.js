@@ -63,6 +63,10 @@
       h += T.cover({ name: app.artName(), kicker: man.subject || name, title: (name + " " + label).trim() + " study guide", html: top, next: nextUp(app, st, exam, built) });
       h += C.marksRule(man, app.data.counts, app.data.toc, st, exam);
       h += '<div class="nh-actions">' + action(app.href("panic"), "nh-act-panic", "24h Panic", "Exam tomorrow? Start here.", "panic") + action(app.href("today"), "nh-act-today", "Today's plan", "What to study today, in order.", "today") + (asked ? action(app.href("sprint"), "nh-act-sprint", "15-minute sprint", "Six questions from your weak spots.", "sprint") : "") + "</div></section>";
+      if (exam === "et" && info?.status === "ready") {
+        const clock = app.examClock(exam);
+        if (clock.state === "undated") h += U.dateForm(app, exam, label, clock, false);
+      }
       h += '<div data-r="score"></div>';
 
       h += C.conceptMap(app, st, exam);
@@ -76,6 +80,7 @@
         title: man.subject || "Course", html: h,
         mount(root) {
           U.bindScope(root, app);
+          U.bindDate(root, app, exam);
           const host = root.querySelector('[data-r="heat"]');
           let alive = true, seen = null;
           const stopPrompts = N.mountPrompts(app, root.querySelector('[data-r="prompts"]'), exam);

@@ -325,5 +325,22 @@
     return String((t && (typeof t === "string" ? t : t.file)) || "");
   }
 
-  return { searchLog, questionBar, submitLabel, notice, empty, link, head, tabs, practiceHead, examChips, examSeg, examHead, icon, hueClass, ring, scopePill, bindScope, meter, stats, learnFirst, topicHref, topicCard, lessonFor, prep, mountQuestion, mountAll, slot, teacherFile, dialog, trap, setInert, fmtClock };
+  /** Today and undated End term home pages share the local exam date preference. */
+  function dateForm(app, exam, label, clock, primary = true) {
+    const prompt = clock.state === "past" ? "A later date for " : "When is ";
+    return '<form class="nh-datebox" data-r="date" novalidate><div class="nh-field"><label for="nh-exam-date">' + prompt + esc(label) + '?</label><input id="nh-exam-date" class="nh-input" type="date" name="d" value="' + esc(app.examDate(exam) || "") + '"></div>'
+      + '<button type="submit" class="nh-btn' + (primary && clock.state === "undated" ? " nh-btn-primary" : "") + '">Save the date</button><p class="nh-small nh-muted">Kept on this device only. Today uses this date to plan your last week.</p><p class="nh-small" data-r="date-msg" role="status"></p></form>';
+  }
+  function bindDate(root, app, exam) {
+    const form = root.querySelector('[data-r="date"]');
+    if (form) form.addEventListener("submit", e => {
+      e.preventDefault();
+      const v = form.elements.d.value;
+      if (!core("exam").parseDay(v)) { form.querySelector('[data-r="date-msg"]').textContent = "Choose a full date."; return; }
+      app.setExamDate(exam, v);
+      app.refresh();
+    });
+  }
+
+  return { dateForm, bindDate, searchLog, questionBar, submitLabel, notice, empty, link, head, tabs, practiceHead, examChips, examSeg, examHead, icon, hueClass, ring, scopePill, bindScope, meter, stats, learnFirst, topicHref, topicCard, lessonFor, prep, mountQuestion, mountAll, slot, teacherFile, dialog, trap, setInert, fmtClock };
 });
