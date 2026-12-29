@@ -19,7 +19,7 @@ Generated from the manifest. Each row counts explicit decisions across both targ
 | dbms-et | 183 | 5 | 136 |
 | python-et | 179 | 4 | 141 |
 | tds-et | 183 | 3 | 138 |
-| sc-et | 165 | 8 | 151 |
+| sc-et | 175 | 2 | 147 |
 | ba-et | 183 | 5 | 136 |
 | bdm-et | 182 | 5 | 137 |
 | english1-et | 178 | 8 | 138 |
