@@ -381,5 +381,102 @@
     return { title: "Kruskal · Minimum spanning tree", frames };
   }
 
-  return { huffman, bstbounds, dijkstra, maxflow, traversal, kruskal };
+  /* Live Binary Search Tree construction from insert order, highlighting leaves vs internal nodes. */
+  function bstbuild({ values, goal }, { frame, key, label, dot, line, row }) {
+    const insert = (root, val) => {
+      if (!root) return { v: val, l: null, r: null };
+      if (val < root.v) root.l = insert(root.l, val);
+      else if (val > root.v) root.r = insert(root.r, val);
+      return root;
+    };
+    const layout = root => {
+      const nodes = [], edges = [];
+      let order = 0;
+      const walk = (node, depth) => {
+        if (!node) return null;
+        const left = walk(node.l, depth + 1);
+        const ix = order++;
+        const cur = { v: node.v, ix, d: depth, leaf: !node.l && !node.r };
+        nodes.push(cur);
+        const right = walk(node.r, depth + 1);
+        if (left) edges.push([cur, left]);
+        if (right) edges.push([cur, right]);
+        return cur;
+      };
+      walk(root, 0);
+      const maxD = Math.max(...nodes.map(n => n.d), 1);
+      const sx = nodes.length > 1 ? 296 / (nodes.length - 1) : 0;
+      const sy = Math.min(34, 146 / maxD);
+      const pos = n => [nodes.length > 1 ? 32 + n.ix * sx : 180, 30 + n.d * sy];
+      return { nodes, edges, maxD, pos };
+    };
+    const frames = [];
+    let root = null;
+    for (let i = 0; i < values.length; i++) {
+      root = insert(root, values[i]);
+      const g = layout(root), lastV = values[i];
+      const showEnd = i === values.length - 1;
+      const leaves = g.nodes.filter(n => n.leaf), internal = g.nodes.filter(n => !n.leaf);
+      const leafSum = leaves.reduce((s, n) => s + n.v, 0);
+      const intSum = internal.reduce((s, n) => s + n.v, 0);
+      if (i === 0 || i === Math.floor(values.length / 2) || showEnd) {
+        const isLeafGoal = goal === "leafSum", isIntGoal = goal === "internalSum";
+        frames.push(frame(
+          showEnd
+            ? (isLeafGoal ? `All ${values.length} inserted. Leaves: [${leaves.map(n => n.v).join(", ")}] → sum = ${leafSum}.`
+              : isIntGoal ? `All ${values.length} inserted. Internal nodes: [${internal.map(n => n.v).join(", ")}] → sum = ${intSum}.`
+                : `All ${values.length} inserted. Edge height = ${g.maxD} (${g.maxD + 1} levels).`)
+            : `Insert ${lastV} (step ${i + 1}/${values.length}): go left if smaller, right if larger.`,
+          () => row(g.edges, ([a, b], ei) => {
+            const [x1, y1] = g.pos(a), [x2, y2] = g.pos(b);
+            return key("be" + ei, line(x1, y1, x2, y2, "line-2", 1.5));
+          }) + row(g.nodes, n => {
+            const [x, y] = g.pos(n);
+            const hi = showEnd ? (isLeafGoal ? n.leaf : isIntGoal ? !n.leaf : n.d === g.maxD) : n.v === lastV;
+            return key("bn" + n.v, dot(x, y, 12, hi ? "example-wash" : "card", hi ? "example" : "pattern", hi ? 2.4 : 1.4)
+              + label(x, y, n.v, hi ? "example" : "ink", String(n.v).length > 2 ? 9 : 11));
+          }),
+          showEnd ? (isLeafGoal ? [["Leaf sum", leafSum], ["Leaves", leaves.length]]
+            : isIntGoal ? [["Internal sum", intSum], ["Count", internal.length]]
+              : [["Height", g.maxD], ["Nodes", g.nodes.length]])
+            : [["Inserted", lastV], ["Nodes", g.nodes.length]],
+          showEnd ? undefined : "Where does the next value land?", 206));
+      }
+    }
+    return { title: "BST · Insert & node sum", frames };
+  }
+
+  /* Handshaking lemma: sum of degrees = 2|E| on a regular graph ring. */
+  function handshaking({ n, e, d, ask }, { frame, key, label, dot, line, row }) {
+    const V = n ?? Math.round((2 * e) / d);
+    const E = e ?? Math.round((V * d) / 2);
+    const D = d ?? Math.round((2 * E) / V);
+    const shownV = Math.min(V, 12);
+    const pos = placeNodes(Array.from({ length: shownV }, (_, i) => i), 180, 96, 98, 62);
+    const edges = [];
+    for (let i = 0; i < shownV; i++) {
+      for (let step = 1; step <= Math.floor(Math.min(D, shownV - 1) / 2); step++) {
+        const j = (i + step) % shownV;
+        if (i < j) edges.push([i, j]);
+      }
+      if (D % 2 === 1 && i < shownV / 2 && shownV % 2 === 0) edges.push([i, i + shownV / 2]);
+    }
+    const frames = [
+      frame(`Handshaking lemma: Σdeg(v) = 2|E|. Every edge contributes 2 to the total degree sum.`,
+        () => row(edges, ([a, b], i) => key("he" + i, line(pos[a][0], pos[a][1], pos[b][0], pos[b][1], "pattern", 1.5)))
+          + row(Array.from({ length: shownV }, (_, i) => i), i => dot(pos[i][0], pos[i][1], 9, "card", "pattern", 1.8))
+          + label(180, 182, `${V} vertices · degree ${D} each`, "muted", 12),
+        [["|V|", V], ["Degree d", D]]),
+      frame(ask === "edges"
+        ? `|E| = (${V} × ${D}) / 2 = ${E} edges.`
+        : `|V| = (2 × ${E}) / ${D} = ${V} vertices.`,
+        () => row(edges, ([a, b], i) => line(pos[a][0], pos[a][1], pos[b][0], pos[b][1], "example", 1.8))
+          + row(Array.from({ length: shownV }, (_, i) => i), i => dot(pos[i][0], pos[i][1], 9, "example-wash", "example", 2))
+          + label(180, 182, ask === "edges" ? `|E| = ${E}` : `|V| = ${V}`, "example", 15),
+        [[ask === "edges" ? "Edges |E|" : "Vertices |V|", ask === "edges" ? E : V], ["Σdeg", 2 * E]])
+    ];
+    return { title: "Handshaking lemma · 2|E| = Σdeg", frames };
+  }
+
+  return { huffman, bstbounds, bstbuild, handshaking, dijkstra, maxflow, traversal, kruskal };
 });

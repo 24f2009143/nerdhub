@@ -24,8 +24,9 @@
     caption, tel, ask, canvas: { kind: "svg", viewBox: "0 0 360 " + height, get svg() { return draw(); } }
   });
   const pen = { fmt, key, label, box, dot, path, line, row, frame };
+  const MODULES = ["matching", "geometry", "systems", "arrays", "graphs", "ml", "linalg", "stats", "relational", "business", "traces"];
   function player(model) {
-    const draw = ["matching", "geometry", "systems", "arrays", "graphs", "ml"].map(n => moduleFor(n)?.[model.kind]).find(Boolean);
+    const draw = MODULES.map(n => { try { return moduleFor(n)?.[model.kind]; } catch { return null; } }).find(Boolean);
     return { t: "player", exact: model.kind, ...draw(model, pen) };
   }
   return { player };

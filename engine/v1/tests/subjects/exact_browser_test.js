@@ -10,7 +10,16 @@ const topics = [
   ["pdsa/et", "pd-paths"], ["pdsa/et", "pd-flows"], ["pdsa/et", "pd-graphs"],
   ["mlt/endterm", "et-clustering"], ["mlt/endterm", "et-estimation"], ["mlt/endterm", "et-svm"], ["mlt/endterm", "et-trees-knn"],
   ["mlf/et", "et-multivariable"], ["mlf/et", "et-distributions"], ["mlf/et", "et-eigen"], ["mlf/et", "et-probability"], ["mlf/et", "et-bounds"],
-  ["mad1/et", "md-perf"], ["mad1/et", "md-frontend"]
+  ["mad1/et", "md-perf"], ["mad1/et", "md-frontend"],
+  ["math2/et", "m2-orthogonality"], ["stats1/et", "s1-distributions"],
+  ["math1/et", "m1-graphs"], ["math1/et", "m1-quadratics"],
+  ["stats2/et", "s2-bayes"], ["stats2/et", "s2-testing"],
+  ["dbms/et", "db-fd"], ["dbms/et", "db-index"], ["dbms/et", "db-query"], ["dbms/et", "db-storage"], ["dbms/et", "db-txn"],
+  ["python/et", "py-dicts"], ["python/et", "py-lists"],
+  ["sc/et", "sc-procs"],
+  ["ba/et", "ba-assoc"], ["ba/et", "ba-hypothesis"], ["ba/et", "ba-logreg"],
+  ["bdm/et", "bd-ops"],
+  ["mlp/et", "mp-linear"], ["mlp/et", "mp-prep"]
 ];
 const exact = "document.querySelectorAll('.nh-exact')";
 const seen = new Set();
@@ -45,15 +54,22 @@ const seen = new Set();
             const card = el.closest(".nh-q"), kind = NHEngine.recipes.match(nhApp.findQuestion(card.dataset.uid)).kind;
             if (card.querySelector(".nh-lent") || !el.offsetWidth || el.scrollWidth > el.clientWidth + 1) throw Error(kind + " layout");
             const range = el.querySelector("input[type=range]");
-            for (let k = 1; k <= +range.max; k++) {
-              range.value = k;
-              range.dispatchEvent(new Event("input", { bubbles: true }));
+            if (range) {
+              for (let k = 1; k <= +range.max; k++) {
+                range.value = k;
+                range.dispatchEvent(new Event("input", { bubbles: true }));
+                const svg = el.querySelector("svg.nh-plot");
+                if (+el.dataset.i !== k - 1 || !svg || !svg.getAttribute("aria-label") || /NaN|Infinity|undefined/.test(svg.outerHTML)) throw Error(kind + " frame " + k);
+              }
+              el.querySelector("[data-a=reset]").click();
+              if (+range.max >= 2) {
+                el.querySelector("[data-a=next]").click();
+                if (el.dataset.i !== "1") throw Error(kind + " next");
+              }
+            } else {
               const svg = el.querySelector("svg.nh-plot");
-              if (+el.dataset.i !== k - 1 || !svg || !svg.getAttribute("aria-label") || /NaN|Infinity|undefined/.test(svg.outerHTML)) throw Error(kind + " frame " + k);
+              if (!svg || !svg.getAttribute("aria-label") || /NaN|Infinity|undefined/.test(svg.outerHTML)) throw Error(kind + " single frame");
             }
-            el.querySelector("[data-a=reset]").click();
-            el.querySelector("[data-a=next]").click();
-            if (el.dataset.i !== "1") throw Error(kind + " next");
             out[kind] = (out[kind] || 0) + 1;
           }
           if (document.documentElement.scrollWidth > innerWidth) throw Error("page overflow");
@@ -65,6 +81,6 @@ const seen = new Set();
       }
     }
     console.log("VERIFIED KINDS (" + seen.size + "):", [...seen].sort().join(", "));
-    assert.ok(seen.size >= 25, "expected >= 25 distinct visual kinds verified in Chrome, got " + seen.size);
+    assert.ok(seen.size >= 40, "expected >= 40 distinct visual kinds verified in Chrome, got " + seen.size);
   } finally { await c.close(); }
 })().catch(e => { console.error(e); process.exitCode = 1; });
