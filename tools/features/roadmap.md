@@ -4,10 +4,10 @@ Generated from the manifest. Each row counts explicit decisions across both targ
 
 | Route | Live | Planned | Exempt |
 | --- | ---: | ---: | ---: |
-| pdsa-et | 201 | 2 | 121 |
+| pdsa-et | 202 | 2 | 120 |
 | mlt-q1 | 182 | 15 | 127 |
 | mlt-et | 205 | 18 | 101 |
-| mad1-et | 192 | 7 | 125 |
+| mad1-et | 193 | 7 | 124 |
 | mlf-q1 | 183 | 5 | 136 |
 | mlf-et | 208 | 4 | 112 |
 | java-et | 187 | 9 | 128 |

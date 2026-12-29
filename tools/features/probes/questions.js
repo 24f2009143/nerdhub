@@ -1,5 +1,6 @@
 "use strict";
 const path = require("node:path"), fs = require("node:fs");
+const { pictured } = require("../../lib/tiers");
 const quiz = require("../../../engine/v1/core/quiz");
 const { duplicate, hash } = require("./units");
 const read = f => JSON.parse(fs.readFileSync(f, "utf8"));
@@ -56,7 +57,7 @@ function questions(out, e, inventory, APP, ledger) {
   units("choice-notes", study.filter(q => q.options?.length), q => q.sol?.optionNotes, q => q.sol.optionNotes);
   for (const [key, field] of [["step-uses", "stepUses"], ["verify", "verify"]]) check(key, q => q.sol?.[field]);
   flag("slips", study.some(q => q.sol?.slips?.length));
-  flag("visual", study.some(q => q.sol?.visual || q.sol?.figure));
+  flag("visual", study.some(pictured));
   flag("question-figure", study.some(q => q.figure || q.optionFigures));
   return { disputes: disputed.length, unresolved: unresolved.length };
 }

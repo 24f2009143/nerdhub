@@ -246,8 +246,9 @@
     if (!show) return "";
     /* a stepped picture (a player or a trace) is pinned beside the method; anything else keeps the plain layout */
     const stage = visualsOf(q, "steps").some(b => b.t === "player" || b.t === "trace"), side = visualsOf(q, "sol").length;
-    /* no picture of its own: the stepper of its lesson, with a line that says it is another example */
-    const lent = s && !side && !visualsOf(q, "steps").length && o.lent ? o.lent : null;
+    /* A course's own art wins. Only a revealed, otherwise unillustrated solution can ask for a computed diagram. */
+    const bare = s && !side && !visualsOf(q, "steps").length;
+    const exact = bare && o.exact && o.exact(), lent = bare && !exact && o.lent;
     let h = "";
     if (st.shown) h += '<p class="nh-small nh-muted">' + esc(Q.shownLabel(st.tried ? 1 : 0)) + ".</p>";
     if (q.explain) h += '<div class="nh-prose">' + rich(q.explain) + "</div>";
@@ -273,9 +274,10 @@
       if (s.verify) h += box("nh-co-ok", "Check it", s.verify);
       const notes = (s.trap ? box("nh-co-warn", "The trap", s.trap) : "") + (s.rule ? box("nh-co-formula", "The rule", s.rule) : "");
       /* beside the method as margin notes, unless a picture already has that side */
-      if (notes) h = side || stage || lent ? h + notes : '<div class="nh-sol-cols"><div class="nh-sol-body">' + h + '</div><div class="nh-margin">' + notes + "</div></div>";
+      if (notes) h = side || stage || exact || lent ? h + notes : '<div class="nh-sol-cols"><div class="nh-sol-body">' + h + '</div><div class="nh-margin">' + notes + "</div></div>";
     }
     if (stage) h = splitHtml(st, h, '<div class="nh-sol-visual" data-visual="steps"></div>' + (side ? '<div class="nh-sol-side" data-visual="sol"></div>' : ""), o);
+    else if (exact) h = splitHtml(st, h, '<div class="nh-sol-visual" data-visual="exact"></div>', o);
     else if (lent) h = splitHtml(st, h, '<p class="nh-lent">From the lesson <a href="' + esc(lent.href) + '">' + inline(lent.title) + '</a>: the same idea on a different example, not this question\u2019s numbers.</p><div class="nh-sol-visual" data-visual="lent"></div>', o).replace('class="nh-solx"', 'class="nh-solx nh-solx-lent"');
     else if (side) h = '<div class="nh-sol-grid"><div class="nh-sol-main">' + h + '</div><div class="nh-sol-side" data-visual="sol"></div></div>';
     h += doubtHtml(o, !!(s || q.explain));
@@ -407,7 +409,7 @@
    *   onDraw?: function(Element): void, conceptName?: string, badges?: object[], pyq?: boolean, exam?: string, readonly?: boolean, bare?: boolean, state?: object,
    *   pinned?: function(): boolean, togglePin?: function(): boolean, visuals?: function(Element, object[], object=): void,
    *   cover?: {get: function(): boolean, set: function(boolean): void},
-   *   view?: {get: function(): string, set: function(string): void}, lent?: {blocks: object[], title: string, href: string},
+   *   exact?: function(): ?object, view?: {get: function(): string, set: function(string): void}, lent?: {blocks: object[], title: string, href: string},
    *   doubt?: function({seed: *, picked: number[], text: string}): void,
    *   link?: {url: string, copy: function(string): Promise<boolean>},
    *   report?: {reasons: string[], live: function(): boolean, signedIn: function(): boolean, draft: function(string, string): object, submit: function(object): Promise<{sent: boolean, saved: boolean}>, text: function(object): string},

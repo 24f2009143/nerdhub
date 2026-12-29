@@ -26,7 +26,7 @@
 (function (root) {
   "use strict";
   const NH = root.NHEngine = root.NHEngine || {};
-  const VERSION = "1.45.0";   /* bumped on every engine change (M-2.1 rule 4) */
+  const VERSION = "1.46.0";   /* bumped on every engine change (M-2.1 rule 4) */
   const SELF = typeof document !== "undefined" && document.currentScript ? document.currentScript.src : "";
   const CORE = ["adapt", "merge", "quiz", "router", "store", "bank", "render", "select", "data", "plugins", "theme", "exam", "momentum", "pacing", "session", "share", "reading", "report", "topicmap", "spine"];
   /* a route name -> the surface that draws it; the files each surface needs, in the order they must load */
@@ -39,11 +39,13 @@
   };
   /* pages that became part of another one: an old link or bookmark lands where the content is now */
   const MOVED = { cards: "practice", board: "cheat", sheet: "cheat" };
+  const cardFiles = ["_recipes", "_qcard"];
   const FILES = {
-    home: ["_ui", "_charts", "_nudge", "home"], topic: ["_ui", "_charts", "_qcard", "_overview", "_videos", "topic"], practice: ["_ui", "_qcard", "practice"], run: ["_ui", "_qcard", "_nudge", "run"], mock: ["_ui", "_qcard", "mock"], mistakes: ["_ui", "_qcard", "mistakes"],
-    panic: ["_ui", "_qcard", "panic"], proof: ["_ui", "_qcard", "proof"], pinned: ["_ui", "_qcard", "_interactive", "_blocks", "cheat", "pinned"], cheat: ["_ui", "_qcard", "_interactive", "_blocks", "cheat"], glossary: ["_ui", "glossary"], guide: ["_ui", "guide"], search: ["_ui", "search"], settings: ["_ui", "settings"], stub: ["_ui", "stub"],
-    upsolve: ["_ui", "_qcard", "upsolve"],
-    today: ["_ui", "_qcard", "_nudge", "today"], palette: ["_ui", "_palette"], share: ["_ui", "_qcard", "share"],
+    diagrams: ["_ink", "_matching", "_geometry", "_systems"],
+    home: ["_ui", "_charts", "_nudge", "home"], topic: ["_ui", "_charts", ...cardFiles, "_overview", "_videos", "topic"], practice: ["_ui", ...cardFiles, "practice"], run: ["_ui", ...cardFiles, "_nudge", "run"], mock: ["_ui", ...cardFiles, "mock"], mistakes: ["_ui", ...cardFiles, "mistakes"],
+    panic: ["_ui", ...cardFiles, "panic"], proof: ["_ui", ...cardFiles, "proof"], pinned: ["_ui", ...cardFiles, "_interactive", "_blocks", "cheat", "pinned"], cheat: ["_ui", ...cardFiles, "_interactive", "_blocks", "cheat"], glossary: ["_ui", "glossary"], guide: ["_ui", "guide"], search: ["_ui", "search"], settings: ["_ui", "settings"], stub: ["_ui", "stub"],
+    upsolve: ["_ui", ...cardFiles, "upsolve"],
+    today: ["_ui", ...cardFiles, "_nudge", "today"], palette: ["_ui", "_palette"], share: ["_ui", ...cardFiles, "share"],
     lesson: ["_interactive", "_motion", "_blocks", "_teacher", "_lesson", "_recall"],   /* not a page: what the topic page adds for a lesson, Quick slides and Cheat sheet */
     doubt: ["_ui", "ai/tutorPrompt", "ai/doubtDrawer"]   /* not a page: the AI follow-up, fetched when its button is pressed */
   };

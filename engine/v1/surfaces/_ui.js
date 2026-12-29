@@ -193,7 +193,13 @@
     } : null;
     /* its strip wears the topic's colour, but never in a test or mixed practice, where the topic is part of what is asked */
     if (topic && (o.mode || "pyq") === "pyq" && host.classList) host.classList.add(hueClass(app.manifest, q.topic));
+    let model;
+    const exact = () => {
+      if (model === undefined) model = q.exam === "et" && !(app.isReserved && app.isReserved(q)) && surf("recipes") ? surf("recipes").match(q) : null;
+      return model;
+    };
     return surf("qcard").mount(host, q, {
+      exact,
       lesson: lesson ? app.href("topic.lesson", { id: q.topic, section: lesson.id }) : "",
       lent: lent ? { blocks: [lent], title: lesson.title, href: app.href("topic.lesson", { id: q.topic, section: lesson.id }) } : null,
       view: app.pref ? { get: () => app.pref("solutionView", "split"), set: v => app.setPref("solutionView", v) } : null,
@@ -207,9 +213,25 @@
       togglePin: past && app.togglePin ? () => { const on = app.togglePin(pinKey); if (o.onPin) o.onPin(); return on; } : null,
       /* the picture code is fetched only when a card has a picture to show */
       visuals: (el, blocks, memo, stage) => {
-        const draw = () => { const B = surf("blocks"), bctx = app.blockCtx(); bctx.memo = memo; bctx.stage = stage; el.innerHTML = B.list(blocks, bctx); B.mount(el, bctx, x => app.math(x)); app.math(el); };
+        const recipe = el.dataset.visual === "exact" ? exact() : null;
+        const draw = () => {
+          const B = surf("blocks"), bctx = app.blockCtx();
+          bctx.memo = memo;
+          bctx.stage = stage;
+          if (recipe) blocks = [surf("ink").player(recipe)];
+          el.innerHTML = B.list(blocks, bctx);
+          B.mount(el, bctx, x => app.math(x));
+          app.math(el);
+        };
         if (!app.files) draw();
-        else app.files((blocks.some(b => b && b.interactive) ? ["_interactive"] : []).concat("_motion", "_blocks")).then(() => { if (el.isConnected) draw(); }, () => { el.innerHTML = notice("The picture could not be loaded. Reload the page to try again.", "status"); });
+        else {
+          const files = (blocks.some(b => b && b.interactive) ? ["_interactive"] : []).concat("_motion", "_blocks");
+          Promise.all([app.files(files), recipe && app.files("diagrams")]).then(() => {
+            if (el.isConnected) draw();
+          }).catch(() => {
+            el.innerHTML = notice("The picture could not be loaded. Reload the page to try again.", "status");
+          });
+        }
       },
       record: o.record === false ? null : r => {
         const was = app.store.get().ans[q.uid], wasWrong = S.isWrong(was), wasRight = S.isRight(was);   /* read before the record is changed in place */

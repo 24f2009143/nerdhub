@@ -7,6 +7,7 @@
  *   assets/app/more.<hash>.js     every other page: practice, mock, mistakes, search, settings ...
  *   assets/app/upsolve.<hash>.js  the Upsolve page alone
  *   assets/app/lesson.<hash>.js   lesson blocks, movable figures, Teacher mode: for a lesson, or a card with a picture to show
+ *   assets/app/diagrams.<hash>.js  computed pictures, only on a matching solution reveal
  *   assets/app/engine.<hash>.css  the design tokens and the engine's styles
  *   assets/app/<entry>.<hash>.js  one per entry page: its manifest, counts, contents, sync and start
  *
@@ -42,8 +43,9 @@ export function plan(bootSource) {
   const upsolve = FILES.upsolve.filter(f => !first.has(f) && !second.has(f)), own = new Set(upsolve);
   /* so is what only a lesson needs: a page of questions opens without it */
   const lesson = FILES.lesson.filter(f => !first.has(f) && !second.has(f));
-  const more = [...new Set(Object.values(FILES).flat())].filter(f => !first.has(f) && !second.has(f) && !own.has(f) && !lesson.includes(f));
-  return { core: ["data", ...CORE.filter(n => n !== "data")].map(n => ENGINE + "core/" + n + ".js"), engine, topic, more, upsolve, lesson, at };
+  const diagrams = FILES.diagrams;
+  const more = [...new Set(Object.values(FILES).flat())].filter(f => !first.has(f) && !second.has(f) && !own.has(f) && !lesson.includes(f) && !diagrams.includes(f));
+  return { core: ["data", ...CORE.filter(n => n !== "data")].map(n => ENGINE + "core/" + n + ".js"), engine, topic, more, upsolve, lesson, diagrams, at };
 }
 
 /** @param {string} out a finished build @returns {{entries: string[], files: Object<string, number>}} */
@@ -60,7 +62,7 @@ export function bundle(out) {
   };
   const p = plan(read(ENGINE + "boot.js"));
   const chunks = {};
-  for (const name of ["topic", "more", "upsolve", "lesson"]) {
+  for (const name of ["topic", "more", "upsolve", "lesson", "diagrams"]) {
     const file = write(name, "js", join(p[name].map(p.at)));
     for (const f of p[name]) chunks[f] = file;
   }
