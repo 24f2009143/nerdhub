@@ -7,7 +7,7 @@
  *   the sites' own JS, CSS and data  saved copy first, refreshed in the background for the next visit
  *
  * Only same-origin GET requests under / and /assets/ are touched. Sign-in, sync, reports, YouTube,
- * visit counting, analytics (/e/) and every other host go straight to the network.
+ * visit counting, analytics (/nb/, /e/, /here) and every other host go straight to the network.
  *
  * Bump VERSION when a vendor file, font or icon changes, or when PRECACHE changes. */
 "use strict";
@@ -55,7 +55,7 @@ function ours(href) {
   var url = new URL(href, self.location.origin);
   if (url.origin !== self.location.origin) return null;
   var p = url.pathname;
-  if (/^\/(?:admin|e|cdn-cgi|__)(?:\/|$)/.test(p) || p === "/sw.js") return null;
+  if (/^\/(?:admin|e|nb|here|cdn-cgi|__)(?:\/|$)/.test(p) || p === "/sw.js") return null;
   return NH_ROOT_FILES.test(p) || NH_ROOT_DIRS.test(p) ? url : null;
 }
 /* one saved copy per file: query strings and "index.html" do not make a new one */
@@ -202,7 +202,7 @@ function navigate(e, req, key) {
 self.addEventListener("fetch", function (e) {
   var req = e.request;
   if (req.method !== "GET" || req.headers.has("range") || req.cache === "no-store") return;
-  if (new URL(req.url).pathname.indexOf("/e/") === 0) return;   /* the analytics proxy is never cached or intercepted */
+  if (/^\/(?:nb|e|here)(?:\/|$)/.test(new URL(req.url).pathname)) return;   /* the analytics proxy and counter are never cached or intercepted */
   var url = ours(req.url);
   if (!url) return;
   var key = keyOf(url);

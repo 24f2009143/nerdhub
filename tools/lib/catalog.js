@@ -19,7 +19,7 @@ const FILE = path.join(REPO, "catalog.json");
 const TIERS = ["A", "B", "C"];
 /* folders at the root of the site that are not subjects */
 const SHARED_DIRS = ["assets", "engine", "shared", "guide", "icons", "oppe", "key-ledger"];
-const TAKEN = new Set([...SHARED_DIRS, "admin", "tests", "tools", "dist", "public", "docs", "functions", "constructor"]);
+const TAKEN = new Set([...SHARED_DIRS, "admin", "tests", "tools", "dist", "public", "docs", "functions", "constructor", "nb", "here"]);
 const slug = s => typeof s === "string" && /^[a-z][a-z0-9-]*$/.test(s) && !TAKEN.has(s);
 const text = v => typeof v === "string" && v.trim() !== "";
 const EXAM_FIELDS = new Set(["route", "engine", "tier", "status", "reservedPaper", "questions", "progress", "searchName", "ownPage", "topicPages", "files"]);

@@ -92,8 +92,6 @@ const STEP = `document.querySelector('.nh-fs:not([hidden])')`;
     await mouse("mouseReleased", size[0] * .6, size[1] * .52, 0);
     ok(await c.run("T.ink()") > before + 50, name + ": a stroke leaves no ink");
     await shot(name + "-drawing");
-    // The phone toolbar scrolls horizontally. Bring its actions into reach before tapping.
-    await c.run('document.querySelector("#nw .nw-acts").scrollIntoView({inline:"end", block:"nearest", behavior:"instant"})');
     await press(`document.querySelector("#nw [data-nw=clear]")`);
     ok(await c.run("T.ink()") === 0, name + ": Clear leaves ink");
     await press(`document.querySelector("#nw [data-nw=close]")`);

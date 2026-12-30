@@ -149,6 +149,10 @@ class CDP {
       ink.height===Math.round(innerHeight*devicePixelRatio) && getComputedStyle(ink).pointerEvents==="auto" &&
       document.documentElement.classList.contains("nw-focus") && ($ws("[role=timer]") || $ws("#nw-focus-clock")) &&
       posWS()===boundsWS && $ws("[data-nw=erase]").parentElement.children.length===7`),"focus and draw, no shift, seven tools");
+    ok(await ev(`(bar=>{const all=[...bar.querySelectorAll("button")].filter(b=>b.getClientRects().length);
+        return bar.scrollWidth<=bar.clientWidth+1 && all.some(b=>b.dataset.nw==="close") && all.every(b=>{const r=b.getBoundingClientRect();
+          return r.left>=0 && r.right<=innerWidth && r.bottom<=innerHeight && bar.getRootNode().elementFromPoint(r.x+r.width/2,r.y+r.height/2)?.closest("button")===b});
+      })($ws("#nw .nw-bar"))`),"every drawing control, Close included, is on screen without swiping");
     await stroke("#nw canvas", name.includes("360") ? "pen" : "mouse");
     ok(await ev("hasInk()"),"visible stroke");
     await ev('tool("erase")');

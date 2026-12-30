@@ -325,7 +325,7 @@ const WANT = { pdsa: [40, 30], mlt: [20, 5], mad1: [16, 16], mlf: [70, 35], java
   ok(urls.includes(ORIGIN + "/shared/page-share.js") && urls.includes(ORIGIN + "/shared/page-share.css"), "Share files saved for offline");
   ok(urls.includes(ORIGIN + "/shared/pyq-filters.js"), "the past-question filters saved for offline");
   ok(urls.includes(ORIGIN + "/shared/subject-guide.js") && urls.includes(ORIGIN + "/shared/subject-guide.css"), "the Subject Guide saved for offline");
-  ok(urls.includes(ORIGIN + "/shared/analytics.js") && !urls.some(u => u.startsWith(ORIGIN + "/e/")), "analytics file saved, its proxy never");
+  ok(urls.includes(ORIGIN + "/shared/analytics.js") && !urls.some(u => u.startsWith(ORIGIN + "/e/") || u.startsWith(ORIGIN + "/nb/")), "analytics file saved, its proxy never");
   for (const s of SUBJECTS) {
     const missing = used[s].map(u => u.split("?")[0]).filter(u => !urls.includes(u));
     ok(!missing.length, s + " files not saved: " + missing.join(" "));

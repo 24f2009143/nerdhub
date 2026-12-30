@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* Product analytics: the /e/ proxy, the wrapper, the service worker bypass and the public build in Node, then every
+/* Product analytics: the /nb/ proxy, the daily human counter, the wrapper, the service worker bypass and the public build in Node, then every
  * wired event (hub, older sites, study pages and the engine's lessons, cards, recall, trees and search) in headless Chrome with the pages served AS https://nerdhub.tech from this folder. Nothing leaves the
  * machine: Chrome cannot resolve any name, the PostHog SDK and Firebase are small stand-ins written below.
  * Usage: node tests/analytics_test.js     (needs Google Chrome or CHROME=/path; no npm packages) */
@@ -19,17 +19,27 @@ const read = p => fs.readFileSync(path.join(ROOT, p), "utf8");
 
 async function proxy() {
   where = "proxy";
-  const src = read("functions/e/[[path]].js");
+  const src = read("functions/nb/[[path]].js");
+  ok(read("functions/e/[[path]].js").includes('export { onRequest } from "../nb/[[path]].js";'), "the old address still reaches the proxy");
   const m = await import("data:text/javascript;base64," + Buffer.from(src).toString("base64"));
   const r = m.REGION;
   ok(read("shared/analytics.js").includes(`var REGION = "${r}";`), "REGION differs between the proxy and the wrapper");
-  const cases = [["/e/static/array.js", `${r}-assets.i.posthog.com`, "/static/array.js"], ["/e/array/phc_x/config.js", `${r}-assets.i.posthog.com`, "/array/phc_x/config.js"],
+  /* the wrapper's short names, run as written: each is turned back by the proxy, and none has a shape content blockers know */
+  const wrapper = read("shared/analytics.js");
+  const shorten = vm.runInNewContext(wrapper.match(/var SHORT = [^\n]+\n\s*function shorten\(url\) \{[\s\S]*?\n  \}/)[0] + ";shorten", {});
+  for (const [canon, host] of [["/e/", ""], ["/i/v0/e/", ""], ["/s/", ""], ["/flags/", ""], ["/array/phc_x/config.js", "-assets"], ["/static/web-vitals.js", "-assets"]]) {
+    const asked = shorten(new URL(SITE + "/nb" + canon)), back = m.route(asked.href);
+    ok(back.target.pathname === canon && back.host === `${r}${host}.i.posthog.com`, "round trip " + canon + " -> " + asked.pathname + " -> " + back.target);
+    ok(!/\/i\/v0\/e\/|\/$/.test(asked.pathname + (host ? ".js" : "")), "a blockable path is asked for: " + asked.pathname);
+  }
+  ok(m.route(SITE + "/nb/a.js").target.href === `https://${r}-assets.i.posthog.com/static/array.js`, "the SDK under its short name");
+  const cases = [["/nb/n?compression=gzip-js", `${r}.i.posthog.com`, "/e/?compression=gzip-js"], ["/nb/e/", `${r}.i.posthog.com`, "/e/"], ["/nb/constructor", `${r}.i.posthog.com`, "/constructor"], ["/e/static/array.js", `${r}-assets.i.posthog.com`, "/static/array.js"], ["/e/array/phc_x/config.js", `${r}-assets.i.posthog.com`, "/array/phc_x/config.js"],
     ["/e/e/?ip=1&_=2", `${r}.i.posthog.com`, "/e/?ip=1&_=2"], ["/e/i/v0/e/", `${r}.i.posthog.com`, "/i/v0/e/"], ["/e/s/", `${r}.i.posthog.com`, "/s/"], ["/e/flags/?v=2", `${r}.i.posthog.com`, "/flags/?v=2"], ["/e", `${r}.i.posthog.com`, "/"]];
   for (const [from, host, to] of cases) {
     const x = m.route(SITE + from);
     ok(x.host === host && x.target.host === host && x.target.pathname + x.target.search === to, `route ${from} -> ${x.target}`);
   }
-  for (const bad of ["/e//evil.example/x", "/e/https://evil.example/", "/e/\\\\evil.example/x", "/e/@evil.example/", "/e/%2F%2Fevil.example", "/e/static/..%2F..%2Fx", "/e/?url=https://evil.example"]) {
+  for (const bad of ["/e//evil.example/x", "/e/https://evil.example/", "/e/\\\\evil.example/x", "/e/@evil.example/", "/e/%2F%2Fevil.example", "/e/static/..%2F..%2Fx", "/e/?url=https://evil.example", "/nb//evil.example/x", "/nb/__proto__"]) {
     const t = m.route(SITE + bad).target;
     ok(t.protocol === "https:" && /^(eu|us)(-assets)?\.i\.posthog\.com$/.test(t.host) && !t.username, "proxy must stay on PostHog: " + bad + " -> " + t);
   }
@@ -54,11 +64,49 @@ async function proxy() {
   } finally { global.fetch = real; delete global.caches; }
 }
 
+async function counter() {
+  where = "human counter";
+  const src = read("tools/counter/worker.mjs");
+  const m = await import("data:text/javascript;base64," + Buffer.from(src).toString("base64"));
+  const rows = [], env = { DAILY_SALT_SECRET: "salt-one", HUMANS: { writeDataPoint: row => rows.push(row) } };
+  const phone = "Mozilla/5.0 (Linux; Android 14; CUBOT X70) AppleWebKit/537.36 Chrome/131.0 Mobile Safari/537.36", ip = "203.0.113.7";
+  const hit = async (body, head = {}, e = env, method = "POST") => {
+    const h = { origin: SITE, "user-agent": phone, "cf-connecting-ip": ip, "content-length": String(Buffer.byteLength(body)), ...head };
+    for (const k in h) if (h[k] === null) delete h[k];
+    const req = new Request(SITE + "/here", { method, headers: h, body: method === "POST" ? body : undefined });
+    Object.defineProperty(req, "cf", { value: { country: "IN" } });
+    return (await m.default.fetch(req, e)).status;
+  };
+  const real = Date.now;
+  try {
+    Date.now = () => Date.UTC(2027, 0, 9, 18, 0);   /* 23:30 on the 9th in India */
+    ok(await hit("/mlt/endterm/") === 204 && rows.length === 1, "one row for one visit");
+    const [code] = rows[0].indexes;
+    ok(/^[0-9a-f]{64}$/.test(code) && JSON.stringify(rows[0].blobs) === JSON.stringify(["2027-01-09", "/mlt/endterm/", "IN", "mobile", "mlt"]) && rows[0].indexes.length === 1, "row " + JSON.stringify(rows[0]));
+    ok(!JSON.stringify(rows).includes(ip) && !JSON.stringify(rows).includes("CUBOT") && !JSON.stringify(rows).includes("salt-one"), "no address, browser name or secret is stored");
+    await hit("/"); ok(rows[1].indexes[0] === code && rows[1].blobs[4] === "home", "the same browser is one person all day");
+    await hit("/", { "cf-connecting-ip": "203.0.113.8" }); ok(rows[2].indexes[0] !== code, "another address is another person");
+    await hit("/", {}, { ...env, DAILY_SALT_SECRET: "salt-two" }); ok(rows[3].indexes[0] !== code, "the secret changes the code");
+    Date.now = () => Date.UTC(2027, 0, 9, 19, 0);   /* 00:30 on the 10th in India */
+    await hit("/"); ok(rows[4].indexes[0] !== code && rows[4].blobs[0] === "2027-01-10", "a new Indian day, a new code");
+    await hit("/?email=me@example.com"); ok(rows[5].blobs[1] === "/other", "only a plain path is kept: " + rows[5].blobs[1]);
+    ok(m.device("Mozilla/5.0 (Windows NT 10.0)") === "desktop" && m.device("Mozilla/5.0 (iPad; CPU OS 17)") === "tablet", "device classes");
+    rows.length = 0;
+    for (const ua of ["Googlebot/2.1", "Mozilla/5.0 (compatible; Discordbot/2.0)", "WhatsApp/2.23.20.0", "facebookexternalhit/1.1", "Mozilla/5.0 HeadlessChrome/131.0", "curl/8.4.0", "python-requests/2.31", "Twitterbot/1.0"]) await hit("/", { "user-agent": ua });
+    await hit("/", { origin: "https://elsewhere.example" }); await hit("/", { origin: null }); await hit("/", { "user-agent": null }); await hit("/", { "cf-connecting-ip": null });
+    await hit("/" + "a".repeat(300)); await hit("/", {}, env, "GET");
+    ok(rows.length === 0, "bots, outside posts and oversized bodies are not counted: " + JSON.stringify(rows.map(x => x.blobs)));
+    ok(await hit("/", {}, { HUMANS: env.HUMANS }) === 503 && rows.length === 0, "no secret, no row");
+  } finally { Date.now = real; }
+  const conf = read("tools/counter/wrangler.toml");
+  ok(/pattern = "nerdhub\.tech\/here"/.test(conf) && /binding = "HUMANS"/.test(conf) && /enabled = false/.test(conf) && !/DAILY_SALT_SECRET\s*=/.test(conf), "route, dataset, logs off and no secret in the file");
+}
+
 function worker() {
   where = "service worker";
   const on = {}, ctx = vm.createContext({ self: { addEventListener: (k, f) => { on[k] = f; }, location: { origin: SITE } }, URL, caches: {}, fetch() {}, Response, Request, Promise });
   vm.runInContext(read("sw.js"), ctx);
-  for (const u of ["/e/static/array.js", "/e/array/k/config.js", "/e/flags/"]) {
+  for (const u of ["/nb/a.js", "/nb/array/k/config.js", "/e/static/array.js", "/here"]) {
     let touched = false;
     on.fetch({ request: { method: "GET", url: SITE + u, mode: "cors", headers: new Headers() }, respondWith() { touched = true; }, waitUntil() {} });
     ok(!touched, "worker left alone: " + u);
@@ -205,7 +253,7 @@ async function browser() {
       const reply = (body, type, code) => send("Fetch.fulfillRequest", { requestId: p.requestId, responseCode: code || 200, responseHeaders: [{ name: "Content-Type", value: type }, { name: "Access-Control-Allow-Origin", value: "*" }], body: Buffer.from(body).toString("base64") }).catch(() => {});
       if (u.host === "www.gstatic.com") return reply(FIREBASE[u.pathname.split("/").pop()] || "", "text/javascript");
       if (u.hostname !== "nerdhub.tech" && u.hostname !== "127.0.0.1") return send("Fetch.failRequest", { requestId: p.requestId, errorReason: "InternetDisconnected" }).catch(() => {});
-      if (u.pathname === "/e/static/array.js") return reply(FAKE_SDK, "text/javascript");
+      if (u.pathname === "/nb/a.js") return reply(FAKE_SDK, "text/javascript");
       let f = path.join(SERVED, decodeURIComponent(u.pathname));
       if (u.pathname.endsWith("/")) f = path.join(f, "index.html");
       if (!f.startsWith(SERVED + path.sep) || !fs.existsSync(f)) return u.pathname.endsWith("/") ? reply(read("404.html"), "text/html", 404) : reply("not found", "text/plain", 404);
@@ -218,6 +266,12 @@ async function browser() {
   };
   await send("Fetch.enable", { patterns: [{ urlPattern: "*" }] });
   for (const d of ["Page.enable", "Runtime.enable"]) await send(d);
+  /* the visitor beacon is noted instead of sent. This headless browser says it is automated, which the wrapper skips, so it is
+   * told not to unless a check asks for a bot; a check can also put the page out of view. */
+  await send("Page.addScriptToEvaluateOnNewDocument", { source: `(function(){var flag=function(k){try{return sessionStorage.getItem(k)}catch(e){return null}};
+    Object.defineProperty(Navigator.prototype,'webdriver',{configurable:true,get:function(){return !!flag('__bot')}});
+    Object.defineProperty(Document.prototype,'visibilityState',{configurable:true,get:function(){return flag('__hidden')?'hidden':'visible'}});
+    navigator.sendBeacon=function(u,b){if(u==='/here'){var a=JSON.parse(flag('__here')||'[]');a.push(b);sessionStorage.setItem('__here',JSON.stringify(a))}return true}})()` });
   /* no service worker: its own requests would not pass through this harness */
   await send("Page.addScriptToEvaluateOnNewDocument", { source: "delete Navigator.prototype.serviceWorker;" });
   /* sync.js loads Firebase only where a sign-in is stored, so these pages get one for the stand-in SDK */
@@ -242,10 +296,11 @@ async function browser() {
   for (const [s, [start, submit]] of Object.entries(SUBJECTS)) {
     where = s;
     await go(`${SITE}/${s}/`); await until("!!window.__cfg", "SDK configured");
+    ok(await ev("__cfg.rewriteRequestPath(new URL(location.origin+'/nb/i/v0/e/?ip=1')).href===location.origin+'/nb/m?ip=1'"), "event paths are asked for by their short names");
     ok(await ev('__cfg.session_recording.blockSelector === ".nw-private"'), "private writing tools excluded from replay");
     ok(await ev("__cfg.session_recording.sampleRate === 0 && __cfg.disable_session_recording"), "replay is disabled");
     const cfg = await ev("({h:__cfg.api_host,u:__cfg.ui_host,p:__cfg.person_profiles,m:__cfg.session_recording.maskAllInputs,s:__cfg.persistence,a:__cfg.autocapture,l:__cfg.capture_pageleave,c:__cfg.enable_recording_console_log,f:__cfg.capture_performance})");
-    ok(cfg.h === "/e" && /^https:\/\/(eu|us)\.posthog\.com$/.test(cfg.u) && cfg.p === "identified_only" && cfg.m === true && cfg.s === "localStorage+cookie" && cfg.a && cfg.l && cfg.c === false && cfg.f.web_vitals === true && cfg.f.network_timing === false, "config " + JSON.stringify(cfg));
+    ok(cfg.h === "/nb" && /^https:\/\/(eu|us)\.posthog\.com$/.test(cfg.u) && cfg.p === "identified_only" && cfg.m === true && cfg.s === "localStorage+cookie" && cfg.a && cfg.l && cfg.c === false && cfg.f.web_vitals === true && cfg.f.network_timing === false, "config " + JSON.stringify(cfg));
     await until("JSON.parse(sessionStorage.getItem('__ph')||'[]').some(function(x){return x[1].event==='subject_opened'})", "subject_opened");
     ok((await events("subject_opened"))[0]?.subject === s, "subject_opened names the subject");
     await clear(); await hash("#mock");
@@ -318,6 +373,31 @@ async function browser() {
     await ev("localStorage.clear(),sessionStorage.clear(),true");
   }
 
+  where = "visitor beacon";
+  const beacons = async () => JSON.parse(await ev("sessionStorage.getItem('__here')||'[]'"));
+  const press = async () => { for (const type of ["keyDown", "keyUp"]) await send("Input.dispatchKeyEvent", { type, key: "Shift", code: "ShiftLeft", windowsVirtualKeyCode: 16 }); };
+  /* go() settles first; a fresh page is opened here so that the two seconds are still to come */
+  const fresh = async (flags = "") => {
+    await ev(`(sessionStorage.clear(),${JSON.stringify(flags)}&&sessionStorage.setItem(${JSON.stringify(flags)},'1'),true)`);
+    const tag = "b=" + (++n);
+    await send("Page.navigate", { url: `${SITE}/mlf/?${tag}` });
+    await until(`location.search.includes('${tag}')&&document.readyState==='complete'&&!!window.__cfg`, "beacon page");
+  };
+  await fresh(); await ev("document.dispatchEvent(new KeyboardEvent('keydown',{key:'x',bubbles:true})),dispatchEvent(new Event('pointerdown')),true");
+  ok((await beacons()).length === 0, "nothing at once, and a scripted event counts for nothing: " + JSON.stringify(await beacons()));
+  await until("!!sessionStorage.getItem('__here')", "a beacon after two seconds in view");
+  await press(); await sleep(100);
+  ok(JSON.stringify(await beacons()) === '["/mlf/"]', "once per page load, the path only " + JSON.stringify(await beacons()));
+  await fresh(); await press(); await sleep(100);
+  ok((await beacons()).length === 1, "a key counts at once");
+  await fresh("__hidden"); await press(); await sleep(2400);
+  ok((await beacons()).length === 0, "a page out of view is not counted");
+  await ev("sessionStorage.removeItem('__hidden'),document.dispatchEvent(new Event('visibilitychange')),true");
+  await until("!!sessionStorage.getItem('__here')", "counted once it is looked at");
+  await fresh("__bot"); await press(); await sleep(2400);
+  ok((await beacons()).length === 0, "an automated browser is not counted");
+  await ev("sessionStorage.clear(),true");
+
   where = "hub";
   await go(`${SITE}/?inv=ABCDEFGH`); await until("!!window.__cfg&&!!document.querySelector('.page-share')", "hub ready");
   await ev("navigator.share=undefined,document.querySelector('.page-share').click(),true"); await settle(300);
@@ -343,8 +423,10 @@ async function browser() {
 
   const quiet = async (url, label, setKey) => {
     where = label; requests = []; key = setKey || KEY;
-    await go(url); await sleep(800);
-    ok(!requests.some(u => new URL(u).pathname.startsWith("/e/")), "request to the proxy");
+    await ev("sessionStorage.removeItem('__here'),true");
+    await go(url); await press(); await sleep(800);
+    ok(!requests.some(u => /^\/(e|nb|here)(\/|$)/.test(new URL(u).pathname)), "request to the proxy or counter");
+    ok((await beacons()).length === 0, "a visitor beacon where analytics is off: " + JSON.stringify(await beacons()));
     ok(!(await ev("!!window.__cfg||!!window.posthog")), "SDK set up");
     ok(await ev("!window.nhTrack||(nhTrack('y'),nhIdentify('u'),true)"), "calls are harmless");
   };
@@ -359,6 +441,7 @@ async function browser() {
 
 (async () => {
   await proxy();
+  await counter();
   worker();
   statics();
   if (!CHROME) { console.error("No Chrome found; set CHROME=/path/to/chrome"); process.exit(2); }

@@ -99,8 +99,14 @@
     body:has(.nh-modal,.nh-palette.is-open,[data-drawer-open]) #nw { display:none }
     @media screen and (max-width:720px) {
       #nw .nw-bar { left:0!important; right:0!important; top:auto!important; bottom:0!important; transform:none!important;
-        border-radius:14px 14px 0 0; overflow-x:auto; justify-content:flex-start; padding:6px 8px calc(8px + env(safe-area-inset-bottom)) }
+        border-radius:14px 14px 0 0; flex-wrap:wrap; justify-content:center; gap:4px; padding:6px 8px calc(8px + env(safe-area-inset-bottom)) }
       #nw .nw-bar .nw-drag { display:none }
+      /* two rows, nothing to swipe: the tools and Close, then the colours and the rest */
+      #nw .nw-group { padding-inline:0; border-left:0 }
+      #nw .nw-acts { display:contents }
+      #nw .nw-bar [data-nw="close"] { order:1 }
+      #nw .nw-swatches, #nw .nw-acts button:not([data-nw="close"]) { order:3 }
+      #nw .nw-bar:not([data-folded="1"])::after { content:""; order:2; flex-basis:100% }
     }
     @media print { #nw { display:none!important } }
   `;

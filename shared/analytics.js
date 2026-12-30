@@ -1,4 +1,4 @@
-/* Product analytics (PostHog), reached only through our own /e/ proxy (functions/e/[[path]].js).
+/* Product analytics (PostHog), reached only through our own /nb/ proxy (functions/nb/[[path]].js).
  *
  *  window.nhTrack(event, props)   window.nhIdentify(uid, traits)   (uid null = signed out)
  *
@@ -8,11 +8,12 @@
  *    tags are kept. Traits of a signed-in account are an allow-list.
  *  - Nothing here may break a study feature: every entry point swallows its own errors.
  *  - ?analytics=off turns it off in this browser (?analytics=on turns it back on).
+ *  - Also sends one count per page load to /here (tools/counter/worker.mjs), under the same conditions.
  *  - Disclosed in /privacy.html: change both together. */
 (function () {
   "use strict";
 
-  /* ---------- config: the only two lines to edit (REGION also in functions/e/[[path]].js) ---------- */
+  /* ---------- config: the only two lines to edit (REGION also in functions/nb/[[path]].js) ---------- */
   var KEY = "phc_BN4so5twehKdfVxGS7acZmouUnbt99stmdeQZRojtvba";   /* PostHog project token: public and write-only; nothing loads without one */
   var REGION = "eu";            /* "eu" or "us" */
 
@@ -62,6 +63,20 @@
     return out;
   }
   /* scrub:end */
+
+  /* ---------- one count per page load, only for a page someone is looking at: after two seconds in view, or a touch or key ---------- */
+  var counted = false, dwell = 0;
+  function count(e) {
+    if (counted || document.visibilityState !== "visible" || navigator.webdriver || store(OFF) || (e && e.isTrusted === false)) return;
+    counted = true;
+    clearTimeout(dwell);
+    try { navigator.sendBeacon("/here", location.pathname); } catch (err) {}
+  }
+  function linger() { clearTimeout(dwell); if (document.visibilityState === "visible") dwell = setTimeout(count, 2000); }
+  window.addEventListener("pointerdown", count, true);
+  window.addEventListener("keydown", count, true);
+  document.addEventListener("visibilitychange", linger);
+  linger();
 
   /* ---------- where this is ---------- */
   /* catalog:routes */ var ROUTES = [["pdsa/","pdsa","q2","legacy"],["pdsa/et/","pdsa","et","v1"],["mlt/q1/","mlt","q1","v1"],["mlt/","mlt","q2","legacy"],["mlt/endterm/","mlt","et","v1"],["mad1/","mad1","q2","legacy"],["mad1/et/","mad1","et","v1"],["mlf/q1/","mlf","q1","v1"],["mlf/","mlf","q2","legacy"],["mlf/et/","mlf","et","v1"],["java/","java","q2","legacy"],["java/et/","java","et","v1"],["math2/et/","math2","et","v1"],["stats1/et/","stats1","et","v1"],["math1/et/","math1","et","v1"],["stats2/et/","stats2","et","v1"],["ct/et/","ct","et","v1"],["dbms/et/","dbms","et","v1"],["python/et/","python","et","v1"],["tds/et/","tds","et","v1"],["sc/et/","sc","et","v1"],["ba/et/","ba","et","v1"],["bdm/et/","bdm","et","v1"],["english1/et/","english1","et","v1"],["english2/et/","english2","et","v1"],["mlp/et/","mlp","et","v1"],["mad2/et/","mad2","et","v1"]]; /* end catalog:routes */
@@ -313,11 +328,17 @@
   });
 
   /* ---------- load the SDK (the queue format posthog-js's own snippet uses) ---------- */
+  var SHORT = { e: "n", "i/v0/e": "m", s: "r", flags: "f" };   /* the proxy's CANON, the other way round */
+  function shorten(url) {
+    url.pathname = url.pathname.replace(/^\/nb\/(e|i\/v0\/e|s|flags)\/$/, function (all, name) { return "/nb/" + SHORT[name]; });
+    return url;
+  }
   try {
     var stub = window.posthog = window.posthog || [];
     stub.__SV = 1;
     stub._i = [[KEY, {
-      api_host: "/e",
+      api_host: "/nb",
+      rewriteRequestPath: shorten,
       ui_host: "https://" + REGION + ".posthog.com",
       person_profiles: "identified_only",
       capture_pageview: true,
@@ -345,7 +366,7 @@
       }
     }, "posthog"]];
     var s = document.createElement("script");
-    s.src = "/e/static/array.js"; s.async = true;
+    s.src = "/nb/a.js"; s.async = true;
     s.onerror = function () { window.nhTrack = window.nhIdentify = noop; waiting = []; };   /* blocked or offline */
     document.head.appendChild(s);
   } catch (e) {}
