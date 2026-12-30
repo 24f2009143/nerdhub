@@ -259,6 +259,28 @@ test("a card with a link offers Copy link; a mock and a read-only card do not", 
   assert.ok(!h.includes(link.url), "the address is not printed on the card");
   for (const o of [{ mode: "mock" }, { mode: "pyq", readonly: true }, { mode: "pyq", link: null }]) assert.ok(!Q.html(q, Q.newState(), Object.assign({ seed: 7, link }, o)).includes('data-act="link"'));
 });
+test("Send this question appears once it is answered or revealed, never in a mock, a lesson board or a read-only card", () => {
+  const send = () => null, q = mcq(NOTES), open = Q.newState(), done = Object.assign(Q.newState(), { phase: "done", shown: true });
+  assert.ok(!Q.html(q, open, { mode: "pyq", seed: 7, send }).includes('data-act="send"'), "not before an answer");
+  assert.ok(Q.html(q, done, { mode: "pyq", seed: 7, send }).includes('data-act="send">Send this question</button>'));
+  for (const o of [{ mode: "mock" }, { mode: "pyq", readonly: true }, { mode: "pyq", bare: true }, { mode: "pyq", send: null }]) assert.ok(!Q.html(q, done, Object.assign({ seed: 7, send }, o)).includes('data-act="send"'), JSON.stringify(o));
+});
+test("a sent question carries its printed label, and a reserved one is never sent", async () => {
+  const U = surface("_ui"), app = makeApp(), real = Q.mount, got = [], sent = [];
+  app.win = { location: { origin: "https://example.test", pathname: "/course/" }, NH_FP: { share: (url, text) => sent.push([url, text]) } };
+  app.manifest.short = "Course";
+  Q.mount = (host, q, o) => { got.push(o.send); return {}; };
+  try {
+    const past = app.pyqsFor("t1", "e1")[0];
+    U.mountQuestion(app, {}, past, { mode: "pyq" });
+    got[0]();
+    assert.equal(sent[0][0], "https://example.test/course/#pyq/e1:1");
+    assert.ok(sent[0][1].startsWith("Can you solve this one? Course ") && sent[0][1].includes(past.paper + (past.qno ? " · Q" + past.qno : "") + "."), sent[0][1]);
+    app.isReserved = () => true;
+    U.mountQuestion(app, {}, past, { mode: "pyq" });
+    assert.equal(got[1], null);
+  } finally { Q.mount = real; }
+});
 test("the pencil sits in a question's own row of buttons, only where the page can draw, and never in a lesson step's card", () => {
   const card = (o) => Q.html(mcq(null), Q.newState(), Object.assign({ mode: "pyq", seed: 7 }, o));
   assert.ok(!card().includes("nh-drawb"), "a page without shared/writing.js has no dead button");
@@ -320,4 +342,40 @@ test("top-nav Cheat sheet loads teacher board slides and renders unmatched slide
   assert.match(h, /KKT conditions/, "surfaces unmatched slide");
   assert.match(h, /data-card="t1:slide-1"[^>]*data-topic="t1"[^>]*data-pinned="0"/, "marks slide for topic and pin filtering");
   assert.equal((h.match(/KKT conditions/g) || []).length, 1, "does not duplicate slide");
+});
+
+test("the course home lists its papers newest first, naming a reserved one as the mock without showing a question", () => {
+  const app = makeApp();
+  app.data.counts.exams.e1.papers = ["2024 Mar 24", "2025 Aug 03"];
+  app.data.counts.exams.e1.paperMarks = { "2024 Mar 24": 2, "2025 Aug 03": 6 };
+  app.protectedPapers = () => ["2025 Aug 03"];
+  const h = surface("home").render(ctxFor(app, "#home")).html, list = h.slice(h.indexOf('class="nh-papers"'), h.indexOf("</section>", h.indexOf('class="nh-papers"')));
+  assert.ok(list.indexOf("2025 Aug 03") < list.indexOf("2024 Mar 24"), "newest first");
+  assert.ok(/data-mock href="[^"]*paper\/[^"]*\/all"><b>2025 Aug 03<\/b> <span>your mock/.test(list), list);
+  assert.ok(list.includes("<b>2024 Mar 24</b> <span>2 marks"), list);
+  assert.ok(!list.includes("PYQ "), "no question text");
+});
+test("#paper/<paper>/all is the whole paper in question order, and asks before opening a reserved one", () => {
+  const app = makeApp(), run = surface("run"), name = encodeURIComponent("2025 Aug 03");
+  const whole = run.render(ctxFor(app, "#paper/" + name + "/all"));
+  assert.ok(whole.title === "The 2025 Aug 03 paper" && whole.html.includes("3 questions") && whole.html.includes("What to solve first") && !whole.html.includes("on this topic"), whole.html);
+  app.protectedPapers = () => ["2025 Aug 03"];
+  app.reservedPapers = () => ["2025 Aug 03"];
+  const kept = run.render(ctxFor(app, "#paper/" + name + "/all"));
+  assert.ok(kept.html.includes('data-a="show"') && !kept.html.includes("data-slot") && kept.html.includes("Keep it unseen"), kept.html);
+});
+
+test("24h Panic leads with topics, formulas and traps, can be jumped about, and keeps the checklist last until the last day", () => {
+  const order = app => {
+    const h = surface("panic").render(ctxFor(app, "#panic")).html, at = text => h.indexOf(text);
+    return { h, topics: at('id="nh-p-topics"'), check: at('id="nh-p-check"'), jumps: at('aria-label="On this page"'), formulas: at('id="nh-p-formulas"'), traps: at('id="nh-p-traps"'), papers: at('id="nh-p-papers"') };
+  };
+  const early = order(makeApp({ examDate: "2026-12-20" }));
+  assert.ok(early.jumps > 0 && early.jumps < early.topics && early.topics < early.traps && early.traps < early.papers && early.papers < early.check, JSON.stringify([early.jumps, early.topics, early.traps, early.papers, early.check]));
+  assert.ok(early.formulas < 0 || (early.topics < early.formulas && early.formulas < early.traps), "formulas sit between topics and traps");
+  for (const id of early.h.match(/data-jump="[a-z]+"/g)) assert.ok(early.h.includes('id="nh-p-' + id.slice(11, -1) + '"'), id + " leads somewhere");
+  const app = makeApp();
+  app.examClock = () => ({ days: 1, state: "soon" });
+  const eve = order(app);
+  assert.ok(eve.check > eve.jumps && eve.check < eve.topics, "on the last day the checklist comes first");
 });

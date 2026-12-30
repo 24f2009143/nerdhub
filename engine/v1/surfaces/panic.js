@@ -67,7 +67,7 @@
       if (tex || means) all.push('<li><b>' + inline(tex) + "</b>" + (means ? "<span>" + inline(means) + "</span>" : "") + "<small>" + esc(r.m.short || r.m.name) + "</small></li>");
     }));
     if (!all.length) return "";
-    return '<h2>Formula strip</h2><ul class="nh-fstrip">' + all.slice(0, STRIP_SHOWN).join("") + "</ul>"
+    return '<h2 id="nh-p-formulas" tabindex="-1">Formula strip</h2><ul class="nh-fstrip">' + all.slice(0, STRIP_SHOWN).join("") + "</ul>"
       + (all.length > STRIP_SHOWN ? '<details class="nh-fold"><summary>The other ' + (all.length - STRIP_SHOWN) + '</summary><ul class="nh-fstrip">' + all.slice(STRIP_SHOWN).join("") + "</ul></details>" : "");
   }
   const fold = (title, note, inner, open) => '<details class="nh-fold"' + (open ? " open" : "") + "><summary>" + esc(title) + ' <span class="nh-small nh-muted">' + esc(note) + "</span></summary>" + inner + "</details>";
@@ -171,23 +171,28 @@
       h += '<div class="nh-row nh-no-print nh-gap"><button type="button" class="nh-btn nh-btn-sm" data-a="lock" aria-pressed="' + locked + '">' + (locked ? "Locked: no new content" : "Lock: no new content") + '</button><span class="nh-small nh-muted">Hides the other topics and the papers, so the last hours stay revision.</span></div>';
       h += '<p class="nh-notice nh-lock-note" data-r="lock-note"' + (locked ? "" : " hidden") + ">Only revision is shown: traps, methods and your mistakes. New topics and papers are hidden until you unlock.</p>";
       const notes = W.rows.some(r => hasNotes(app.data.topics[r.id]));
-      h += missedHtml(app, missedTraps(app, exam));
-      h += checklistHtml(app, exam, notes);
-      h += stripHtml(app, W.rows);
-      h += "<h2>" + (st.history ? "Where your next minutes earn most" : "Top topics: 80% of past marks") + "</h2>"
+      /* what a crammer came for first: the topics, the formulas, the traps. The checklist is for the day itself. */
+      const lastDay = days !== null && days !== undefined && days >= 0 && days <= 1;
+      const strip = stripHtml(app, W.rows), missed = missedHtml(app, missedTraps(app, exam)), check = checklistHtml(app, exam, notes).replace("<h2>", '<h2 id="nh-p-check" tabindex="-1">');
+      const jump = (to, text, fresh) => '<button type="button" class="nh-chip" data-jump="' + to + '"' + (fresh ? ' data-new="1"' : "") + ">" + text + "</button>";
+      h += '<nav class="nh-chips nh-jumps nh-no-print" aria-label="On this page">' + jump("topics", "Top topics") + (strip ? jump("formulas", "Formulas") : "") + (notes ? jump("traps", "Traps") + jump("methods", "Methods") : "") + jump("papers", "Papers", true) + jump("check", "Checklist") + "</nav>";
+      if (lastDay) h += check;
+      h += '<h2 id="nh-p-topics" tabindex="-1">' + (st.history ? "Where your next minutes earn most" : "Top topics: 80% of past marks") + "</h2>"
         + '<p data-r="held">' + (st.history ? "<b>" + R.fmt(held) + "</b> of " + R.fmt(W.total) + " past marks held, <b>" + R.fmt(W.total - held) + "</b> at risk. Topics are in order of marks gained per minute, going by your answers." : "Nothing answered yet, so every mark is at risk and topics are in order of past marks.") + "</p>";
       h += '<div class="nh-cover" data-total="' + W.total + '"><p><b data-r="covered-pct">' + pc(covered, W.total) + "%</b> of past marks revised so far. Tick Revised on a topic as you finish it; the goal is the first " + pc(W.run, W.total) + "%.</p>" + U.meter(pc(covered, W.total), pc(covered, W.total) + " percent of past marks revised") + "</div>";
       h += "<p><b>" + core80.length + " of " + W.rows.length + " topics carry " + pc(W.run, W.total) + "% of " + R.fmt(W.total) + " past-paper marks.</b> Do them in this order.</p>";
       h += '<ol class="nh-grid nh-flush">' + core80.map((r, i) => topicRow(app, ctx, r, i, W.total, before_[i], doneSet)).join("") + "</ol>";
       if (rest.length) h += '<div data-new="1">' + fold("The remaining " + pc(W.total - W.run, W.total) + "%", R.plural(rest.length, "topic"), '<ol class="nh-grid nh-flush">' + rest.map((r, i) => topicRow(app, ctx, r, i + W.cut, W.total, before_[i + W.cut], doneSet)).join("") + "</ol>") + "</div>";
+      h += strip;
+      h += missed.replace("<h2>", notes && missed ? '<h2 id="nh-p-traps" tabindex="-1">' : "<h2>");
       if (!notes) h += "<h2>Traps and methods</h2>" + U.notice("Trap sheets and method cards are coming with the lessons.");
-      else h += "<h2>Traps and where rules break</h2>" + W.rows.map((r, i) => { const d = trapData(app.data.topics[r.id]); return fold(r.m.name, d.traps.length + " traps · " + d.twists.length + " twists · " + d.contrasts.length + " look-alikes", '<div data-fill="trap" data-topic="' + esc(r.id) + '"></div>', i === 0); }).join("");
-      if (notes) h += "<h2>Quick method strip</h2>" + W.rows.map((r, i) => { const t = app.data.topics[r.id]; return fold(r.m.short || r.m.name, (t.methodCards || []).length + " methods · " + ((t.remember || {}).formulas || []).length + " rules", '<div data-fill="cheat" data-topic="' + esc(r.id) + '"></div>', i === 0); }).join("");
-      h += '<div data-new="1"><h2>The latest ' + PAPERS + " papers</h2>";
+      else h += "<h2" + (missed ? "" : ' id="nh-p-traps" tabindex="-1"') + ">Traps and where rules break</h2>" + W.rows.map((r, i) => { const d = trapData(app.data.topics[r.id]); return fold(r.m.name, d.traps.length + " traps · " + d.twists.length + " twists · " + d.contrasts.length + " look-alikes", '<div data-fill="trap" data-topic="' + esc(r.id) + '"></div>', i === 0); }).join("");
+      if (notes) h += '<h2 id="nh-p-methods" tabindex="-1">Quick method strip</h2>' + W.rows.map((r, i) => { const t = app.data.topics[r.id]; return fold(r.m.short || r.m.name, (t.methodCards || []).length + " methods · " + ((t.remember || {}).formulas || []).length + " rules", '<div data-fill="cheat" data-topic="' + esc(r.id) + '"></div>', i === 0); }).join("");
+      h += '<div data-new="1"><h2 id="nh-p-papers" tabindex="-1">The latest ' + PAPERS + " papers</h2>";
       if (reserved.length) h += "<p>" + reserved.map(name => '<a href="' + esc(app.href("paper", { paper: name })) + '">' + (reserved.length > 1 ? "Open the reserved " + esc(name) + " paper separately" : "Open the reserved paper separately") + "</a>").join("<br>") + "</p>";
       if (!papers.length) h += U.empty("No papers are listed for this exam yet.");
       else h += '<div class="nh-paper-bar" role="group" aria-label="Choose a paper">' + papers.slice(0, PAPERS).map(p => '<button type="button" class="nh-chip" data-paper="' + esc(p.paper) + '" aria-pressed="false">' + esc(p.paper) + " · " + (p.paper === latest ? (isOpen(ctx.state, exam) ? "latest, unlocked" : "latest, locked") : R.plural(p.n, "question") + ", " + R.plural(p.marks, "mark")) + "</button>").join("") + '</div><div data-r="sprint"><p class="nh-muted">Pick a paper to work through it here, question by question.</p></div>';
-      h += "</div></div>";
+      h += "</div>" + (lastDay ? "" : check) + "</div>";
       return {
         title: "24h Panic", html: h,
         mount(root) {
@@ -196,6 +201,8 @@
           let tick = null, tickLi = null;
           const stopTimer = () => { if (tick) { win.clearInterval(tick); tick = null; } if (tickLi) { const b = tickLi.querySelector('[data-a="timer"]'); b.textContent = "Start " + tickLi.dataset.min + " min"; tickLi = null; } };
           root.addEventListener("click", e => {
+            const j = e.target.closest("[data-jump]");
+            if (j) { const to = root.querySelector("#nh-p-" + j.dataset.jump); if (to) { to.focus({ preventScroll: true }); to.scrollIntoView({ block: "start" }); } return; }
             const t = e.target.closest('[data-a="timer"]'), lk = e.target.closest('[data-a="lock"]');
             if (lk) { const on = lk.getAttribute("aria-pressed") !== "true"; lk.setAttribute("aria-pressed", String(on)); lk.textContent = on ? "Locked: no new content" : "Lock: no new content"; wrap.dataset.locked = String(on); root.querySelector('[data-r="lock-note"]').hidden = !on; app.setPref("panicLock", on); return; }
             if (!t) return;

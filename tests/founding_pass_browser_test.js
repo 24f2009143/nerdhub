@@ -164,6 +164,16 @@ class CDP {
       await nav("/");   /* same origin: start each page from empty storage */
       await ev("localStorage.clear(),true");
 
+      /* --- a first visit: Share, and no invite pill until three questions are right --- */
+      await nav(base + hash);
+      ok(await ev("document.querySelector('.fp-pill').hidden && !document.querySelector('.fp-pill').getBoundingClientRect().width && document.querySelector('.fp-share').getBoundingClientRect().width>0"), "first visit: Share, but no invite pill");
+      await ev(`localStorage.setItem('nerdhub:zz-seed:v1', JSON.stringify({ans:{a:{ok:true},b:{ok:true}}})), document.body.click(), true`);
+      await sleep(700);
+      ok(await ev("document.querySelector('.fp-pill').hidden"), "two right answers are not yet enough");
+      await ev(`localStorage.setItem('nerdhub:zz-seed:v1', JSON.stringify({ans:{a:{ok:true},b:{ok:true},c:{ok:true}}})), document.body.click(), true`);
+      await until("!document.querySelector('.fp-pill').hidden", "the pill arrives with the third right answer");
+      await ev("localStorage.clear(),true");
+
       /* --- anonymous visitor with an invite link and a #hash deep link --- */
       await nav(base + "?inv=" + CODE + "&sub=mlt" + hash);
       ok(await ev("document.querySelector('.fp-pill').textContent") === "Invites · 0/25", "signed-out invite pill");

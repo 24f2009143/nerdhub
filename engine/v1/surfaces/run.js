@@ -1,6 +1,7 @@
 /* A short, chosen set of past questions (1.9.0). Four pages, one shape:
  *   #paper/<paper>          what the student would get on that paper today, the few questions that raise it most, then the rest
  *   #paper/<paper>/<topic>  exactly the questions one topic had on one paper (a square of the topics x paper table)
+ *   #paper/<paper>/all      the whole paper in question order (the course home's list of past papers)
  *   #sprint                 15 minutes, about six questions from the weakest high-mark topics, and a score at the end
  *   #tonight                the questions they were sure about and got wrong; then sleep
  * What goes in each set is core/momentum.js; every question is the ordinary card, saved the ordinary way. */
@@ -70,14 +71,16 @@
 
   /* ---------- one square of the topics x paper table ---------- */
   function paperTopic(ctx) {
-    const app = ctx.app, name = paperName(ctx), id = ctx.route.params.id;
+    const app = ctx.app, name = paperName(ctx), id = ctx.route.params.id, whole = id === "all";
     if (app.protectedPapers && app.protectedPapers(ctx.exam).includes(name)) return paper(ctx);
-    const qs = app.pyqsFor(id, ctx.exam).filter(q => q.paper === name).sort((a, b) => (parseFloat(a.qno) || 0) - (parseFloat(b.qno) || 0)).map(prep);
+    const qs = app.pyqsFor(whole ? null : id, ctx.exam).filter(q => q.paper === name).sort((a, b) => (parseFloat(a.qno) || 0) - (parseFloat(b.qno) || 0)).map(prep);
     if (!qs.length) return missing(app, "No questions here", "The " + esc(name) + " paper has no question on that topic in this exam.");
-    const title = nameOf(app, id) + " on the " + name + " paper";
+    const title = whole ? "The " + name + " paper" : nameOf(app, id) + " on the " + name + " paper";
+    const ways = whole ? '<a class="nh-btn nh-btn-sm" href="' + esc(app.href("paper", { paper: name })) + '">What to solve first</a>'
+      : '<a class="nh-btn nh-btn-sm" href="' + esc(app.href("topic.pyqs", { id })) + '">Every past question on this topic</a><a class="nh-btn nh-btn-sm" href="' + esc(app.href("paper", { paper: name })) + '">The whole paper</a>';
     return {
       title, html: crumbs(app, name) + U.head(title, R.plural(qs.length, "question") + ", " + R.plural(marksOf(qs), "mark") + ".")
-        + '<p class="nh-row"><a class="nh-btn nh-btn-sm" href="' + esc(app.href("topic.pyqs", { id })) + '">Every past question on this topic</a><a class="nh-btn nh-btn-sm" href="' + esc(app.href("paper", { paper: name })) + '">The whole paper</a></p>'
+        + '<p class="nh-row">' + ways + "</p>"
         + qs.map((_, i) => U.slot(i)).join(""),
       mount: root => { const ctls = U.mountAll(app, root, qs, { mode: "pyq" }); return U.questionBar(app, root, () => ctls); }
     };

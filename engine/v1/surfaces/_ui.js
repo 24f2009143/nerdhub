@@ -176,6 +176,15 @@
     /* a past question has a page of its own, in any mode it is shown in; a lesson check or a topic test question has none */
     const at = app.win && app.win.location;
     const link = at && app.copy && q.exam && q.uid && !S.parseUid(q.uid) ? { url: at.origin + at.pathname + app.href("pyq", { id: q.uid }), copy: app.copy } : null;
+    /* "Send this question": the label as the card prints it. A reserved paper's question is never sent on. */
+    const send = link && q.paper && !(app.isReserved && app.isReserved(q)) ? () => {
+      const exam = ((app.manifest.exams || {})[q.exam] || {}).label, course = [app.manifest.short, exam].filter(Boolean).join(" ");
+      const text = "Can you solve this one? " + (course ? course + ", " : "") + q.paper + (q.qno ? " · Q" + q.qno : "") + "." + (q.sol && (q.sol.steps || []).length ? " Free on NerdHub, with worked steps:" : " Free on NerdHub:");
+      /* the site's own Share (shared/founding-pass.js) where the page has it: the phone's share sheet, and an invite code if the sender has one */
+      const site = app.win.NH_FP;
+      if (site && site.share) { site.share(link.url, text); return null; }
+      return app.copy(text + "\n" + link.url);
+    } : null;
     const topic = past && app.data.topics && app.data.topics[q.topic];
     const lesson = topic && lessonFor(topic.sections || [], q), lent = lesson && o.lend !== false && stepperOf(lesson);
     /* what the student does with this card, for analytics: timed from when it first came on screen */
@@ -213,7 +222,7 @@
       lesson: lesson ? app.href("topic.lesson", { id: q.topic, section: lesson.id }) : "",
       lent: lent ? { blocks: [lent], title: lesson.title, href: app.href("topic.lesson", { id: q.topic, section: lesson.id }) } : null,
       view: app.pref ? { get: () => app.pref("solutionView", "split"), set: v => app.setPref("solutionView", v) } : null,
-      link, observe, mode: o.mode || "pyq", secondTry: !!o.secondTry, seed: o.seed != null ? o.seed : app.seed(q), pyq: o.pyq != null ? o.pyq : !!q.exam, conceptName: concept, badges: app.plugins.badgesFor(q),
+      link, send, observe, mode: o.mode || "pyq", secondTry: !!o.secondTry, seed: o.seed != null ? o.seed : app.seed(q), pyq: o.pyq != null ? o.pyq : !!q.exam, conceptName: concept, badges: app.plugins.badgesFor(q),
       state: o.state, keyStatus: !!(app.manifest.officialKeys && q.exam && q.paper), readonly: o.readonly, bare: o.bare, calm: o.calm, onDraw: el => app.math(el), similar, park, tags, confidence: o.confidence,
       pinned: past && app.pins ? () => !!app.pins()[pinKey] : null,
       /* a device-only preference (prefs are never synced); the card itself leaves it out of mocks and tests */

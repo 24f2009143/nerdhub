@@ -137,6 +137,7 @@
     var fixed = { "#panic": "24h Panic", "#proof": "PYQ Proof", "#mock": "Timed paper", "#practice": "Practice", "#mistakes": "My mistakes", "#pinned": "Pinned", "#cards": "Recall cards", "#plan": "Study plan", "#glossary": "Glossary" };
     var head = h.split("/")[0];
     if (head === "#pyq") return "Past question " + h.slice(5);
+    if (head === "#paper" && h.split("/")[1]) { try { return decodeURIComponent(h.split("/")[1]) + " paper"; } catch { return "a past paper"; } }
     if (head.indexOf("#teach-") === 0) return words(head.slice(7)) + " · slide " + (h.split("/")[1] || "1");
     if (fixed[head]) return fixed[head];
     var m = h.match(/^#(?:topic\/|topic-|t-)([^/]+)(?:\/([^/]+))?/);
@@ -158,9 +159,9 @@
     return d + (d === 1 ? " day ago" : " days ago");
   }
 
-  /* hidden until a past question has been answered; then it points at the latest of those subjects */
+  /* hidden on a first visit; then it points at the latest subject with an answered past question or a screen to go back to */
   function drawResume(box, all) {
-    var recent = all.filter(function (s) { return s.attempted; }).sort(function (a, b) { return b.at - a.at; })[0];
+    var recent = all.filter(function (s) { return s.attempted || s.route; }).sort(function (a, b) { return b.at - a.at; })[0];
     box.textContent = "";
     box.hidden = !recent;
     if (!recent) { delete box.dataset.subject; return; }

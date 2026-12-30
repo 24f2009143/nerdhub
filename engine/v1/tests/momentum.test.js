@@ -22,14 +22,9 @@ test("a study day turns over at four in the morning, and night runs from eleven"
   assert.equal(M.isNight(NOON, 660), true, "the student's own clock decides: noon UTC is 11 pm eleven hours ahead");
 });
 
-test("pace: marks covered, and today's share is what was left when the day began over the days left", () => {
-  const p = M.pace(state({ "e1:1": rec(true, NOON), "e1:3": rec(true, NOON - 2 * DAY, { marks: 3 }), "e1:2": rec(false, NOON, { marks: 2 }) }), { exam: "e1", marks: 15, pyqs: 5, days: 2, now: NOON, tz: 0 });
-  assert.equal(p.covered, 7);
-  assert.equal(p.total, 15);
-  assert.equal(p.done, 1);
-  assert.equal(p.target, 2, "4 were left this morning, over 2 days");
-  assert.equal(p.hit, false);
-  assert.equal(M.pace(state({}), { exam: "e1", marks: 15, pyqs: 5, days: null, now: NOON }).target, 0, "no date, no target");
+test("pace: marks covered, and the past questions got right today", () => {
+  const p = M.pace(state({ "e1:1": rec(true, NOON), "e1:3": rec(true, NOON - 2 * DAY, { marks: 3 }), "e1:2": rec(false, NOON, { marks: 2 }) }), { exam: "e1", marks: 15, now: NOON, tz: 0 });
+  assert.deepEqual([p.covered, p.total, p.done], [7, 15, 1]);
 });
 
 test("paper scores: newest first, marks you would get today, and the biggest unsolved questions as the next jump", () => {

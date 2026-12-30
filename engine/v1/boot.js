@@ -26,7 +26,7 @@
 (function (root) {
   "use strict";
   const NH = root.NHEngine = root.NHEngine || {};
-  const VERSION = "1.52.0";   /* bumped on every engine change (M-2.1 rule 4) */
+  const VERSION = "1.54.0";   /* bumped on every engine change (M-2.1 rule 4) */
   const SELF = typeof document !== "undefined" && document.currentScript ? document.currentScript.src : "";
   const CORE = ["adapt", "merge", "quiz", "router", "store", "bank", "render", "select", "data", "plugins", "theme", "exam", "momentum", "pacing", "session", "share", "reading", "report", "topicmap", "spine"];
   /* a route name -> the surface that draws it; the files each surface needs, in the order they must load */
@@ -424,7 +424,7 @@
       if (!a) return;
       const last = prefs().last;
       const back = !!(last && typeof last.hash === "string" && /^#[\w:/%.-]+$/.test(last.hash) && router.parse(last.hash).known && last.hash !== "#home");
-      const first = S.examTopics(manifest, app.exam()).find(S.isReady);
+      const first = S.startOrder(S.examTopics(manifest, app.exam()).filter(S.isReady), data.counts, app.exam(), app.examClock(app.exam()).days)[0];
       const going = back || S.stats(store.get(), app.exam()).answered > 0;
       const href = back ? last.hash : going || !first || !NH.ui ? app.href("practice") : NH.ui.topicHref(app, first.id);
       const text = going ? "Continue" : "Start learning";
@@ -437,7 +437,7 @@
       const n = S.mistakeCount(store.get());
       mount.querySelectorAll('[data-r="mis"],[data-r="mis2"],[data-r="mis3"]').forEach(b => { b.hidden = !n; b.textContent = String(n); b.setAttribute("title", n + " to review"); });
     }
-    /* under the header: past-paper marks demonstrated, and how many questions today asks for (core/momentum.js pace). Nothing is stored. */
+    /* under the header: past-paper marks demonstrated, and the past questions got right today (core/momentum.js pace). Nothing is stored. */
     function paintPace() {
       const el = mount.querySelector("#nh-pace");
       if (!el) return;
@@ -447,13 +447,12 @@
       el.hidden = !(marks > 0 && pyqs > 0);
       if (el.hidden) { mount.removeAttribute("data-pace"); return; }
       mount.setAttribute("data-pace", "on");
-      const p = NH.momentum.pace(store.get(), { exam, marks, pyqs, days: app.examClock(exam).days, now: now(), tz: app.tz() });
+      const p = NH.momentum.pace(store.get(), { exam, marks, now: now(), tz: app.tz() });
       const bar = el.querySelector(".nh-pace-bar"), text = el.querySelector(".nh-pace-text");
       bar.setAttribute("aria-valuenow", String(p.pct));
       bar.setAttribute("aria-valuetext", "Solved " + R.fmt(p.covered) + " of " + R.fmt(p.total) + " past-paper marks");
       bar.firstChild.style.width = (p.covered > 0 ? Math.max(1, p.covered / p.total * 100) : 0) + "%";
-      el.setAttribute("data-hit", String(p.hit));
-      const h = '<span>Solved <b>' + R.fmt(p.covered) + "</b> of " + R.fmt(p.total) + ' <span class="nh-pace-word">past-paper </span>marks</span>' + (p.target ? ' <span class="nh-pace-day"><b>' + p.done + "</b> of " + p.target + " PYQs today</span>" : "");
+      const h = '<span>Solved <b>' + R.fmt(p.covered) + "</b> of " + R.fmt(p.total) + ' <span class="nh-pace-word">past-paper </span>marks</span>' + (p.done ? ' <span class="nh-pace-day"><b>' + p.done + "</b> " + (p.done === 1 ? "PYQ" : "PYQs") + " today</span>" : "");
       if (text.dataset.h !== h) { text.innerHTML = h; text.dataset.h = h; }
     }
     /* quiet feedback for an answer: marks newly won pulse beside the bar, a mistake put right gets one pill and the badge ticks down */

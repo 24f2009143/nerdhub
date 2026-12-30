@@ -148,16 +148,17 @@
     return u.toString();
   }
 
-  function share(rel) {
+  function share(rel, text) {   /* text: words of the caller's own, for one question */
     var u = shareUrl(rel), kind = rel ? "question" : "page", code = st && st.inviteCode;
     var what = { method: navigator.share ? (rel ? "native_question" : "native") : "copy_" + kind, kind: kind, has_invite: !!code, url: u };
     function said(outcome) { track("share_result", Object.assign({ outcome: outcome }, what)); }
     track("share_clicked", what);
     if (navigator.share) {
       var data = { title: "NerdHub", url: u };
-      if (code) data.text = inviteText(code);
+      if (text) data.text = text;
+      else if (code) data.text = inviteText(code);
       navigator.share(data).then(function () { said("handoff"); }, function (e) { said(e && e.name === "AbortError" ? "cancel" : "failed"); });
-    } else copy(u, function (ok) { said(ok ? "copied" : "failed"); toast(ok ? "Link copied" : rel ? "Copy did not work here" : "Press and hold the address bar to copy"); });
+    } else copy(text ? text + "\n" + u : u, function (ok) { said(ok ? "copied" : "failed"); toast(ok ? (text ? "Copied. Paste it in your group." : "Link copied") : rel ? "Copy did not work here" : "Press and hold the address bar to copy"); });
   }
   /* each past-question card has its own Share (NHPyq.shareHTML); capture phase, so a card header never also opens or closes */
   function questionShare(e) {
@@ -385,12 +386,31 @@
   }
 
   /* ---------- the pill ---------- */
+  /* On a first visit an "Invites" count reads like a paywall, so the pill waits: for a pass of one's own, for a classmate's
+   * invite (it is how that is claimed), or for EARNED questions got right on any course. It only reads each site's progress. */
+  var EARNED = 3;
+  function solved() {
+    var n = 0;
+    function each(o, ok) { for (var id in o || {}) if (o[id] && ok(o[id])) n++; }
+    try {
+      for (var i = 0; i < localStorage.length && n < EARNED; i++) {
+        var k = localStorage.key(i), mlt = k === "mltq2.v1";   /* MLT Quiz 2 keeps its answers by topic */
+        if (!mlt && k !== "pdsa-q2-v1" && !/^nerdhub:[\w-]+:v\d+$/.test(k)) continue;
+        var v = JSON.parse(localStorage.getItem(k) || "null") || {};
+        if (mlt) for (var t in v.topics || {}) each(v.topics[t] && v.topics[t].pyq, function (a) { return a.status === "correct"; });
+        else each(v.ans, function (a) { return !!a.ok && !a.unscored; });
+      }
+    } catch (e) { /* storage blocked or unreadable: the pill stays away */ }
+    return n;
+  }
   function paint() {
     if (!pill) return;
     var v = fresh(st);
     pill.textContent = "Invites · " + (v ? v.passesEarned : 0) + "/" + MAX;
     pill.setAttribute("aria-label", pill.textContent + " · Founding Pass");
+    pill.hidden = !(v || pending() || solved() >= EARNED);
   }
+  function recheck() { if (pill && pill.hidden) setTimeout(paint, 500); }   /* after the answer has been saved */
   function mount() {
     if (wrap || !document.body) return;
     var host = document.querySelector(".hub-header .nh-wrap");
@@ -501,9 +521,11 @@
 
   /* ---------- boot ---------- */
   capture();
-  window.NH_FP = { open: open, close: close, shareUrl: shareUrl, inApp: inApp, state: function () { return { st: st, user: user, eligible: eligible, phase: phase }; } };
+  window.NH_FP = { open: open, close: close, share: share, shareUrl: shareUrl, inApp: inApp, state: function () { return { st: st, user: user, eligible: eligible, phase: phase }; } };
   st = readCache();
   document.addEventListener("click", questionShare, true);
+  document.addEventListener("click", recheck, true);
+  document.addEventListener("submit", recheck, true);
   function boot() {
     mount();
     carry();
