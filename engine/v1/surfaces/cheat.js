@@ -132,7 +132,7 @@
     const spot = c.spot?.length ? c.spot : cue ? [cue] : [];
     const drills = drillOf(app, m.id, exam, c).length;
     const pin = entry.card ? pinBtn(key, title, pins[key]) : "";
-    let h = '<article class="nh-idea nh-bc" data-card="' + esc(ref) + '" data-f-item data-key="' + esc(key) + '">'
+    let h = '<article class="nh-idea nh-bc" data-card="' + esc(ref) + '" data-f-item data-topic="' + esc(m.id) + '" data-key="' + esc(key) + '" data-pinned="' + (pins[key] ? 1 : 0) + '">'
       + '<header><span aria-hidden="true">' + String(index + 1).padStart(2, "0") + '</span><h2>' + inline(title) + "</h2>" + pin + "</header>";
     if (spot.length) h += '<p class="nh-signal"><b>Look for</b> ' + spot.map(x => inline(x)).join(" · ") + "</p>";
     h += '<div class="nh-recall-prompt">' + (tiny ? rich(tiny.ask) : "") + '<button type="button" class="nh-btn nh-btn-sm" data-reveal aria-expanded="false">Show answer</button></div>';
@@ -215,15 +215,31 @@
     }).join("");
   }
   const hasCards = (app, id) => (((app.data.cheat || {})[id] || {}).cards || []).length > 0;
-  /** one topic's cheat cards; without any, its methods and traps */
+  const boardOf = (app, id) => (app.data.teacher?.[id]?.board || []).filter(Boolean);
+  const hasBoard = (app, id) => boardOf(app, id).length > 0;
+  /** unmatched topic board slides, rendered alongside cheat-data cards on the Cheat sheet */
+  function extraSlides(app, m) {
+    const cards = ((app.data.cheat || {})[m.id] || {}).cards || [];
+    const board = boardOf(app, m.id);
+    if (!board.length) return [];
+    return mergeSlides(cards, board, app.data.topics[m.id]).filter(e => !e.card);
+  }
+  /** one topic's cheat cards and any unmatched topic board slides; without either, its methods and traps */
   function topicCards(app, m, exam, pins) {
-    if (!hasCards(app, m.id)) return '<div data-f-item data-topic="' + esc(m.id) + '" data-key="" data-pinned="0">' + fallback(app.data.topics[m.id] || {}) + "</div>";
-    return '<ul class="nh-lookup nh-cards">' + app.data.cheat[m.id].cards.map(c => {
-      const key = "cheat:" + m.id + ":card:" + c.id, on = ' data-pinned="' + (pins[key] ? 1 : 0) + '"', pin = pinBtn(key, c.title || c.id, pins[key]);
-      const ref = m.id + ":" + c.id, drills = drillOf(app, m.id, exam, c).length;
-      if (c.parts) return item(m.id, key, bento(c, ref, drills, pin), on);
-      return item(m.id, key, '<div class="nh-cardhead">' + card(c, ref, drills) + pin + "</div>", on);
-    }).join("") + "</ul>";
+    const cards = ((app.data.cheat || {})[m.id] || {}).cards || [];
+    const extra = extraSlides(app, m);
+    if (!cards.length && !extra.length) return '<div data-f-item data-topic="' + esc(m.id) + '" data-key="" data-pinned="0">' + fallback(app.data.topics[m.id] || {}) + "</div>";
+    let h = "";
+    if (cards.length) {
+      h += '<ul class="nh-lookup nh-cards">' + cards.map(c => {
+        const key = "cheat:" + m.id + ":card:" + c.id, on = ' data-pinned="' + (pins[key] ? 1 : 0) + '"', pin = pinBtn(key, c.title || c.id, pins[key]);
+        const ref = m.id + ":" + c.id, drills = drillOf(app, m.id, exam, c).length;
+        if (c.parts) return item(m.id, key, bento(c, ref, drills, pin), on);
+        return item(m.id, key, '<div class="nh-cardhead">' + card(c, ref, drills) + pin + "</div>", on);
+      }).join("") + "</ul>";
+    }
+    if (extra.length) h += '<div class="nh-cheat-slides">' + extra.map((e, i) => ideaHtml(app, m, exam, e, cards.length + i, pins)).join("") + "</div>";
+    return h;
   }
   /** the buttons on the cards: pin, open a card from a row, and drill its past questions */
   function wire(root, app, exam, on) {
@@ -262,7 +278,16 @@
     routes: ["cheat"], pinItems, lookupRows, topicCards, hasCards, wire, mergeSlides, sheetHtml, mountSheet,
     /* A pre-upgrade topic chunk can still request this file by its unversioned URL. */
     studioHtml: sheetHtml, mountStudio: mountSheet,
-    need: ctx => Promise.all([ctx.app.ensureExam(ctx.exam), (ctx.app.manifest.coming || []).includes("cheat") ? null : ctx.app.loadData("js/data/cheat-data.js")]),
+    need(ctx) {
+      const topics = S.examTopics(ctx.app.manifest, ctx.exam).filter(m => S.isReady(m));
+      const files = new Set();
+      topics.forEach(m => { const f = U.teacherFile(ctx.app.manifest, m.id); if (f) files.add(f); });
+      return Promise.all([
+        ctx.app.ensureExam(ctx.exam),
+        (ctx.app.manifest.coming || []).includes("cheat") ? null : ctx.app.loadData("js/data/cheat-data.js"),
+        ...Array.from(files, f => ctx.app.loadData(f).catch(() => false))
+      ]);
+    },
     render(ctx) {
       const app = ctx.app, DATA = app.data.cheat || {}, topics = S.examTopics(app.manifest, ctx.exam).filter(m => S.isReady(m) && app.data.topics[m.id]);
       const pins = app.pins ? app.pins() : {};
@@ -270,7 +295,7 @@
       if (!topics.length) return { title: "Cheat sheet", html: h + U.notice("Nothing is ready for this exam yet."), mount: root => U.bindScope(root, app) };
       const withCards = topics.filter(m => DATA[m.id] && DATA[m.id].cards && DATA[m.id].cards.length);
       const written = t => !!((t.methodCards || []).length || ((t.remember || {}).traps || []).length);
-      if (!withCards.length && !topics.some(m => written(app.data.topics[m.id]))) {
+      if (!withCards.length && !topics.some(m => hasBoard(app, m.id) || written(app.data.topics[m.id]))) {
         return { title: "Cheat sheet", html: h + U.notice("The cheat sheet for this exam is coming. Until it is here, your past questions and your mistakes are the best revision.")
           + '<p class="nh-row"><a class="nh-btn nh-btn-primary" href="' + esc(app.href("mistakes")) + '">Open my mistakes</a></p>', mount: root => U.bindScope(root, app) };
       }

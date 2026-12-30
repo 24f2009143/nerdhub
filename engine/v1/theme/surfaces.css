@@ -845,7 +845,8 @@ details.nh-vids { border: 1px solid var(--nh-edge); border-radius: var(--r); bac
 /* the highlighter: ==marked== words, and only those, get the pen. **Bold** is weight and the full ink colour, nothing more, so the
  * yellow stays rare enough to mean "this is the idea". The pen is a flat colour with soft stops, so it follows the words across lines
  * and never sits through a formula; with the card titles and the slip heading it is the only gradient in the engine. */
-:is(.nh-prose, .nh-step, .nh-opt-note, .nh-slip, .nh-hint, .nh-lookup) strong { color: var(--nh-strong, var(--nh-hl-ink, var(--nh-ink))); font-weight: 700; }
+:is(.nh-prose, .nh-step, .nh-opt-t, .nh-opt-note, .nh-slip, .nh-hint, .nh-lookup) strong { color: var(--nh-strong, var(--nh-hl-ink, var(--nh-ink))); font-weight: 700; }
+:is(.nh-prose, .nh-step, .nh-opt-t, .nh-opt-note, .nh-slip, .nh-hint, .nh-lookup) u { text-decoration: underline; text-underline-offset: .18em; text-decoration-thickness: 1.5px; }
 mark { padding: .06em .3em; border-radius: .6em .2em .5em .25em; background: linear-gradient(var(--nh-mk), var(--nh-mk)) 0 55% / 100% 90% no-repeat; color: var(--nh-hl-ink, var(--nh-ink)); -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 
 .nh-prose, .nh-step, .nh-q .nh-q-stem, .nh-q .nh-q-parent { color: var(--nh-body); }
@@ -2470,7 +2471,21 @@ html .nh-parts li { background: var(--nh-part); }
 .nh-rev-tools, .nh-idea > footer { flex-wrap: wrap; justify-content: space-between; font: 600 var(--nh-t2)/1.4 var(--nh-font-ui); }
 .nh-revision :is(.nh-pin, .nh-btn, footer a), .nh-rev-tools a { min-height: 44px; min-width: 44px; display: inline-flex; align-items: center; justify-content: center; }
 .nh-rev-tools { margin-bottom: 6px; }
-html .nh-revision .nh-idea { margin: 0; padding: 16px 0 20px; border-radius: 0; background: transparent; box-shadow: none; border-bottom: 1px solid var(--nh-line); scroll-margin-top: 100px; }
+html .nh-revision .nh-idea, html .nh-cheat-slides .nh-idea { margin: 0; padding: 16px 0 20px; border-radius: 0; background: transparent; box-shadow: none; border-bottom: 1px solid var(--nh-line); scroll-margin-top: 100px; }
+.nh-cheat-slides { display: grid; gap: 0; margin-top: 8px; }
+.nh-cheat-slides:not(:has([data-f-item]:not([hidden]))) { display: none; }
+.nh-cheat-slides :is(.nh-pin, .nh-btn, footer a) { min-height: 44px; min-width: 44px; display: inline-flex; align-items: center; justify-content: center; }
+/* Wrap long display formulas cleanly on narrow phone screens instead of scrolling sideways. */
+.nh-bc-formula .katex-display, .nh-dm > .katex-display { max-width: 100%; }
+@media (max-width: 480px) {
+  .nh-bc { padding: 14px 6px; }
+  .nh-bc-formula { min-height: 0; padding: 10px 4px; overflow-x: auto; }
+  .nh-prose > .nh-dm > .katex-display, .nh-co-formula .katex-display { padding: 8px 2px; }
+  :is(.nh-bc-formula, .nh-dm) .katex-display > .katex { font-size: var(--nh-t1); white-space: normal; line-height: 1.5; max-width: 100%; }
+  :is(.nh-bc-formula, .nh-dm) .katex-display > .katex > .katex-html { display: block; text-align: center; }
+  :is(.nh-bc-formula, .nh-dm) .katex-display > .katex .base { display: inline-block; max-width: 100%; margin-block: 2px; }
+  :is(.nh-bc-formula, .nh-dm) .katex-display > .katex .mtable { max-width: 100%; }
+}
 .nh-idea > header > span { font: 600 var(--nh-t2)/1 var(--nh-font-mono); color: var(--nh-formula); }
 .nh-idea > header h2 { flex: 1; margin: 0; font-size: var(--nh-t5); line-height: 1.25; }
 .nh-idea :is(p, .nh-prose p) { margin: 6px 0; }

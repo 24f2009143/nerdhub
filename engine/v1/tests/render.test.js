@@ -80,3 +80,14 @@ test("no text ever becomes a picture: the Markdown form and a tag both stay as w
     for (const f of [R.inline, R.rich, R.flow]) assert.doesNotMatch(f(s), /<img/i, s);
   }
 });
+
+test("paired lowercase <u> renders as underline without weakening escaping or touching code/generics", () => {
+  assert.equal(R.inline("*Jenny lacks the <u>patience</u> to wait.*"), "<em>Jenny lacks the <u>patience</u> to wait.</em>");
+  assert.equal(R.inline("<u>**rounded to two decimal places**</u>"), "<u><strong>rounded to two decimal places</strong></u>");
+  assert.equal(R.inline("<u>*Foe*</u>"), "<u><em>Foe</em></u>");
+  assert.equal(R.inline("`<u>x</u>`"), '<code class="nh-icode">&lt;u&gt;x&lt;/u&gt;</code>');
+  assert.equal(R.inline("public <U> void f(U x)"), "public &lt;U&gt; void f(U x)");
+  assert.doesNotMatch(R.inline('<u onclick="alert(1)">x</u>'), /<u\b/i);
+  assert.doesNotMatch(R.inline("<u>unclosed"), /<u>/);
+  assert.doesNotMatch(R.inline("<u><script>alert(1)</script></u>"), /<script/i);
+});

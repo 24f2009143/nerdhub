@@ -92,7 +92,7 @@ The hub uses the catalog directory for visits and the subject-exam ID for ordina
 
 ## Revision
 
-The topic Cheat sheet matches `cheat-data.js` cards to `teacher.js` board entries by concept and lesson or title. Worked answers stay with their own prompts. Hide answers works within the page, with individual reveals and no saved changes. Drills load only the card’s own study questions and exclude reserved papers even after reveal.
+The topic Cheat sheet matches `cheat-data.js` cards to `teacher.js` board entries by concept and lesson or title. Worked answers stay with their own prompts. Hide answers works within the page, with individual reveals and no saved changes. Drills load only the card’s own study questions and exclude reserved papers even after reveal. The top-nav Cheat sheet (`#cheat`) also loads `teacher.js` softly and renders unmatched board slides alongside authored cards; display formulas wrap on narrow screens, and paired lowercase `<u>…</u>` renders as underlined text in `core/render.js` (outside code and math spans).
 
 The lesson bundle registers `cheat` after `_blocks`. The loader checks `NHEngine.surfaces` for surface dependencies, including when another surface requests them. A hashed bundle must never be overwritten by a redundant loose file. The worker revalidates loose engine scripts before use and keeps its offline fallback. The [browser checks](../../tests/README.md) cover cold revision loads and refreshes.
 

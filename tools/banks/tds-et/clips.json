@@ -228,21 +228,6 @@
       "misses": "Tutorials emphasize happy-path demos; exam items test exact CLI flags, file formats, HTTP headers and edge-case outputs."
     }
   ],
-  "td-geo": [
-    {
-      "lang": "hinglish",
-      "videoId": "7YmA1MvKnuA",
-      "title": "Claude Can Now Dream - Memory of Agentic AI Explained!",
-      "channel": "Piyush Garg",
-      "lesson": "td-locate",
-      "tags": [
-        "geocoding-and-distance"
-      ],
-      "startSec": 1233,
-      "endSec": 1343,
-      "misses": "Tutorials emphasize happy-path demos; exam items test exact CLI flags, file formats, HTTP headers and edge-case outputs."
-    }
-  ],
   "td-llm": [
     {
       "lang": "english",
@@ -433,19 +418,6 @@
     }
   ],
   "td-visual": [
-    {
-      "lang": "english",
-      "videoId": "xECXZ3tyONo",
-      "title": "Learn NUMPY in 5 minutes - BEST Python Library!",
-      "channel": "Python Programmer",
-      "lesson": "td-story",
-      "tags": [
-        "telling-a-data-story"
-      ],
-      "startSec": 296,
-      "endSec": 475,
-      "misses": "Tutorials emphasize happy-path demos; exam items test exact CLI flags, file formats, HTTP headers and edge-case outputs."
-    },
     {
       "lang": "hinglish",
       "videoId": "RZBAaIsnUbU",

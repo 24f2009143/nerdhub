@@ -297,3 +297,27 @@ test("Revise and Cheat offer eligible drills on notes and formulas and label mis
     assert.match(render(), /data-drill="t1:rule".*1 past question/);
   }
 });
+
+test("top-nav Cheat sheet loads teacher board slides and renders unmatched slides alongside cards", async () => {
+  const app = makeApp(), s = surface("cheat"), loads = [];
+  app.manifest.coming = [];
+  app.manifest.teacher = { file: "js/data/teacher.js", lang: "x" };
+  app.loadData = async f => { loads.push(f); return true; };
+  app.data.teacher = {
+    t1: {
+      board: [
+        { sec: "s1", title: "Card one", rule: "$a+b$" },
+        { sec: "", title: "KKT conditions", ask: "State KKT", plain: "Stationarity and complementarity", rule: "$\\nabla f = 0$" }
+      ]
+    }
+  };
+  const ctx = ctxFor(app, "#cheat");
+  await s.need(ctx);
+  assert.deepEqual(loads.sort(), ["js/data/cheat-data.js", "js/data/teacher.js"]);
+  const h = s.render(ctx).html;
+  assert.match(h, /class="nh-lookup-row"/, "keeps authored card rows");
+  assert.match(h, /class="nh-cheat-slides"/, "adds unmatched board slides container");
+  assert.match(h, /KKT conditions/, "surfaces unmatched slide");
+  assert.match(h, /data-card="t1:slide-1"[^>]*data-topic="t1"[^>]*data-pinned="0"/, "marks slide for topic and pin filtering");
+  assert.equal((h.match(/KKT conditions/g) || []).length, 1, "does not duplicate slide");
+});

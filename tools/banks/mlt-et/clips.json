@@ -602,19 +602,6 @@
       "misses": "This window is the one-variable case. The matrix update w ← w − η(2XXᵀw − 2Xy) is still yours to practise."
     },
     {
-      "lang": "english",
-      "videoId": "gkXX4h3qYm4",
-      "title": "What is Random Forest?",
-      "channel": "IBM Technology",
-      "lesson": "choose",
-      "tags": [
-        "overfitting-underfitting-bias-variance-learning"
-      ],
-      "startSec": 141,
-      "endSec": 251,
-      "misses": "This course stores data points as columns of X (d × n), so matrix formulas like XXᵀw = Xy differ from row-major tutorials (XᵀXw = Xᵀy)."
-    },
-    {
       "lang": "hinglish",
       "videoId": "74DU02Fyrhk",
       "title": "Bias Variance Trade-off | Overfitting and Underfitting in Machine Learning",

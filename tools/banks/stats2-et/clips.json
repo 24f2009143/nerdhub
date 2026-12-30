@@ -241,19 +241,6 @@
       "startSec": 0,
       "endSec": 313,
       "misses": "Always check the support of transformed/joint densities (indicator bounds!) and verify estimator bias vs MSE definitions."
-    },
-    {
-      "lang": "hinglish",
-      "videoId": "kX2uzvLBtBc",
-      "title": "PERT & CPM | Variance of Activity | Probability of Completing the Project by GP Sir",
-      "channel": "Dr.Gajendra Purohit",
-      "lesson": "s2g-moments",
-      "tags": [
-        "variance-of-a-linear-change"
-      ],
-      "startSec": 142,
-      "endSec": 1575,
-      "misses": "Always check the support of transformed/joint densities (indicator bounds!) and verify estimator bias vs MSE definitions."
     }
   ],
   "s2-joint": [
