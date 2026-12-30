@@ -187,7 +187,9 @@ const VISIBLE_MQ = `[].filter.call(document.querySelectorAll('.nh-mq'),function(
   async function go(hash) {
     await ev(`(location.hash=${JSON.stringify(hash)},true)`);
     await sleep(30);
-    const done = await until(SETTLED + `&&app.route().hash===app.router.parse(${JSON.stringify(hash)}).hash`, "page " + hash);
+    const moved = { "#plan": "#today", "#things": "#cheat", "#traps": "#panic", "#examday": "#panic", "#coverage": "#analysis" };
+    const target = moved[hash] || hash.replace(/\/(teacher|revise\/flashcards)$/, "/revise");
+    const done = await until(SETTLED + `&&app.route().hash===app.router.parse(${JSON.stringify(target)}).hash`, "page " + hash);
     if (done) routeVisits++;
     return done;
   }
@@ -504,123 +506,42 @@ const VISIBLE_MQ = `[].filter.call(document.querySelectorAll('.nh-mq'),function(
   if (!await open("?after-lesson=1")) fail("could not reopen");
   await mode("light");
 
-  /* ======== Teacher mode: one idea a screen ======== */
-  {
-  const COUNT = `document.querySelector('.nh-deck [data-r="count"]').textContent`;
-  const seen = sel => `(function(){var e=document.querySelector(${JSON.stringify(sel)});return !!e&&!!e.getClientRects().length})()`;
-  const tap = sel => ev(`(document.querySelector(${JSON.stringify(sel)}).click(),true)`);
-  const key = k => ev(`(document.body.dispatchEvent(new KeyboardEvent('keydown',{key:'${k}',bubbles:true})),true)`);
-  async function swipe(dx, dy) {
-    const p = await ev(`(function(){var r=document.querySelector('.nh-slide-ask').getBoundingClientRect();return {x:r.left+r.width/2,y:r.top+r.height/2}})()`);
-    const at = (x, y) => [{ x: Math.round(x), y: Math.round(y) }];
-    await send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: at(p.x - dx / 2, p.y - dy / 2) });
-    await send("Input.dispatchTouchEvent", { type: "touchMove", touchPoints: at(p.x + dx / 2, p.y + dy / 2) });
-    await send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
-    await sleep(60);
-  }
-  async function fullShot(name, width) {
-    if (!SHOTS) return;
-    const h = await ev(`Math.ceil(document.documentElement.scrollHeight)`);
-    await send("Emulation.setDeviceMetricsOverride", { width, height: Math.max(800, h), deviceScaleFactor: 1, mobile: width < 700 });
-    await sleep(80);
-    await shot(name);
-    await view(width, false);
-  }
+  /* ======== A single revision sheet, including old bookmarks ======== */
   for (const width of [360, 1280]) {
-    where = "teacher " + width + "px";
+    const tap = sel => ev(`document.querySelector(${JSON.stringify(sel)}).click(),true`);
+    where = "revision " + width + "px";
     await view(width, false);
     if (!await open("?teach=" + width)) continue;
-    await send("Emulation.setTouchEmulationEnabled", { enabled: width < 700 });
-    await mode("light");
-    await go("#topic/" + T0);
-    ok(await ev(`[...document.querySelectorAll('.nh-tabs a')].map(a=>a.textContent).join('|')==='Lessons|PYQs|Cheat sheet'`), "three topic tabs");
-    await go("#topic/" + T0 + "/revise");
-    ok(await ev(`!!document.querySelector('.nh-chips a[href="#topic/${T0}/teacher"]')`), "Slide view is inside Cheat sheet");
-    await go("#topic/" + T0 + "/teacher");
-    ok(await ev(`document.querySelectorAll('.nh-tabs').length===1 && document.querySelector('.nh-sheet-views [aria-current]').textContent==='Slide'`), "old teacher link selects Slide");
-    const n = await ev(`document.querySelectorAll('.nh-deck [data-go]').length`);
-    ok(n >= 4 && await ev(COUNT) === "1 / " + n, "opens on the first of " + n + " ideas");
-    ok(await ev(`document.querySelector('.nh-deck [data-a="prev"]').disabled`) && !await ev(seen(".nh-deck [data-r=\"end\"]")), "no way back from the first, no end link yet");
-    ok(await ev(`(function(){var b=document.querySelector('.nh-deck-nav').getBoundingClientRect(),bar=document.querySelector('.nh-bottom'),floor=getComputedStyle(bar).display==='none'?innerHeight:bar.getBoundingClientRect().top;return b.bottom<=floor+1&&b.top>0})()`), "Back and Next are on the first screen, clear of the bottom bar");
-    ok(await ev(`document.querySelector('.nh-slide').getBoundingClientRect().top<320`), "the first idea starts in the top 320px of the screen");
-    await shot("teacher-" + width + "-light");
-    await fullShot("teacher-" + width + "-light-full", width);
-    ok(await ev(seen('.nh-slide-q')) && await ev(seen('.nh-slide-main')) && await ev(seen('.nh-slide-strip')) && await ev(seen('.nh-trapcard [data-r="trap"]')), "the whole board shows at once");
-    await tap('.nh-deck [data-a="cover"]');
-    ok(await ev(seen('.nh-slide-q')) && !await ev(seen('.nh-slide-main')) && !await ev(seen('.nh-slide-strip')), "asked to hold back, only the question shows");
-    await key("ArrowRight");
-    ok(await ev(COUNT) === "2 / " + n, "an unanswered idea never holds the student");
-    await key("ArrowLeft");
-    await tap('.nh-slide [data-a="answer"]');
-    ok(await ev(seen('.nh-slide-main')) && await ev(seen('.nh-slide-strip')) && !await ev(seen('.nh-slide [data-a="answer"]')), "Show the answer opens the rest");
-    ok(!await ev(seen('.nh-trapcard [data-r="trap"]')), "the trap is covered until the student asks");
-    await tap('.nh-trapcard [data-a="trap"]');
-    ok(await ev(seen('.nh-trapcard [data-r="trap"]')), "Show the trap uncovers it");
-    await key("ArrowRight");
-    ok(await ev(COUNT) === "2 / " + n, "right arrow: the next idea");
-    await key("ArrowLeft");
-    ok(await ev(COUNT) === "1 / " + n && await ev(seen('.nh-trapcard [data-r="trap"]')), "left arrow goes back, and the trap stays uncovered");
-    if (width < 700) {
-      await swipe(-200, 8);
-      ok(await ev(COUNT) === "2 / " + n, "a swipe to the left: the next idea");
-      await swipe(200, 8);
-      ok(await ev(COUNT) === "1 / " + n, "a swipe to the right: back");
-      await swipe(-70, 150);
-      ok(await ev(COUNT) === "1 / " + n, "scrolling down is not a swipe");
+    for (const alias of ["teacher", "revise/flashcards"]) {
+      await go("#topic/" + T0 + "/" + alias);
+      ok(await ev("location.hash") === "#topic/" + T0 + "/revise", "old bookmark was replaced");
+      ok(await ev(`document.querySelectorAll('.nh-tabs').length===1 && !document.querySelector('.nh-sheet-views,.nh-deck')`), "one sheet");
     }
-    await tap('.nh-slide [data-r="try"] > summary');
-    await sleep(150);
-    const cards = await ev(`document.querySelectorAll('.nh-try .nh-q .nh-opt, .nh-try .nh-q input').length`);
-    ok(cards > 0 && await ev(`document.querySelectorAll('.nh-try .nh-q').length`) <= 3, "up to three past questions open under the idea");
-    await ev(`(document.querySelector('.nh-try .nh-q').dispatchEvent(new KeyboardEvent('keydown',{key:'ArrowRight',bubbles:true})),true)`);
-    ok(await ev(COUNT) === "1 / " + n, "an arrow key inside a question does not turn the page");
-    await tap('.nh-slide [data-r="detail"] > summary');
-    await sleep(150);
-    ok(await ev(`document.querySelector('[data-r="detail-body"]').textContent.length>100&&!!document.querySelector('[data-r="detail-body"] a[href*="/lesson/"]')`), "Explain in detail shows the lesson's own text and links to it");
-    ok(await ev(OVERFLOW) <= 0, "scrolls sideways with everything open: " + (await ev(WIDE)).join(", "));
-    await shot("teacher-" + width + "-open");
-    await fullShot("teacher-" + width + "-open-full", width);
-    await mode("dark");
-    const c = await ev(CONTRAST);
-    ok(c.bad.length === 0, "dark, everything open: text under 4.5:1: " + c.bad.join("; "));
-    await fullShot("teacher-" + width + "-open-dark-full", width);
-    await tap('.nh-deck [data-go="1"]');
-    await shot("teacher-" + width + "-dark");
-    await fullShot("teacher-" + width + "-dark-full", width);
-    await mode("light");
-    await tap('.nh-deck [data-go="' + (n - 1) + '"]');
-    ok(await ev(COUNT) === n + " / " + n && await ev(seen('.nh-deck [data-r="end"]')) && !await ev(seen('.nh-deck [data-a="next"]')), "the last idea ends on a link to the past questions");
-    await go("#home");
-    await go("#topic/" + T0 + "/teacher");
-    ok(await ev(COUNT) === n + " / " + n, "it opens where the student left it");
-    /* every idea of every topic fits and reads */
-    let slides = 0;
-    for (const id of facts.ready) {
-      await go("#topic/" + id + "/teacher");
-      const total = await ev(`document.querySelectorAll('.nh-deck [data-go]').length`);
-      ok(total > 0, id + ": has a board");
-      for (let i = 0; i < total; i++) {
-        where = "teacher " + width + "px " + id + " idea " + (i + 1);
-        await tap('.nh-deck [data-go="' + i + '"]');
-        await ev(`(function(){var a=document.querySelector('.nh-slide [data-a="answer"]');if(a&&a.getClientRects().length)a.click();var b=document.querySelector('.nh-trapcard [data-a="trap"]');if(b&&b.getClientRects().length)b.click();return true})()`);
-        slides++;
-        ok(await ev(OVERFLOW) <= 0, "scrolls sideways: " + (await ev(WIDE)).join(", "));
-        const bad = await ev(PROBLEMS_IN_TEXT);
-        ok(!bad, "page text shows '" + bad + "'");
-        ok(await ev(`!!document.querySelector('.nh-try')`), "no past question to try");
-        /* a step is a line or a few: a tall one means its words have been squeezed into a thin column */
-        const tall = await ev(`[].map.call(document.querySelectorAll('.nh-chain li'),function(l){return Math.round(l.getBoundingClientRect().height)}).filter(function(h){return h>170})`);
-        ok(tall.length === 0, "a step is " + tall.join(", ") + "px tall");
+    for (const scheme of ["light", "dark"]) {
+      await mode(scheme);
+      let ideas = 0;
+      for (const id of facts.ready) {
+        await go("#topic/" + id + "/revise");
+        const count = await ev(`document.querySelectorAll('.nh-idea').length`);
+        ideas += count;
+        ok(count > 0 && await ev(OVERFLOW) <= 0, id + " fits all ideas");
+        ok(!await ev(PROBLEMS_IN_TEXT), id + " reads cleanly");
+        ok(await ev(`!!document.querySelector('.nh-rev-tools a[href$="/pyqs"]')`), "direct practice");
       }
+      ok(ideas >= 40, "looked at " + ideas + " ideas");
+      await tap('[data-a="hide"]');
+      ok(await ev(`[...document.querySelectorAll('.nh-idea > [data-ans]')].every(e=>!e.getClientRects().length)`), "all covered");
+      await tap('[data-reveal]');
+      ok(await ev(`[...document.querySelectorAll('.nh-idea > [data-ans]')].filter(e=>e.getClientRects().length).length===1`), "one answer revealed");
+      await tap('[data-a="hide"]');
+      await shot("sheet-" + width + "-" + scheme);
+      const c = await ev(CONTRAST);
+      ok(!c.bad.length, "sheet contrast: " + c.bad.join(", "));
     }
-    where = "teacher " + width + "px";
-    ok(slides >= 40, "looked at " + slides + " ideas");
-    await send("Emulation.setTouchEmulationEnabled", { enabled: false });
   }
   await view(1280, false);
   if (!await open("?after-teach=1")) fail("could not reopen");
   await mode("light");
-  }
 
   /* ======== the token contract, both sets ======== */
   where = "tokens";

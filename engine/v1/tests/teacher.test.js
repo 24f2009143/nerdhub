@@ -22,20 +22,35 @@ const render = (app, hash) => {
   return s.render({ app, route: r, exam: "e1", state: app.store.get(), now: NOW }).html;
 };
 
-test("Unified Revision Studio merges Cards and Slide view inside Cheat sheet", () => {
-  const app = teaching(), html = render(app, "#topic/t1/teacher");
-  assert.doesNotMatch(render(app, "#topic/t1"), /href="#topic\/t1\/teacher"/);
-  assert.match(render(app, "#topic/t1/revise"), /href="#topic\/t1\/teacher">Slide/);
+test("old bookmarks lead to the same sheet with one tab bar and no deck", () => {
+  const app = teaching(), html = render(app, "#topic/t1/revise");
+  for (const route of ["teacher", "revise/flashcards"]) {
+    const hash = "#topic/t1/" + route;
+    assert.equal(app.router.parse(hash).params.id, "t1");
+    assert.equal(render(app, hash), html);
+  }
   assert.match(html, /data-tab="revise" aria-current="page">Cheat sheet/);
-  assert.match(html, /class="nh-chips nh-sheet-views".*List.*aria-current="page">Slide.*Flashcards/);
+  assert.doesNotMatch(html, /nh-sheet-views|data-studio|data-go=|Exam question:|In plain words:|Flashcards/);
   assert.equal(html.match(/class="nh-tabs"/g).length, 1);
-  assert.equal((html.match(/data-go="/g) || []).length, 3, "one numbered button per merged card/slide (1 card + 2 slides)");
+  assert.equal(html.match(/data-reveal/g).length, 3);
+  assert.match(html, /nh-vs/);
   assert.deepEqual(hostile(html), []);
   app.data.teacher = {};
-  assert.match(render(app, "#topic/t1/teacher"), /data-studio="slide"/);
+  assert.match(render(app, "#topic/t1/teacher"), /data-card="t1:c1"/);
 });
 
-test("the unified Revision Studio loads cheat-data and teacher board softly without crashing", async () => {
+test("a worked example keeps its own answer, with no unrelated board fragment", () => {
+  const app = teaching(), c = app.data.cheat.t1.cards[0];
+  c.title = app.data.teacher.t1.board[0].title;
+  c.tiny = { ask: "What changes?", answer: "Worked answer" };
+  app.data.teacher.t1.board[0].plain = "Unrelated fragment";
+  const html = render(app, "#topic/t1/revise");
+  assert.match(html, /Worked answer/);
+  assert.doesNotMatch(html, /Unrelated fragment/);
+  assert.equal(html.match(/data-reveal/g).length, 2);
+});
+
+test("the topic sheet loads cheat-data and teacher board softly without crashing", async () => {
   const app = teaching(), s = surface("topic"), asked = [];
   app.loadData = async f => { asked.push(f); return false; };
   await s.need({ app, route: app.router.parse("#topic/t1"), exam: "e1" });

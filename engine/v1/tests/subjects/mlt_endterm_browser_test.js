@@ -240,7 +240,7 @@ const MATHS = `(function(){var m=document.getElementById('nh-main'),raw='',n;
           await view(width, width === 360);
           const expected = info.total - info.ids.length;
           ok(await ev("nhApp.discover(null,nhApp.exam()).length") === (reveal ? info.total : expected), "personal reveal pool");
-          await go("#home");
+          await go("#analysis");
           await ev(`document.querySelector('[data-r="heat"]').scrollIntoView()`);
           await until('!!document.querySelector(".nh-heat td a")', "overview heatmap");
           ok(await ev(`Array.from(document.querySelectorAll(".nh-heat td a"), a => decodeURIComponent(a.hash)).every(h => nhApp.reservedPapers(nhApp.exam()).every(p => !h.includes(p)))`), "heatmap excludes newest");
@@ -340,7 +340,7 @@ const MATHS = `(function(){var m=document.getElementById('nh-main'),raw='',n;
     console.log(protectedSet.length + " reserved questions across " + topics.length + " topics checked");
     return finish();
   }
-  const ROUTES = ["#home", "#exam/et", "#endterm", "#practice", "#mock", "#mistakes", "#today", "#panic", "#cheat", "#proof", "#search", "#settings", "#glossary", "#upsolve"]
+  const ROUTES = ["#home", "#analysis", "#exam/et", "#endterm", "#practice", "#mock", "#mistakes", "#today", "#panic", "#cheat", "#proof", "#search", "#settings", "#glossary", "#upsolve"]
     .concat(["#topic/" + topics[0], "#topic/" + topics[0] + "/pyqs", "#pyq/" + all[0].uid]);
   for (const [width, dark] of sweep([360, 1280], [false, true])) {
     await view(width, dark);
@@ -371,6 +371,8 @@ const MATHS = `(function(){var m=document.getElementById('nh-main'),raw='',n;
   ok(await ev(`(function(){var s=${SEG},c=[].slice.call(s.children);return c.length===3&&c.every(function(e){return Math.abs(e.offsetTop-c[0].offsetTop)<2})})()`), "the three exams sit on one line");
   ok(await ev(`document.querySelectorAll('#nh-rail .nh-toprows li .nh-pring').length`) === 10, "every topic in the rail has a progress ring");
   ok(await ev(`document.querySelectorAll('#nh-main .nh-map-wide .nh-map-n').length`) === 10, "the topic map draws all ten topics");
+  ok(await ev(`!!document.querySelector('#nh-main a[href="#analysis"]')`), "Home links to PYQ Analysis");
+  await go("#analysis");
   ok(await ev(`document.querySelectorAll('#nh-main .nh-mb li').length`) === 10, "marks by topic has a bar for every topic");
   await ev(`(document.querySelector('#nh-main [data-r=heat]').scrollIntoView(),true)`);
   ok(await until(`document.querySelectorAll('#nh-main .nh-heat tbody tr').length===10`, "the topics x paper table arrives when scrolled to"), "the topics x paper table has a row for every topic");
@@ -404,9 +406,9 @@ const MATHS = `(function(){var m=document.getElementById('nh-main'),raw='',n;
       return !!drawer && !drawer.open && drawer.querySelectorAll("li").length >= t.remember.traps.length && !!drawer.querySelector("table");
     })()`), "the counted drawer starts closed with extra traps and methods");
   });
-  ok(await ev(`document.querySelectorAll('.nh-tabs').length===1 && document.querySelectorAll('.nh-tabs a').length===3 && document.querySelector('.nh-sheet-views [aria-current]').textContent==='List'`), "three tabs with List selected");
+  ok(await ev(`document.querySelectorAll('.nh-tabs').length===1 && document.querySelectorAll('.nh-tabs a').length===3 && document.querySelector('.nh-tabs [aria-current]').textContent==='Cheat sheet' && !document.querySelector('.nh-sheet-views')`), "three tabs with one sheet");
   ok(await ev(`document.querySelectorAll('#nh-main [data-card^="et-regression:"]').length`) >= 5 && await ev(`document.querySelectorAll('#nh-main .nh-bc-note[data-kind=trap]').length`) >= 5, "Cheat sheet has the topic's cards, and their traps");
-  ok(/If the question says/.test(await text()), "Cheat sheet has the first moves");
+  ok(/First moves/.test(await text()), "Cheat sheet has the first moves");
 
   await go("#paper/13%20Sep%202026");
   await click("[data-a=show]");
@@ -820,6 +822,7 @@ const MATHS = `(function(){var m=document.getElementById('nh-main'),raw='',n;
     await ev(`(document.querySelector('${map} [data-map]').dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true})),true)`);
     ok(await ev(`(function(m){return !m.hidden&&/Open /.test(m.textContent)})(document.querySelector('[data-r=mapinfo]'))&&nhApp.route().name==='home'`), "a tap on the map says what to learn first, without leaving");
     await calm("the map's answer");
+    await go("#analysis");
     await ev(`(document.querySelector('[data-r=heat]').scrollIntoView(),true)`);
     ok(await has(".nh-heat td a", "squares that open"), "the squares of the table are links");
     const squares = await ev(`Array.from(document.querySelectorAll('.nh-heat td a'),a=>a.getAttribute('href'))`);
@@ -1349,7 +1352,7 @@ const MATHS = `(function(){var m=document.getElementById('nh-main'),raw='',n;
     await go("#upsolve/et-svm");
     const svm = list.filter(p => p.topic === "et-svm").length;
     ok(svm > 0 && await until(`document.querySelectorAll('.nh-qmap button').length===${svm}`, "one topic"), "the topic filter");
-    ok(await ev(`document.querySelectorAll('.nh-tabs a').length===4&&!!document.querySelector('.nh-tabs [data-tab=pyqs][aria-current=page]')&&!document.querySelector('[data-up=twist]')`), "topic Upsolve is linked from PYQs, with nothing to filter");
+    ok(await ev(`document.querySelectorAll('.nh-tabs a').length===3&&!!document.querySelector('.nh-tabs [data-tab=pyqs][aria-current=page]')&&!document.querySelector('[data-up=twist]')`), "topic Upsolve is linked from PYQs, with nothing to filter");
     await go("#upsolve");
     await until(`!!document.querySelector('[data-up=twist]')`, "the whole set");
     const twist = await ev(`document.querySelector('[data-up=twist] option:nth-child(2)').value`);

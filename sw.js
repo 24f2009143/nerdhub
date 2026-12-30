@@ -3,6 +3,7 @@
  *   pages (HTML)                     network first; the saved copy when offline, or when the network has not answered in 3.5 seconds
  *   vendor libraries, fonts, images  saved copy first (they only change with a new VERSION)
  *   bundles (assets/app/)            saved copy first (the name changes with the contents, tools/bundle.mjs)
+ *   loose engine scripts             revalidate before use, saved copy when offline
  *   the sites' own JS, CSS and data  saved copy first, refreshed in the background for the next visit
  *
  * Only same-origin GET requests under / and /assets/ are touched. Sign-in, sync, reports, YouTube,
@@ -10,7 +11,7 @@
  *
  * Bump VERSION when a vendor file, font or icon changes, or when PRECACHE changes. */
 "use strict";
-var VERSION = "nerdhub-v41";
+var VERSION = "nerdhub-v42";
 var PREFIX = "nerdhub-";
 var NAV_WAIT = 3500;   /* a page that has not started arriving by then is answered from the saved copy, if there is one (slow data, a bad signal) */
 /* the hub and what every page shares, and nothing that grows with the number of subjects: a subject is saved as it is visited, or whole
@@ -133,6 +134,11 @@ function freshBundles(cache) {
     var had = {};
     lists.forEach(function (reqs) { reqs.forEach(function (r) { var p = new URL(r.url).pathname; if (p.indexOf(APP) === 0) had[family(p.slice(APP.length))] = 1; }); });
     if (!Object.keys(had).length) return;
+    /* v42 split search and the solution matcher out of engine and topic.
+     * The sheet moved from more into lesson. Preserve those offline capabilities. */
+    if (had["engine.js"]) had["palette.js"] = 1;
+    if (had["topic.js"]) had["recipes.js"] = 1;
+    if (had["more.js"]) had["lesson.js"] = 1;
     return cache.keys().then(function (reqs) {
       return Promise.all(reqs.filter(function (r) { return /\/$/.test(new URL(r.url).pathname); }).map(text));
     }).then(function (pages) {
@@ -204,6 +210,15 @@ self.addEventListener("fetch", function (e) {
     return;
   }
 
+  /* An open tab may fall back to these after its hashed chunk disappears.
+   * A stale surface can have a different API from the rest of that page. */
+  if (/^\/engine\/v1\/.*\.js$/.test(url.pathname)) {
+    e.respondWith(fetch(req.url, { cache: "no-cache", credentials: "same-origin" }).then(function (res) {
+      if (!keepable(res) || !fits(key, res)) return saved(key).then(function (hit) { return hit || res; });
+      return put(key, res).then(function () { return res; });
+    }, function () { return saved(key).then(function (hit) { return hit || Response.error(); }); }));
+    return;
+  }
   e.respondWith(saved(key).then(function (hit) {
     if (hit && isFixed(url.pathname)) return hit;
     /* "no-cache" asks the server whether the file changed instead of trusting the browser's HTTP cache */

@@ -26,7 +26,7 @@
 (function (root) {
   "use strict";
   const NH = root.NHEngine = root.NHEngine || {};
-  const VERSION = "1.49.0";   /* bumped on every engine change (M-2.1 rule 4) */
+  const VERSION = "1.50.0";   /* bumped on every engine change (M-2.1 rule 4) */
   const SELF = typeof document !== "undefined" && document.currentScript ? document.currentScript.src : "";
   const CORE = ["adapt", "merge", "quiz", "router", "store", "bank", "render", "select", "data", "plugins", "theme", "exam", "momentum", "pacing", "session", "share", "reading", "report", "topicmap", "spine"];
   /* a route name -> the surface that draws it; the files each surface needs, in the order they must load */
@@ -39,8 +39,10 @@
   };
   /* pages that became part of another one: an old link or bookmark lands where the content is now */
   const MOVED = { cards: "practice", board: "cheat", sheet: "cheat", plan: "today", things: "cheat", traps: "panic", coverage: "analysis", examday: "panic" };
-  const cardFiles = ["_recipes", "_qcard"];
+  const SURFACES = new Set([...Object.values(OWNER), "stub"]);
+  const cardFiles = ["_qcard"];
   const FILES = {
+    recipes: ["_recipes"],
     diagrams: ["_ink", "_matching", "_geometry", "_systems", "_arrays", "_graphs", "_ml"],
     diagramsMath: ["_linalg", "_stats"],
     diagramsData: ["_relational", "_business"],
@@ -49,7 +51,7 @@
     panic: ["_ui", ...cardFiles, "panic"], proof: ["_ui", ...cardFiles, "proof"], analysis: ["_ui", "_charts", "analysis"], pinned: ["_ui", ...cardFiles, "_interactive", "_blocks", "cheat", "pinned"], cheat: ["_ui", ...cardFiles, "_interactive", "_blocks", "cheat"], glossary: ["_ui", "glossary"], guide: ["_ui", "guide"], search: ["_ui", "search"], settings: ["_ui", "settings"], stub: ["_ui", "stub"],
     upsolve: ["_ui", ...cardFiles, "upsolve"],
     today: ["_ui", ...cardFiles, "_nudge", "today"], palette: ["_ui", "_palette"], share: ["_ui", ...cardFiles, "share"],
-    lesson: ["_interactive", "_motion", "_blocks", "_teacher", "_lesson", "_recall"],   /* not a page: what the topic page adds for a lesson, Quick slides and Cheat sheet */
+    lesson: ["_interactive", "_motion", "_blocks", "cheat", "_teacher", "_lesson", "_recall"],   /* keep the sheet with its block renderer, even on a cold load */
     doubt: ["_ui", "ai/tutorPrompt", "ai/doubtDrawer"]   /* not a page: the AI follow-up, fetched when its button is pressed */
   };
   const NAV = [["home", "Learn"], ["practice", "Practice"], ["cheat", "Cheat sheet"], ["panic", "24h Panic"], ["today", "Today"]];
@@ -651,9 +653,12 @@
     win.addEventListener("online", paintOnline); win.addEventListener("offline", paintOnline);
 
     /* ---------- routing ---------- */
-    async function loadFiles(files, name) {
+    async function loadFiles(files) {
       /* a bare name is a file in surfaces/; one with a folder is relative to the engine */
-      const have = f => (f === name ? NH.surfaces && NH.surfaces[name] : NH[f.slice(f.indexOf("/") + 1).replace(/^_/, "")]);
+      /* A dependency like cheat or upsolve registers as a surface even when
+       * requested by another page. Never overwrite its hashed copy with a loose script. */
+      const have = f => SURFACES.has(f)
+        ? NH.surfaces && NH.surfaces[f] : NH[f.slice(f.indexOf("/") + 1).replace(/^_/, "")];
       for (const f of files || []) {
         if (have(f)) continue;
         /* the published site keeps several files in one (tools/bundle.mjs); a page that was open during a deploy may ask for one that is gone */
@@ -672,7 +677,7 @@
     /* the AI follow-up on one question (ai/doubtDrawer.js): asked for by its button on a card, never opened by the page */
     app.askDoubt = (q, at) => loadFiles(FILES.doubt).then(() => NH.doubtDrawer.open(app, q, at), () => toast("Could not load the AI helper"));
     async function loadSurface(name) {
-      await loadFiles(FILES[name], name);
+      await loadFiles(FILES[name]);
       const s = NH.surfaces && NH.surfaces[name];
       if (!s) throw new Error("surface " + name + " did not register");
       return s;
@@ -681,7 +686,11 @@
     async function route(r, keepScroll) {
       const no = ++routeNo;
       const moved = Object.prototype.hasOwnProperty.call(MOVED, r.name) && MOVED[r.name];
-      if (moved) { r = app.router.parse(app.href(moved)); try { win.history.replaceState(win.history.state, "", app.href(moved)); } catch { /* the page is right even if the address stays old */ } }
+      const oldSheet = r.name === "topic.teacher" || r.name === "topic.flashcards";
+      if (moved || oldSheet) {
+        r = app.router.parse(app.href(oldSheet ? "topic.revise" : moved, r.params));
+        try { win.history.replaceState(win.history.state, "", r.hash); } catch { /* the page is right even if the address stays old */ }
+      }
       current = r;
       if (unmount) { try { unmount(); } catch { /* a page's cleanup must not block the next page */ } unmount = null; }
       closeMenu(); setDrawer(false); closePop(); app.chrome(""); app.questionBar(null);

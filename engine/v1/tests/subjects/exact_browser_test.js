@@ -2,6 +2,7 @@
 /* Built, locally served PYQs. Verify every exact visual family across 360px/1280px light/dark without recording bank text or ids. */
 const assert = require("node:assert/strict");
 const path = require("node:path");
+const { match } = require("../../surfaces/_recipes");
 const { open } = require("../../../../tests/chrome");
 
 const topics = [
@@ -32,11 +33,16 @@ const seen = new Set();
       for (const [course, topic] of topics) {
         const context = [topic, width, dark ? "dark" : "light"].join(" ");
         await c.goto("/" + course + "/#topic/" + topic + "/pyqs", "document.querySelector('.nh-q[data-uid]')");
+        // Select cases outside the page so the real reveal has to load the matcher.
+        assert.equal(await c.run("!!NHEngine.recipes"), false, context + " eager matcher");
+        const cases = await c.run(`Array.from(document.querySelectorAll(".nh-q[data-uid]"), card => nhApp.findQuestion(card.dataset.uid))`);
+        const selected = cases.map(q => !!match(q));
         const count = await c.run(`(() => {
           let n = 0;
-          for (const card of document.querySelectorAll(".nh-q[data-uid]")) {
+          const selected = ${JSON.stringify(selected)};
+          for (const [i, card] of [...document.querySelectorAll(".nh-q[data-uid]")].entries()) {
+            if (!selected[i]) continue;
             const q = nhApp.findQuestion(card.dataset.uid);
-            if (!NHEngine.recipes.match(q)) continue;
             if (nhApp.isReserved(q)) throw Error("reserved");
             card.querySelector("[data-act=hint]")?.click();
             if (card.querySelector("[data-visual=exact]")) throw Error("early visual");

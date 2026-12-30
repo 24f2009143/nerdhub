@@ -80,7 +80,7 @@
     return h || '<p class="nh-muted">No cards for this topic yet.</p>';
   }
 
-  /* ---------- unified Revision Studio (Cards + Quick slides merged by sec/concept) ---------- */
+  /* ---------- topic sheet, matched by lesson and concept ---------- */
   const norm = x => String(x || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
   const TONES = ["a", "b", "ok", "bad"];
   function contrastTable(c) {
@@ -95,7 +95,7 @@
   }
   /** join cheat-data cards with matching teacher board slides without dropping either */
   function mergeSlides(cards, board, topic) {
-    const listC = Array.isArray(cards) ? cards : [], listB = Array.isArray(board) ? board : [];
+    const listC = Array.isArray(cards) ? cards.filter(Boolean) : [], listB = Array.isArray(board) ? board.filter(Boolean) : [];
     const secs = (topic && Array.isArray(topic.sections)) ? topic.sections : [];
     const secById = new Map(secs.map(s => [s.id, s]));
     const used = new Set();
@@ -118,121 +118,72 @@
     });
     return out;
   }
-  function unifiedCard(app, m, entry, ref, drills, pin, open) {
-    const c = entry.card, s = entry.slide, sec = entry.sec;
-    const title = (c && (c.title || c.id)) || (s && (s.title || s.t)) || entry.id;
+  /* A board answer only makes sense alongside its own prompt. Prefer the
+   * card's worked example when the section has both. */
+  function ideaHtml(app, m, exam, entry, index, pins) {
+    const c = entry.card || {}, s = entry.slide || {}, sec = entry.sec;
+    const title = c.title || s.title || s.t || entry.id, ref = m.id + ":" + entry.id;
     const key = "cheat:" + m.id + ":card:" + entry.id;
-    const plain = (s && s.plain) || "", idea = (c && c.idea) || "";
-    const ask = (s && s.ask) || "";
-    const spot = (c && Array.isArray(c.spot)) ? c.spot : [];
-    const cue = s && s.cue ? (Array.isArray(s.cue) ? s.cue : [s.cue]) : [];
-    const chain = (s && Array.isArray(s.chain)) ? s.chain : [];
-    const vs = s && (s.contrast || s.vs);
-    const trap = (c && c.trap) || (s && s.trap) || "";
-    const trick = (c && c.trick) || "";
-    const t = c ? tone(c.tone) : 1;
-    let h = '<article class="nh-bc nh-uc" data-card="' + esc(ref) + '" data-tone="' + t + '"' + (open ? ' data-open="1"' : "") + '>'
-      + '<div class="nh-bc-head"><h3>' + inline(title) + "</h3>" + (pin || "") + "</div>";
-    if (ask) h += '<p class="nh-uc-ask"><b>Exam question:</b> ' + inline(ask) + "</p>";
-    if (plain) h += '<p class="nh-uc-plain" data-ans="1"><b>In plain words:</b> ' + inline(plain) + "</p>";
-    if (idea && norm(idea) !== norm(plain)) h += '<div class="nh-prose">' + rich(idea) + "</div>";
-    if (spot.length || cue.length) {
-      h += '<div class="nh-spot"><b>Spot it</b><ul>'
-        + spot.map(x => "<li>" + inline(x) + "</li>").join("")
-        + (cue.length ? "<li>" + (cue.length === 2 ? "<b>If:</b> " + inline(cue[0]) + " → <b>check:</b> " + inline(cue[1]) : inline(cue[0])) + "</li>" : "")
-        + "</ul></div>";
+    const tiny = c.tiny || (s.ask && s.plain ? { ask: s.ask, answer: s.plain } : null);
+    const intro = c.idea || sec?.plain || (!s.ask && s.plain) || "";
+    const formula = c.formula ? "$$" + c.formula + "$$" : c.rule || s.rule;
+    const code = c.code || s.syntax;
+    const cue = Array.isArray(s.cue) ? s.cue[0] : s.cue;
+    const spot = c.spot?.length ? c.spot : cue ? [cue] : [];
+    const drills = drillOf(app, m.id, exam, c).length;
+    const pin = entry.card ? pinBtn(key, title, pins[key]) : "";
+    let h = '<article class="nh-idea nh-bc" data-card="' + esc(ref) + '" data-f-item data-key="' + esc(key) + '">'
+      + '<header><span aria-hidden="true">' + String(index + 1).padStart(2, "0") + '</span><h2>' + inline(title) + "</h2>" + pin + "</header>";
+    if (spot.length) h += '<p class="nh-signal"><b>Look for</b> ' + spot.map(x => inline(x)).join(" · ") + "</p>";
+    h += '<div class="nh-recall-prompt">' + (tiny ? rich(tiny.ask) : "") + '<button type="button" class="nh-btn nh-btn-sm" data-reveal aria-expanded="false">Show answer</button></div>';
+    h += '<div data-ans>';
+    if (intro) h += '<div class="nh-prose">' + rich(intro) + "</div>";
+    let rule = formula ? '<div class="nh-bc-formula">' + R.flow(formula) + "</div>" : "";
+    if (code) rule += R.code(code, s.lang || app.manifest.teacher?.lang || "", { compact: true });
+    if (c.parts?.length) rule += '<ul class="nh-parts">' + c.parts.map(p => '<li data-tone="' + tone(p[2]) + '"><span class="nh-part-sym">' + inline(p[0]) + "</span><span>" + inline(p[1]) + "</span></li>").join("") + "</ul>";
+    let worked = tiny ? '<div class="nh-worked"><h3>Try it</h3>' + rich(tiny.ask) : "";
+    if (tiny) {
+      if (!c.tiny && s.chain?.length) worked += trace(s.chain);
+      worked += '<div class="nh-result">' + rich(tiny.answer) + "</div></div>";
     }
-    const hasFormula = c && (c.formula || (c.parts && c.parts.length));
-    const hasRule = s && (s.rule || s.syntax);
-    if (hasFormula || hasRule || (c && c.tiny)) {
-      h += '<div class="nh-bc-grid"><div>';
-      if (c && c.formula) h += '<div class="nh-bc-formula">' + rich("$$" + c.formula + "$$") + "</div>";
-      else if (s && s.rule) h += '<div class="nh-bc-formula">' + R.flow(s.rule) + "</div>";
-      if (s && s.syntax) h += R.code(s.syntax, s.lang || (app.manifest.teacher && app.manifest.teacher.lang) || "", { compact: true });
-      if (c && c.parts && c.parts.length) h += '<ul class="nh-parts">' + c.parts.map(p => '<li data-tone="' + tone(p[2]) + '"><span class="nh-part-sym">' + inline(p[0]) + "</span><span>" + inline(p[1]) + "</span></li>").join("") + "</ul>";
-      h += "</div>";
-      if (c && c.tiny) h += '<div class="nh-bc-ex"><h4>Tiny example</h4><div class="nh-prose">' + rich(c.tiny.ask) + '</div><div class="nh-prose" data-ans="1">' + rich(c.tiny.answer) + "</div></div>";
-      h += "</div>";
-    }
-    if (vs) h += '<div class="nh-uc-vs">' + contrastTable(vs) + "</div>";
-    if (chain.length) h += '<ol class="nh-chain nh-uc-chain">' + chain.map(x => "<li>" + inline(String(x)) + "</li>").join("") + "</ol>";
-    if (c) h += reference(c);
-    if (trick || trap) {
-      h += '<div class="nh-bc-notes">';
-      if (trick) h += '<aside class="nh-bc-note" data-kind="trick"><b>Exam trick</b><div class="nh-prose">' + rich(trick) + "</div></aside>";
-      if (trap) h += '<aside class="nh-bc-note" data-kind="trap" data-ans="1"><b>Trap to avoid</b><div class="nh-prose">' + rich(trap) + "</div></aside>";
-      h += "</div>";
-    }
-    const acts = [];
-    if (c && drills) acts.push(drillLink(ref, drills));
-    else if (c) acts.push('<span class="nh-small nh-muted">No matching study question yet.</span>');
-    if (sec) acts.push('<a class="nh-btn nh-btn-sm nh-btn-quiet" href="' + esc(app.href("topic.lesson", { id: m.id, section: sec.id })) + '">Open lesson: ' + esc(R.plain(sec.title)) + " →</a>");
-    if (acts.length) h += '<div class="nh-uc-foot nh-no-print">' + acts.join("") + "</div>";
-    return item(m.id, key, h + "</article>", ' data-pinned="' + ((app.pins && app.pins()[key]) ? 1 : 0) + '"');
+    if (rule || worked) h += '<div class="nh-method">' + (rule ? "<div>" + rule + "</div>" : "") + worked + "</div>";
+    if (!tiny && s.chain?.length) h += trace(s.chain);
+    if (s.contrast || s.vs) h += '<div class="nh-compare">' + contrastTable(s.contrast || s.vs) + "</div>";
+    h += reference(c);
+    for (const e of c.ex || []) h += example(e);
+    if (c.svg) h += '<figure class="nh-fig">' + B.svgSafe(c.svg) + "</figure>";
+    if (c.trick) h += '<aside class="nh-bc-note" data-kind="trick"><b>Shortcut</b>' + rich(c.trick) + "</aside>";
+    if (c.trap || s.trap) h += '<aside class="nh-bc-note" data-kind="trap"><b>Trap</b>' + rich(c.trap || s.trap) + "</aside>";
+    h += "</div>";
+    const lesson = sec ? '<a href="' + esc(app.href("topic.lesson", { id: m.id, section: sec.id })) + '">Review lesson</a>' : "";
+    if (drills || lesson) h += '<footer class="nh-no-print">' + (drills ? '<button type="button" class="nh-btn nh-btn-sm" data-drill="' + esc(ref) + '" aria-expanded="false">Practise ' + R.plural(drills, "PYQ") + "</button>" : "") + lesson + '</footer><div class="nh-drill nh-no-print" data-r="drill" hidden></div>';
+    return h + "</article>";
   }
-  function studioHtml(app, m, exam, pins, board, mode) {
-    const cards = (((app.data.cheat || {})[m.id] || {}).cards) || [];
-    const merged = mergeSlides(cards, board, app.data.topics[m.id]);
-    if (!merged.length) return "";
-    const renderOne = (entry, i) => {
-      const ref = m.id + ":" + entry.id;
-      const key = "cheat:" + m.id + ":card:" + entry.id;
-      const title = (entry.card && (entry.card.title || entry.card.id)) || (entry.slide && (entry.slide.title || entry.slide.t)) || entry.id;
-      const pin = entry.card ? pinBtn(key, title, pins[key]) : "";
-      const drills = entry.card ? drillOf(app, m.id, exam, entry.card).length : 0;
-      return unifiedCard(app, m, entry, ref, drills, pin, i === 0);
-    };
-    if (mode === "slide") {
-      return '<section class="nh-deck nh-studio-deck" data-studio="slide" aria-label="Revision slides">'
-        + '<div class="nh-deck-nav"><button type="button" class="nh-btn" data-a="prev"><span aria-hidden="true">←</span> Back</button>'
-        + '<span class="nh-deck-where"><b data-r="count" aria-live="polite">1 / ' + merged.length + '</b><span class="nh-small nh-muted"><span class="nh-wide-only">Arrow keys work too</span><span class="nh-narrow-only">or swipe</span></span></span>'
-        + '<button type="button" class="nh-btn nh-btn-primary" data-a="next">Next <span aria-hidden="true">→</span></button>'
-        + '<a class="nh-btn nh-btn-primary" data-r="end" href="' + esc(app.href("topic.pyqs", { id: m.id })) + '" hidden>Practice PYQs →</a></div>'
-        + '<ul class="nh-lookup nh-cards nh-studio-slides">' + merged.map((e, i) => renderOne(e, i)).join("") + "</ul>"
-        + '<div class="nh-deck-strip" role="group" aria-label="Jump to an idea">' + merged.map((e, i) => '<button type="button" data-go="' + i + '"' + (i === 0 ? ' aria-current="true"' : "") + '>' + (i + 1) + "</button>").join("") + "</div></section>";
-    }
-    return '<ul class="nh-lookup nh-cards nh-studio-list" data-studio="list">' + merged.map((e, i) => renderOne(e, i)).join("") + "</ul>";
+  function trace(steps) {
+    return '<ol class="nh-trace">' + steps.map(x => "<li>" + inline(String(x)) + "</li>").join("") + "</ol>";
   }
-  function mountStudio(root, app, m, mode) {
-    const page = root.closest(".nh-main") || root;
-    const hideBtn = root.querySelector('[data-a="hide"]');
-    if (hideBtn) hideBtn.addEventListener("click", () => {
-      const on = hideBtn.getAttribute("aria-pressed") !== "true";
-      hideBtn.setAttribute("aria-pressed", String(on));
-      hideBtn.textContent = on ? "Show answers" : "Hide answers";
-      page.classList.toggle("nh-hide-ans", on);
+  function sheetHtml(app, m, exam, pins, board) {
+    const cards = app.data.cheat?.[m.id]?.cards || [];
+    return mergeSlides(cards, board, app.data.topics[m.id]).map((e, i) => ideaHtml(app, m, exam, e, i, pins)).join("");
+  }
+  function mountSheet(root) {
+    const hide = root.querySelector('[data-a="hide"]');
+    if (!hide) return;
+    hide.addEventListener("click", () => {
+      const on = hide.getAttribute("aria-pressed") !== "true";
+      hide.setAttribute("aria-pressed", String(on));
+      hide.textContent = on ? "Show answers" : "Hide answers";
+      root.classList.toggle("nh-recalling", on);
+      root.querySelectorAll("[data-reveal]").forEach(b => {
+        b.setAttribute("aria-expanded", "false");
+        b.textContent = "Show answer";
+      });
     });
-    if (mode !== "slide") return null;
-    const deck = root.querySelector(".nh-studio-deck");
-    if (!deck) return null;
-    const items = Array.from(deck.querySelectorAll(".nh-studio-slides > li"));
-    const dots = Array.from(deck.querySelectorAll("[data-go]"));
-    const count = deck.querySelector('[data-r="count"]'), prev = deck.querySelector('[data-a="prev"]'), next = deck.querySelector('[data-a="next"]'), end = deck.querySelector('[data-r="end"]');
-    const n = items.length;
-    let i = 0;
-    const show = k => {
-      i = Math.max(0, Math.min(n - 1, k));
-      items.forEach((el, idx) => { el.hidden = idx !== i; });
-      dots.forEach((b, idx) => { if (idx === i) b.setAttribute("aria-current", "true"); else b.removeAttribute("aria-current"); });
-      count.textContent = (i + 1) + " / " + n;
-      prev.disabled = i === 0;
-      next.hidden = i === n - 1;
-      end.hidden = i !== n - 1;
-      app.math(items[i]);
-    };
-    prev.addEventListener("click", () => show(i - 1));
-    next.addEventListener("click", () => show(i + 1));
-    dots.forEach((b, idx) => b.addEventListener("click", () => show(idx)));
-    const onKey = e => {
-      if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || (e.key !== "ArrowLeft" && e.key !== "ArrowRight")) return;
-      if (e.target && e.target.closest && e.target.closest("input,textarea,select,pre,.nh-q,[role=dialog]")) return;
-      e.preventDefault();
-      show(i + (e.key === "ArrowRight" ? 1 : -1));
-    };
-    const doc = deck.ownerDocument;
-    doc.addEventListener("keydown", onKey);
-    show(0);
-    return () => doc.removeEventListener("keydown", onKey);
+    root.querySelectorAll("[data-reveal]").forEach(b => b.addEventListener("click", () => {
+      const show = b.getAttribute("aria-expanded") !== "true";
+      b.setAttribute("aria-expanded", String(show));
+      b.textContent = show ? "Hide answer" : "Show answer";
+    }));
   }
 
   /* the pins map also holds pinned past questions ("q:..."); this page counts only its own rows and cards */
@@ -256,11 +207,11 @@
   }
 
   /** one topic's rows of "the question says this, so do that" */
-  function lookupRows(app, m, pins) {
+  function lookupRows(app, m, pins, compact) {
     return (((app.data.cheat || {})[m.id] || {}).lookup || []).map(r => {
       const key = "cheat:" + m.id + ":" + slug(r[0]), res = RESULT[r[2]] || r[2] || "";
       return item(m.id, key, '<span class="nh-look-shows">' + inline(r[0]) + '</span><span class="nh-look-rule">' + inline(r[1] || "") + "</span>" + (res ? '<span class="nh-look-res"><b>Result:</b> ' + esc(res) + "</span>" : "")
-        + '<span class="nh-look-acts">' + (r[3] ? '<button type="button" class="nh-btn nh-btn-sm nh-btn-quiet" data-jump="' + esc(m.id + ":" + r[3]) + '">Open card</button>' : "") + pinBtn(key, r[0], pins[key]) + "</span>", ' data-pinned="' + (pins[key] ? 1 : 0) + '"');
+        + '<span class="nh-look-acts">' + (!compact && r[3] ? '<button type="button" class="nh-btn nh-btn-sm nh-btn-quiet" data-jump="' + esc(m.id + ":" + r[3]) + '">Open card</button>' : "") + pinBtn(key, r[0], pins[key]) + "</span>", ' data-pinned="' + (pins[key] ? 1 : 0) + '"');
     }).join("");
   }
   const hasCards = (app, id) => (((app.data.cheat || {})[id] || {}).cards || []).length > 0;
@@ -280,7 +231,8 @@
     /* the questions are built on the first press, under their card */
     function drill(btn) {
       const box = btn.closest("[data-card]").querySelector('[data-r="drill"]'), open = box.hidden, ids = btn.dataset.drill.split(":");
-      box.hidden = !open; btn.setAttribute("aria-expanded", String(open)); btn.textContent = open ? "Close the drill" : "Drill this card";
+      if (!btn.dataset.label) btn.dataset.label = btn.textContent;
+      box.hidden = !open; btn.setAttribute("aria-expanded", String(open)); btn.textContent = open ? "Close the drill" : btn.dataset.label;
       if (!open || box.dataset.done) return;
       const c = (((app.data.cheat || {})[ids[0]] || {}).cards || []).find(x => x.id === ids[1]);
       if (!c) return;
@@ -307,7 +259,9 @@
   }
 
   return {
-    routes: ["cheat"], pinItems, lookupRows, topicCards, hasCards, wire, mergeSlides, studioHtml, mountStudio,
+    routes: ["cheat"], pinItems, lookupRows, topicCards, hasCards, wire, mergeSlides, sheetHtml, mountSheet,
+    /* A pre-upgrade topic chunk can still request this file by its unversioned URL. */
+    studioHtml: sheetHtml, mountStudio: mountSheet,
     need: ctx => Promise.all([ctx.app.ensureExam(ctx.exam), (ctx.app.manifest.coming || []).includes("cheat") ? null : ctx.app.loadData("js/data/cheat-data.js")]),
     render(ctx) {
       const app = ctx.app, DATA = app.data.cheat || {}, topics = S.examTopics(app.manifest, ctx.exam).filter(m => S.isReady(m) && app.data.topics[m.id]);
@@ -334,7 +288,7 @@
         title: "Cheat sheet", html: h,
         mount(root) {
           U.bindScope(root, app);
-          const page = root.closest(".nh-main") || root, find = root.querySelector('[data-f="find"]'), none = root.querySelector('[data-r="none"]');
+          const page = root, find = root.querySelector('[data-f="find"]'), none = root.querySelector('[data-r="none"]');
           let chip = "all";
           const items = Array.from(root.querySelectorAll("[data-f-item]"));
           items.forEach(it => { it.dataset.text = it.textContent.replace(/\s+/g, " ").toLowerCase(); });   /* what the find box searches: the words on the row or card */

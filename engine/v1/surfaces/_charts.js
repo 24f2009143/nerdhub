@@ -101,9 +101,14 @@
       id: t.id, num: next.findIndex(m => m.id === t.id) + 1, name: (names[t.id] && names[t.id][1]) || t.short, marks: t.marks, href: U.topicHref(app, t.id),
       color: "var(--nh-topic-" + (Math.max(0, all.findIndex(m => m.id === t.id)) % 13 + 1) + ")", pct: S.topicProgress(state, t.id, { toc: app.data.toc, counts: app.data.counts, exam }).pct }));
     const up = next.map(m => nodes.find(n => n.id === m.id)).find(n => n && n.pct < 100);
-    const map = T.draw({ nodes, edges: cm.edges, wide: cm.auto ? null : cm.wide, tall: cm.auto ? null : cm.tall, next: up && up.id, flag: nodes.some(n => n.pct > 0) ? "Next" : "Start here" });
-    return map && '<section class="nh-panel nh-mapbox"' + (cm.auto ? ' data-auto-map="1"' : "") + '><h2>How the topics connect</h2><p class="nh-small nh-muted">An arrow points to the topic that builds on it. The ring fills as you learn. Tap a circle to highlight its path and see what to learn first.</p>'
-      + map + '<div class="nh-mapinfo" data-r="mapinfo" aria-live="polite" hidden></div></section>';
+    const auto = cm.auto || exam === "et", flag = nodes.some(n => n.pct > 0) ? "Next" : "Start here";
+    const map = T.draw({ nodes, edges: cm.edges, wide: auto ? null : cm.wide, tall: auto ? null : cm.tall, next: up && up.id, flag });
+    const key = auto ? '<div class="nh-map-key">' + nodes.slice().sort((a, b) => a.num - b.num).map(n =>
+      '<a data-map="' + esc(n.id) + '" href="' + esc(n.href) + '" style="--tc:' + esc(n.color) + '"><b>' + n.num + '</b>' + esc(n.name) + '</a>').join("") + "</div>" : "";
+    const start = auto && up ? '<a class="nh-map-start" data-map="' + esc(up.id) + '" href="' + esc(up.href) + '">' + flag + " · " + up.num + " " + esc(up.name) + "</a>" : "";
+    return map && '<section class="nh-panel nh-mapbox"' + (auto ? ' data-auto-map="1"' : "") + '><h2>How the topics connect</h2>'
+      + '<div class="nh-map-guide"><p class="nh-small nh-muted">Select a topic to trace its prerequisites.</p>' + start + "</div>"
+      + map + key + '<div class="nh-mapinfo" data-r="mapinfo" aria-live="polite" hidden></div></section>';
   }
   /** what a tap on a map circle says: the topics to learn before it, in order, where to start inside it, and the way in */
   function learnPanel(app, state, exam, id) {
@@ -130,6 +135,7 @@
   function bindMap(root, app, exam) {
     const box = root.querySelector(".nh-mapbox");
     if (!box) return;
+    let selected = "";
     function focus(id) {
       if (!id) {
         box.removeAttribute("data-focus");
@@ -137,14 +143,20 @@
         return;
       }
       box.setAttribute("data-focus", id);
-      const keep = new Set([id]);
-      box.querySelectorAll(".nh-map-e [data-from]").forEach(e => {
-        const hit = e.dataset.from === id ? "out" : e.dataset.to === id ? "in" : "";
-        if (hit) { e.setAttribute("data-rel", hit); keep.add(e.dataset.from); keep.add(e.dataset.to); }
-        else e.removeAttribute("data-rel");
-      });
+      const keep = new Set([id]), links = [...box.querySelectorAll(".nh-map-e [data-from]")];
+      links.forEach(e => e.removeAttribute("data-rel"));
+      // Follow each direction separately, so a shared parent does not light unrelated siblings.
+      for (const dir of ["from", "to"]) {
+        const seen = new Set([id]);
+        for (const here of seen) for (const edge of links) {
+          if (edge.dataset[dir] !== here) continue;
+          const other = edge.dataset[dir === "from" ? "to" : "from"];
+          edge.setAttribute("data-rel", dir === "from" ? "out" : "in");
+          seen.add(other); keep.add(other);
+        }
+      }
       box.querySelectorAll(".nh-map-l [data-from]").forEach(t => {
-        if (t.dataset.from === id || t.dataset.to === id) t.setAttribute("data-rel", "on");
+        if (keep.has(t.dataset.from) && keep.has(t.dataset.to)) t.setAttribute("data-rel", "on");
         else t.removeAttribute("data-rel");
       });
       box.querySelectorAll("[data-map]").forEach(x => {
@@ -154,12 +166,24 @@
         else x.removeAttribute("data-rel");
       });
     }
+    const preview = e => {
+      const node = e.target.closest?.("[data-map]");
+      if (!selected && node && e.pointerType !== "touch" && box.dataset.focus !== node.dataset.map) focus(node.dataset.map);
+    };
+    const clear = e => {
+      if (!selected && !e.relatedTarget?.closest?.("[data-map]")) focus("");
+    };
+    box.addEventListener("pointerover", preview);
+    box.addEventListener("pointerout", clear);
+    box.addEventListener("focusin", preview);
+    box.addEventListener("focusout", clear);
     box.addEventListener("click", e => {
       const a = e.target.closest && e.target.closest("[data-map]");
       if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
       e.preventDefault();
       const id = a.getAttribute("data-map"), out = box.querySelector('[data-r="mapinfo"]');
-      if (box.getAttribute("data-focus") === id) { focus(""); out.hidden = true; return; }
+      if (selected === id) { selected = ""; focus(""); out.hidden = true; return; }
+      selected = id;
       focus(id);
       out.innerHTML = learnPanel(app, app.store.get(), exam, id);
       out.hidden = false;
@@ -168,7 +192,7 @@
     });
     box.addEventListener("keydown", e => {
       if (e.key === "Escape" && box.hasAttribute("data-focus")) {
-        focus("");
+        selected = ""; focus("");
         const out = box.querySelector('[data-r="mapinfo"]');
         if (out) out.hidden = true;
       }

@@ -7,6 +7,8 @@
  *   assets/app/more.<hash>.js     every other page: practice, mock, mistakes, search, settings ...
  *   assets/app/upsolve.<hash>.js  the Upsolve page alone
  *   assets/app/lesson.<hash>.js   lesson blocks, movable figures, Teacher mode: for a lesson, or a card with a picture to show
+ *   assets/app/palette.<hash>.js  search overlay, on demand
+ *   assets/app/recipes.<hash>.js   match inputs on a solution reveal
  *   assets/app/diagrams.<hash>.js  computed pictures, only on a matching solution reveal
  *   assets/app/engine.<hash>.css  the design tokens and the engine's styles
  *   assets/app/<entry>.<hash>.js  one per entry page: its manifest, counts, contents, sync and start
@@ -37,16 +39,17 @@ export function plan(bootSource) {
   const box = vm.createContext({});
   vm.runInContext(bootSource, box);
   const { CORE, FILES } = box.NHEngine, at = f => ENGINE + (f.includes("/") ? "" : "surfaces/") + f + ".js";
-  const engine = [...new Set([...FILES.home, "_palette"])], first = new Set(engine);
+  const engine = [...FILES.home], first = new Set(engine);
+  const palette = FILES.palette.filter(f => !first.has(f)), recipes = FILES.recipes;
   const topic = FILES.topic.filter(f => !first.has(f)), second = new Set(topic);
   /* the harder set is its own file: a student who never opens it never fetches it */
   const upsolve = FILES.upsolve.filter(f => !first.has(f) && !second.has(f)), own = new Set(upsolve);
   /* so is what only a lesson needs: a page of questions opens without it */
   const lesson = FILES.lesson.filter(f => !first.has(f) && !second.has(f));
   const diagrams = FILES.diagrams, diagramsMath = FILES.diagramsMath, diagramsData = FILES.diagramsData, diagramsCode = FILES.diagramsCode;
-  const extra = new Set([...diagrams, ...diagramsMath, ...diagramsData, ...diagramsCode]);
+  const extra = new Set([...palette, ...recipes, ...diagrams, ...diagramsMath, ...diagramsData, ...diagramsCode]);
   const more = [...new Set(Object.values(FILES).flat())].filter(f => !first.has(f) && !second.has(f) && !own.has(f) && !lesson.includes(f) && !extra.has(f));
-  return { core: ["data", ...CORE.filter(n => n !== "data")].map(n => ENGINE + "core/" + n + ".js"), engine, topic, more, upsolve, lesson, diagrams, diagramsMath, diagramsData, diagramsCode, at };
+  return { core: ["data", ...CORE.filter(n => n !== "data")].map(n => ENGINE + "core/" + n + ".js"), engine, topic, more, upsolve, lesson, palette, recipes, diagrams, diagramsMath, diagramsData, diagramsCode, at };
 }
 
 /** @param {string} out a finished build @returns {{entries: string[], files: Object<string, number>}} */
@@ -63,7 +66,7 @@ export function bundle(out) {
   };
   const p = plan(read(ENGINE + "boot.js"));
   const chunks = {};
-  for (const name of ["topic", "more", "upsolve", "lesson", "diagrams", "diagramsMath", "diagramsData", "diagramsCode"]) {
+  for (const name of ["topic", "more", "upsolve", "lesson", "palette", "recipes", "diagrams", "diagramsMath", "diagramsData", "diagramsCode"]) {
     const file = write(name, "js", join(p[name].map(p.at)));
     for (const f of p[name]) chunks[f] = file;
   }

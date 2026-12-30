@@ -193,12 +193,22 @@
     } : null;
     /* its strip wears the topic's colour, but never in a test or mixed practice, where the topic is part of what is asked */
     if (topic && (o.mode || "pyq") === "pyq" && host.classList) host.classList.add(hueClass(app.manifest, q.topic));
+    /* The card calls this only for an uncovered solution without its own art.
+     * Keep the working readable while the matcher loads, including offline. */
     let model;
     const exact = () => {
-      if (model === undefined) model = q.exam === "et" && !(app.isReserved && app.isReserved(q)) && surf("recipes") ? surf("recipes").match(q) : null;
+      if (model !== undefined) return model;
+      model = null;
+      if (q.exam !== "et" || app.isReserved?.(q)) return null;
+      if (surf("recipes")) model = surf("recipes").match(q);
+      else if (app.files) app.files(["_recipes"]).then(() => {
+        if (!host.isConnected || host.dataset.uid !== (q.uid || q.id)) return;
+        model = surf("recipes").match(q);
+        if (model) card.redraw();
+      }, () => { model = undefined; });
       return model;
     };
-    return surf("qcard").mount(host, q, {
+    const card = surf("qcard").mount(host, q, {
       exact,
       lesson: lesson ? app.href("topic.lesson", { id: q.topic, section: lesson.id }) : "",
       lent: lent ? { blocks: [lent], title: lesson.title, href: app.href("topic.lesson", { id: q.topic, section: lesson.id }) } : null,
@@ -244,6 +254,7 @@
       passages: o.passages || app.passages || (app.passages = new Set()),
       onDone: o.onDone
     });
+    return card;
   }
   /**
    * The phone's question bar over a list of cards: Previous and Next move between the cards showing now, Submit answers the one in hand
