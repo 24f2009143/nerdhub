@@ -811,7 +811,7 @@ const MATHS = `(function(){var m=document.getElementById('nh-main'),raw='',n;
     ok(await has(".nh-ask[data-ask=comeback]", "the comeback"), "the missed idea comes back");
     ok(await ev(`!!document.querySelector('.nh-ask[data-ask=parked] .nh-veil')&&!document.querySelector('.nh-ask[data-ask=parked] [data-act=cover]')`), "the parked question hides its options");
     ok(/Covered .* questions · Solved .* marks · Needs revision /.test(await ev(`document.querySelector('.nh-score-lead').textContent`)), "attempts, correct marks and mistakes are separate");
-    ok(/Solved \d+ of 600 past-paper marks.*of \d+ PYQs today/.test(await ev(`document.getElementById('nh-pace').textContent`)), "marks covered and today's share under the header: " + await ev(`document.getElementById('nh-pace').textContent`));
+    ok(/Solved \d+ of 600 past-paper marks/.test(await ev(`document.getElementById('nh-pace').textContent`)), "marks covered under the header: " + await ev(`document.getElementById('nh-pace').textContent`));
     await click(".nh-ask[data-ask=comeback] [data-ask-a=try]");
     ok(await ev(`!!document.querySelector('.nh-ask[data-ask=comeback] .nh-q input')`), "Try it opens the question right there");
     await calm("home");

@@ -101,6 +101,8 @@ const PILLS = `(function(){scrollTo({top:document.documentElement.scrollHeight,b
     await send("Emulation.setDeviceMetricsOverride", { width: phone ? 360 : 1280, height: phone ? 800 : 900, deviceScaleFactor: 1, mobile: phone });
     /* no service worker: its requests would not pass through this harness */
     await send("Page.addScriptToEvaluateOnNewDocument", { source: "delete Navigator.prototype.serviceWorker;" });
+    /* three questions right already: the invite pill waits for that (founding_pass_browser_test.js checks the wait) */
+    await send("Page.addScriptToEvaluateOnNewDocument", { source: "try{localStorage.setItem('nerdhub:zz-seed:v1',JSON.stringify({ans:{a:{ok:true},b:{ok:true},c:{ok:true}}}))}catch{}" });
     const t = {};
     t.ev = async x => { const r = await send("Runtime.evaluate", { expression: x, awaitPromise: true, returnByValue: true }); if (r.exceptionDetails) throw new Error(((r.exceptionDetails.exception || {}).description || r.exceptionDetails.text) + "\n  in: " + x.slice(0, 200)); return r.result.value; };
     t.until = async (x, what) => {

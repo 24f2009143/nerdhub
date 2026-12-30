@@ -80,6 +80,8 @@ class CDP {
   });
   await send("Fetch.enable", { patterns: [{ urlPattern: "*" }] });
   for (const d of ["Page.enable", "Runtime.enable", "Network.enable", "Log.enable"]) await send(d);
+  /* three questions right already: the invite pill waits for that (founding_pass_browser_test.js checks the wait) */
+  await send("Page.addScriptToEvaluateOnNewDocument", { source: "try{localStorage.setItem('nerdhub:zz-seed:v1',JSON.stringify({ans:{a:{ok:true},b:{ok:true},c:{ok:true}}}))}catch{}" });
   async function ev(expr) {
     const r = await send("Runtime.evaluate", { expression: expr, awaitPromise: true, returnByValue: true });
     if (r.exceptionDetails) throw new Error("eval failed: " + (r.exceptionDetails.exception && r.exceptionDetails.exception.description || r.exceptionDetails.text) + "\n  in: " + expr.slice(0, 200));

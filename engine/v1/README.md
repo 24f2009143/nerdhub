@@ -67,7 +67,8 @@ Without packs (`npm run build:oss`) the routes that need past questions are not 
 - **Drawing on the page.** `shared/writing.js` is a lightweight synchronous stub (Focus mode, `D`/`F` precedence, `NHWriting.pencil()`). On first activation it lazily loads `shared/writing-studio.js`, a document-space vector annotation studio (pass-through cursor, pen, highlighter, arrow, box, inline text, object eraser, 5 semantic token swatches, undo/redo, clear, drag/collapse, mobile bottom dock).
 - **Saving for offline.** `app.saveOffline` keeps the pages and questions. After an update of the site a saved exam is topped up on its own.
 - **Two tabs.** The store compares before each save and merges what another tab wrote; `store.watch(window)` redraws where nothing is half done.
-- **The exam date** is `manifest.exams[x].examDate`, or the one a student types (`prefs.examDates`). Days are counted in the device's time zone. Inside 48 hours Panic comes first.
+- **The exam date** is `manifest.exams[x].examDate`, or the one a student types (`prefs.examDates`). Days are counted in the device's time zone. Inside two weeks, Home, the topic map and the top bar's first step start with the topic that carried the most past marks (`startOrder` in `core/select.js`). Inside 48 hours Panic comes first.
+- **Send this question.** An answered or revealed past question offers it, with the label the card prints and the question's own link, through the site's Share where the page has it. A reserved question never offers it.
 - **The newest paper** stays unseen until a mock or the student opens it (`prefs.latestOpen`).
 - **Plug-ins** (`core/plugins.js`) add block types, player canvases, badges and data checks, and nothing else.
 - **Deep links** are part of the contract: study pages, search and shared links use the routes above. `core/router.js` takes a subject's old hashes as aliases.

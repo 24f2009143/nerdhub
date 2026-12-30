@@ -25,19 +25,17 @@
   /** from 11 at night until the study day turns over */
   const isNight = (now, tz) => { const h = hourOf(now, tz); return h >= NIGHT_FROM || h < ROLL / HOUR; };
 
-  /* ---------- marks covered and today's share ---------- */
+  /* ---------- marks covered and today's count ---------- */
   /**
-   * Past-paper marks answered right, and how many past questions today asks for: what was left when the day began, shared over the days left.
-   * @param {object} state @param {{exam: string, marks: number, pyqs: number, days: number|null, now: number, tz?: number}} o
-   * @returns {{covered: number, total: number, pct: number, done: number, target: number, hit: boolean}} target 0: no date, or nothing left
+   * Past-paper marks answered right, and how many past questions were got right today.
+   * @param {object} state @param {{exam: string, marks: number, now: number, tz?: number}} o
+   * @returns {{covered: number, total: number, pct: number, done: number}}
    */
   function pace(state, o) {
     const right = S.answers(state, { exam: o.exam, pyq: true }).filter(a => S.isRight(a.rec));
     const today = dayOf(o.now, o.tz), done = right.filter(a => dayOf(a.rec.t, o.tz) === today).length;
     const total = num(o.marks), covered = Math.min(total, sum(right, a => num(a.rec.marks)));
-    const left = Math.max(0, num(o.pyqs) - (right.length - done));
-    const target = num(o.days) > 0 && left > 0 ? Math.ceil(left / o.days) : 0;
-    return { covered, total, pct: S.pct(covered, total), done, target, hit: target > 0 && done >= target };
+    return { covered, total, pct: S.pct(covered, total), done };
   }
 
   /* ---------- the paper scoreboard ---------- */

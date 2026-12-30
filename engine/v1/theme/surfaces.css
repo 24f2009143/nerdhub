@@ -92,6 +92,10 @@ mark { background: var(--nh-highlight); color: var(--nh-ink); padding: 0 .1em; }
 .nh-nav > a[aria-current="page"] { color: var(--nh-accent); background: var(--nh-accent-soft); font-weight: 700; }
 .nh-top > .nh-search { display: flex; flex: 1 1 0; align-items: center; gap: 8px; min-width: 40px; max-width: 300px; min-height: 38px; margin-left: auto; padding: 0 8px 0 12px; overflow: hidden; border: 1px solid var(--nh-rule); border-radius: 999px; background: var(--nh-paper); color: var(--nh-muted); text-decoration: none; white-space: nowrap; }
 .nh-search span { overflow: hidden; text-overflow: ellipsis; }
+/* squeezed by a long top bar, it shows its icon alone rather than a letter or two of its words */
+.nh-top > .nh-search { container-type: inline-size; }
+@container (max-width: 150px) { .nh-search span, .nh-search kbd { display: none; } }
+@container (max-width: 210px) { .nh-search kbd { display: none; } }
 .nh-search kbd { margin-left: auto; }
 .nh-search .nh-ic { width: 17px; height: 17px; }
 .nh-tools { display: flex; align-items: center; gap: 2px; }
@@ -1387,8 +1391,6 @@ html[data-focus="on"] .nh-lwrap { grid-template-columns: minmax(0, 1fr); }
 .nh-pace-text { display: flex; gap: 12px; min-width: 0; }
 .nh-pace-text > span { overflow: hidden; text-overflow: ellipsis; }
 @media (max-width: 500px) { .nh-pace-word { display: none; } }   /* the counts matter more than the word; the bar is labelled for screen readers */
-.nh-pace[data-hit="true"] .nh-pace-bar i { background: var(--nh-good); }
-.nh-pace[data-hit="true"] .nh-pace-day { padding: 0 8px; border-radius: 2em; background: color-mix(in srgb, var(--nh-good) 18%, var(--nh-card)); color: var(--nh-ink); }
 .nh-pace-plus { position: absolute; right: 0; top: calc(100% + 10px); padding: 3px 11px; border: 1px solid var(--nh-good); border-radius: 2em; background: var(--nh-card); box-shadow: var(--nh-lift); color: var(--nh-ink); font-weight: 700; animation: nh-pulse 2.2s ease both; }
 .nh-pace-plus[hidden] { display: none; }
 @keyframes nh-pulse { 0% { opacity: 0; transform: translateY(-6px); } 12%, 80% { opacity: 1; transform: none; } 100% { opacity: 0; } }

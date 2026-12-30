@@ -325,6 +325,9 @@
     return (st.next ? "" : '<div class="nh-next"><button type="button" class="nh-btn' + (missed(st) ? " nh-btn-primary" : "") + '" data-act="similar">Try a similar question</button><span class="nh-small nh-muted">' + esc(n.why) + "</span></div>")
       + '<div class="nh-similar"></div>';
   }
+  /* one tap to ask the group about this question, once it is over */
+  const sendHtml = (st, o) => (o.send && !o.readonly && !o.bare && o.mode !== "mock" && o.mode !== "test-open" && (st.phase === "done" || st.shown)
+    ? '<div class="nh-next nh-no-print"><button type="button" class="nh-btn" data-act="send">Send this question</button></div>' : "");
   /**
    * The card as html.
    * @param {object} q a question record (M-2.3) @param {object} st state from newState()
@@ -396,7 +399,7 @@
     /* the choices and what was wrong with them: two columns once answered, if the card is wide (theme/surfaces.css) */
     const start = h.indexOf('<div class="nh-split-main">');
     h = h.slice(0, start) + '<div class="nh-split"' + (done && !o.calm && (verdict || slip) ? " data-notes" : "") + ">" + h.slice(start) + side + "</div>" + (passage ? "</div></div>" : "");
-    h += o.calm ? calmHtml(q, st, o) : solHtml(q, st, o) + (mock || o.readonly ? "" : nextHtml(q, st, o));
+    h += o.calm ? calmHtml(q, st, o) + sendHtml(st, o) : solHtml(q, st, o) + sendHtml(st, o) + (mock || o.readonly ? "" : nextHtml(q, st, o));
     if (canReport) h += reportHtml(q, st, o);
     return h;
   }
@@ -412,6 +415,7 @@
    *   exact?: function(): ?object, view?: {get: function(): string, set: function(string): void}, lent?: {blocks: object[], title: string, href: string},
    *   doubt?: function({seed: *, picked: number[], text: string}): void,
    *   link?: {url: string, copy: function(string): Promise<boolean>},
+   *   send?: function(): ?Promise<boolean>,
    *   report?: {reasons: string[], live: function(): boolean, signedIn: function(): boolean, draft: function(string, string): object, submit: function(object): Promise<{sent: boolean, saved: boolean}>, text: function(object): string},
    *   similar?: function(?string): ?{uid: string, why: string, mount: function(Element, object): void}}} [o]
    * @returns {{state: object, response: function(): *, redraw: function(): void, grade: function(): object}}
@@ -578,6 +582,7 @@
       const b = e.target && e.target.closest && e.target.closest("[data-act]");
       if (!b || !host.contains(b) || inner(b)) return;
       const act = b.dataset.act;
+      if (act === "send" && o.send) { const copied = o.send(); if (copied) copied.then(ok => { b.textContent = ok ? "Copied. Paste it in your group" : "Could not copy"; }); return; }
       if (act === "hint") { st.hints++; tell("hint", { hint_no: st.hints }); draw(false); const hs = host.querySelectorAll(".nh-hint"); if (hs.length) hs[hs.length - 1].setAttribute("tabindex", "-1"); }
       else if (act === "show") { if (!st.shown) tell("solution", { after_attempts: !st.tried ? 0 : st.phase === "retry" ? 1 : st.attempt }); st.shown = true; if (st.phase !== "done") { st.phase = "done"; st.res = st.res || { verdict: "shown", ok: null }; if (o.onDone) o.onDone(st.res); } draw(false); host.querySelectorAll(".nh-sol").forEach(el => { if (!inner(el)) el.classList.add("nh-in"); }); }
       else if (act === "step" || act === "allsteps") {

@@ -173,3 +173,13 @@ test("mistakes and patternLedger resolve stale concept IDs via conceptOf with sa
   assert.deepEqual(led.map(g => g.concept).sort(), ["clean-pattern", "kept-id"]);
   assert.equal(S.mistakes(state).find(m => m.uid === "et:1").concept, "old-date-id");
 });
+
+test("in the last two weeks the topics start with the most past marks; before that, in the course's order", () => {
+  const topics = [{ id: "a" }, { id: "b" }, { id: "c" }], counts = { exams: { e1: { topics: { a: { marks: 20 }, b: { marks: 90 }, c: { marks: 20 } } } } };
+  const ids = days => S.startOrder(topics, counts, "e1", days).map(t => t.id).join("");
+  assert.equal(ids(13), "bac", "ties keep the course's order");
+  assert.equal(ids(0), "bac");
+  assert.equal(ids(14), "abc");
+  assert.equal(ids(null), "abc", "no date");
+  assert.equal(ids(-1), "abc", "the exam has passed");
+});

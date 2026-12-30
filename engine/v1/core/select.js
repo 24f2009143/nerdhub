@@ -44,6 +44,13 @@
     if (!W.length) return topics.filter(t => !!(t.packs && t.packs[exam] && t.packs[exam].length));
     return topics.filter(t => (t.weeks || []).some(w => W.indexOf(w) >= 0));
   }
+  const CRUNCH_DAYS = 14;
+  /** The order to start the topics in: the course's own; in the last two weeks before the exam, the ones with the most past marks first. */
+  function startOrder(topics, counts, exam, days) {
+    if (typeof days !== "number" || days < 0 || days >= CRUNCH_DAYS) return topics;
+    const index = obj(obj(obj(counts).exams)[exam]), C = obj(index.studyTopics || index.topics);
+    return topics.slice().sort((a, b) => num(obj(C[b.id]).marks) - num(obj(C[a.id]).marks));
+  }
   function recapDue(state, topic, exam, now) {
     let last = 0;
     for (const [key, time] of Object.entries(state.read || {})) {
@@ -399,5 +406,5 @@
     return d >= 0 ? d : null;
   }
 
-  return { examList, examTopics, recapDue, isReady, examOf, isPyqRec, isWrong, isRight, similar, answers, mistakes, mistakeCount, patternLedger, calibration, interleave, drillPlan, stats, readKey, testKey, topicProgress, conceptRows, weakConcepts, paperTime, prep, parseUid, papersOf, pickPractice, sampleMock, panicRanking, proofEstimate, BOX_DAYS, isDue, nextBox, search, daysLeft, pct };
+  return { examList, examTopics, startOrder, recapDue, isReady, examOf, isPyqRec, isWrong, isRight, similar, answers, mistakes, mistakeCount, patternLedger, calibration, interleave, drillPlan, stats, readKey, testKey, topicProgress, conceptRows, weakConcepts, paperTime, prep, parseUid, papersOf, pickPractice, sampleMock, panicRanking, proofEstimate, BOX_DAYS, isDue, nextBox, search, daysLeft, pct };
 });

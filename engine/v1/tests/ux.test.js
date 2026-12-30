@@ -259,6 +259,28 @@ test("a card with a link offers Copy link; a mock and a read-only card do not", 
   assert.ok(!h.includes(link.url), "the address is not printed on the card");
   for (const o of [{ mode: "mock" }, { mode: "pyq", readonly: true }, { mode: "pyq", link: null }]) assert.ok(!Q.html(q, Q.newState(), Object.assign({ seed: 7, link }, o)).includes('data-act="link"'));
 });
+test("Send this question appears once it is answered or revealed, never in a mock, a lesson board or a read-only card", () => {
+  const send = () => null, q = mcq(NOTES), open = Q.newState(), done = Object.assign(Q.newState(), { phase: "done", shown: true });
+  assert.ok(!Q.html(q, open, { mode: "pyq", seed: 7, send }).includes('data-act="send"'), "not before an answer");
+  assert.ok(Q.html(q, done, { mode: "pyq", seed: 7, send }).includes('data-act="send">Send this question</button>'));
+  for (const o of [{ mode: "mock" }, { mode: "pyq", readonly: true }, { mode: "pyq", bare: true }, { mode: "pyq", send: null }]) assert.ok(!Q.html(q, done, Object.assign({ seed: 7, send }, o)).includes('data-act="send"'), JSON.stringify(o));
+});
+test("a sent question carries its printed label, and a reserved one is never sent", async () => {
+  const U = surface("_ui"), app = makeApp(), real = Q.mount, got = [], sent = [];
+  app.win = { location: { origin: "https://example.test", pathname: "/course/" }, NH_FP: { share: (url, text) => sent.push([url, text]) } };
+  app.manifest.short = "Course";
+  Q.mount = (host, q, o) => { got.push(o.send); return {}; };
+  try {
+    const past = app.pyqsFor("t1", "e1")[0];
+    U.mountQuestion(app, {}, past, { mode: "pyq" });
+    got[0]();
+    assert.equal(sent[0][0], "https://example.test/course/#pyq/e1:1");
+    assert.ok(sent[0][1].startsWith("Can you solve this one? Course ") && sent[0][1].includes(past.paper + (past.qno ? " · Q" + past.qno : "") + "."), sent[0][1]);
+    app.isReserved = () => true;
+    U.mountQuestion(app, {}, past, { mode: "pyq" });
+    assert.equal(got[1], null);
+  } finally { Q.mount = real; }
+});
 test("the pencil sits in a question's own row of buttons, only where the page can draw, and never in a lesson step's card", () => {
   const card = (o) => Q.html(mcq(null), Q.newState(), Object.assign({ mode: "pyq", seed: 7 }, o));
   assert.ok(!card().includes("nh-drawb"), "a page without shared/writing.js has no dead button");

@@ -13,15 +13,12 @@
   const { esc } = R;
 
   /* the study toolkit: [route, name, what it is for, its role (the colour of its edge and icon)]. A tool the manifest lists in `coming` says so. */
-  function countdown(app, exam, state) {
+  function countdown(app, exam) {
     const info = (app.manifest.exams || {})[exam], c = app.examClock(exam), d = info && (c.state === "before" || c.state === "today") ? c.days : null;
     if (d == null) return "";
-    const total = ((app.data.counts.exams || {})[exam] || {}).pyqs || 0;
-    const solved = S.answers(state, { exam, pyq: true }).filter(a => S.isRight(a.rec)).length, left = Math.max(0, total - solved);
-    const pace = d > 0 && left > 0 ? ", about " + Math.ceil(left / d) + " past questions a day to finish them" : "";
-    return "<b>" + (d === 0 ? "Today" : R.plural(d, "day") + " left") + "</b> until " + esc(info.label) + pace + ".";
+    return "<b>" + (d === 0 ? "Today" : R.plural(d, "day") + " left") + "</b> until " + esc(info.label) + ".";
   }
-  /** the one thing to do next: the first lesson not read yet, in the order of the topics; then the first topic whose past questions are not done */
+  /** the one thing to do next: the first lesson not read yet, in core/select.js startOrder; then the first topic whose past questions are not done */
   function nextUp(app, st, exam, built) {
     const read = (m, s) => Object.prototype.hasOwnProperty.call(st.read || {}, S.readKey(m.id, s.id)), no = m => S.examTopics(app.manifest, exam).indexOf(m) + 1 + ". " + R.plain(m.short || m.name), started = Object.keys(st.read || {}).length > 0 || S.answers(st, { exam }).length > 0;
     for (const m of built) {
@@ -71,8 +68,13 @@
       const name = man.short || man.subject || "Course", label = info ? info.label : exam === "all" ? "full course" : "";
 
       let h = '<div data-r="prompts"></div><section class="nh-hero">', top = "";
-      const holds = built.length ? R.plural(built.length, "topic") + (asked ? ", " + R.plural(asked, app.reservedPapers?.(exam).length ? "public past question" : "past question") + " (" + R.fmt(marks) + " marks)" : "") + (info && info.status !== "ready" ? ", still being written" : "") + "." : "";
-      top += '<p class="nh-sub nh-meta">' + [esc(holds), countdown(app, exam, st)].filter(Boolean).join(" ") + "</p>";
+      /* the hub counts every question; say where the rest are, so the two numbers agree */
+      const held = app.reservedPapers?.(exam).length ? Math.max(0, (+(((app.data.counts || {}).exams || {})[exam] || {}).pyqs || 0) - asked) : 0;
+      const holds = built.length ? R.plural(built.length, "topic") + (asked ? ", " + R.plural(asked, "past question") + (held ? " to study" : "") + " (" + R.fmt(marks) + " marks)" + (held ? ", plus " + R.fmt(held) + " from the newest " + (app.reservedPapers(exam).length > 1 ? "papers" : "paper") + " kept for a mock" : "") : "") + (info && info.status !== "ready" ? ", still being written" : "") + "." : "";
+      const order = S.startOrder(built, app.data.counts, exam, app.examClock(exam).days), up = nextUp(app, st, exam, order);
+      /* in the last two weeks a first visit starts where the marks are, and is told why */
+      const big = order !== built && up && !up.started && rows[0] && rows[0].marks ? "Start with " + R.plain(rows[0].short) + ": " + R.fmt(rows[0].marks) + " marks, the biggest topic." : "";
+      top += '<p class="nh-sub nh-meta">' + [esc(holds), countdown(app, exam), esc(big)].filter(Boolean).join(" ") + "</p>";
       top += U.scopePill(app, exam);
       if (man.upsolve?.file && built.some(m => man.upsolve.topics?.[m.id])) {
         top += '<p class="nh-small"><a href="' + esc(app.href("upsolve")) + '">Upsolve</a> · Try unseen problems after the PYQs.</p>';
@@ -80,7 +82,7 @@
       if (stats.answered) top += '<p class="nh-sofar">Covered <b>' + stats.answered + "</b> · Demonstrated <b>" + stats.correct + '</b> correct · <a href="' + esc(app.href("mistakes")) + '"><b>' + stats.mistakes + "</b> need revision</a></p>";
       const next = S.weakConcepts(st, S.conceptRows(man, app.data.toc, exam), ctx.now, 3).filter(w => st.bkt && st.bkt[w.key]);
       if (next.length) top += '<p class="nh-sub">Most worth a look next: ' + next.map(w => esc(app.data.conceptName(w.topic, w.concept))).join(", ") + ".</p>";
-      h += T.cover({ name: app.artName(), kicker: man.subject || name, title: (name + " " + label).trim() + " study guide", html: top, next: nextUp(app, st, exam, built) });
+      h += T.cover({ name: app.artName(), kicker: man.subject || name, title: (name + " " + label).trim() + " study guide", html: top, next: up });
       h += C.marksRule(man, app.data.counts, app.data.toc, st, exam);
       h += '<div class="nh-actions">' + action(app.href("panic"), "nh-act-panic", "24h Panic", "Exam tomorrow? Start here.", "panic") + action(app.href("today"), "nh-act-today", "Today's plan", "What to study today, in order.", "today") + (asked ? action(app.href("sprint"), "nh-act-sprint", "15-minute sprint", "Six questions from your weak spots.", "sprint") : "") + "</div>";
       const intel = proofTile(app, exam, asked) + analysisTile(app, exam, rows, asked);

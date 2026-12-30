@@ -103,7 +103,7 @@
     const nodes = rated.filter(t => own(at.wide.at, t.id)).map(t => ({
       id: t.id, num: next.findIndex(m => m.id === t.id) + 1, name: (names[t.id] && names[t.id][1]) || t.short, marks: t.marks, href: U.topicHref(app, t.id),
       color: "var(--nh-topic-" + (Math.max(0, all.findIndex(m => m.id === t.id)) % 13 + 1) + ")", pct: S.topicProgress(state, t.id, { toc: app.data.toc, counts: app.data.counts, exam }).pct }));
-    const up = next.map(m => nodes.find(n => n.id === m.id)).find(n => n && n.pct < 100);
+    const up = S.startOrder(next, app.data.counts, exam, app.examClock(exam).days).map(m => nodes.find(n => n.id === m.id)).find(n => n && n.pct < 100);
     const map = T.draw({ nodes, edges: cm.edges, wide: at.wide, tall: at.tall, next: up && up.id, flag: nodes.some(n => n.pct > 0) ? "Next" : "Start here" });
     return map && '<section class="nh-panel nh-mapbox"><h2>How the topics connect</h2><p class="nh-small nh-muted">Select a topic to trace its prerequisites.</p>'
       + map + '<div class="nh-mapinfo" data-r="mapinfo" aria-live="polite" hidden></div></section>';
