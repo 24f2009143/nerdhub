@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /* The Share button on each past question, in headless Chrome, served from the repo root as in production: all five subjects.
  * Checks: every card in every topic's list has one Share that names its own question; the copied or shared link follows the
- * page Share's rules (your code when signed in, utm_source=share otherwise, never the sender's ?inv= or ?sub=); opening
+ * page Share's rules (utm_source=share, never the sender's ?inv= or ?sub=); opening
  * that link as a new visitor shows that question; no console errors; no sideways scroll on a phone.
  * Usage: node tests/question_share_test.js [--only mlt] [--shots DIR]   (needs Google Chrome or CHROME=; no npm)
  * Run it on its own: it drives one Chrome. */
@@ -12,7 +12,7 @@ const arg = n => process.argv.includes(n) ? process.argv[process.argv.indexOf(n)
 const ONLY = arg("--only"), SHOTS = arg("--shots");
 const { launchChrome, CHROME } = require("./chrome.js");
 const TYPES = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".svg": "image/svg+xml", ".png": "image/png", ".ico": "image/x-icon", ".woff2": "font/woff2", ".woff": "font/woff", ".ttf": "font/ttf", ".json": "application/json", ".webmanifest": "application/manifest+json" };
-const OWN = "KMNPQRST", OTHER = "ABCDEFGH";
+const OTHER = "ABCDEFGH";
 const { pacer } = require("./pace.js");
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const problems = [];
@@ -111,7 +111,7 @@ class CDP {
   async function nav(site, url) {
     await send("Page.navigate", { url: "about:blank" });
     await send("Page.navigate", { url: ORIGIN + url });
-    await until("location.href!=='about:blank'&&document.readyState==='complete'&&" + SITES[site].ready + "&&!!window.NH_FP", "load " + url);
+    await until("location.href!=='about:blank'&&document.readyState==='complete'&&" + SITES[site].ready + "&&!!window.NHShare", "load " + url);
     await settle(200);
   }
   async function forget() { await send("Storage.clearDataForOrigin", { origin: ORIGIN, storageTypes: "local_storage,session_storage" }); }
@@ -132,9 +132,9 @@ class CDP {
     return `Array.from(document.querySelectorAll('#main ${S_.card}')).some(function(c){if(${S_.cardRef}!==${JSON.stringify(q.ref)})return false;var r=c.getBoundingClientRect();return r.height>40&&r.top<innerHeight*0.75&&r.bottom>60&&!c.closest('details:not([open])')})`;
   }
   /* the address a link should have, for a signed-out or signed-in sharer */
-  function wanted(site, rel, code) {
+  function wanted(site, rel) {
     const u = new URL(rel, ORIGIN + "/" + site + "/");
-    u.searchParams.set(code ? "inv" : "utm_source", code || "share");
+    u.searchParams.set("utm_source", "share");
     return u.toString();
   }
 
@@ -173,13 +173,10 @@ class CDP {
     /* --- the link: signed out, signed in, through the share sheet; then opened by someone new --- */
     const first = samples[0], rel = S_.link(first.t, first.q);
     where = site + " link rules";
-    for (const [label, code] of [["signed out", null], ["signed in", OWN]]) {
+    {
+      const label = "public";
       await forget();
       await nav(site, base);
-      if (code) {
-        const cache = { inviteCode: code, passesEarned: 1, passesAllocated: 0, subjectPasses: {}, allAccessPasses: 0, monthKey: new Date().toISOString().slice(0, 7), monthSubs: [] };
-        await ev(`localStorage.setItem('nh:fp:v1',${JSON.stringify(JSON.stringify(cache))}),true`);
-      }
       /* the sharer arrived on someone else's invite: none of it is passed on */
       await nav(site, base + "?inv=" + OTHER + "&sub=mlt" + S_.list(first.t));
       if (S_.open) { await ev(S_.open); await settle(150); }
@@ -188,17 +185,16 @@ class CDP {
       const before = await ev("location.href");
       const bodyBefore = site === "mlt" ? await ev(`document.getElementById('pyq-${first.q.id}').querySelector('.pb').hidden`) : null;
       const url = await press(S_, first.q, CLIP);
-      ok(url === wanted(site, rel, code), label + " copied link: " + url + " wanted " + wanted(site, rel, code));
-      ok(await ev("(document.getElementById('fp-toast')||{}).textContent") === "Link copied", label + " says it was copied");
+      ok(url === wanted(site, rel), label + " copied link: " + url + " wanted " + wanted(site, rel));
+      ok(await ev("(document.getElementById('share-toast')||{}).textContent") === "Link copied", label + " says it was copied");
       ok(await ev("location.href") === before, label + " sharing does not move the page");
       if (site === "mlt") ok(await ev(`document.getElementById('pyq-${first.q.id}').querySelector('.pb').hidden`) === bodyBefore, "Share does not open or close the card");
       const sheet = await press(S_, first.q, SHEET);
-      ok(sheet === wanted(site, rel, code), label + " share sheet link: " + sheet);
+      ok(sheet === wanted(site, rel), label + " share sheet link: " + sheet);
 
       await forget();
       await nav(site, String(url).slice(ORIGIN.length));
       await until(shows(S_, first.q), label + " link opens " + first.q.ref);
-      if (code) ok(await ev("(JSON.parse(localStorage.getItem('nh:fp:inv')||'null')||{}).code") === code, "the code in the link is kept for the new visitor");
     }
 
     /* --- sampled questions open from their link, as a new visitor, on a laptop and a phone --- */
@@ -207,18 +203,18 @@ class CDP {
       for (const { t, q } of width === 1280 ? samples : samples.slice(0, 3)) {
         where = `${site} ${width} ${q.ref}`;
         await forget();
-        const link = new URL(wanted(site, S_.link(t, q), null));
+        const link = new URL(wanted(site, S_.link(t, q)));
         await nav(site, link.pathname + link.search + link.hash);
         await until(shows(S_, q), "link opens the question");
         ok(await ev("!document.querySelector('.nh-guide-ov')"), "the first-visit guide does not cover a shared question");
         ok(await ev("document.documentElement.scrollWidth<=document.documentElement.clientWidth"), "no sideways scroll");
         ok(await ev(`!!Array.from(document.querySelectorAll('#main ${S_.card}')).find(function(c){return ${S_.cardRef}===${JSON.stringify(q.ref)}}).querySelector('[data-share]')`), "it can be shared onward");
         ok(await ev(`(() => {
-          const pair = document.querySelector(".fp-foot");
+          const pair = document.querySelector(".share-foot");
           if (!pair || getComputedStyle(pair).position !== "static") return false;
           const rect = pair.getBoundingClientRect();
           return Array.from(document.querySelectorAll("#main ${S_.card}")).every(c => !c.checkVisibility() || c.getBoundingClientRect().bottom <= rect.top + 0.5);
-        })()`), "Founding Pass and Share stand below every question and cover none");
+        })()`), "Share stands below every question and cover none");
         if (t === first.t && q.ref === first.q.ref) await shot(`${site}-${width}-question`);
       }
     }

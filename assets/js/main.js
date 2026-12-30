@@ -3,7 +3,7 @@ document.documentElement.classList.add("js");
 const panel = document.querySelector(".instrument");
 const map = panel.querySelector(".graph-map");
 const output = panel.querySelector("output");
-const nodes = { A:[34,80], B:[145,30], C:[182,132], D:[315,38], E:[425,112] };
+const nodes = { A:[38,105], B:[151,39], C:[185,168], D:[318,49], E:[420,143] };
 const edges = [["A","B",4],["A","C",2],["B","C",1],["B","D",3],["C","D",6],["C","E",8],["D","E",2]];
 const distance = { A:0 }, parent = {}, pending = new Set(Object.keys(nodes));
 while (pending.size) {
@@ -22,7 +22,7 @@ const paths = edges.map(([a,b,w]) => {
   const [x,y] = nodes[a], [i,j] = nodes[b];
   return '<g><path d="M' + x + ' ' + y + ' L' + i + ' ' + j + '"/><text x="' + (x+i)/2 + '" y="' + ((y+j)/2+5) + '">' + w + '</text></g>';
 });
-map.innerHTML = '<svg viewBox="0 0 460 160" aria-hidden="true">' + paths.join("") + '</svg>';
+map.innerHTML = '<svg viewBox="0 0 460 208" aria-hidden="true">' + paths.join("") + '</svg>';
 const lines = map.querySelectorAll("g");
 function trace(end) {
   const route = [end];
@@ -41,12 +41,16 @@ for (const [label,[x,y]] of Object.entries(nodes)) {
   const pin = document.createElement("button");
   pin.textContent = label;
   pin.style.left = x/460*100 + "%";
-  pin.style.top = y/160*100 + "%";
+  pin.style.top = y/208*100 + "%";
   pin.setAttribute("aria-label","Shortest path from A to " + label);
   pin.addEventListener("click", () => trace(label));
   map.append(pin);
 }
 trace("E");
-const wide = matchMedia("(min-width: 800px)");
-panel.open = wide.matches;
-wide.addEventListener("change", () => { panel.open = wide.matches; });
+const phone = matchMedia("(max-width: 799px)");
+function arrangeGraph() {
+  // Returning readers have a primary Resume action just below the notebook.
+  panel.open = !phone.matches || document.querySelector("#db-resume").hidden;
+}
+document.addEventListener("DOMContentLoaded", arrangeGraph, { once:true });
+phone.addEventListener("change", arrangeGraph);

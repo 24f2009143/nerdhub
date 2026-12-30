@@ -72,7 +72,7 @@ test("round-trips all learner progress keys and excludes secrets/auth-bound keys
   const exported = source.api.exportAll();
   assert.equal(exported.format, "nerdhub-progress-export");
   assert.equal(exported.schema, 1);
-  assert.equal(exported.keyCount, 27);
+  assert.equal(exported.keyCount, 26);
   assert.ok("mltq2.v1" in exported.localStorage);
   assert.ok("mltq.last" in exported.localStorage);
   assert.ok("pdsa-q2-pendingReports" in exported.localStorage);
@@ -80,6 +80,7 @@ test("round-trips all learner progress keys and excludes secrets/auth-bound keys
   assert.ok(!("firebase:authUser:abc" in exported.localStorage));
   assert.ok(!("nh:analytics:uid" in exported.localStorage));
   assert.ok(!("nh:fp:v1" in exported.localStorage));
+  assert.ok(!("nh:fp:inv" in exported.localStorage));
   assert.ok(!("nerdhub:mlf:sync-uid" in exported.localStorage));
   assert.ok(!("nerdhub:mlt:et-sync-uid" in exported.localStorage));
   assert.ok(!("nerdhub:mlf:sync-wipe" in exported.localStorage));
@@ -92,7 +93,7 @@ test("round-trips all learner progress keys and excludes secrets/auth-bound keys
   injected.localStorage["mltq.tags"] = 123;
 
   const res = target.api.importPayload(injected);
-  assert.equal(res.imported, 26); // mltq.tags dropped because non-string
+  assert.equal(res.imported, 25); // mltq.tags dropped because non-string
   const dumped = target.localStorage.dump();
   assert.equal(dumped["mltq2.v1"], exported.localStorage["mltq2.v1"]);
   assert.equal(dumped["nerdhub:oppe:pdsa:v1"], exported.localStorage["nerdhub:oppe:pdsa:v1"]);

@@ -180,8 +180,7 @@
     const send = link && q.paper && !(app.isReserved && app.isReserved(q)) ? () => {
       const exam = ((app.manifest.exams || {})[q.exam] || {}).label, course = [app.manifest.short, exam].filter(Boolean).join(" ");
       const text = "Can you solve this one? " + (course ? course + ", " : "") + q.paper + (q.qno ? " · Q" + q.qno : "") + "." + (q.sol && (q.sol.steps || []).length ? " Free on NerdHub, with worked steps:" : " Free on NerdHub:");
-      /* the site's own Share (shared/founding-pass.js) where the page has it: the phone's share sheet, and an invite code if the sender has one */
-      const site = app.win.NH_FP;
+      const site = app.win.NHShare;
       if (site && site.share) { site.share(link.url, text); return null; }
       return app.copy(text + "\n" + link.url);
     } : null;
@@ -399,7 +398,7 @@
 
   // Only an aggregate crosses into the optional, local receipt renderer.
   function receiptButton(kind, count) {
-    if (!["Practice", "Sprint", "Mock"].includes(kind) || !Number.isSafeInteger(count) || count < 0) return "";
+    if (!["Practice", "Sprint", "Mock"].includes(kind) || !Number.isSafeInteger(count) || count <= 0) return "";
     return '<button type="button" class="nh-btn ph-no-capture" data-receipt="' + kind + '" data-answered="' + count + '">Study receipt</button>';
   }
 

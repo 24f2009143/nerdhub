@@ -117,7 +117,7 @@ export function bundle(out) {
     fs.writeFileSync(path.join(out, page), next);
     entries.push(page);
   }
-  /* the shared scripts a page loads on its own (Founding Pass, analytics, drawings) lose their comments too */
+  /* the shared scripts a page loads on its own (Share, analytics, drawings) lose their comments too */
   for (const f of ["pwa.js", ...["shared", "shared/art"].flatMap(d => (fs.existsSync(path.join(out, d)) ? fs.readdirSync(path.join(out, d)).filter(f => f.endsWith(".js")).map(f => d + "/" + f) : []))]) if (fs.existsSync(path.join(out, f)) && !/^\s*(?:import|export)\b/m.test(read(f))) fs.writeFileSync(path.join(out, f), stripJs(read(f), f));
   if (!entries.length) throw new Error("no page loads " + ENGINE + "boot.js");
   return { entries, files };

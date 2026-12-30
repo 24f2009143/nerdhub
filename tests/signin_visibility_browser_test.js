@@ -5,7 +5,7 @@
  *  - no sideways scroll in the page, drawer or menu, and the button and its text stay inside. PDSA's phone drawer
  *    already scrolls sideways (its subtitle does not wrap, docs/NERDHUB_DEFECT_CHECKLIST.md), so there only the button
  *    is held to account
- *  - Founding Pass and Share stand at the foot of the closed page, never floating over it: scrolled to, both are shown and on top
+ *  - Share stands at the foot of the closed page, never floating over it: scrolled to, it is visible and on top
  *  - PDSA's button holds its other texts too: after a blocked Google window, and signed in with a very long name
  * Stand-in Firebase modules: no real account or database; nothing leaves this machine.
  * Needs Google Chrome (or CHROME=/path). No npm packages. Usage: node tests/signin_visibility_browser_test.js [site]
@@ -48,13 +48,13 @@ const launch = () => launchChrome("nerdhub-signin-", ["--disable-gpu", "--hide-s
 const BUTTON = `(function(){var c=document.querySelector('#sync-chip,#btn-sync'),r=c.getBoundingClientRect(),
   l=Math.max(r.left,0),t=Math.max(r.top,0),rt=Math.min(r.right,innerWidth),b=Math.min(r.bottom,innerHeight),
   x=(l+rt)/2,y=(t+b)/2,h=rt>l&&b>t?document.elementFromPoint(x,y):null,box=c.closest('#app-top,.hm-p'),o=box&&box.getBoundingClientRect(),d=document.documentElement;
-  return {x:x,y:y,hit:!!h&&(h===c||c.contains(h)),top:h?(h.closest('.mbar')?'the bottom bar':h.closest('.fp-wrap')?'Founding Pass / Share':h.tagName.toLowerCase()+(h.id?'#'+h.id:'')+'.'+h.getAttribute('class')):'nothing (off screen)',
+  return {x:x,y:y,hit:!!h&&(h===c||c.contains(h)),top:h?(h.closest('.mbar')?'the bottom bar':h.closest('.share-wrap')?'Share':h.tagName.toLowerCase()+(h.id?'#'+h.id:'')+'.'+h.getAttribute('class')):'nothing (off screen)',
     whole:r.width>0&&r.left>=0&&r.top>=0&&r.right<=innerWidth+.5&&r.bottom<=innerHeight+.5,
     inside:!o||(r.left>=o.left-.5&&r.right<=o.right+.5),textFits:c.scrollWidth<=c.clientWidth+1,
     page:d.scrollWidth<=innerWidth,box:!box||box.scrollWidth<=box.clientWidth,text:c.textContent}})()`;
-const PILLS = `(function(){scrollTo({top:document.documentElement.scrollHeight,behavior:'instant'});
-  var on=['.fp-pill','.fp-share'].map(function(s){var e=document.querySelector(s),r=e.getBoundingClientRect(),h=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);
-    return r.width>0&&getComputedStyle(e).visibility==='visible'&&+getComputedStyle(e.parentNode).opacity===1&&h===e});
+const SHARE_VISIBLE = `(function(){scrollTo({top:document.documentElement.scrollHeight,behavior:'instant'});
+  var e=document.querySelector('.page-share'),r=e.getBoundingClientRect(),h=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);
+  var on=r.width>0&&getComputedStyle(e).visibility==='visible'&&+getComputedStyle(e.parentNode).opacity===1&&h===e;
   scrollTo({top:0,behavior:'instant'});return on})()`;
 
 (async () => {
@@ -101,8 +101,6 @@ const PILLS = `(function(){scrollTo({top:document.documentElement.scrollHeight,b
     await send("Emulation.setDeviceMetricsOverride", { width: phone ? 360 : 1280, height: phone ? 800 : 900, deviceScaleFactor: 1, mobile: phone });
     /* no service worker: its requests would not pass through this harness */
     await send("Page.addScriptToEvaluateOnNewDocument", { source: "delete Navigator.prototype.serviceWorker;" });
-    /* three questions right already: the invite pill waits for that (founding_pass_browser_test.js checks the wait) */
-    await send("Page.addScriptToEvaluateOnNewDocument", { source: "try{localStorage.setItem('nerdhub:zz-seed:v1',JSON.stringify({ans:{a:{ok:true},b:{ok:true},c:{ok:true}}}))}catch{}" });
     const t = {};
     t.ev = async x => { const r = await send("Runtime.evaluate", { expression: x, awaitPromise: true, returnByValue: true }); if (r.exceptionDetails) throw new Error(((r.exceptionDetails.exception || {}).description || r.exceptionDetails.text) + "\n  in: " + x.slice(0, 200)); return r.result.value; };
     t.until = async (x, what) => {
@@ -134,10 +132,10 @@ const PILLS = `(function(){scrollTo({top:document.documentElement.scrollHeight,b
       where = site + " " + label;
       const t = await profile(phone);
       await t.go("/" + site + "/");
-      if (!await t.until("!!document.querySelector('#sync-chip,#btn-sync:not([hidden])')&&!!document.querySelector('.fp-pill')&&getComputedStyle(document.querySelector('.fp-wrap')).position==='static'&&!!document.querySelector('#main h1,#main h2')", "the page, the sign-in button and Founding Pass")) { await t.close(); continue; }
+      if (!await t.until("!!document.querySelector('#sync-chip,#btn-sync:not([hidden])')&&!!document.querySelector('.page-share')&&getComputedStyle(document.querySelector('.share-wrap')).position==='static'&&!!document.querySelector('#main h1,#main h2')", "the page, the sign-in button and Share")) { await t.close(); continue; }
       if (large) await t.ev("(document.documentElement.setAttribute('data-large','on'),true)");
       await sleep(500);
-      (await t.ev(PILLS)).forEach((shown, i) => ok(shown, ["Founding Pass", "Share"][i] + " is hidden or covered at the foot of the closed page"));
+      ok(await t.ev(SHARE_VISIBLE), "Share is hidden or covered at the foot of the closed page");
 
       /* open what the button lives in */
       const opener = !phone ? null : site === "mlt" ? ".mbar a:last-child" : "#b-more";

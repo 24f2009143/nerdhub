@@ -1379,7 +1379,7 @@ html[data-focus="on"] .nh-lwrap { grid-template-columns: minmax(0, 1fr); }
 /* ---------- marks covered and today's share: a thin bar hanging under the header ---------- */
 .nh-app[data-pace="on"]:where(:not(:has(.nh-flow[data-view="steps"]))) { --nh-top: 76px; }
 .nh-app[data-pace="on"]:where(:not(:has(.nh-flow[data-view="steps"]))) .nh-top { padding-bottom: 21px; }
-.nh-app:has(.nh-flow[data-view="steps"]) #nh-pace, body:has(.nh-flow) .fp-wrap { display: none; }
+.nh-app:has(.nh-flow[data-view="steps"]) #nh-pace, body:has(.nh-flow) .share-wrap { display: none; }
 [data-dismiss-recall] { min-height: 44px; }
 @media (max-width: 600px) {
   .nh-tabs[aria-label="Practice"] a { white-space: normal; text-align: center; line-height: 1.15; }

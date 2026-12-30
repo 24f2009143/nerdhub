@@ -39,12 +39,11 @@ const HUB = {
   // public copy is clean and the production build can resolve the pinned packs.
   analytics_test: { on: /^(functions\/|privacy\.html$|shared\/analytics\.js)/, dist: true },
   foundation_et_browser_test: { on: /^(ct|math1|math2|stats1|stats2)\//, dist: true },   /* reads the built site */
-  founding_pass_browser_test: { on: /^shared\/founding-pass\./, only: s => ["--page", s] },
   hub_pwa_test: { on: /^(index\.html|dashboard\.|pwa\.js|sw\.js|search\.js|404\.html|manifest\.webmanifest|_headers|_redirects|favicon|icons\/|assets\/(css|js|fonts|[^/]+$))/ },
   pyq_filters_browser_test: { on: /^shared\/(pyq-filters|solve)\.js/, only: s => ["--only", s], core: true },
-  question_share_test: { on: /^shared\/founding-pass\.js/, only: s => ["--only", s] },
+  question_share_test: { on: /^shared\/page-share\./, only: s => ["--only", s] },
   signin_visibility_browser_test: { on: SYNC, only: s => [s] },
-  study_share_browser_test: { on: /^(study\.css|(.*\/)?study\/|tools\/build-study\.js|tools\/lib\/(exam-study|static-lesson)\.js|shared\/founding-pass\.)/ },
+  study_share_browser_test: { on: /^(study\.css|(.*\/)?study\/|tools\/build-study\.js|tools\/lib\/(exam-study|static-lesson)\.js|shared\/page-share\.)/ },
   subject_guide_test: { on: /^(shared\/subject-guide\.|guide\/)/, only: s => ["--only", s] },
   sync_writes_browser_test: { on: SYNC, only: s => [s] },
   tab_switch_state_test: { on: SYNC, only: s => ["--only", s] },

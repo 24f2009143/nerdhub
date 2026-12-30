@@ -2,11 +2,10 @@
  * Loaded by each subject's index.html as  <script src="../shared/subject-guide.js" data-subject="mlf">  (not deferred:
  * it must look at the address and at this browser's history before the site and pwa.js touch them).
  *
- *  - Opens by itself once: a first visit to any subject, with no #deep-link, in a browser that is not automated.
+ *  - First visits cue the Guide button without interrupting study.
  *  - Otherwise it waits behind the "? Guide" button in the top bar. ?guide=1 always opens it.
  *  - It documents only what the site has. Words that differ between subjects come from "guide" in catalog.json;
- *    tests/subject_guide_test.js checks them against each site's real screen.
- *  - Founding Pass rules are summarised from founding-pass.js: change both together. */
+ *    tests/subject_guide_test.js checks them against each site’s real screen. */
 (function () {
   "use strict";
   if (window.NH_GUIDE) return;
@@ -31,7 +30,6 @@
   }
   var arrival = (function () {
     var forced = /[?&]guide=1(?![0-9])/.test(location.search);
-    var deep = !/^(#(home|hub)?)?$/.test(location.hash);
     var first = false;
     try {
       /* pwa.js writes nerdhub:visit:<subject>; none yet means no subject was opened in this browser before */
@@ -39,7 +37,7 @@
       localStorage.setItem(SEEN + ":t", "1"); localStorage.removeItem(SEEN + ":t");   /* storage that cannot remember must not nag */
     } catch (e) { first = false; }
     var robot = !!navigator.webdriver || /HeadlessChrome/.test(navigator.userAgent);
-    return { forced: forced, auto: !forced && first && !deep && !robot, cue: !forced && first && deep && !robot };
+    return { forced: forced, cue: !forced && first && !robot };
   })();
 
   var css = document.createElement("link");
@@ -134,12 +132,7 @@
   }
 
   function sharePanel() {
-    return '<section class="nh-guide-card2"><h3>Share a screen, you both get a Founding Pass</h3>' + steps([
-      ["Sign in once, then Share", "Tap <i>Founding Pass</i> (at the foot of the page) and sign in with your IITM email to get your code. After that, <i>Share</i> sends the screen you are on (a lesson, a PYQ list, a topic) with your code, and the <i>Share</i> on a past question sends just that question. Signed out, the link carries no code."],
-      ["Your classmate joins", "They open your link and sign in with their IITM email in that browser, within 30 days. It counts once, if they have not used an invite before."],
-      ["You both bank +1 Pass", "You can earn up to 25. Put passes on subjects; 3 different subjects in one calendar month gives an All-Access Pass."]
-    ]) + '<p>Nothing is locked: every lesson and past question stays open with or without a pass. Founding Pass and Share stand at the foot of every page.</p>'
-      + (window.NH_FP ? '<button type="button" class="nh-guide-alt" data-fp>Open Founding Pass</button>' : "") + "</section>"
+    return '<section class="nh-guide-card2"><h3>Share a screen</h3><p>Use Share at the foot of the page to send this screen, or Share on a past question to send just that question. No sign-in needed.</p></section>'
       + '<section class="nh-guide-card2"><h3>Progress and sync</h3><p>Everything works without an account and is saved in this browser. Sign in with Google (' + "<i>Sign in to sync</i>, under the topics" + ") to carry solved PYQs, pins and Mistakes between laptop and phone.</p></section>"
       + '<section class="nh-guide-card2"><h3>More help</h3><p><a href="/guide/">Read the full nerdhub guide</a>. Found a bad answer key? Press <i>Report</i> on that question. The wrong keys we already know are in the <a href="/key-ledger/">Key Ledger</a>. Reports reach us when you are signed in; otherwise they wait on this device.</p></section>';
   }
@@ -195,7 +188,6 @@
     else if (t.hasAttribute("data-skip")) { var r = overlay.querySelector("[data-rush]"); r.scrollIntoView({ block: "start" }); r.focus({ preventScroll: true }); }
     else if (t.hasAttribute("data-zone")) zone(t.getAttribute("data-zone"));
     else if (t.hasAttribute("data-cta")) go(t.getAttribute("data-cta"));
-    else if (t.hasAttribute("data-fp")) { close(); window.NH_FP.open(); }
   }
   /* on the window, before the site's own shortcuts (search, option letters, arrows) can act behind the guide */
   function key(e) {
@@ -281,8 +273,8 @@
       if (top) watch.observe(top, { childList: true, subtree: true });
     }
     place();
-    if (arrival.forced || arrival.auto) styled.then(function (ok) {
-      if (ok) setTimeout(function () { if (!document.getElementById("login-wall")) open(arrival.forced ? "query" : "auto"); }, 0);
+    if (arrival.forced) styled.then(function (ok) {
+      if (ok) setTimeout(function () { if (!document.getElementById("login-wall")) open("query"); }, 0);
     });
   }
   window.NH_GUIDE = { open: function () { styled.then(function () { open("button"); }); }, close: close };

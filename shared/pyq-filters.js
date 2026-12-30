@@ -272,7 +272,7 @@
     return { bar: bar, list: list, empty: empty, apply: apply, reset: reset, readout: readout };
   }
 
-  /* shared/founding-pass.js answers the click and builds the link. It runs only under /, so elsewhere there is no button.
+  /* shared/page-share.js answers the click and builds the link. It runs only under /, so elsewhere there is no button.
      The styles are added here because a question's own page shows a card without mounting a list. */
   function shareHTML(link) {
     if (location.pathname.indexOf("/") !== 0) return "";

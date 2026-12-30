@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /* Founding Pass rules (the "Founding Pass" part of /firestore.rules) against the Firestore emulator: every allowed path and every denial.
- * The payloads come from shared/founding-pass.js (newUserDoc, allocatePlan, genCode), so the page and the rules are tested together.
+ * Fixture payloads for historical records live here only.
  *
  * Needs Java 21+. The npm packages are pinned in tools/rules-test/. Both rules suites run with:
  *   cd tools/rules-test && npm ci && npm test
@@ -13,8 +13,33 @@ const req = createRequire(path.join(DEPS, "x.js"));
 const { initializeTestEnvironment, assertSucceeds, assertFails } = req("@firebase/rules-unit-testing");
 const F = req("firebase/firestore");
 const { doc, getDoc, getDocs, collection, setDoc, updateDoc, deleteDoc, writeBatch, runTransaction, serverTimestamp, Timestamp, increment } = F;
-/* shared/ holds browser scripts under "type": "module", so require() gives an empty object: run the file and take what it exports */
-const P = (m => { require("vm").runInThisContext("(function(module){" + require("fs").readFileSync(require("path").join(__dirname, "../shared/founding-pass.js"), "utf8") + "\n})")(m); return m.exports; })({ exports: {} });
+const P = (() => {
+  var CODE_CHARS = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";   /* 31 symbols, no I L O 0 1 */
+  var CODE_RE = /^[A-HJ-KM-NP-Z2-9]{8}$/;
+  function utcMonth(d) { return (d || new Date()).toISOString().slice(0, 7); }   /* "YYYY-MM" in UTC, as request.time is in the rules */
+  function genCode(rand) {   /* rand(n) -> n random bytes; rejection sampling keeps every symbol equally likely */
+    var out = "";
+    while (out.length < 8) {
+      var b = rand(16);
+      for (var i = 0; i < b.length && out.length < 8; i++) if (b[i] < 248) out += CODE_CHARS[b[i] % 31];
+    }
+    return out;
+  }
+  /* the document a new account starts with */
+  function newUserDoc(code, claimed, now) {
+    return { inviteCode: code, passesEarned: claimed ? 1 : 0, passesAllocated: 0, subjectPasses: {}, monthSubjects: {}, allAccessPasses: 0, welcomeClaimed: !!claimed, createdAt: now };
+  }
+  /* what to write when one pass goes on one subject; null when there is no pass left */
+  function allocatePlan(d, sub, month) {
+    if ((d.passesEarned || 0) - (d.passesAllocated || 0) < 1) return null;
+    var sp = JSON.parse(JSON.stringify(d.subjectPasses || {})), ms = JSON.parse(JSON.stringify(d.monthSubjects || {}));
+    var seen = ms[month] || {}, fresh = !seen[sub], aa = d.allAccessPasses || 0;
+    if (fresh && Object.keys(seen).length === 2) aa++;   /* the 3rd different subject this month */
+    sp[sub] = (sp[sub] || 0) + 1; seen[sub] = true; ms[month] = seen;
+    return { subjectPasses: sp, passesAllocated: (d.passesAllocated || 0) + 1, monthSubjects: ms, allAccessPasses: aa, lastAllocated: sub };
+  }
+  return { CODE_RE, genCode, newUserDoc, utcMonth, allocatePlan };
+})();
 const RULES = path.resolve(process.env.NH_RULES || path.join(__dirname, "../firestore.rules"));   /* NH_RULES=docs/firestore.rules.stage1 tests stage 1 */
 const rand = n => crypto.randomBytes(n);
 const OWNER = "krishnbhagat01@gmail.com";
@@ -42,7 +67,7 @@ const mail = (n, d) => n + "@" + (d || "ds.study.iitm.ac.in");
   const codeOf = (uid) => rules(db => getDoc(doc(db, "founding_users", uid))).then(s => s.data().inviteCode);
   const get = (uid, coll) => rules(db => getDoc(doc(db, coll || "founding_users", uid))).then(s => s.exists() ? s.data() : null);
 
-  /* As on the page (founding-pass.js create / lateClaim): the referrer gets increment(1) without their record being read;
+  /* Historical referral transaction: the referrer gets increment(1) without their record being read;
    * when the rules refuse it (referrer at 25) the claim is sent once more without the +1. */
   const retryNoBump = run => run(true).catch(e => { if (e && e.code === "permission-denied") return run(false); throw e; });
   /* the page's own sign-in transaction (new account, with or without an invite) */

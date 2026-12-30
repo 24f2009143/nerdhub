@@ -68,7 +68,7 @@ details.rgroup[open]>summary::after{content:" −"}
  #app-top{transform:translateX(-102%);transition:transform .2s ease}
  body.railopen #app-top{transform:none;box-shadow:0 0 0 100vmax rgba(18,20,24,.4)}
  .railbtn{display:none}
- /* the drawer's last controls scroll clear of the bottom bar and the Founding Pass and Share pills above it */
+ /* the drawer's last controls scroll clear of the bottom bar and the Share pills above it */
  .rail-in{padding-bottom:calc(126px + env(safe-area-inset-bottom,0px))}
  #main{margin-left:0;padding:16px 16px 104px}
  .mtop{display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:50;padding:8px 14px;background:var(--paper);border-bottom:1px solid var(--rule)}

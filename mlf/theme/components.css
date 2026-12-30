@@ -79,7 +79,7 @@ details.rgroup>summary{cursor:pointer}
  body.railopen #app-top{visibility:visible;transform:none;box-shadow:0 0 0 100vmax rgba(5,15,15,.5)}
  .railbtn{display:none}
  .rail-exam{display:none}
- /* the drawer's last controls scroll clear of the bottom bar and the Founding Pass and Share pills above it */
+ /* the drawer's last controls scroll clear of the bottom bar and the Share pills above it */
  .rail-in{padding-bottom:calc(126px + env(safe-area-inset-bottom,0px))}
  #main{margin-left:0;padding:16px 16px 104px}
  .mtop{display:flex;align-items:center;justify-content:space-between;gap:8px;position:sticky;top:0;z-index:50;padding:8px 14px;background:var(--card);border-bottom:2px solid var(--ink)}

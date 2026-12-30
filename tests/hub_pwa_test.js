@@ -309,7 +309,7 @@ const WANT = { pdsa: [40, 30], mlt: [20, 5], mad1: [16, 16], mlf: [70, 35], java
     await ev(`(location.hash=${JSON.stringify(s === "mlt" ? "#panic" : "#proof")},true)`); await sleep(1500); await until(booted, s + " tool page");
     await sleep(800);
     ok(await ev(`!!JSON.parse(localStorage.getItem('nerdhub:visit:${s}')||'null').hash`), "visit noted");
-    ok(await until("!!document.querySelector('.fp-pill')", s + " Founding Pass pill") && await ev("!!document.querySelector('.fp-share')"), s + " Founding Pass pill and Share");
+    ok(await until("!!document.querySelector('.page-share')", s + " Share"), s + " Share");
     const m = await send("Page.getAppManifest");
     ok(m.url === ORIGIN + "/manifest.webmanifest" && !m.errors.length, "manifest linked on the page: " + m.url);
     used[s] = await ev("performance.getEntriesByType('resource').map(function(r){return r.name}).filter(function(u){return u.indexOf(location.origin+'/')===0&&!/sw\\.js/.test(u)})");
@@ -322,7 +322,7 @@ const WANT = { pdsa: [40, 30], mlt: [20, 5], mad1: [16, 16], mlf: [70, 35], java
   const urls = c[0] ? c[0][1] : [];
   ok(urls.every(u => u.startsWith(ORIGIN + "/") || u.startsWith(ORIGIN + "/assets/") || u === ORIGIN + "/favicon.ico"), "only our files are saved: " + urls.filter(u => !u.startsWith(ORIGIN)));
   ok(!urls.some(u => /admin|sw\.js|\?/.test(u)), "no admin, worker or query copies");
-  ok(urls.includes(ORIGIN + "/shared/founding-pass.js") && urls.includes(ORIGIN + "/shared/founding-pass.css"), "Founding Pass files saved for offline");
+  ok(urls.includes(ORIGIN + "/shared/page-share.js") && urls.includes(ORIGIN + "/shared/page-share.css"), "Share files saved for offline");
   ok(urls.includes(ORIGIN + "/shared/pyq-filters.js"), "the past-question filters saved for offline");
   ok(urls.includes(ORIGIN + "/shared/subject-guide.js") && urls.includes(ORIGIN + "/shared/subject-guide.css"), "the Subject Guide saved for offline");
   ok(urls.includes(ORIGIN + "/shared/analytics.js") && !urls.some(u => u.startsWith(ORIGIN + "/e/")), "analytics file saved, its proxy never");

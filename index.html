@@ -31,6 +31,7 @@
 <link rel="stylesheet" href="/assets/css/base.css">
 <link rel="stylesheet" href="/assets/css/nerdhub.css">
 <link rel="stylesheet" href="/dashboard.css">
+<link rel="stylesheet" href="/shared/studio.css">
 <link rel="manifest" href="/manifest.webmanifest">
 <script type="module" src="/assets/js/main.js"></script>
 <script defer src="/dashboard.js"></script>
@@ -54,7 +55,7 @@
   <div class="nh-wrap">
     <div class="notebook">
       <section class="cover" aria-labelledby="hub-title">
-        <div class="imprint">IIT Madras BS · Drop 01 <a href="https://krishnbhagat.dev/" data-maker>KB—001 ↗</a></div>
+        <div class="imprint">IIT Madras BS · Drop 01 <a href="https://krishnbhagat.dev/" data-maker>KB—001</a></div>
         <h1 class="hub-title" id="hub-title">nerdhub</h1>
         <p>20 subjects. Free practice. No sign-up.</p>
         <button type="button" class="hub-find" aria-haspopup="dialog" aria-keyshortcuts="/ Control+k Meta+k"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>Search all subjects <kbd>/</kbd></button>
@@ -62,11 +63,16 @@
       <details class="instrument">
         <summary><span>Play with the&nbsp;</span>PDSA graph</summary>
         <div class="graph-box">
+          <div class="graph-title">Fig. 01 &nbsp; / &nbsp; PDSA <span>Shortest path</span></div>
           <div class="graph-map"></div>
-          <p><span>Pick a destination from A</span> <output aria-live="polite"></output></p>
+          <p><span>Pick a stop from A</span> <output aria-live="polite"></output></p>
         </div>
       </details>
-      <a class="studio-strip" href="https://krishnbhagat.dev/first-run/" data-studio><strong>Keep It Weird</strong><span>Made by Krishn on an 8GB Mac.</span><span data-total class="studio-track" hidden><i></i></span><span>Backer Club ↗</span></a>
+      <button type="button" class="studio-strip" data-studio>
+        <strong>Keep It Weird</strong>
+        <span data-goal>Exam servers</span><span class="studio-track"><i></i></span>
+        <span data-total>Goal ₹3,500</span><span class="studio-open">Backer Club ↗</span>
+      </button>
     </div>
     <dialog class="hub-search" aria-label="Search all subjects">
       <div><input type="search" placeholder="Topic, lesson, board or PYQ" aria-label="Search all subjects" autocomplete="off" spellcheck="false" autofocus><button type="button">Close</button></div>

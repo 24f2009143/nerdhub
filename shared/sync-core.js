@@ -1,4 +1,4 @@
-/* What every sync script (the older subjects' js/sync.js, exam-sync.js) and Founding Pass share, so that signed-out visitors load no Firebase and
+/* What every sync script (the older subjects' js/sync.js, exam-sync.js) share, so that signed-out visitors load no Firebase and
  * signed-in students write only when their study data changes.
  *  - hasSession(): is an account signed in on this device? Reads local storage only; creates nothing.
  *  - writer(): collects rapid saves into few writes and drops the ones that change nothing.

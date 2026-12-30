@@ -52,6 +52,8 @@
     }
     if (on && !focusSince) { focusSince = Date.now(); focusTick = setInterval(updateFocusClock, 1000); }
     if (!on) { clearInterval(focusTick); focusTick = 0; focusSince = 0; if (focusClock) { focusClock.remove(); focusClock = null; } return; }
+    /* Solve keeps its pen button in that corner: sit under its header */
+    focusClock.style.top = "calc(" + (focusClock.closest(".nh-solve") ? 72 : 8) + "px + env(safe-area-inset-top))";
     const s = Math.floor((Date.now() - focusSince) / 1000);
     focusClock.textContent = Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
   }

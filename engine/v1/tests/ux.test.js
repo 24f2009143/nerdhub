@@ -267,7 +267,7 @@ test("Send this question appears once it is answered or revealed, never in a moc
 });
 test("a sent question carries its printed label, and a reserved one is never sent", async () => {
   const U = surface("_ui"), app = makeApp(), real = Q.mount, got = [], sent = [];
-  app.win = { location: { origin: "https://example.test", pathname: "/course/" }, NH_FP: { share: (url, text) => sent.push([url, text]) } };
+  app.win = { location: { origin: "https://example.test", pathname: "/course/" }, NHShare: { share: (url, text) => sent.push([url, text]) } };
   app.manifest.short = "Course";
   Q.mount = (host, q, o) => { got.push(o.send); return {}; };
   try {

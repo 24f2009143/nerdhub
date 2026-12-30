@@ -26,7 +26,7 @@
 (function (root) {
   "use strict";
   const NH = root.NHEngine = root.NHEngine || {};
-  const VERSION = "1.55.0";   /* bumped on every engine change (M-2.1 rule 4) */
+  const VERSION = "1.56.0";   /* bumped on every engine change (M-2.1 rule 4) */
   const SELF = typeof document !== "undefined" && document.currentScript ? document.currentScript.src : "";
   const CORE = ["adapt", "merge", "quiz", "router", "store", "bank", "render", "select", "data", "plugins", "theme", "exam", "momentum", "pacing", "session", "share", "reading", "report", "topicmap", "spine"];
   /* a route name -> the surface that draws it; the files each surface needs, in the order they must load */
@@ -538,15 +538,15 @@
       if (untrap) { untrap(); untrap = null; }
       if (on) { if (NH.ui) untrap = NH.ui.trap(rail, () => { setDrawer(false); burger.focus(); }); rail.focus(); }
     }
-    /* a floating add-on the page loads for itself (an element with class fp-wrap or data-nh-dock) is moved into the rail, or the footer on
+    /* a floating add-on the page loads for itself (an element with data-nh-dock) is moved into the rail, or the footer on
      * a narrow screen, so it never sits on top of a question or a card */
     const wide = win.matchMedia ? win.matchMedia("(min-width: 1100px)") : null;
     let docked = null;
     function dock() {
-      docked = docked || (doc.querySelector ? doc.querySelector("body > .fp-wrap, body > [data-nh-dock]") : null);
+      docked = docked || (doc.querySelector ? doc.querySelector("body > [data-nh-dock]") : null);
       const host = docked && mount.querySelector('[data-dock="' + (wide && wide.matches ? "rail" : "foot") + '"]');
       if (!host || docked.parentNode === host) return;
-      docked.classList.remove("fp-foot"); docked.classList.add("nh-docked");
+      docked.classList.remove("share-foot"); docked.classList.add("nh-docked");
       host.appendChild(docked);
     }
     if (win.MutationObserver && doc.body) new win.MutationObserver(dock).observe(doc.body, { childList: true });

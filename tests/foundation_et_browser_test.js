@@ -144,13 +144,15 @@ const HELPERS = `window.T = {
     ok((await c.run("T.tools().length")) === 0, name + ": drawing tools float before the pencil is pressed");
     const wrong = await c.run(`T.pencil([...document.querySelectorAll(${JSON.stringify(sel)})].find(T.seen))`);
     if (!ok(!wrong, name + ": the pencil is not in its bar: " + wrong)) return;
-    await c.run(`([...document.querySelectorAll(${JSON.stringify(sel)})].find(T.seen).click(),true)`); await sleep(200);
+    await c.run(`([...document.querySelectorAll(${JSON.stringify(sel)})].find(T.seen).click(),true)`);
+    await c.until("window.NHWritingStudio?.isOpen() && T.tools().length > 1");
     const d = await c.run(`(()=>{const l=T.tools(),bar=l.filter(e=>e.tagName==="DIV").pop(),b=bar&&bar.getBoundingClientRect();return {canvas:l.some(e=>e.tagName==="CANVAS"),inside:l.every(e=>{const r=e.getBoundingClientRect();return r.left>=0&&r.right<=innerWidth+1&&r.top>=0&&r.bottom<=innerHeight+1}),
-      left:b&&Math.round(b.left),right:b&&Math.round(innerWidth-b.right),bottom:b&&Math.round(innerHeight-b.bottom),height:b&&Math.round(b.height),phone:innerWidth<700,under:(e=>e?Math.round(innerHeight-e.getBoundingClientRect().top):0)(document.querySelector('.nh-mock[data-phase=run] .nh-mock-bar'))}})()`);
+      left:b&&Math.round(b.left),right:b&&Math.round(innerWidth-b.right),bottom:b&&Math.round(innerHeight-b.bottom),height:b&&Math.round(b.height),phone:innerWidth<=720}})()`);
     ok(d.canvas && d.inside, name + ": the pencil does not open the canvas and its tools on the screen");
-    ok(d.phone ? d.left <= 1 && d.right <= 1 && d.bottom >= 0 && d.bottom <= (d.under ? 140 : 1) : d.right >= 0 && d.right < 140 && d.bottom >= 0 && d.bottom < 180 && d.height < 80, name + ": the tools are not docked at the edge " + JSON.stringify(d));
+    ok(d.phone ? d.left <= 1 && d.right <= 1 && d.bottom === 0 :
+      Math.abs(d.left - d.right) <= 1 && d.bottom === 18 && d.height < 80, name + ": incorrect annotation dock " + JSON.stringify(d));
     await shot(name + "-draw");
-    await click("#nw [data-nw=draw]");
+    ok(await click("#nw [data-nw=close]"), name + ": missing annotation close button");
     ok((await c.run("T.tools().length")) === 0, name + ": the drawing tools stay after they are closed");
   }
 

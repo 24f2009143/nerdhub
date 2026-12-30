@@ -1,0 +1,20 @@
+.share-wrap { display:inline-flex; align-items:center; }
+.page-share { color:var(--nh-ink,CanvasText); background:none; font:600 13px system-ui; cursor:pointer; padding:0 12px; min-height:44px; border:0; }
+.page-share::after { content:" ↗"; }
+.page-share:hover { text-decoration:underline; }
+/* the hub: sits in the header row, after the "nerdhub" mark */
+.share-in-header { margin-left: 12px; }
+.hub-header .nh-wrap > .hub-mark { margin-left: auto; }
+@media (max-width: 520px) { .hub-header .nh-wrap > .hub-mark { display: none; } .hub-header .nh-wrap > .share-in-header { margin-left: auto; } }
+
+/* the subjects: a line of its own at the foot of the page. It never floats, so it is never on top of a card or an answer */
+.share-foot { display: flex; width: fit-content; margin: 0 auto; padding: 8px 0 calc(28px + env(safe-area-inset-bottom, 0px)); }
+@media (max-width: 1000px) { .share-foot { padding-bottom: calc(92px + env(safe-area-inset-bottom, 0px)); } }
+@media print { .share-wrap { display: none; } }
+
+.share-toast {
+  position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom, 0px)); z-index: 2147483000; transform: translateX(-50%); max-width: calc(100vw - 24px);
+  padding: 10px 16px; border-radius: 999px; background: var(--nh-ink,CanvasText); color: var(--nh-card,Canvas); font: 500 13.5px/1.3 system-ui, -apple-system, sans-serif; opacity: 0; pointer-events: none; transition: opacity .15s;
+}
+.share-toast.on { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .share-toast { transition: none; } }

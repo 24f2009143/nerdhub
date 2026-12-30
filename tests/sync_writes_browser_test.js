@@ -150,7 +150,7 @@ const launch = () => launchChrome("nerdhub-sync-", ["--hide-scrollbars", "--disa
     jobs.push(async () => {
     at("signed out, " + label);
     const t = await profile(opt);
-    await t.go("/", "!!document.querySelector('.fp-pill')"); await sleep(1500);
+    await t.go("/", "!!document.querySelector('.page-share')"); await sleep(1500);
     for (const [name, site] of Object.entries(SITES)) {
       at("signed out, " + label + ", " + name);
       await t.go("/" + name + "/", site.ready);
@@ -159,11 +159,11 @@ const launch = () => launchChrome("nerdhub-sync-", ["--hide-scrollbars", "--disa
       for (const h of await t.ev(site.routes)) { await t.ev(`(location.hash=${JSON.stringify(h)},true)`); await sleep(60); }
       await t.ev(site.act("anon"));
       await t.ev(hideShow(true)); await t.ev(hideShow(false));
-      await sleep(1500);   /* longer than the writer's quiet time and Founding Pass's delay */
+      await sleep(1500);   /* longer than the writer's quiet time */
       ok(t.sync.length === 0, "requested " + t.sync.slice(0, 3).join(", "));
     }
     at("signed out, " + label + ", notes page");
-    await t.go("/mlt/study/", "!!document.querySelector('.fp-pill')"); await sleep(1500);
+    await t.go("/mlt/study/", "!!document.querySelector('.page-share')"); await sleep(1500);
     ok(t.sync.length === 0, "requested " + t.sync.slice(0, 3).join(", "));
     ok(!(await t.ev(databases)).includes("firebaseLocalStorageDb"), "an auth database was created for a signed-out visitor");
     ok((await t.log()).length === 0, "the stand-in database was called");
@@ -171,7 +171,7 @@ const launch = () => launchChrome("nerdhub-sync-", ["--hide-scrollbars", "--disa
     /* what a visitor from before this change has: the database, with nobody in it */
     at("signed out, " + label + ", leftover database");
     await t.ev(authDb(false));
-    await t.go("/", "!!document.querySelector('.fp-pill')"); await sleep(1500);
+    await t.go("/", "!!document.querySelector('.page-share')"); await sleep(1500);
     await t.go("/mlf/", SITES.mlf.ready); await sleep(800);
     ok(t.sync.length === 0, "an empty auth database was taken for a sign-in: " + t.sync[0]);
 

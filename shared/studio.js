@@ -2,10 +2,12 @@
  * No follow verification. Timing stays in this dialog and only changes the joke. */
 (function () {
   "use strict";
-  const css = document.createElement("link");
-  css.rel = "stylesheet";
-  css.href = "/shared/studio.css";
-  document.head.appendChild(css);
+  if (!document.querySelector('link[href="/shared/studio.css"]')) {
+    const css = document.createElement("link");
+    css.rel = "stylesheet";
+    css.href = "/shared/studio.css";
+    document.head.appendChild(css);
+  }
   const firstRun = "https://krishnbhagat.dev/first-run/";
   // Generated from portfolio tools/studio.json
   const config = {
@@ -23,7 +25,7 @@
   };
   // End studio config
   let dialog, toast;
-  window.addEventListener("hashchange", () => { if (dialog?.open) dialog.close(); });
+  window.addEventListener("hashchange", () => { toast?.remove(); if (dialog?.open) dialog.close(); });
 
   const button = (action, label) => '<button type="button" data-step="' + action + '">' + label + '</button>';
   const link = (url, label) => '<a href="' + url + '" rel="noopener noreferrer" target="_blank">' + label + ' ↗</a>';
@@ -43,92 +45,120 @@
       const action = event.target.closest("button, a");
       if (!action) return;
       if (action.dataset.step === "close") dialog.close();
-      else handle?.(action.dataset.step || "link");
+      else handle?.(action.dataset.step || "link", action);
     };
     if (!dialog.open) dialog.showModal();
     heading.focus({preventScroll:true});
     dialog.scrollTop = 0;
     refresh();
   }
+  // Deliberately local keepsakes. These confer no privileges and never update the ledger.
+  const read = key => { try { return localStorage.getItem("nh:studio:" + key); } catch { return null; } };
+  function remember(key) {
+    try { localStorage.setItem("nh:studio:" + key, "1"); } catch { /* Private browsing. */ }
+  }
+  if (location.pathname === "/" && /^#seal-(first|backer)$/.test(location.hash)) {
+    remember(location.hash.slice(6));
+    history.replaceState(history.state, "", location.pathname + location.search);
+    const mark = document.querySelector("[data-maker]");
+    if (mark) mark.textContent = "KB—001 ✓";
+  }
+
+  const wing = '<svg class="studio-wing" viewBox="0 0 300 118" fill="none" stroke="currentColor" aria-hidden="true">' +
+    '<circle cx="150" cy="58" r="51" stroke="var(--nh-trap)"/><circle cx="150" cy="58" r="44" stroke-dasharray="1 4"/>' +
+    [1,-1].map(sign => '<g transform="translate(150 70) scale(' + sign + ' 1)"><path d="M3 0 118-61 133-24 109 1 75 13 36 11Z M8 1 133-24 93-44 109 1 60-30 75 13 8 1 118-61 109 1 36 11 60-30 118-61"/><path stroke-dasharray="2 3" d="M0 0H148M75-60V36"/><g fill="var(--nh-canvas)"><circle cx="60" cy="-30" r="3"/><circle cx="109" cy="1" r="3"/><circle cx="75" cy="13" r="3"/><circle cx="93" cy="-44" r="3"/></g></g>').join("") +
+    '<circle cx="150" cy="61" r="4"/><path d="M150 65v23l-6 23m6-23 6 23M138 68l12 6 12-6"/></svg>';
+
   function maker() {
-    sheet("I’m Krishn.", '<p>I make software you can play with. I opened an 8GB Mac to study for an exam and accidentally built this entire website.</p><p>NerdHub is Drop 01. The next one might have absolutely nothing to do with exams.</p><footer>' +
-      link("https://krishnbhagat.dev/", "Visit my lab") + link(firstRun, "Get the next drop") + '</footer>');
+    sheet("I’m Krishn.", wing + '<p>I opened my 8GB Mac to revise for an exam. Several thousand worked solutions later, I’m still on the same chapter.</p>' +
+      '<p>NerdHub is the first thing out of my studio. The next one might have wings.</p><div class="studio-sign">Krishn Bhagat <small>MAKER &nbsp; / &nbsp; 01</small></div><footer>' +
+      link("https://krishnbhagat.dev/", "Visit the lab") + link(firstRun, "First Run") + '</footer>');
   }
   function follow() {
-    let start = performance.now(), elapsed;
-    let opened = false, returned = false;
-    const visible = () => { if (opened && !returned && !document.hidden) { returned = true; elapsed = performance.now() - start; } };
+    let start, away = false, elapsed;
+    const leave = () => { if (start !== undefined) away = true; };
+    const back = () => { if (away && !document.hidden) elapsed ??= performance.now() - start; };
+    const visibility = () => document.hidden ? leave() : back();
     function cleanup() {
-      window.removeEventListener("focus", visible);
-      document.removeEventListener("visibilitychange", visible);
+      window.removeEventListener("blur", leave);
+      window.removeEventListener("focus", back);
+      document.removeEventListener("visibilitychange", visibility);
     }
-    sheet("One wildly selfish request.", '<p>I wrote 9,057 solutions and still had to Google how to ask for a follow. Anyway.</p><nav>' +
-      link(config.social.Instagram, "Instagram") + link(config.social.X, "X") + '</nav><footer>' + button("yes","Yes, I followed") + button("skip","Skip") + '</footer>', action => {
-      if (action === "link") { opened = true; returned = false; elapsed = undefined; start = performance.now(); return; }
+    const chip = (site, handle) => link(config.social[site], '<small>' + site + '</small>@' + handle);
+    sheet("One last question.", '<p>I can explain Dijkstra’s algorithm. Asking you to follow me took six drafts.</p><nav>' +
+      chip("Instagram","krishnbhagat") + chip("X","KrishnBhagat01") + '</nav><aside>' +
+      link(firstRun, "First Run · get the next build by email") + '</aside><footer>' + button("yes","I follow you") + button("skip","Skip") + '</footer>', (action, el) => {
+      if (action === "link") {
+        if (!el.closest("nav")) return;
+        start = performance.now(); elapsed = undefined; away = false;
+        return;
+      }
       cleanup();
-      if (action === "skip") return why(false);
-      const seconds = (elapsed ?? (performance.now() - start)) / 1000;
-      if (seconds < 2 && (!opened || returned)) return club(seconds.toFixed(1) + " seconds. Either you already follow me or you’re lying to a guy on an 8GB Mac.");
-      if (!opened) return club("You didn’t even click a link. Already following? Fine. If you don’t want to, you just have to say so.");
-      club(returned ? "You came back. That’s more commitment than half my side projects get." : "I’ll take your word for it. My lie detector is a JavaScript variable.");
+      remember("answered");
+      if (action === "skip") return why();
+      const quip = start === undefined ? "No link clicked. Either you were here first or my lie detector is a button." :
+        elapsed < 2000 ? (elapsed/1000).toFixed(1) + " seconds. Even the Wi-Fi wants to see the replay." :
+        "You came back. Half my side projects never did.";
+      sheet("I’ll take your word.", '<p class="studio-line">' + quip + '</p><div class="studio-sign">Thank you. <small>KB / HONOUR SYSTEM</small></div><footer>' + button("close","Done") + '</footer>');
     });
-    window.addEventListener("focus", visible);
-    document.addEventListener("visibilitychange", visible);
+    window.addEventListener("blur", leave);
+    window.addEventListener("focus", back);
+    document.addEventListener("visibilitychange", visibility);
     dialog.addEventListener("close", cleanup, {once:true});
   }
-  let turn = Math.floor(Math.random()*2);
-  function why(last) {
-    const lines = last ? ["Fair. Enjoy 9,057 free solutions on an 8GB Mac, freeloader.", "₹0.00. Absolutely ruthless negotiation."] :
-      ["I wrote a whole website to get left on read by a button.", "9,057 free solutions. Still couldn’t solve my engagement problem."];
-    sheet("Why though?", "<p>Sure you want to skip?</p><footer>" + button("sure","Sure") + button("close","Just close") + "</footer>", action => {
-      const line = lines[turn++ % lines.length];
-      if (!last) return club(line);
+  function why() {
+    sheet("Why though?", '<p>You can skip the follow. Want the closing argument?</p><footer>' + button("sure","Sure") + button("close","Just close") + '</footer>', () => {
       dialog.close();
       toast?.remove();
       const note = document.createElement("p");
       toast = note;
       note.className = "studio-toast";
       note.setAttribute("role","status");
-      note.textContent = line;
+      note.textContent = "I built a whole website to get left on read by my own button.";
       document.body.append(note);
-      setTimeout(() => note.remove(), 4200);
+      setTimeout(() => note.remove(), 6000);
     });
   }
-  function club(line) {
-    const choices = (name, values) => '<div class="studio-choices">' + values.map((value, i) =>
-      '<label><input type="radio" name="' + name + '" value="' + value + '"' + (i ? "" : " checked") + '><span>' + value + '</span></label>').join("") + '</div>';
-    sheet("Keep It Weird", '<p class="studio-line"></p>' +
-      '<section class="studio-total" aria-label="Backer Club"><strong>Backer Club</strong> <span data-total></span><div class="studio-track"><i></i></div></section>' +
-      '<p>No paywall. Just a bar I refresh an unhealthy amount.</p>' +
-      '<details><summary>Where the money goes</summary>' +
-      '<div class="studio-budget" aria-hidden="true"><i></i><i></i><i></i><i></i></div>' +
-      '<p>20% · Servers. All 9,057 solutions stay free.<br>45% · Pay designers and maintainers.<br>25% · Tools and an escape plan for the 8GB M1.<br>10% · I go on a date. Assuming I get one.</p></details>' +
+  const goals = [["Exam servers",3500],["Retire the 8GB Mac",15000],["Drop 02 design lab",25000],["Founder date fund",2000]];
+  const budget = goals.reduce((sum,[,value]) => sum+value,0);
+  const rupees = n => "₹" + n.toLocaleString("en-IN",{maximumFractionDigits:2});
+  const serial = i => String(i+1).padStart(2,"0");
+  function club() {
+    function choices(name, values, titles) {
+      return '<div class="studio-choices" role="group" aria-label="' + name + '">' + values.map((value,i) =>
+        '<label><input type="radio" name="' + name + '" value="' + value + '"' + (i ? "" : " checked") + '><span>' +
+        (titles ? '<b>' + titles[i] + '</b>' : '') + value + '</span></label>').join("") + '</div>';
+    }
+    sheet("Keep It Weird", '<p>Every question stays free. Help me make the next thing.</p>' +
+      '<section class="studio-total" aria-label="Backer Club"><strong data-goal></strong><span data-total></span><div class="studio-track"><i></i></div><small data-stage aria-live="polite"></small></section>' +
+      '<details><summary>Where the money goes</summary><small data-legend></small><ol class="studio-ledger">' +
+      goals.map(([title,amount],i) => '<li><span>' + title + '</span><span>' + rupees(amount) + '</span><b data-percent="' + i + '"></b></li>').join("") +
+      '</ol><small>Each goal fills in order. Extra funds go to upkeep.</small></details>' +
       choices("region", ["India", "International"]) + '<div class="studio-amounts"></div>' +
       choices("frequency", ["Once", "Monthly"]) + '<small data-terms></small>' +
-      '<footer><a data-back rel="noopener noreferrer" target="_blank">Back it ↗</a>' + button("skip","Skip") + '</footer>' +
-      '<p role="status"></p>', action => {
-      if (action === "skip") why(true);
-    });
-    dialog.querySelector(".studio-line").textContent = line;
+      '<footer><a data-back rel="noopener noreferrer" target="_blank"></a>' + button("close","Maybe later") + '</footer><p role="status"></p>');
     const back = dialog.querySelector("[data-back]");
     const selected = name => dialog.querySelector('input[name="' + name + '"]:checked').value;
     function update(event) {
       const india = selected("region") === "India";
       if (!event || event.target.name === "region") {
-        dialog.querySelector(".studio-amounts").innerHTML = choices("amount", india ? ["₹100","₹250","₹500"] : ["$5","$10","$20"]);
+        dialog.querySelector(".studio-amounts").innerHTML = choices("amount", india ? ["₹99","₹249","₹499"] : ["$5","$10","$20"], ["Ink refill","Sketchbook","Desk lamp"]);
+        dialog.querySelector('input[value="' + (india ? "Once" : "Monthly") + '"]').checked = true;
       }
       const monthly = selected("frequency") === "Monthly";
-      dialog.querySelector("[data-terms]").textContent = monthly ? "Monthly autopay. Cancel anytime via your billing portal." : "One time. No automatic renewal.";
+      dialog.querySelector("[data-terms]").textContent = monthly ? "Renews monthly until cancelled." : "One time. No autopay.";
       const url = publicUrl(config.checkoutUrl);
       if (!url) {
-        back.setAttribute("aria-disabled","true");
-        dialog.querySelector("[role=status]").textContent = "Backing isn’t open yet. The study tools are.";
+        back.hidden = true;
+        dialog.querySelector("[role=status]").textContent = "Backing opens soon. Keep your change.";
         return;
       }
+      const amount = selected("amount");
       url.searchParams.set("currency", india ? "INR" : "USD");
-      url.searchParams.set("amount", selected("amount").slice(1));
+      url.searchParams.set("amount", amount.slice(1));
       url.searchParams.set("frequency", monthly ? "monthly" : "once");
       back.href = url.href;
+      back.textContent = "Back " + amount + (monthly ? " monthly" : " once") + " ↗";
     }
     update();
     dialog.onchange = update;
@@ -145,23 +175,46 @@
   // Public snapshots only. Newer revisions can correct totals downward.
   const endpoint = publicUrl(config.liveBarEndpoint.replace(/^wss:/, "https:"));
   let snapshot, stopFeed, connected = false;
+  // A closed tab or failed request must never make a previous amount look live.
+  function disconnected() {
+    connected = false;
+    renderTotal();
+  }
   function renderTotal() {
-    const label = document.querySelector(".studio-sheet [data-total]");
-    const strip = document.querySelector(".studio-strip [data-total]");
-    if (!snapshot) {
-      if (label) label.textContent = endpoint ? "Awaiting update" : "Bar offline";
-      return;
-    }
-    const {raised,goal,currency} = snapshot;
-    const ratio = Math.min(raised / goal, 1);
-    const amount = new Intl.NumberFormat(currency === "INR" ? "en-IN" : "en-US", {style:"currency",currency,maximumFractionDigits:0});
-    if (strip) {
-      strip.hidden = false;
-      strip.title = Math.floor(ratio*100) + "% funded";
-      strip.setAttribute("aria-label",strip.title);
-    }
-    if (label) label.textContent = (connected ? "" : "Last seen · ") + amount.format(raised) + " / " + amount.format(goal);
-    document.querySelectorAll(".studio-track i").forEach(el => el.style.transform = "scaleX(" + ratio + ")");
+    let rest = snapshot?.paise ?? 0;
+    const levels = goals.map(([,target]) => {
+      const amount = Math.min(rest, target*100);
+      rest -= amount;
+      return amount/100;
+    });
+    const index = levels.findIndex((n,i) => n < goals[i][1]);
+    const current = index < 0 ? goals.length-1 : index;
+    const [title,target] = goals[current], raised = levels[current];
+    const completed = index < 0 ? goals.length : current;
+    const progress = i => Math.floor(levels[i] * 100 / goals[i][1]) + "%";
+    const words = snapshot ? (connected ? "" : "Last seen · ") + rupees(raised) + " / " + rupees(target) : "Goal " + rupees(target);
+    document.querySelectorAll(".studio-strip,.studio-total").forEach(el => {
+      el.querySelector("[data-goal]").textContent = title;
+      el.querySelector("[data-total]").textContent = words;
+      const track = el.querySelector(".studio-track");
+      track.firstElementChild.style.transform = "scaleX(" + raised/target + ")";
+      track.dataset.completed = completed;
+      if (snapshot) {
+        track.setAttribute("role","meter");
+        track.setAttribute("aria-label",title);
+        track.setAttribute("aria-valuenow",raised);
+        track.setAttribute("aria-valuemax",target);
+        track.setAttribute("aria-valuetext",progress(current) + " funded");
+      }
+    });
+    const stage = dialog?.querySelector("[data-stage]");
+    if (!stage) return;
+    stage.textContent = index < 0 ? "All four funded · " + rupees(rest/100) + " for upkeep" :
+      (completed ? serial(current-1) + " ✓ 100%   /   " : "") + "GOAL " + serial(current) + " / 04   ·   " + (snapshot ? progress(current) + " funded" : endpoint ? "Awaiting ledger" : "Studio plan");
+    dialog.querySelector("[data-legend]").textContent = snapshot ? "Target  /  Funded" : "Target  /  Share of the " + rupees(budget) + " plan";
+    dialog.querySelectorAll("[data-percent]").forEach((el,i) => {
+      el.textContent = snapshot ? progress(i) : (goals[i][1]*100/budget).toFixed(1) + "%";
+    });
   }
   function refresh() {
     const visible = !document.hidden && (document.querySelector(".studio-strip") || dialog?.open && dialog.querySelector("[data-total]"));
@@ -172,13 +225,15 @@
     renderTotal();
     if (!endpoint || stopFeed) return;
     let stopped = false, socket, retry, timer, controller;
+    const streaming = () => socket?.readyState === 1;
     function accept(data) {
-      if (stopped || !data || !["USD","INR"].includes(data.currency) || data.goal <= 0 ||
-          ![data.version,data.raised,data.goal].every(n => Number.isSafeInteger(n) && n >= 0) ||
-          (snapshot && snapshot.version > data.version)) return;
-      snapshot = {raised:data.raised, goal:data.goal, currency:data.currency, version:data.version};
+      if (stopped || !data || data.currency !== "INR" ||
+          ![data.version,data.paise].every(n => Number.isSafeInteger(n) && n >= 0) ||
+          (snapshot && (snapshot.version > data.version || (snapshot.version === data.version && snapshot.paise !== data.paise)))) return false;
+      snapshot = {paise:data.paise, version:data.version};
       connected = true;
       renderTotal();
+      return true;
     }
     async function poll() {
       timer = null;
@@ -187,17 +242,16 @@
       try {
         const result = await fetch(endpoint, {credentials:"omit",referrerPolicy:"no-referrer",cache:"no-store",signal:controller.signal});
         if (!result.ok) throw new Error("Unavailable");
-        accept(await result.json());
-      } catch { if (!stopped && socket?.readyState !== WebSocket.OPEN) { connected = false; renderTotal(); } }
+        if (!accept(await result.json()) && !stopped && !streaming()) disconnected();
+      } catch { if (!stopped && !streaming()) disconnected(); }
       finally {
         clearTimeout(timeout);
-        if (!stopped) timer = setTimeout(poll, socket?.readyState === WebSocket.OPEN ? 60000 : 10000);
+        if (!stopped) timer = setTimeout(poll, streaming() ? 60000 : 10000);
       }
     }
     function reconnect() {
       if (stopped) return;
-      connected = false;
-      renderTotal();
+      disconnected();
       retry = setTimeout(connect, 30000);
       if (timer) { clearTimeout(timer); timer = null; poll(); }
     }
@@ -219,7 +273,7 @@
       stopFeed = null;
     };
     poll();
-    connect();
+    if (window.WebSocket) connect();
   }
   document.addEventListener("visibilitychange", refresh);
   window.addEventListener("pagehide", () => stopFeed?.());
@@ -228,10 +282,13 @@
 
   function receipt(source) {
     const kind = source.dataset.receipt, count = Number(source.dataset.answered);
-    if (!["Practice","Sprint","Mock"].includes(kind) || !Number.isSafeInteger(count) || count < 0) return;
+    if (!["Practice","Sprint","Mock"].includes(kind) || !Number.isSafeInteger(count) || count <= 0) return;
+    const offer = !read("answered") && !read("first") && !read("backer");
     sheet("Study receipt", '<canvas class="studio-paper" width="960" height="960" role="img"></canvas>' +
-      '<label><input type="checkbox"> Share mode · hide my session details</label><footer>' +
-      button("save","Download PNG") + button("print","Print") + button("share","Share safely") + '</footer><p role="status"></p>', async action => {
+      '<label><input type="checkbox"> Hide details for sharing</label><footer>' +
+      button("save","Download PNG") + button("print","Print") + button("share","Share safely") + '</footer><p role="status"></p>' +
+      (offer ? '<aside>' + button("follow","Follow Krishn · get the next drop ↗") + '</aside>' : ''), async action => {
+      if (action === "follow") return follow();
       if (action === "print") return window.print();
       const status = dialog.querySelector("[role=status]");
       if (action === "share") { privacy.checked = true; draw(); }
@@ -264,10 +321,27 @@
         for (let x=64; x<896; x+=24) ctx.fillRect(x,y,12,3);
       });
       lines.forEach((line,i) => {
-        ctx.fillStyle = i === 2 ? "#1d4fd0" : "#191919";
+        ctx.fillStyle = i === 2 ? "#01645a" : "#191919";
         ctx.font = ["bold 114px Georgia","44px system-ui","bold 58px system-ui","54px Georgia","54px Georgia","italic 44px Georgia","38px monospace"][i];
         ctx.fillText(line, 64, [163,340,439,603,670,740,888][i], 830);
       });
+      const stamp = read("backer") ? "BACKER" : read("first") ? "FIRST RUN" : "";
+      if (!privacy.checked && stamp) {
+        canvas.setAttribute("aria-label", canvas.getAttribute("aria-label") + ". " + stamp);
+        ctx.save();
+        ctx.translate(778,368);
+        ctx.rotate(-0.16);
+        ctx.strokeStyle = ctx.fillStyle = "#974121";
+        ctx.lineWidth = 4;
+        for (const r of [99,109]) { ctx.beginPath(); ctx.arc(0,0,r,0,2*Math.PI); ctx.stroke(); }
+        ctx.textAlign = "center";
+        ctx.font = "bold 31px monospace";
+        ctx.fillText(stamp,0,10);
+        ctx.font = "23px monospace";
+        ctx.fillText("KB—001",0,-37);
+        ctx.fillText("✳",0,58);
+        ctx.restore();
+      }
     }
     privacy.onchange = draw;
     draw();
@@ -281,7 +355,7 @@
   });
   function show(el) {
     if (el.hasAttribute("data-maker")) maker();
-    else if (el.hasAttribute("data-studio")) follow();
+    else if (el.hasAttribute("data-studio")) club();
     else receipt(el);
   }
   const trigger = document.currentScript?.studioTrigger;

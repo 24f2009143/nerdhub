@@ -5,7 +5,7 @@
  *  - Runs only on nerdhub.tech, never under /admin/. Anywhere else both calls do nothing, with no request.
  *  - Every event carries where it happened (subject, exam, route) and how this browser arrived (first_* and entry_*).
  *  - Sign-in tokens, API keys and passwords are removed from everything sent; so are email addresses. Addresses, campaign
- *    tags and invite codes are kept. Traits of a signed-in account are an allow-list.
+ *    tags are kept. Traits of a signed-in account are an allow-list.
  *  - Nothing here may break a study feature: every entry point swallows its own errors.
  *  - ?analytics=off turns it off in this browser (?analytics=on turns it back on).
  *  - Disclosed in /privacy.html: change both together. */
@@ -17,13 +17,13 @@
   var REGION = "eu";            /* "eu" or "us" */
 
   var REPLAY = 0;               /* Keep replay off even if the project default changes. */
-  var SCHEMA = 2;               /* bump when an event or property changes meaning */
+  var SCHEMA = 3;               /* bump when an event or property changes meaning */
   var IDLE = 30 * 60 * 1000;    /* a visit ends after this long with nothing happening */
 
   var OFF = "nh:analytics:off", UID = "nh:analytics:uid", TOUCH = "nh:analytics:touch";
   var IITM = /^[^@]+@(ds\.|es\.)?study\.iitm\.ac\.in$/;
   /* never to be recorded in a replay: they can show an email address, a key or a student's own writing */
-  var PRIVATE = "#sync-chip,#btn-sync,.fp-card,.ph-no-capture";
+  var PRIVATE = "#sync-chip,#btn-sync,.ph-no-capture";
   var early = (window.nhq || []).slice();   /* calls made before this file arrived (see pwa.js) */
   var script = document.currentScript;
   window.nhq = null;
@@ -46,7 +46,7 @@
 
   /* scrub:start (tests/study_share_browser_test.js and tests/analytics_test.js run this block on its own) */
   var EMAIL = /[A-Za-z0-9._+-]+(?:@|%40)[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+/gi;
-  var SECRET_PARAM = /([?&#](?:access_token|id_token|refresh_token|auth_token|session_token|token|oobCode|apiKey|api_key|key|code|password|client_secret|secret|jwt|signature|sig)=)[^&#"'\s]+/gi;
+  var SECRET_PARAM = /([?&#](?:inv|access_token|id_token|refresh_token|auth_token|session_token|token|oobCode|apiKey|api_key|key|code|password|client_secret|secret|jwt|signature|sig)=)[^&#"'\s]+/gi;
   var SECRET_SHAPE = /\bsk-[A-Za-z0-9_-]{20,}|\bgsk_[A-Za-z0-9]{20,}|\bAIza[A-Za-z0-9_-]{30,}|\bya29\.[A-Za-z0-9_-]{20,}|\beyJ[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}|\bBearer\s+[A-Za-z0-9._~+\/-]{16,}/g;
   var SECRET_KEY = /^(password|access_token|id_token|refresh_token|api_?key|secret|authorization)$/i;   /* not "token": that is the PostHog project's */
   function scrubText(s) {
@@ -116,22 +116,27 @@
   var SEARCH = /(^|\.)(google|bing|duckduckgo|yahoo|brave|ecosia|yandex|startpage)\./;
   var TAGS = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"];
   function arrival() {
-    var q = new URLSearchParams(location.search), ref = document.referrer || "", host = "", t = { landing_path: path, landing_url: location.href }, inv;
+    var q = new URLSearchParams(location.search), ref = document.referrer || "", host = "", t = { landing_path: path, landing_url: location.href };
     try { host = ref ? new URL(ref).hostname : ""; } catch (e) {}
     TAGS.forEach(function (k) { var v = q.get(k); if (v) t[k] = v.slice(0, 100); });
-    inv = (q.get("inv") || "").toUpperCase();
-    if (/^[A-Z0-9]{4,16}$/.test(inv)) t.invite_code = inv;
     if (host === location.hostname) host = ref = "";   /* a step inside the site is not an arrival */
     t.referrer = ref || "$direct";
     t.referring_domain = host || "$direct";
-    t.channel = t.invite_code ? "invite" : t.utm_source === "share" || t.utm_medium === "peer" ? "share" : t.utm_source ? "campaign"
+    t.channel = t.utm_source === "share" || t.utm_medium === "peer" ? "share" : t.utm_source ? "campaign"
       : SEARCH.test(host) ? "search" : host ? "referral" : "direct";
     return t;
   }
-  var sign = function (t) { return [t.channel, t.utm_source, t.utm_medium, t.utm_campaign, t.utm_content, t.invite_code, t.referring_domain].join("|"); };
+  var sign = function (t) { return [t.channel, t.utm_source, t.utm_medium, t.utm_campaign, t.utm_content, t.referring_domain].join("|"); };
   var touch = null, fresh = false;
   try {
     var kept = JSON.parse(store(TOUCH) || "null"), now = Date.now(), here = arrival();
+    // Retire old referral attribution without losing a visitor’s other campaign tags.
+    for (const visit of [here, kept && kept.first, kept && kept.entry]) {
+      if (!visit) continue;
+      delete visit.invite_code;
+      if (visit.channel === "invite") visit.channel = "direct";
+      if (visit.landing_url) visit.landing_url = scrubText(visit.landing_url);
+    }
     here.at = new Date(now).toISOString();
     /* a new visit: the first one, after a quiet half hour, or through another outside link than the one this visit began with */
     fresh = !kept || !kept.entry || now - kept.seen > IDLE || (here.channel !== "direct" && sign(here) !== sign(kept.entry));
@@ -192,7 +197,6 @@
       if (typeof t.is_iitm === "boolean") out.is_iitm = t.is_iitm;
       if (/^\d{2}f[123]$/.test(t.entry_term)) out.entry_term = t.entry_term;
     }
-    out.has_founding_pass = !!((t && t.has_founding_pass) || store("nh:fp:v1"));
     return out;
   }
   function identify(uid, traits) {
@@ -323,7 +327,7 @@
       capture_dead_clicks: true,
       capture_exceptions: true,
       capture_performance: { web_vitals: true, network_timing: false },
-      custom_campaign_params: ["inv", "sub", "pyq"],
+      custom_campaign_params: ["pyq"],
       persistence: "localStorage+cookie",
       disable_surveys: true,
       disable_session_recording: REPLAY === 0,

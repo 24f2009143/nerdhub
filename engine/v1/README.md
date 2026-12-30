@@ -8,7 +8,7 @@ This page is the contract as it is now. History is in `git log`; how things look
 
 ## Local study receipts and First Run
 
-After a practice card, sprint or mock, the surface supplies only its session kind and answered count to the optional receipt view in `shared/studio.js`. Returning to a practice card cannot increase the count. The shared version omits the count. Neither version reads the question bank, account or saved answers. The only new local preference is the five-day invitation timestamp, outside study progress. No progress version or sync change.
+After a practice card, sprint or mock, the surface supplies only its session kind and answered count to the optional receipt view in `shared/studio.js`. Returning to a practice card cannot increase the count. The shared version omits the count. Neither version reads the question bank, account or saved answers. Zero answers produce no receipt. A voluntary follow invitation appears only inside a receipt. A local dismissal and studio seals stay outside study progress. No progress version or sync change.
 
 ## Starting a page
 

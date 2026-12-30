@@ -61,7 +61,7 @@ const BAD = `(()=>{const r=document.querySelector("#nh-main"),bad=[...r.querySel
       await c.run("document.querySelector('.nh-cold [data-jump]').click()");
       await c.until("!document.querySelectorAll('.nh-fs')[1].hidden");
       await load(LESSON, "document.querySelector('.nh-flow')");
-      ok(await c.run(`!!${STEP}.querySelector('.nh-lead') && !document.querySelector('.nh-cold') && !document.querySelector('#nh-pace').offsetHeight && !document.querySelector('.fp-wrap')?.offsetHeight`), "direct lesson should teach first with no pace or invites");
+      ok(await c.run(`!!${STEP}.querySelector('.nh-lead') && !document.querySelector('.nh-cold') && !document.querySelector('#nh-pace').offsetHeight && !document.querySelector('.share-wrap')?.offsetHeight`), "direct lesson should teach first with no pace or invites");
       await c.run("document.querySelector('[data-flow=all]').click()");
       ok(await c.run("!!document.querySelector('.nh-flow[data-view=all]') && !document.querySelector('.nh-flow').textContent.includes('Press Continue')"), "Read all gives step-only directions");
       await load(EXAM + "#topic/pd-paths", "document.querySelector('[data-recall-offer]')");

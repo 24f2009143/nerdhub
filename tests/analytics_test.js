@@ -80,7 +80,7 @@ function statics() {
   for (const p of ["guide/index.html", "key-ledger/index.html", "oppe/index.html", "404.html"]) ok(read(p).includes('src="/shared/analytics.js"'), p + " loads the wrapper");
   const scrubbed = new Function(wrapper.match(/\/\* scrub:start[\s\S]*?\/\* scrub:end \*\//)[0] + "\nreturn scrub;")();
   const jwt = "eyJhbGciOiJSUzI1NiJ9.eyJzdWIiOiIxMjM0NSJ9.c2lnbmF0dXJlLXZhbHVl", share = "https://nerdhub.tech/mlt/endterm/?utm_source=share&inv=ABCDEFGH&sub=mlt&pyq=7#share/v1.eyJrIjoiZGF5In0";
-  ok(scrubbed(share, 0) === share, "campaign, invite and study-link addresses are kept: " + scrubbed(share, 0));
+  ok(scrubbed(share, 0) === share.replace("ABCDEFGH", "[redacted]"), "campaign and study-link addresses are kept: " + scrubbed(share, 0));
   const out2 = scrubbed({ token: KEY, a: "https://x.test/?oobCode=abc123&apiKey=zzz&utm_source=mail#access_token=ya.secret&state=1", b: "Bearer abcdefghijklmnopqrstuvwx " + jwt, c: ["sk-ant-api03-abcdefghijklmnopqrstuvwxyz"], password: "hunter2", d: "me%40example.com" }, 0);
   ok(out2.token === KEY, "the project token is what PostHog files events under");
   ok(out2.a === "https://x.test/?oobCode=[redacted]&apiKey=[redacted]&utm_source=mail#access_token=[redacted]&state=1", "sign-in tokens leave the address: " + out2.a);
@@ -170,10 +170,7 @@ async function engine({ go, ev, until, events, clear, hash, settle, click }) {
   ok((await first("page_not_found")).missing_path === "/no-such-page/", "page_not_found");
 
   where = "hub search";
-  await clear(); await go(`${SITE}/`); await until("!!window.__cfg&&!!document.querySelector('.fp-pill')", "hub ready");
-  await click(".fp-pill"); await has("pass_opened");
-  ok((await first("pass_opened")).trigger === "pill", "pass_opened");
-  await click(".fp-x");
+  await clear(); await go(`${SITE}/`); await until("!!window.__cfg&&!!document.querySelector('.page-share')", "hub ready");
   await click(".hub-find");
   await ev(`(function(){var i=document.querySelector('.hub-search input');i.value='estimation';i.dispatchEvent(new Event('input',{bubbles:true}));return true})()`);
   await until("!!document.querySelector('.hub-search ul a')", "hub results");
@@ -308,7 +305,7 @@ async function browser() {
       await ev("__auth({uid:'uid-1',email:'24f2000001@ds.study.iitm.ac.in',emailVerified:true}),true"); await settle(400);
       let l = await log();
       const idn = l.find(x => x[0] === "identify");
-      ok(idn && idn[1].id === "uid-1" && idn[1].t.is_iitm === true && idn[1].t.entry_term === "24f2" && idn[1].t.has_founding_pass === false, "identify " + JSON.stringify(idn));
+      ok(idn && idn[1].id === "uid-1" && idn[1].t.is_iitm === true && idn[1].t.entry_term === "24f2", "identify " + JSON.stringify(idn));
       ok((await events("auth_signed_in")).length === 1, "auth_signed_in once");
       ok(!/24f2000001|@ds\.study/.test(JSON.stringify(l)), "no email address sent");
       await ev("__auth({uid:'uid-1',email:'24f2000001@ds.study.iitm.ac.in',emailVerified:true}),true"); await settle(200);
@@ -322,21 +319,21 @@ async function browser() {
   }
 
   where = "hub";
-  await go(`${SITE}/?inv=ABCDEFGH`); await until("!!window.__cfg&&!!document.querySelector('.fp-share')", "hub ready");
-  await ev("navigator.share=undefined,document.querySelector('.fp-share').click(),true"); await settle(300);
+  await go(`${SITE}/?inv=ABCDEFGH`); await until("!!window.__cfg&&!!document.querySelector('.page-share')", "hub ready");
+  await ev("navigator.share=undefined,document.querySelector('.page-share').click(),true"); await settle(300);
   ok((await events("share_clicked"))[0]?.method === "copy_page", "share_clicked");
   const arrived = (await events("landing"))[0] || {};
-  ok(arrived.invite_code === "ABCDEFGH" && arrived.entry_invite_code === "ABCDEFGH" && arrived.first_channel === "invite", "an invite link is attributed: " + JSON.stringify(arrived));
+  ok(!arrived.invite_code && arrived.first_channel !== "invite" && !JSON.stringify(arrived).includes("ABCDEFGH"), "legacy code ignored");
   await clear();
   await ev("nhTrack('x',{a:'mail me@example.com',u:'https://nerdhub.tech/?sub=mlt&inv=ABCDEFGH#h',q:'Why?'}),true");
   const x = (await events("x"))[0] || {};
-  ok(x.a === "mail [email]" && x.u === "https://nerdhub.tech/?sub=mlt&inv=ABCDEFGH#h", "addresses kept, email removed " + JSON.stringify(x));
+  ok(x.a === "mail [email]" && x.u === "https://nerdhub.tech/?sub=mlt&inv=[redacted]#h", "addresses kept, email removed " + JSON.stringify(x));
   ok(x.q === "Why?" && x.surface === "hub", "ordinary text untouched");
   const masked = await ev("(function(){var f=__cfg.session_recording.maskTextFn,p=document.createElement('p');p.className='ph-no-capture';return [f('mail me@example.com',document.body),f('a b',p)]})()");
   ok(masked[0] === "mail [email]" && masked[1] === "* *", "a replay loses addresses everywhere and everything in a private box " + JSON.stringify(masked));
   await ev("nhIdentify('uid-2',{email:'a@gmail.com',name:'A'}),true");
   const g = (await log()).find(v => v[0] === "identify");
-  ok(g && JSON.stringify(g[1].t) === JSON.stringify({ is_iitm: false, has_founding_pass: false }), "only the allowed traits " + JSON.stringify(g));
+  ok(g && JSON.stringify(g[1].t) === JSON.stringify({ is_iitm: false }), "only the allowed traits " + JSON.stringify(g));
 
   await engine({ go, ev, until, events, clear, hash, settle, click });
 

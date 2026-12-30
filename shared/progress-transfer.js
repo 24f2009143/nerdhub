@@ -2,9 +2,9 @@
  * Covers Engine v1 ("nerdhub:<slug>:v<N>"), OPPE ("nerdhub:oppe:pdsa:v1"),
  * legacy PDSA ("pdsa-q2-v1", "pdsa-q2-pendingReports"), legacy MLT Quiz 2
  * ("mltq2.v1", "mltq.*"), visits/preferences ("nerdhub:*"), and safe UI flags
- * ("nh:analytics:off", "nh:fp:inv", "nh_subject_guide_seen_v1").
+ * ("nh:analytics:off", "nh_subject_guide_seen_v1").
  * Excludes secrets and account-bound sync keys (BYO AI keys, Firebase auth,
- * sync-uid, et-sync-uid, sync-wipe, nh:analytics:uid, nh:fp:v1).
+ * sync-uid, et-sync-uid, sync-wipe, nh:analytics:uid).
  * Safe offline — zero network requests. */
 (function (root) {
   "use strict";
@@ -15,7 +15,6 @@
     "pdsa-q2-pendingReports": true,
     "mltq2.v1": true,
     "nh:analytics:off": true,
-    "nh:fp:inv": true,
     "nh_subject_guide_seen_v1": true
   };
   var EXCLUDED_SUFFIX_RE = /:(?:sync-uid|et-sync-uid|sync-wipe)$/;

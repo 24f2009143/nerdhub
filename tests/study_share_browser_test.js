@@ -1,8 +1,7 @@
 #!/usr/bin/env node
 /* The /study/ notes pages in headless Chrome, served from the repo root as in production, at 1280x800 and 360x800.
- * Checks: every study page loads founding-pass.js alone (no pwa.js, no service worker), Founding Pass and Share stand at the foot of the
- * page, in reach and uncovered, with no overflow and no console errors, a signed-out visit makes no outside request, ?inv= is kept and passed on to the study
- * apps, and Share sends your own code or utm_source=share, never the inv/sub you arrived with.
+ * Checks: every study page loads page-share.js alone (no pwa.js, no service worker), Share stands at the foot of the
+ * page and Share sends utm_source=share, never the inv/sub you arrived with.
  * Usage: node tests/study_share_browser_test.js     (needs Google Chrome or CHROME=/path; no npm packages)
  * Run it on its own: it drives one Chrome and does not mix with the other browser suites. */
 "use strict";
@@ -12,7 +11,7 @@ const { launchChrome, CHROME } = require("./chrome.js");
 const TYPES = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".svg": "image/svg+xml", ".png": "image/png", ".ico": "image/x-icon", ".woff2": "font/woff2", ".woff": "font/woff", ".ttf": "font/ttf", ".json": "application/json", ".webmanifest": "application/manifest+json" };
 const SYNC = /^https:\/\/(www\.gstatic\.com\/firebasejs\/|[\w-]+\.googleapis\.com\/|[\w-]+\.firebaseapp\.com\/)/;
 const SITES = ["java", "mlf", "mlt", "mad1", "pdsa"];
-const CODE = "TESTCADE", OWN = "KMNPQRST";   /* codes never hold I L O 0 1, so "TESTCODE" is not one */
+const CODE = "TESTCADE";
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const problems = [];
 let checks = 0, where = "start", strict = true;   /* study pages: no outside request at all; the apps may try their optional sign-in */
@@ -26,7 +25,7 @@ for (const s of SITES) for (const slug of [""].concat(dirs(s))) {
   where = s + "/study/" + slug;
   const html = fs.readFileSync(path.join(HUB, s, "study", slug, "index.html"), "utf8");
   pages++;
-  ok(html.split('<script defer src="/shared/founding-pass.js"></script>').length === 2, "loads founding-pass.js once");
+  ok(html.split('<script defer src="/shared/page-share.js"></script>').length === 2, "loads page-share.js once");
   ok(!/pwa\.js|serviceWorker|firebase/i.test(html.replace(/<main>[\s\S]*<\/main>/, "")), "no pwa.js, service worker or Firebase outside the lesson text");
 }
 const SAMPLES = SITES.flatMap(s => [s + "/study/"].concat(["-notes", "-pyq"].map(k => s + "/study/" + dirs(s).find(d => d.endsWith(k)) + "/")))
@@ -80,22 +79,20 @@ class CDP {
   });
   await send("Fetch.enable", { patterns: [{ urlPattern: "*" }] });
   for (const d of ["Page.enable", "Runtime.enable", "Network.enable", "Log.enable"]) await send(d);
-  /* three questions right already: the invite pill waits for that (founding_pass_browser_test.js checks the wait) */
-  await send("Page.addScriptToEvaluateOnNewDocument", { source: "try{localStorage.setItem('nerdhub:zz-seed:v1',JSON.stringify({ans:{a:{ok:true},b:{ok:true},c:{ok:true}}}))}catch{}" });
   async function ev(expr) {
     const r = await send("Runtime.evaluate", { expression: expr, awaitPromise: true, returnByValue: true });
     if (r.exceptionDetails) throw new Error("eval failed: " + (r.exceptionDetails.exception && r.exceptionDetails.exception.description || r.exceptionDetails.text) + "\n  in: " + expr.slice(0, 200));
     return r.result.value;
   }
   async function until(expr, what) { for (let i = 0; i < 100; i++) { try { if (await ev(expr)) return true; } catch (e) {} await sleep(100); } fail("timed out: " + what); return false; }
-  const ready = "document.readyState==='complete' && !!window.NH_FP && !!document.querySelector('.fp-foot') && getComputedStyle(document.querySelector('.fp-foot')).position==='static'";
+  const ready = "document.readyState==='complete' && !!window.NHShare && !!document.querySelector('.share-foot') && getComputedStyle(document.querySelector('.share-foot')).position==='static'";
   async function nav(url) {
     await send("Page.navigate", { url: "about:blank" });
     await send("Page.navigate", { url: ORIGIN + url });
-    await until("location.href!=='about:blank' && " + ready, "founding pass on " + url);
+    await until("location.href!=='about:blank' && " + ready, "share on " + url);
   }
   const wipe = () => send("Storage.clearDataForOrigin", { origin: ORIGIN, storageTypes: "all" });
-  const shared = () => ev(`(()=>{ let u=null; const t=[]; Object.defineProperty(navigator,'share',{configurable:true,value:d=>{u=d.url;return Promise.resolve()}}); window.nhTrack=(e,p)=>t.push([e,p]); document.querySelector('.fp-share').click(); return Promise.resolve().then(()=>({u,t:JSON.stringify(t)})) })()`);
+  const shared = () => ev(`(()=>{ let u=null; const t=[]; Object.defineProperty(navigator,'share',{configurable:true,value:d=>{u=d.url;return Promise.resolve()}}); window.nhTrack=(e,p)=>t.push([e,p]); document.querySelector('.page-share').click(); return Promise.resolve().then(()=>({u,t:JSON.stringify(t)})) })()`);
 
   for (const [width, height, mobile] of [[1280, 800, false], [360, 800, true]]) {
     await send("Emulation.setDeviceMetricsOverride", { width, height, deviceScaleFactor: 1, mobile });
@@ -103,65 +100,50 @@ class CDP {
     for (const p of SAMPLES) {
       where = p + " @" + width;
       await nav(p);
-      await sleep(950);   /* past the 800 ms delay after which a remembered sign-in would load Firebase */
-      /* the pair does not float: a reader who gets to the end of the page finds both buttons there, whole and with nothing on top */
+      await until('document.fonts.status==="loaded"', 'fonts ready');
+      /* The Share control stays in flow at the end of the page. */
       const r = await ev(`(()=>{ const d=document.documentElement, a=[...document.querySelectorAll('a[href]')]; scrollTo({top:d.scrollHeight,behavior:'instant'});
-        const there=['.fp-pill','.fp-share'].filter(s=>{ const e=document.querySelector(s), b=e.getBoundingClientRect(), h=document.elementFromPoint(b.left+b.width/2,b.top+b.height/2);
+        const there=['.page-share'].filter(s=>{ const e=document.querySelector(s), b=e.getBoundingClientRect(), h=document.elementFromPoint(b.left+b.width/2,b.top+b.height/2);
           return b.width>0 && b.left>=0 && b.right<=${width} && b.top>=0 && b.bottom<=${height} && h===e }); scrollTo({top:0,behavior:'instant'});
         return { over: Math.max(d.scrollWidth, document.body.scrollWidth) - ${width}, there: there.join(), inv: a.filter(x=>/[?&]inv=/.test(x.getAttribute('href'))).length, sw: navigator.serviceWorker.controller ? 1 : 0 } })()`);
       ok(r.over <= 0, "horizontal overflow " + r.over);
-      ok(r.there === ".fp-pill,.fp-share", "Founding Pass and Share are in reach at the foot of the page: only " + (r.there || "neither"));
+      ok(r.there === ".page-share", "Share is in reach at the foot of the page: only " + (r.there || "neither"));
       ok(r.inv === 0, "no code added to links without ?inv=");
       ok(r.sw === 0 && (await ev("navigator.serviceWorker.getRegistrations().then(l=>l.length)")) === 0, "no service worker");
-      const clear = await ev(`(()=>{ const top=document.querySelector('.fp-foot').getBoundingClientRect().top;
+      const clear = await ev(`(()=>{ const top=document.querySelector('.share-foot').getBoundingClientRect().top;
         return [...document.querySelectorAll('main,footer p')].every(e=>e.getBoundingClientRect().bottom<=top+0.5) })()`);
-      ok(clear, "the pair stands below the page and its footer, and covers neither");
+      ok(clear, "Share stands below the page and its footer, and covers neither");
     }
 
     where = "attribution @" + width;
     const page = "/java/study/cloning-notes/";
     await wipe();
     await nav(page + "?inv=" + CODE.toLowerCase() + "&sub=java");
-    ok(await ev(`JSON.parse(localStorage.getItem('nh:fp:inv')||'{}').code==='${CODE}'`), "?inv= saved");
     const links = await ev(`[...document.querySelectorAll('a[href]')].map(a=>a.getAttribute('href'))`);
-    const internal = links.filter(h => h.startsWith("/") && !h.includes("privacy"));
-    ok(internal.length >= 5 && internal.every(h => h.includes("inv=" + CODE) && h.includes("sub=java")), "every nerdhub link carries the invite: " + internal.join(" "));
-    ok(internal.some(h => /^\/\?/.test(h)) && internal.some(h => /^\/java\/\?[^#]*#topic\/cloning$/.test(h)), "hub and app links, hash kept");
+    const internal = links.filter(h => !/^(#|mailto:)|privacy/.test(h))
+      .map(h => new URL(h, ORIGIN + page)).filter(url => url.origin === ORIGIN)
+      .map(url => url.pathname + url.search + url.hash);
+    ok(internal.includes("/") && internal.includes("/java/#topic/cloning") && internal.includes("/java/study/cloning-pyq/"), "hub, question list and topic destinations preserved");
+    ok(internal.length >= 5 && internal.every(h => !h.includes("inv=")), "legacy codes never propagate");
     ok(links.filter(h => /^(#|mailto:)|privacy/.test(h)).every(h => !h.includes("inv=")), "jumps within the page, mail and privacy untouched");
     /* what analytics.js does to such a link before it leaves the browser */
     const scrubSrc = fs.readFileSync(path.join(HUB, "shared/analytics.js"), "utf8").match(/\/\* scrub:start[\s\S]*?\/\* scrub:end \*\//)[0];
     const scrubText = new Function(scrubSrc + "\nreturn scrubText;")();
-    ok(internal.every(h => scrubText(h) === h), "analytics keeps these links whole: the code says which invite brought a student");
+    ok(internal.every(h => scrubText(h) === h), "analytics keeps these links whole: screen destinations remain intact");
 
     const s = await shared(), u = new URL(s.u);
     ok(u.searchParams.get("utm_source") === "share" && !u.searchParams.has("inv") && !u.searchParams.has("sub") && u.pathname === page, "signed-out Share: " + s.u);
-    const what = { method: "native", kind: "page", has_invite: false, url: s.u };
+    const what = { method: "native", kind: "page", url: s.u };
     ok(s.t === JSON.stringify([["share_clicked", what], ["share_result", Object.assign({ outcome: "handoff" }, what)]]), "Share is tracked with its outcome: " + s.t);
 
-    /* storage emptied, so only the address can bring the code across: study page -> study page -> app */
     await ev("localStorage.clear()");
     await ev(`document.querySelector('a[href*="cloning-pyq"]').click()`);
     await until(`location.pathname.endsWith('cloning-pyq/') && ${ready}`, "study page to study page");
     await ev("localStorage.clear()");
     strict = false;
     await ev(`document.querySelector('a[href*="#topic/cloning"]').click()`);
-    await until("location.pathname==='/java/' && !!window.NH_FP", "study page to app");
-    ok(await ev(`new URLSearchParams(location.search).get('inv')==='${CODE}' && location.hash.startsWith('#topic/cloning')`), "app address keeps ?inv= and the topic");
-    ok(await ev(`JSON.parse(localStorage.getItem('nh:fp:inv')||'{}').code==='${CODE}'`), "app captures it");
-    await sleep(900);
-    strict = true;
-
-    await wipe();
-    await nav(page + "?inv=TESTCODE");
-    ok(await ev(`localStorage.getItem('nh:fp:inv')===null && !document.querySelector('a[href*="inv="]')`), "a string that is not a code is ignored");
-
-    /* a cached pass: this browser has signed in before, so Firebase may be tried */
-    where = "cached code @" + width;
-    await ev(`localStorage.setItem('nh:fp:v1', JSON.stringify({inviteCode:'${OWN}',passesEarned:1,passesAllocated:0,subjectPasses:{},monthKey:new Date().toISOString().slice(0,7),monthSubs:[]}))`);
-    strict = false;
-    await nav(page + "?inv=" + CODE + "&sub=java&utm_source=share#l2");
-    const own = new URL((await shared()).u);
-    ok(own.searchParams.get("inv") === OWN && !own.searchParams.has("sub") && !own.searchParams.has("utm_source") && own.hash === "#l2", "Share sends your code only: " + own);
+    await until("location.pathname==='/java/' && !!window.NHShare", "study page to app");
+    ok(await ev(`!location.search.includes("inv=") && location.hash.startsWith("#topic/cloning")`), "app retains only the topic");
     await sleep(900);
     strict = true;
   }

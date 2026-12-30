@@ -1070,14 +1070,14 @@ const MATHS = `(function(){var m=document.getElementById('nh-main'),raw='',n;
 
   where = "sign-in questions";
   await go("#settings");
-  await ev(`(window.NH_FP={inApp:function(){return true}},document.querySelector('[data-a=account]').click(),true)`);
+  await ev(`(window.NHShare={inApp:function(){return true}},document.querySelector('[data-a=account]').click(),true)`);
   ok(await until(`!!document.querySelector('${MODAL}')`, "the in-app dialog"), "inside another app's browser a dialog opens");
   ok(/Chrome or Safari/.test(await dialogTitle()) && /Telegram and Instagram/.test(await ev(`document.querySelector('${MODAL}').textContent`)), "and says to open Chrome or Safari");
   ok(await ev(`!!document.activeElement.closest('.nh-modal')`), "focus is inside it");
   ok(await ev(`nhApp.account.signedIn()`) === false, "Google was not asked");
   await shot("signin-in-app-360");
   await pressDialog(1); await noDialog();
-  await ev(`(delete window.NH_FP,document.querySelector('[data-a=account]').click(),true)`);
+  await ev(`(delete window.NHShare,document.querySelector('[data-a=account]').click(),true)`);
   ok(await until(`!!document.querySelector('${MODAL}')`, "the consent dialog"), "the sign-in question is a page dialog, not window.confirm");
   ok(await dialogTitle() === "Sign in with Google" && /visible to him/.test(await ev(`document.querySelector('${MODAL}').textContent`)), "it says who can see the progress");
   await pressDialog(0);

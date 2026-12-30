@@ -60,8 +60,6 @@ function blocks(c) {
     ["pwa.js", "own-pages", js(c.exams.filter(e => e.pilot).map(e => e.dir))],
     ["shared/analytics.js", "subjects", "/^\\/(" + alt + ")\\//"],
     ["shared/analytics.js", "routes", "var ROUTES = " + js(c.ready.map(e => [e.dir + "/", e.subject, e.exam, e.legacy ? "legacy" : "v1"])) + ";"],
-    ["shared/founding-pass.js", "subjects", lines(live.map(s => object({ key: s.id, label: s.short })))],
-    ["shared/founding-pass.js", "pages", "/^\\/(?:(?:" + [...c.subjectIds, "oppe", "guide"].join("|") + ")\\/.*)?$/"],
     ["shared/subject-guide.js", "subjects", lines(c.subjects.filter(s => s.guide).map(s => s.id + ": " + object({ name: s.short, ...s.guide })))],
     ["sw.js", "folders", "/^\\/(?:" + c.rootDirs.join("|") + ")\\//"],
     ["firestore.rules", "pass-subjects", "[" + quoted + "]"],

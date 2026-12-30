@@ -72,10 +72,10 @@
     #nw { position:fixed; inset:0; z-index:2147483001; pointer-events:none; user-select:none }
     #nw[hidden] { display:none!important }
     #nw canvas { position:absolute; inset:0; width:100%; height:100%; max-width:none; max-height:none; pointer-events:none }
-    #nw[data-tool="pen"] canvas, #nw[data-tool="highlight"] canvas, #nw[data-tool="arrow"] canvas,
-    #nw[data-tool="box"] canvas, #nw[data-tool="erase"] canvas { pointer-events:auto; touch-action:none; cursor:crosshair }
-    #nw[data-tool="text"] canvas { pointer-events:auto; cursor:text }
-    #nw[data-tool="erase"] canvas { cursor:cell }
+    #nw[data-nw-tool="pen"] canvas, #nw[data-nw-tool="highlight"] canvas, #nw[data-nw-tool="arrow"] canvas,
+    #nw[data-nw-tool="box"] canvas, #nw[data-nw-tool="erase"] canvas { pointer-events:auto; touch-action:none; cursor:crosshair }
+    #nw[data-nw-tool="text"] canvas { pointer-events:auto; cursor:text }
+    #nw[data-nw-tool="erase"] canvas { cursor:cell }
     #nw .nw-bar { position:absolute; left:50%; bottom:calc(18px + env(safe-area-inset-bottom)); transform:translateX(-50%);
       display:flex; align-items:center; gap:6px; padding:6px 8px; border-radius:var(--nh-radius,14px);
       background:var(--nh-card,#0f1014); border:1px solid var(--nh-line,#292b35); box-shadow:var(--nh-lift,0 6px 24px #0006); pointer-events:auto }
@@ -214,7 +214,7 @@
   }
 
   function updateUI() {
-    layer.dataset.tool = tool;
+    layer.dataset.nwTool = tool;   /* not data-tool: that is the engine's header buttons */
     ["cursor", "pen", "highlight", "arrow", "box", "text", "erase"].forEach(t => {
       const b = layer.querySelector('[data-nw="' + t + '"]');
       if (b) b.setAttribute("aria-pressed", String(tool === t));

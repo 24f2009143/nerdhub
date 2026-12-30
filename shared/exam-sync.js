@@ -86,9 +86,8 @@
     var esc = function (t) { return String(t == null ? "" : t).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
     /* the engine's dialog (focus trap, Escape, the page behind it inert); its file is fetched if no page has needed it yet */
     var ask = function (o) { return app.files(["_ui"]).then(function () { return win.NHEngine.ui.dialog(app, o); }); };
-    /* Google refuses sign-in inside the in-app browsers of Telegram, Instagram and the like (403 disallowed_useragent). The check is the
-     * Founding Pass one (shared/founding-pass.js, window.NH_FP.inApp), so there is one list of such browsers to keep up to date. */
-    var inApp = function () { try { return !!(win.NH_FP && win.NH_FP.inApp && win.NH_FP.inApp()); } catch { return false; } };
+    /* Google refuses sign-in in embedded browsers. */
+    var inApp = function () { try { return !!(win.NHShare && win.NHShare.inApp && win.NHShare.inApp()); } catch { return false; } };
     var OPEN_ELSEWHERE = "Open this page in Chrome or Safari to sign in. If you are inside Telegram, Instagram or another app, use its menu to open the page in your browser.";
     var storage = function () { try { return win.localStorage; } catch { return null; } };
     var domainOk = function (email) { var d = cfg.allowedDomains; return !d || !d.length || d.some(function (x) { return email.toLowerCase().endsWith("@" + x.toLowerCase()); }); };

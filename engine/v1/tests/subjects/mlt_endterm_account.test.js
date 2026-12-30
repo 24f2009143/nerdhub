@@ -48,7 +48,7 @@ function page(o) {
   };
   const win = {
     MLTQ_FIREBASE: {}, NHSync, NHExamSync, MLT_ET_SYNC_ADAPTER: adapter, localStorage: local, location: { href: "https://example.test/mlt/endterm/#settings" }, navigator: { onLine: true },
-    document: { addEventListener() {}, hidden: false }, addEventListener() {}, NH_FP: o.inApp ? { inApp: () => true } : undefined,
+    document: { addEventListener() {}, hidden: false }, addEventListener() {}, NHShare: o.inApp ? { inApp: () => true } : undefined,
     confirm() { throw new Error("window.confirm must not be used"); },
     NHEngine: { adapt: null, ui: { dialog: (a, d) => { asked.push(d); const v = o.ask ? o.ask(d, asked.length) : d.cancel; return Promise.resolve(v === undefined ? d.cancel : v); } } }
   };

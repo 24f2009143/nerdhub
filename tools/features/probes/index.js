@@ -12,7 +12,7 @@ const surfaces = {
   entry: "boot", resume: "core/store", theme: "core/theme", filter: "practice", pins: "pinned", mistakes: "mistakes",
   hub: "/index.html", "hub-search": "/search.js", transfer: "/shared/progress-transfer.js", "signed-out": "core/store",
   guide: "guide", art: "/shared/topic-art.js", sync: "/shared/exam-sync.js", reports: "core/report", tracking: "_qcard",
-  ink: "/shared/writing.js", solve: "/shared/solve.js", pwa: "/pwa.js", pass: "/shared/founding-pass.js",
+  ink: "/shared/writing.js", solve: "/shared/solve.js", pwa: "/pwa.js",
   weighting: "_charts", readiness: "home", "next-task": "home", "personal-date": "home", today: "today", panic: "panic",
   "panic-target": "panic", pace: "core/pacing", parked: "_nudge", scoreboard: "run", sprint: "run", tonight: "run",
   study: "/tools/lib/exam-study.js", roadmap: "_overview", "lesson-rail": "_lesson", classroom: "_classroom", revise: "topic",

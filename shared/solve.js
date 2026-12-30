@@ -26,6 +26,7 @@
         + '<small>← → navigate · Esc to browse</small>'
         + '<button type="button" data-solve="next" aria-keyshortcuts="ArrowRight">Next →</button></div>';
       const control = key => dialog.querySelector('[data-solve="' + key + '"]');
+      if (window.NHWriting?.pencil) dialog.querySelector(".ns-tools").append(window.NHWriting.pencil());
       const grid = dialog.querySelector("#ns-grid"), page = dialog.querySelector(".ns-page");
       let at = -1, restore = () => {};
       function toggle(open) {
@@ -99,6 +100,9 @@
     .nh-solve .ns-tools,.nh-solve #ns-grid:not([hidden]){display:flex;align-items:center;justify-content:space-between;gap:6px}
     .nh-solve .ns-tools:has([data-solve=next]){padding-bottom:max(10px,env(safe-area-inset-bottom))}
     .nh-solve .ns-tools span{font-variant-numeric:tabular-nums}
+    .nh-solve .ns-tools:has(.nh-drawb){flex-wrap:wrap}
+    .nh-solve .ns-tools button.nh-drawb{padding:0}
+    .nh-solve .ns-page .nh-drawb{display:none}   /* the header's pen is the one */
     .nh-solve #ns-grid:not([hidden]){justify-content:start;flex-wrap:wrap;max-height:30vh;overflow:auto}
     .nh-solve :is(.ns-tools,#ns-grid) button{font:inherit;font-weight:600;font-size:.94rem;cursor:pointer;color:inherit;background:transparent;border:1px solid color-mix(in srgb,currentColor 34%,transparent);border-radius:10px;min-height:44px;min-width:44px;padding:6px 12px}
     .nh-solve :is(.ns-tools,#ns-grid) button:is(:hover,[aria-current=true],[aria-expanded=true]){background:color-mix(in srgb,currentColor 12%,transparent)}

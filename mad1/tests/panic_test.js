@@ -85,7 +85,7 @@ class CDP {
   where = "boot";
   const html = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
   const bootScripts = [...html.matchAll(/<script\b[^>]*? src="([^"]+)"/g)].map(m => path.posix.normalize("/" + m[1])).sort();
-  const got = requests.filter(u => u.endsWith(".js") && !/^\/(pwa|shared\/(analytics|founding-pass))\.js$/.test(u)).sort();   /* pwa.js and the two it adds are on every page */
+  const got = requests.filter(u => u.endsWith(".js") && !/^\/(pwa|shared\/(analytics|page-share))\.js$/.test(u)).sort();   /* pwa.js and the two it adds are on every page */
   ok(got.join() === bootScripts.join(), "scripts at #home differ from index.html: " + got.join(" "));
   ok(!LAZY.some(asked), "Panic Mode files fetched at #home");
   ok(!requests.some(u => /\/js\/data\/(topic-|stages-|pyqs\/|teacher)/.test(u)), "data files fetched at #home");

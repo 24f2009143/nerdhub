@@ -183,7 +183,7 @@ test("a subject's jewel is seen on the front page and on the logo tile, nowhere 
     assert.ok(sels.length, f);
     for (const sel of sels) assert.match(sel, /logo/, f + ": " + sel);
   }
-  for (const f of ["study.css", "guide/index.html", "assets/css/base.css", "shared/founding-pass.css"]) assert.ok(!/--nh-(jewel|gem)/.test(bare(f)), f);
+  for (const f of ["study.css", "guide/index.html", "assets/css/base.css", "shared/page-share.css"]) assert.ok(!/--nh-(jewel|gem)/.test(bare(f)), f);
 });
 for (const [theme, base, sel] of [["light", light, ":root"], ["dark", dark, ':root[data-theme="dark"]']]) test(theme + ": the button and its ink are one cobalt, and words read on every tint of it", () => {
   const f = Object.assign({}, ...blocks(rest, sel).map(b => ({ ...(HEX.test(b.fill || "") && { fill: b.fill }) }))).fill;

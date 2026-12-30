@@ -116,7 +116,7 @@ class CDP {
   }
 
   async function overlay(name) {
-    await ev(`window.ink=$ws("#nw canvas");
+    await ev(`window.drawing=()=>!!window.NHWritingStudio?.isOpen();
       window.tool=k=>clickWS("[data-nw="+k+"]");
       window.posWS=()=>{   /* where the page's content stands on the page itself: focus may scroll to a question, never move it */
         const e=$ws(".ns-page")||$ws("main")||$ws("#main"),r=e.getBoundingClientRect(),y=e.closest("dialog")?0:scrollY;
@@ -125,32 +125,36 @@ class CDP {
       window.keyWS=(key,target=document.activeElement)=>target.dispatchEvent(new KeyboardEvent("keydown",{key,bubbles:true,cancelable:true}));
       window.hasInk=()=>ink.getContext("2d").getImageData(0,0,ink.width,ink.height).data.some(x=>x);
       window.boundsWS=posWS();watchWS();true`);
-    ok(await ev(`ink.hidden && getComputedStyle(ink).pointerEvents==="none" && !ink.getClientRects().length &&
+    ok(await ev(`!drawing() && !$ws("#nw canvas")?.getClientRects().length &&
       ["input","textarea"].every(tag=>{
-        const t=document.createElement(tag);ink.parentNode.parentNode.append(t);t.focus({preventScroll:true});
+        const t=document.createElement(tag);($ws("dialog[open]")||document.body).append(t);t.focus({preventScroll:true});
         const pass=keyWS("d",t)&&keyWS("f",t);t.remove();return pass;
-      }) && ink.hidden && !document.documentElement.classList.contains("nw-focus")`),"typing leaves shortcuts alone");
+      }) && !drawing() && !document.documentElement.classList.contains("nw-focus")`),"typing leaves shortcuts alone");
     /* D and F with no question in focus. An older subject's page gives a letter to the question in view, so there D may be an answer; it is
      * never an answer and the canvas at once */
     await ev('window.picksWS=()=>document.querySelectorAll("input:checked,.opt.sel").length; window.pickedWS=picksWS(); document.activeElement?.blur(); true');
     await send("Input.dispatchKeyEvent",{type:"keyDown",key:"d"}); await send("Input.dispatchKeyEvent",{type:"keyUp",key:"d"});
-    const took = await ev("({ink:!ink.hidden,answer:picksWS()!==pickedWS})");
+    await until("drawing() || picksWS()!==pickedWS","D action");
+    const took = await ev("({ink:drawing(),answer:picksWS()!==pickedWS})");
     ok(took.ink !== took.answer, "D did one thing: " + JSON.stringify(took));
-    if (!took.ink) await ev('window.boundsWS=posWS();watchWS();tool("draw");true');   /* an answer may add a line to its card: measure from here */
+    if (!took.ink) await ev('window.boundsWS=posWS();watchWS();NHWriting.draw();true');   /* an answer may add a line to its card: measure from here */
+    await until("drawing() && !!document.querySelector('#nw canvas')","lazy drawing studio");
+    await ev('window.ink=$ws("#nw canvas");true');
     await send("Input.dispatchKeyEvent",{type:"keyDown",key:"f"}); await send("Input.dispatchKeyEvent",{type:"keyUp",key:"f"});
     /* the canvas is open: D belongs to it even with a question in focus, so it closes and answers nothing */
     ok(await ev(`(()=>{ const n=picksWS(), card=$ws(".ns-page :is(.nh-q,.qcard,article)")||$ws(".nh-q"); if(card){card.setAttribute("tabindex","-1"); card.focus({preventScroll:true})}
-      keyWS("d"); const shut=ink.hidden; document.activeElement?.blur(); tool("draw"); return shut && !ink.hidden && n===picksWS(); })()`),"D closes the canvas before a question sees it");
-    ok(await ev(`fitsWS() && !ink.hidden && ink.width===Math.round(document.documentElement.clientWidth*devicePixelRatio) &&
+      keyWS("d"); const shut=!drawing(); document.activeElement?.blur(); NHWriting.draw(); return shut && drawing() && n===picksWS(); })()`),"D closes the canvas before a question sees it");
+    await until("ink.width===Math.round(ink.clientWidth*devicePixelRatio)","drawing coordinates ready");
+    ok(await ev(`fitsWS() && drawing() && ink.width===Math.round(document.documentElement.clientWidth*devicePixelRatio) &&
       ink.height===Math.round(innerHeight*devicePixelRatio) && getComputedStyle(ink).pointerEvents==="auto" &&
-      document.documentElement.classList.contains("nw-focus") && (!$ws(".nh-rail")||getComputedStyle($ws(".nh-rail")).visibility==="hidden") &&
-      posWS()===boundsWS && $ws("[data-nw=erase]").parentElement.children.length===4`),"focus and draw, no shift, four tools");
+      document.documentElement.classList.contains("nw-focus") && ($ws("[role=timer]") || $ws("#nw-focus-clock")) &&
+      posWS()===boundsWS && $ws("[data-nw=erase]").parentElement.children.length===7`),"focus and draw, no shift, seven tools");
     await stroke("#nw canvas", name.includes("360") ? "pen" : "mouse");
     ok(await ev("hasInk()"),"visible stroke");
     await ev('tool("erase")');
     await stroke("#nw canvas");
     ok(await ev("!hasInk()"),"eraser");
-    ok(await ev(`tool("pen"); new Set(Array.from({length:3},()=>{tool("pen");return $ws("[data-nw=pen]").style.color})).size===3`),"three pen colors");
+    ok(await ev(`tool("pen"); new Set([...document.querySelectorAll("[data-nw-color]")].map(b=>{b.click();return $ws("[data-nw-color][aria-pressed=true]").dataset.nwColor})).size===5`),"five pen swatches");
     if (name==="lesson-360") {
       await send("Emulation.setTouchEmulationEnabled",{enabled:true});
       for (const [type,x] of [["touchStart",70],["touchMove",130],["touchEnd",0]]) {
@@ -159,14 +163,17 @@ class CDP {
       await send("Emulation.setTouchEmulationEnabled",{enabled:false});
       ok(await ev("hasInk()"),"touch ink");
     } else await stroke("#nw canvas");
-    await ev('tool("scroll");window.scroller=$ws(".ns-page")||document.scrollingElement;window.oldY=scroller.scrollTop;scroller.scrollBy({top:oldY>0?-120:120,behavior:"instant"});true');
-    await sleep(100);
-    ok(await ev('getComputedStyle(ink).pointerEvents==="none" && hasInk() && (scroller.scrollHeight<=scroller.clientHeight || scroller.scrollTop!==oldY)'),"scroll keeps ink");
+    await ev('tool("cursor");window.scroller=$ws(".ns-page")||document.scrollingElement;window.oldY=scroller.scrollTop;scroller.scrollBy({top:oldY>0?-120:120,behavior:"instant"});true');
+    await until("scroller.scrollHeight<=scroller.clientHeight || scroller.scrollTop!==oldY","pass-through scroll");
+    ok(await ev('getComputedStyle(ink).pointerEvents==="none" && NHWritingStudio.getStrokes().length>0 && (scroller.scrollHeight<=scroller.clientHeight || scroller.scrollTop!==oldY)'),"scroll keeps ink");
     await shot(name);
-    await ev('scroller.scrollTo({top:oldY,behavior:"instant"});tool("scroll");tool("draw");tool("draw");true');
+    await ev('scroller.scrollTo({top:oldY,behavior:"instant"});tool("pen");tool("close");NHWriting.draw();true');
+    await until("hasInk()","document-space ink restored");
     ok(await ev('hasInk() && getComputedStyle(ink).pointerEvents==="auto"'),"restore and lock");
-    await ev('tool("clear");tool("draw");tool("focus");true');
-    ok(await ev('!hasInk() && ink.hidden && !document.documentElement.classList.contains("nw-focus") && fitsWS() && boundsWS===posWS() && cleanWS()'),"clear and restore without writes or shifts");
+    await ev('tool("clear");true');
+    await until("!hasInk()","cleared canvas");
+    await ev('tool("close");NHWriting.focus();true');
+    ok(await ev('!hasInk() && !drawing() && !document.documentElement.classList.contains("nw-focus") && fitsWS() && boundsWS===posWS() && cleanWS()'),"clear and restore without writes or shifts");
     console.log("checked",name);
   }
   if (process.argv.includes("--entries")) {
@@ -329,7 +336,7 @@ class CDP {
     await send("Emulation.setDeviceMetricsOverride", { width, height:width===360?800:900, deviceScaleFactor:width===360?2:1, mobile:width===360 });
     if (process.env.NH_PREVIEW_ROOT) {
       for (const route of ["oppe/"]) {
-        await visit(route,"#nw");
+        await visit(route,"main");
         await overlay((route.split("/")[0]||"hub")+"-public-"+width);
       }
     }
@@ -357,7 +364,7 @@ class CDP {
     await overlay("pyq-"+width);
     /* a question in focus is waiting: D is its fourth choice, not the drawing tool */
     ok(await ev(`(()=>{ const card=[...document.querySelectorAll(".nh-q")].find(c=>c.checkVisibility() && c.querySelector('.nh-opt[data-pos="3"] input:not(:disabled):not(:checked)')); if(!card)return false;
-      card.setAttribute("tabindex","-1"); card.focus({preventScroll:true}); keyWS("d"); const right=card.querySelector('.nh-opt[data-pos="3"] input').checked && $ws("#nw canvas").hidden;
+      card.setAttribute("tabindex","-1"); card.focus({preventScroll:true}); keyWS("d"); const right=card.querySelector('.nh-opt[data-pos="3"] input').checked && !drawing();
       card.querySelector('.nh-opt[data-pos="3"] input').checked=false; return right; })()`),"D answers the question in focus and opens no canvas");
     for (const theme of ["light","dark"]) {
       const name=width+"-"+theme;
@@ -374,7 +381,7 @@ class CDP {
         window.cardWS=$ws('.ns-page').firstElementChild;
         $ws(".ns-page").scrollTop=64;window.topWS=$ws(".ns-page").scrollTop;
         watchWS();true`);
-      if (width === 360) ok(await ev(`(()=>{const b=$ws("[data-nw=draw]").getBoundingClientRect(),p=$ws(".ns-page").getBoundingClientRect();return b.width>=40&&b.bottom<=p.bottom+1&&!$ws("[data-nw=focus]").getClientRects().length})()`), "one pen button in Solve, clear of its Prev and Next");
+      if (width === 360) ok(await ev(`(()=>{const pens=[...document.querySelectorAll(".nh-solve .nh-drawb")].filter(e=>e.getClientRects().length),b=pens[0].getBoundingClientRect(),nav=$ws("[data-solve=next]").parentElement.getBoundingClientRect();return b.width>=40&&b.right<=innerWidth&&(b.bottom<=nav.top||b.top>=nav.bottom)&&pens.length===1})()`), "one pen button in Solve, clear of its Prev and Next");
       await overlay("solve-"+name);
       ok(await ev('cleanWS() && cardWS===$ws(".ns-page").firstElementChild && topWS===$ws(".ns-page").scrollTop'),"same Solve card and scroll");
       await ev('solve("exit");true');

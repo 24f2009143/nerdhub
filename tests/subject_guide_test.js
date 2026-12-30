@@ -240,7 +240,8 @@ class CDP {
   for (const sub of list) {
     where = sub + " first visit";
     await fresh(); await go(sub);
-    ok(await isOpen(), "did not open on a first visit");
+    ok(!(await isOpen()), "interrupted a first visit");
+    await click(".nh-guide-btn");
     await key("Escape", "Escape", 27);
     ok(await ev(`localStorage.getItem('${SEEN}')`) === "1", "dismissal not remembered");
     await go(sub); ok(!(await isOpen()), "opened a second time");
@@ -257,7 +258,7 @@ class CDP {
     await fresh(); await ev("(localStorage.setItem('nerdhub:visit:mad1','{}'),true)"); await go(sub);
     ok(!(await isOpen()), "opened for someone who has used the site before");
     where = sub + " root hash";
-    await fresh(); await go(sub, "#home"); ok(await isOpen(), "#home is not a deep link");
+    await fresh(); await go(sub, "#home"); ok(!(await isOpen()), "#home stays clear");
     await ev("(window.NH_GUIDE.close(),true)");
   }
   where = "one first visit only";
