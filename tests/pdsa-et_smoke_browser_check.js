@@ -64,23 +64,15 @@ const maps = require("../tools/lib/catalog").exams.filter(e => !e.legacy && e.ex
         const stats = await c.run(`(()=>{
           const map = [...document.querySelectorAll('.nh-map')].find(m=>m.getClientRects().length);
           const nodes = [...map.querySelectorAll('[data-map]')], bounds = map.getBoundingClientRect();
-          const boxes = nodes.map(n=>n.getBoundingClientRect());
-          const x = id => nodes.find(n=>n.dataset.map===id).querySelector(".nh-map-bg").getBoundingClientRect().left;
-          const layout = nhApp.manifest.conceptMap?.[innerWidth < 700 ? "tall" : "wide"];
-          if (layout?.at) {
-            const placed = nodes.every(n=>{
-              const circle=n.querySelector(".nh-map-bg"), point=layout.at[n.dataset.map];
-              return circle.cx.baseVal.value===point[0] && circle.cy.baseVal.value===point[1];
-            });
-            return [nodes.length, placed, !!map.querySelector(".nh-map-e [data-from]"), map.viewBox.baseVal.width===layout.w];
-          }
-          if (map.querySelectorAll(".nh-map-n .nh-map-flag").length!==1 ||
-              map.querySelectorAll(".nh-map-ring").length!==nodes.length || document.querySelector(".nh-map-start")) return [];
-          const edges = [...map.querySelectorAll('path[data-from]')];
-          return [nodes.length, bounds.width>bounds.height, edges.length>0 && edges.every(e=>x(e.dataset.from)<x(e.dataset.to)),
-            boxes.every(b=>b.left>=bounds.left-1 && b.right<=bounds.right+1 && b.bottom<=bounds.bottom+1 && b.top>=bounds.top-1)];
+          const boxes = nodes.map(n=>n.getBoundingClientRect()), panel = map.closest('.nh-mapbox').getBoundingClientRect();
+          const bar = Math.max(0, ...[...document.querySelectorAll('.nh-top')].map(t=>t.getBoundingClientRect().bottom));
+          return [nodes.length,
+            map.querySelectorAll('.nh-map-ring').length===nodes.length && map.querySelectorAll('.nh-map-flag').length===1,
+            map.querySelectorAll('.nh-map-e line[data-from]').length > 0,
+            boxes.every(b=>b.left>=bounds.left-1 && b.right<=bounds.right+1 && b.bottom<=bounds.bottom+1 && b.top>=bounds.top-1),
+            innerWidth < 700 || panel.height <= innerHeight - bar];
         })()`);
-        assert.deepEqual(stats, [count, true, true, true], course + " " + tag);
+        assert.deepEqual(stats, [count, true, true, true, true], course + " " + tag);
         const node = (width === 360 ? ".nh-map-tall" : ".nh-map-wide") + " [data-map]";
         await c.run('document.querySelector("' + node + '").dispatchEvent(new PointerEvent("pointerover",{bubbles:true,pointerType:"mouse"}))');
         await c.until("document.querySelector('.nh-mapbox[data-focus] [data-chosen=true]')");

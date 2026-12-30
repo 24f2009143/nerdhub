@@ -673,7 +673,11 @@
     /* the drawings are filed under the subject's folder ("math2"), which its short name ("Maths 2") does not always spell */
     app.artName = () => (mount.dataset && mount.dataset.art) || String(manifest.short || "").toLowerCase();
     app.art = () => art || (art = Promise.all(artUrls.map(u => loader.load(u))).catch(() => { art = null; }));
-    app.graphs = () => graphsP || (graphsP = (manifest.conceptMap && manifest.conceptMap.wide ? Promise.resolve(true) : loader.load(engineBase + "../../shared/topic-graphs.js").catch(() => { graphsP = null; })));
+    /* nothing for a manifest whose own map already fits a screen; else the shared places, and the shared arrows if it names none */
+    app.graphs = () => {
+      const cm = manifest.conceptMap || {}, need = cm.wide && cm.wide.h <= 520 ? [] : cm.edges?.length ? ["topic-grids"] : ["topic-graphs", "topic-grids"];
+      return graphsP || (graphsP = Promise.all(need.map(f => loader.load(engineBase + "../../shared/" + f + ".js"))).catch(() => { graphsP = null; }));
+    };
     /* the AI follow-up on one question (ai/doubtDrawer.js): asked for by its button on a card, never opened by the page */
     app.askDoubt = (q, at) => loadFiles(FILES.doubt).then(() => NH.doubtDrawer.open(app, q, at), () => toast("Could not load the AI helper"));
     async function loadSurface(name) {
@@ -735,6 +739,7 @@
       if (board) add(siteBase + board);
       if (manifest.upsolve?.file) add(siteBase + manifest.upsolve.file);
       add(engineBase + "../../shared/topic-graphs.js");
+      add(engineBase + "../../shared/topic-grids.js");
       add(ANIME);
       artUrls.forEach(add);
       if (NH.bundle) { add(NH.bundle.own); Object.keys(packed).forEach(f => add(packed[f])); }

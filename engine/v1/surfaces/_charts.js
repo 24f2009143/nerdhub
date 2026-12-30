@@ -84,30 +84,29 @@
   }
 
   /* ---------- the topic map ---------- */
+  /** the course's arrows, and where its topics may sit: the manifest's own drawing and the shared grid */
   function graphOf(app) {
-    const cm = app.manifest.conceptMap;
-    if (cm && cm.wide && cm.wide.at) return { ...cm, auto: false };
-    const ext = typeof self !== "undefined" && self.NHGraphs;
-    const key = app.artName ? app.artName() : app.manifest.slug;
-    const edges = (cm && Array.isArray(cm.edges) && cm.edges.length) ? cm.edges : (ext && (ext[key] || ext[app.manifest.slug])) || null;
-    return edges && edges.length ? { edges, nodes: (cm && cm.nodes) || {}, auto: true } : null;
+    const cm = app.manifest.conceptMap || {}, ext = typeof self !== "undefined" && self.NHGraphs;
+    const key = app.artName ? app.artName() : app.manifest.slug, find = set => (set && (set[key] || set[app.manifest.slug])) || null;
+    const said = Array.isArray(cm.edges) && cm.edges.length, edges = said ? cm.edges : find(ext);
+    const rows = find(typeof self !== "undefined" && self.NHGrids), drawn = cm.wide && cm.wide.at ? cm : null;
+    return edges && edges.length && (rows || drawn) ? { edges, nodes: cm.nodes || {}, rows, drawn } : null;
   }
-  /** the "How the topics connect" panel, or "" when neither manifest.conceptMap nor NHGraphs has edges for this course */
+  /** the "How the topics connect" panel, or "" when the course has no arrows or nowhere to put them */
   function conceptMap(app, state, exam) {
     const cm = graphOf(app);
     if (!cm) return "";
-    const names = cm.nodes || {}, all = app.manifest.topics || [], next = S.examTopics(app.manifest, exam);
-    const nodes = weights(app.manifest, app.data.counts, exam).filter(t => cm.auto || own(cm.wide.at, t.id)).map(t => ({
+    const names = cm.nodes, all = app.manifest.topics || [], next = S.examTopics(app.manifest, exam), rated = weights(app.manifest, app.data.counts, exam);
+    /* the shared grid stands in for an older, taller drawing, but only when it has a place for every topic of this exam */
+    const grid = cm.rows ? T.gridLayout(cm.rows) : null, at = grid && rated.every(t => own(grid.wide.at, t.id)) ? grid : cm.drawn;
+    if (!at) return "";
+    const nodes = rated.filter(t => own(at.wide.at, t.id)).map(t => ({
       id: t.id, num: next.findIndex(m => m.id === t.id) + 1, name: (names[t.id] && names[t.id][1]) || t.short, marks: t.marks, href: U.topicHref(app, t.id),
       color: "var(--nh-topic-" + (Math.max(0, all.findIndex(m => m.id === t.id)) % 13 + 1) + ")", pct: S.topicProgress(state, t.id, { toc: app.data.toc, counts: app.data.counts, exam }).pct }));
     const up = next.map(m => nodes.find(n => n.id === m.id)).find(n => n && n.pct < 100);
-    const auto = cm.auto, flag = nodes.some(n => n.pct > 0) ? "Next" : "Start here";
-    const map = T.draw({ nodes, edges: cm.edges, wide: auto ? null : cm.wide, tall: auto ? null : cm.tall, next: up && up.id, flag });
-    const key = auto ? '<div class="nh-map-key">' + nodes.slice().sort((a, b) => a.num - b.num).map(n =>
-      '<a data-map="' + esc(n.id) + '" href="' + esc(n.href) + '" style="--tc:' + esc(n.color) + '"><b>' + n.num + '</b>' + esc(n.name) + '</a>').join("") + "</div>" : "";
-    return map && '<section class="nh-panel nh-mapbox"' + (auto ? ' data-auto-map="1"' : "") + '><h2>How the topics connect</h2>'
-      + '<div class="nh-map-guide"><p class="nh-small nh-muted">Select a topic to trace its prerequisites.</p></div>'
-      + map + key + '<div class="nh-mapinfo" data-r="mapinfo" aria-live="polite" hidden></div></section>';
+    const map = T.draw({ nodes, edges: cm.edges, wide: at.wide, tall: at.tall, next: up && up.id, flag: nodes.some(n => n.pct > 0) ? "Next" : "Start here" });
+    return map && '<section class="nh-panel nh-mapbox"><h2>How the topics connect</h2><p class="nh-small nh-muted">Select a topic to trace its prerequisites.</p>'
+      + map + '<div class="nh-mapinfo" data-r="mapinfo" aria-live="polite" hidden></div></section>';
   }
   /** what a tap on a map circle says: the topics to learn before it, in order, where to start inside it, and the way in */
   function learnPanel(app, state, exam, id) {
@@ -115,7 +114,7 @@
     if (!m) return "";
     const cm = graphOf(app);
     const mine = new Set(S.examTopics(app.manifest, exam).filter(S.isReady).map(t => t.id));
-    const man = cm && cm.auto ? { ...app.manifest, conceptMap: { edges: cm.edges } } : app.manifest;
+    const man = cm ? { ...app.manifest, conceptMap: { edges: cm.edges } } : app.manifest;
     const first = M.learnOrder(man, id).filter(t => mine.has(t));
     const pct = t => S.topicProgress(state, t, { toc: app.data.toc, counts: app.data.counts, exam }).pct;
     const nameOf = t => { const x = app.data.topicMeta(t); return x.short || x.name; };

@@ -1,7 +1,6 @@
-/* Prerequisite edges for End Term courses whose manifests have no hand-placed conceptMap coordinates.
- * Loaded on demand by #home (engine/v1/boot.js app.graphs()). Layout coordinates are computed deterministically
- * by engine/v1/core/topicmap.js autoLayout() — never hand-placed pixels. Keeping these here leaves every
- * emitted manifest.js and private pack untouched.
+/* Which End Term topic builds on which, for courses whose manifests have no arrows of their own.
+ * Loaded on demand by #home (engine/v1/boot.js app.graphs()). Keeping these here leaves every emitted manifest.js and private pack
+ * untouched. Where each topic sits is in shared/topic-grids.js.
  *
  * Format: { <subject-id>: [[fromTopicId, toTopicId, shortLabel?], ...] }
  */
@@ -170,7 +169,7 @@
       ["pd-sorting", "pd-divide", "recurrences"],
       ["pd-heaps", "pd-greedy", "exchange"],
       ["pd-divide", "pd-dp", "memoise"],
-      ["pd-linear", "pd-strings", "pattern match"],
+      ["pd-linear", "pd-strings", "matching"],
       ["pd-paths", "pd-flows", "augmenting"]
     ],
     python: [
