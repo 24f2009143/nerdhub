@@ -225,19 +225,6 @@
       "startSec": 110,
       "endSec": 1325,
       "misses": "Check domain restrictions, endpoints and sign changes carefully; calculators/visuals skip boundary cases."
-    },
-    {
-      "lang": "hinglish",
-      "videoId": "HHWy-qgR92Q",
-      "title": "Time Series | Least Square Method | Curve Fitting Straight Line & Second Degree Parabola | By GP Sir",
-      "channel": "Dr.Gajendra Purohit",
-      "lesson": "degrees-matrix",
-      "tags": [
-        "graph-basics-and-representations"
-      ],
-      "startSec": 1400,
-      "endSec": 1628,
-      "misses": "Check domain restrictions, endpoints and sign changes carefully; calculators/visuals skip boundary cases."
     }
   ],
   "m1-integration": [
@@ -422,19 +409,6 @@
       "misses": "Check domain restrictions, endpoints and sign changes carefully; calculators/visuals skip boundary cases."
     },
     {
-      "lang": "english",
-      "videoId": "bOXCLR3Wric",
-      "title": "Olympiad level counting (Generating functions)",
-      "channel": "3Blue1Brown",
-      "lesson": "roots",
-      "tags": [
-        "roots-of-a-quadratic"
-      ],
-      "startSec": 1044,
-      "endSec": 1591,
-      "misses": "Check domain restrictions, endpoints and sign changes carefully; calculators/visuals skip boundary cases."
-    },
-    {
       "lang": "hinglish",
       "videoId": "FAPShLAdkto",
       "title": "Theory of Equation | Relation Between Roots & Coefficients | Examples",
@@ -445,20 +419,6 @@
       ],
       "startSec": 86,
       "endSec": 545,
-      "misses": "Check domain restrictions, endpoints and sign changes carefully; calculators/visuals skip boundary cases."
-    },
-    {
-      "lang": "hinglish",
-      "videoId": "HHWy-qgR92Q",
-      "title": "Time Series | Least Square Method | Curve Fitting Straight Line & Second Degree Parabola | By GP Sir",
-      "channel": "Dr.Gajendra Purohit",
-      "lesson": "context",
-      "tags": [
-        "parabolas-in-context",
-        "vertex-maximum-and-minimum"
-      ],
-      "startSec": 1400,
-      "endSec": 1628,
       "misses": "Check domain restrictions, endpoints and sign changes carefully; calculators/visuals skip boundary cases."
     }
   ],
@@ -487,19 +447,6 @@
       ],
       "startSec": 50,
       "endSec": 218,
-      "misses": "Check domain restrictions, endpoints and sign changes carefully; calculators/visuals skip boundary cases."
-    },
-    {
-      "lang": "hinglish",
-      "videoId": "NCB-lM_link",
-      "title": "Time Series Analysis | Component Of Time Series | Moving Average Method Of Time Series",
-      "channel": "Dr.Gajendra Purohit",
-      "lesson": "sequences",
-      "tags": [
-        "limits-of-sequences"
-      ],
-      "startSec": 50,
-      "endSec": 805,
       "misses": "Check domain restrictions, endpoints and sign changes carefully; calculators/visuals skip boundary cases."
     }
   ],

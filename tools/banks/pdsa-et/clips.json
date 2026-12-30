@@ -357,19 +357,6 @@
       "startSec": 0,
       "endSec": 1052,
       "misses": "Trace edge cases (ties, negative edges, 0-based vs 1-based indexing, loop bounds) and check exact Big-O assumptions."
-    },
-    {
-      "lang": "hinglish",
-      "videoId": "tfLuxPI-q8g",
-      "title": "Repeated String Match | 686 Leetcode | C++ | Rabin Karp Algorithm | String Matching",
-      "channel": "Study with Tanuja",
-      "lesson": "fl-flow",
-      "tags": [
-        "bipartite-matching"
-      ],
-      "startSec": 0,
-      "endSec": 753,
-      "misses": "Trace edge cases (ties, negative edges, 0-based vs 1-based indexing, loop bounds) and check exact Big-O assumptions."
     }
   ],
   "pd-graphs": [
@@ -1042,19 +1029,6 @@
       "misses": "Trace edge cases (ties, negative edges, 0-based vs 1-based indexing, loop bounds) and check exact Big-O assumptions."
     },
     {
-      "lang": "english",
-      "videoId": "96owfLr89Lk",
-      "title": "L-6.9:Kahn's Algorithm | Topological Sorting | DAA | Imp for Placements",
-      "channel": "Gate Smashers",
-      "lesson": "so-merge",
-      "tags": [
-        "choosing-and-comparing-sorts"
-      ],
-      "startSec": 325,
-      "endSec": 451,
-      "misses": "Trace edge cases (ties, negative edges, 0-based vs 1-based indexing, loop bounds) and check exact Big-O assumptions."
-    },
-    {
       "lang": "hinglish",
       "videoId": "OxZj2S6bjS4",
       "title": "Lec-51: Binary Search in Python | Complete DSA in Python",
@@ -1159,19 +1133,6 @@
       ],
       "startSec": 0,
       "endSec": 823,
-      "misses": "Trace edge cases (ties, negative edges, 0-based vs 1-based indexing, loop bounds) and check exact Big-O assumptions."
-    },
-    {
-      "lang": "hinglish",
-      "videoId": "l65QqDWD6xk",
-      "title": "LeetCode 169: Majority Element | Boyer-Moore Majority Voting Algorithm",
-      "channel": "Engineering Digest",
-      "lesson": "st-bm",
-      "tags": [
-        "boyer-moore"
-      ],
-      "startSec": 0,
-      "endSec": 502,
       "misses": "Trace edge cases (ties, negative edges, 0-based vs 1-based indexing, loop bounds) and check exact Big-O assumptions."
     },
     {

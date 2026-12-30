@@ -69,6 +69,7 @@
     t = t.replace(/(^|[^*\w])\*([^*\n]+?)\*(?!\w)/g, "$1<em>$2</em>");
     /* the marks must hug the words, so a comparison written out in prose ("a == b or c == d") is left alone */
     t = t.replace(/==(?!\s)([^=]*[^=\s])==/g, "<mark>$1</mark>");
+    t = t.replace(/&lt;u&gt;((?:(?!&lt;\/?u&gt;)[^\n])+?)&lt;\/u&gt;/g, "<u>$1</u>");
     return t;
   }
   const usedIn = (ctx, s) => ((ctx && ctx.uses) || []).filter(u => s.indexOf(u.text) >= 0);

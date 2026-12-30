@@ -287,19 +287,6 @@
       "startSec": 0,
       "endSec": 544,
       "misses": "Verify exact candidate keys, schedule precedence edges, B+ tree order vs keys count, and SQL NULL three-valued logic."
-    },
-    {
-      "lang": "hinglish",
-      "videoId": "OxZj2S6bjS4",
-      "title": "Lec-51: Binary Search in Python | Complete DSA in Python",
-      "channel": "Gate Smashers",
-      "lesson": "ix-order",
-      "tags": [
-        "binary-search-trees"
-      ],
-      "startSec": 0,
-      "endSec": 451,
-      "misses": "Verify exact candidate keys, schedule precedence edges, B+ tree order vs keys count, and SQL NULL three-valued logic."
     }
   ],
   "db-locks": [
@@ -640,19 +627,6 @@
       "misses": "Verify exact candidate keys, schedule precedence edges, B+ tree order vs keys count, and SQL NULL three-valued logic."
     },
     {
-      "lang": "english",
-      "videoId": "wOD02sezmX8",
-      "title": "Basic Concepts of Entity-Relationship Model",
-      "channel": "Neso Academy",
-      "lesson": "sq-rows",
-      "tags": [
-        "filtering-pattern-matching-and-null"
-      ],
-      "startSec": 296,
-      "endSec": 388,
-      "misses": "Verify exact candidate keys, schedule precedence edges, B+ tree order vs keys count, and SQL NULL three-valued logic."
-    },
-    {
       "lang": "hinglish",
       "videoId": "kexRg0O2ir4",
       "title": "Lec-82: Non Correlated Subquery in SQL | Imp for Placements, GATE, NET & SQL certification",
@@ -663,32 +637,6 @@
       ],
       "startSec": 0,
       "endSec": 1086,
-      "misses": "Verify exact candidate keys, schedule precedence edges, B+ tree order vs keys count, and SQL NULL three-valued logic."
-    },
-    {
-      "lang": "hinglish",
-      "videoId": "FX6xOrXyHYI",
-      "title": "#124 Python Tutorial for Beginners | PANDAS : Data Aggregation and Grouping | Hindi",
-      "channel": "Analytics With Rajat",
-      "lesson": "sq-group",
-      "tags": [
-        "grouping-and-aggregation"
-      ],
-      "startSec": 23,
-      "endSec": 264,
-      "misses": "Verify exact candidate keys, schedule precedence edges, B+ tree order vs keys count, and SQL NULL three-valued logic."
-    },
-    {
-      "lang": "hinglish",
-      "videoId": "c8p0kKEecbs",
-      "title": "What is IAM? Complete Explanation with Real Life Example",
-      "channel": "Gate Smashers",
-      "lesson": "sq-change",
-      "tags": [
-        "views-and-authorisation"
-      ],
-      "startSec": 280,
-      "endSec": 379,
       "misses": "Verify exact candidate keys, schedule precedence edges, B+ tree order vs keys count, and SQL NULL three-valued logic."
     },
     {

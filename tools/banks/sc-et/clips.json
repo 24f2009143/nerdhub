@@ -48,19 +48,6 @@
       "startSec": 0,
       "endSec": 1181,
       "misses": "POSIX/GNU flags, quoting rules (`'...'` vs `\"...\"`) and BRE vs ERE escaping decide exam outputs — test every character."
-    },
-    {
-      "lang": "hinglish",
-      "videoId": "Ync6SdB51Z4",
-      "title": "Understand Cron Job in Linux with Practical Example [HINDI] | MPrashant",
-      "channel": "M Prashant",
-      "lesson": "sc-env-2",
-      "tags": [
-        "environment-variable-export-and-child-scope"
-      ],
-      "startSec": 1016,
-      "endSec": 1138,
-      "misses": "POSIX/GNU flags, quoting rules (`'...'` vs `\"...\"`) and BRE vs ERE escaping decide exam outputs — test every character."
     }
   ],
   "sc-files": [
@@ -523,20 +510,6 @@
       ],
       "startSec": 2085,
       "endSec": 2317,
-      "misses": "POSIX/GNU flags, quoting rules (`'...'` vs `\"...\"`) and BRE vs ERE escaping decide exam outputs — test every character."
-    },
-    {
-      "lang": "english",
-      "videoId": "Wz50FvGG6xU",
-      "title": "Lecture 11: Q&A (2020)",
-      "channel": "Missing Semester",
-      "lesson": "sc-tools-4",
-      "tags": [
-        "nano-ed-vi-and-emacs-comparison",
-        "vi-vim-and-emacs-key-sequences"
-      ],
-      "startSec": 2473,
-      "endSec": 3041,
       "misses": "POSIX/GNU flags, quoting rules (`'...'` vs `\"...\"`) and BRE vs ERE escaping decide exam outputs — test every character."
     },
     {

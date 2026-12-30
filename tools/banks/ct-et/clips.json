@@ -155,35 +155,9 @@
       "startSec": 0,
       "endSec": 405,
       "misses": "This course uses bespoke card-pile pseudocode (`isKey`, `length(keys(d))`, `Table 1`) — map global CS logic back to those exact primitives."
-    },
-    {
-      "lang": "hinglish",
-      "videoId": "XMpdvwUObho",
-      "title": "Spiral Matrix | 2D Arrays - Part 3 | Leetcode 54 | DSA Series by Shradha Ma'am",
-      "channel": "Apna College",
-      "lesson": "ctd-graph-from-data",
-      "tags": [
-        "several-matrices-together"
-      ],
-      "startSec": 0,
-      "endSec": 1473,
-      "misses": "This course uses bespoke card-pile pseudocode (`isKey`, `length(keys(d))`, `Table 1`) — map global CS logic back to those exact primitives."
     }
   ],
   "ct-lists": [
-    {
-      "lang": "english",
-      "videoId": "pcKY4hjDrxk",
-      "title": "5.1 Graph Traversals - BFS & DFS -Breadth First Search and Depth First Search",
-      "channel": "Abdul Bari",
-      "lesson": "ctn-list-building",
-      "tags": [
-        "flags-over-a-list"
-      ],
-      "startSec": 62,
-      "endSec": 324,
-      "misses": "This course uses bespoke card-pile pseudocode (`isKey`, `length(keys(d))`, `Table 1`) — map global CS logic back to those exact primitives."
-    },
     {
       "lang": "english",
       "videoId": "N6dOwBde7-M",
@@ -208,19 +182,6 @@
       ],
       "startSec": 284,
       "endSec": 619,
-      "misses": "This course uses bespoke card-pile pseudocode (`isKey`, `length(keys(d))`, `Table 1`) — map global CS logic back to those exact primitives."
-    },
-    {
-      "lang": "english",
-      "videoId": "eQA-m22wjTQ",
-      "title": "Graph Theory Introduction",
-      "channel": "WilliamFiset",
-      "lesson": "ctf-words",
-      "tags": [
-        "sentences-as-lists"
-      ],
-      "startSec": 682,
-      "endSec": 848,
       "misses": "This course uses bespoke card-pile pseudocode (`isKey`, `length(keys(d))`, `Table 1`) — map global CS logic back to those exact primitives."
     },
     {
@@ -301,32 +262,6 @@
       ],
       "startSec": 519,
       "endSec": 609,
-      "misses": "This course uses bespoke card-pile pseudocode (`isKey`, `length(keys(d))`, `Table 1`) — map global CS logic back to those exact primitives."
-    },
-    {
-      "lang": "english",
-      "videoId": "IJDJ0kBx2LM",
-      "title": "Recursion in Programming - Full Course",
-      "channel": "freeCodeCamp.org",
-      "lesson": "ctf-scan",
-      "tags": [
-        "running-totals-and-maximums"
-      ],
-      "startSec": 2073,
-      "endSec": 2331,
-      "misses": "This course uses bespoke card-pile pseudocode (`isKey`, `length(keys(d))`, `Table 1`) — map global CS logic back to those exact primitives."
-    },
-    {
-      "lang": "hinglish",
-      "videoId": "0Fxc_jKj2vo",
-      "title": "Two Sum | Find Duplicate | Find Repeating & Missing Values | Hashing Problems",
-      "channel": "Apna College",
-      "lesson": "ctf-scan",
-      "tags": [
-        "running-totals-and-maximums"
-      ],
-      "startSec": 32,
-      "endSec": 1321,
       "misses": "This course uses bespoke card-pile pseudocode (`isKey`, `length(keys(d))`, `Table 1`) — map global CS logic back to those exact primitives."
     },
     {
