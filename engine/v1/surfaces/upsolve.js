@@ -80,6 +80,8 @@
             const all = done(), uid = uidOf(p);
             if (all[uid]) return;
             app.setPref(PREF, Object.assign({}, all, { [uid]: { ok: st.res.ok ? 1 : 0, t: app.now() } }));
+            const current = root.querySelector('.nh-pyq-mode [aria-current="page"]');
+            if (current) current.textContent = U.upsolveLabel(app, p.topic);
             const old = body.querySelector(".nh-qmap");
             if (old) old.outerHTML = strip(shown, done(), at);
           }

@@ -10,7 +10,7 @@ Generated from the manifest. Each row counts explicit decisions across both targ
 | mad1-et | 193 | 7 | 124 |
 | mlf-q1 | 183 | 5 | 136 |
 | mlf-et | 208 | 4 | 112 |
-| java-et | 187 | 9 | 128 |
+| java-et | 188 | 9 | 127 |
 | math2-et | 186 | 9 | 129 |
 | stats1-et | 189 | 9 | 126 |
 | math1-et | 189 | 9 | 126 |
@@ -25,7 +25,7 @@ Generated from the manifest. Each row counts explicit decisions across both targ
 | english1-et | 178 | 8 | 138 |
 | english2-et | 178 | 8 | 138 |
 | mlp-et | 187 | 7 | 130 |
-| mad2-et | 190 | 8 | 126 |
+| mad2-et | 191 | 8 | 125 |
 | pdsa-q2 | 153 | 0 | 171 |
 | mlt-q2 | 147 | 0 | 177 |
 | mad1-q2 | 157 | 0 | 167 |

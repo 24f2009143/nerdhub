@@ -23,11 +23,11 @@ test("check names every missing token, unreadable colour, wide measure and weak 
   assert.ok(bad.some(m => /body text: --nh-ink on --nh-paper/.test(m)));
   assert.equal(T.check({}).length, T.REQUIRED.length);
 });
-test("attrFor maps a chosen mode to the data-theme value; system is no attribute", () => {
+test("attrFor maps a chosen mode to the data-theme value; the default is light and system is opt-in", () => {
   assert.equal(T.attrFor("dark"), "dark");
   assert.equal(T.attrFor("light"), "light");
-  assert.equal(T.attrFor("system"), null);
-  assert.equal(T.attrFor(undefined), null);
+  assert.equal(T.attrFor("system"), "system");
+  assert.equal(T.attrFor(undefined), "light");
 });
 test("the engine stylesheet sets no colour of its own: tokens only, one soft shadow, gradients only as highlighter strokes and the edge on a scrolling equation, no blur, capitals only on small labels", () => {
   const css = fs.readFileSync(path.resolve(__dirname, "../theme/surfaces.css"), "utf8").replace(/\/\*[\s\S]*?\*\//g, "");

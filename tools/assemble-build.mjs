@@ -267,8 +267,26 @@ function writeStudyPages(noPyqs) {
   console.log(`assemble-build [${mode}]: generated ${[...files.keys()].filter((f) => f.endsWith(".html")).length} study and guide pages (${questions} past questions), ${paths.length} sitemap URLs`);
 }
 
+/* The five standalone readers predate the shared theme. In the published
+ * copies only, set their OS fallback to day. Keep every explicit choice,
+ * storage key and reader source intact. Fail if the fallback changes. */
+function legacyDayDefault() {
+  for (const { dir } of require("./lib/catalog").legacy) {
+    const root = path.join(OUT, dir);
+    const file = path.join(root, "js", "app.js");
+    const reader = fs.existsSync(file) ? file : path.join(root, "js", "engine.js");
+    const source = fs.readFileSync(reader, "utf8");
+    const fallback = /!!\(window\.matchMedia\s*&&\s*(?:window\.)?matchMedia\(["']\(prefers-color-scheme: dark\)["']\)\.matches\)/g;
+    if (source.match(fallback)?.length !== 1) throw Error(dir + ": check the Quiz 2 theme fallback");
+    fs.writeFileSync(reader, source.replace(fallback, "false"));
+    const page = path.join(root, "index.html");
+    fs.writeFileSync(page, fs.readFileSync(page, "utf8").replace('name="theme-color" content="#000000"', 'name="theme-color" content="#faf9f6"'));
+  }
+}
+
 function main() {
   const baseCount = copyTreeBase();
+  legacyDayDefault();
   console.log(`assemble-build [${mode}]: copied ${baseCount} base OSS files into ${OUT}`);
 
   if (mode === "hybrid") {

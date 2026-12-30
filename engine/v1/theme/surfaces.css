@@ -41,7 +41,7 @@
   --nh-bar: 58px;
 }
 :root[data-theme="dark"] { --nh-scrim: color-mix(in srgb, var(--nh-well) 78%, transparent); }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --nh-scrim: color-mix(in srgb, var(--nh-well) 78%, transparent); } }
+@media (prefers-color-scheme: dark) { :root[data-theme="system"] { --nh-scrim: color-mix(in srgb, var(--nh-well) 78%, transparent); } }
 *, *::before, *::after { box-sizing: border-box; }
 [hidden] { display: none !important; }
 html { font-size: var(--nh-size, 18px); scroll-padding-top: calc(var(--nh-top) + 14px); -webkit-text-size-adjust: 100%; }
@@ -469,7 +469,7 @@ html[data-size="xl"] { font-size: 22px; }
 /* the tone is a warm tint of the page, kept small enough that every token still reads at 4.5:1 on it (less in dark, where --nh-bad has the least room) */
 html[data-tone="paper"] { --nh-surface: color-mix(in srgb, var(--nh-highlight) 16%, var(--nh-paper)); }
 html[data-theme="dark"][data-tone="paper"] { --nh-surface: color-mix(in srgb, var(--nh-highlight) 8%, var(--nh-paper)); }
-@media (prefers-color-scheme: dark) { html:not([data-theme="light"])[data-tone="paper"] { --nh-surface: color-mix(in srgb, var(--nh-highlight) 8%, var(--nh-paper)); } }
+@media (prefers-color-scheme: dark) { html[data-theme="system"][data-tone="paper"] { --nh-surface: color-mix(in srgb, var(--nh-highlight) 8%, var(--nh-paper)); } }
 html[data-font="legible"] { --nh-font-read: var(--nh-font-legible); --nh-font-ui: var(--nh-font-legible); }
 html[data-font="legible"] body { line-height: 1.8; letter-spacing: .01em; word-spacing: .06em; }
 .nh-reading { display: grid; gap: 2px; padding: 12px 18px 6px; border-bottom: 1px solid var(--nh-rule); background: var(--nh-card); font-family: var(--nh-font-ui); }
@@ -2458,7 +2458,12 @@ html .nh-parts li { background: var(--nh-part); }
 .nh-recap-strip .nh-micro { margin-right: 4px; }
 .nh-recap-strip .nh-chip { min-height: 36px; display: inline-flex; align-items: center; }
 .nh-pyq-mode { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 12px; }
-.nh-pyq-mode .nh-chip { min-height: 40px; display: inline-flex; align-items: center; }
+.nh-pyq-mode .nh-chip { min-height: 44px; display: inline-flex; align-items: center; }
+@media (max-width: 480px) {
+  /* the taller chips give their space back below, so a question's first choice stays above the fold */
+  .nh-pyq-mode { margin-bottom: 8px; }
+  .nh-pyq-mode .nh-chip { padding-inline: 7px; font-size: var(--nh-t1); }
+}
 /* The topic sheet uses one reading column, with rule and example side by side when they fit. */
 .nh-revision { max-width: 52rem; margin-inline: auto; overflow-wrap: anywhere; }
 .nh-rev-tools, .nh-idea > footer, .nh-idea > header { display: flex; align-items: center; gap: 12px; }

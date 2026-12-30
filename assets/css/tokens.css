@@ -19,7 +19,7 @@
  *
  * Every word, code and verdict colour reaches 4.5:1 on all five surfaces in both themes (tests/design_tokens.test.js checks this file).
  * Custom properties do not fall back when a value is not understood, so the hex sets come first and the same colours in oklch follow
- * behind @supports. The dark set is written twice on purpose: once for a reader who chose it, once for a dark system. Both are for screens
+ * behind @supports. The dark set is written twice on purpose: once for a reader who chose it, once for an explicit Match my device choice. Both are for screens
  * only: paper is white, so a page always prints in the light set. */
 @font-face { font-family: "Source Serif 4"; src: url(../fonts/source-serif-4-latin-wght-normal.woff2) format("woff2"); font-weight: 200 900; font-style: normal; font-display: swap; }
 @font-face { font-family: "Source Serif 4"; src: url(../fonts/source-serif-4-latin-wght-italic.woff2) format("woff2"); font-weight: 200 900; font-style: italic; font-display: swap; }
@@ -51,7 +51,7 @@
   }
 }
 @media screen and (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
+  :root[data-theme="system"] {
     color-scheme: dark;
     --nh-well: #060709; --nh-canvas: #000000; --nh-panel: #191b21; --nh-card: #0f1014; --nh-hover: #23252d;
     --nh-line: #292b35; --nh-line-2: #474b59; --nh-ink: #eceef3; --nh-ink-2: #c2c6d1; --nh-muted: #9da1ae; --nh-accent: #6f97ff; --nh-cta: #f6f7fb; --nh-cta-ink: #000000;
@@ -85,7 +85,7 @@
     }
   }
   @media screen and (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
+    :root[data-theme="system"] {
       --nh-well: oklch(0.1281 0.0056 262.0); --nh-canvas: oklch(0.0000 0.0000 0.0); --nh-panel: oklch(0.2227 0.0121 270.8); --nh-card: oklch(0.1738 0.0084 274.4); --nh-hover: oklch(0.2659 0.0152 274.3);
       --nh-line: oklch(0.2913 0.0184 276.3); --nh-line-2: oklch(0.4146 0.0239 272.7); --nh-ink: oklch(0.9490 0.0070 268.5); --nh-ink-2: oklch(0.8268 0.0159 270.0); --nh-muted: oklch(0.7099 0.0194 272.2); --nh-accent: oklch(0.6947 0.1593 266.5); --nh-cta: oklch(0.9765 0.0054 275.0); --nh-cta-ink: oklch(0.0000 0.0000 0.0);
       --nh-good: oklch(0.7799 0.1847 153.1); --nh-bad: oklch(0.6974 0.1931 26.6); --nh-trap: oklch(0.7702 0.1564 54.8); --nh-rule-c: oklch(0.7896 0.1255 232.2); --nh-formula: oklch(0.8411 0.1502 86.2); --nh-example: oklch(0.7845 0.1325 181.9); --nh-pattern: oklch(0.7169 0.1644 294.3);
@@ -145,13 +145,13 @@ table, time, .nh-timer, .katex .mtable { font-variant-numeric: tabular-nums; }
   :root[data-theme="dark"] [data-accent="peridot"], :root[data-theme="dark"][data-accent="peridot"] { --nh-jewel: #b9e34a; --nh-jewel-fill: #a5d335; --nh-jewel-ink: #0e1402; }
 }
 @media screen and (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) { --nh-fill: #2f5ff0; }
-  :root:not([data-theme="light"]) [data-accent="sapphire"], :root:not([data-theme="light"])[data-accent="sapphire"] { --nh-jewel: #7aa2ff; --nh-jewel-fill: #2f5ff0; --nh-jewel-ink: #ffffff; }
-  :root:not([data-theme="light"]) [data-accent="amethyst"], :root:not([data-theme="light"])[data-accent="amethyst"] { --nh-jewel: #ab8cff; --nh-jewel-fill: #7443ee; --nh-jewel-ink: #ffffff; }
-  :root:not([data-theme="light"]) [data-accent="jade"], :root:not([data-theme="light"])[data-accent="jade"] { --nh-jewel: #2fe0a0; --nh-jewel-fill: #1fcf90; --nh-jewel-ink: #04130d; }
-  :root:not([data-theme="light"]) [data-accent="ruby"], :root:not([data-theme="light"])[data-accent="ruby"] { --nh-jewel: #ff5f86; --nh-jewel-fill: #d61d55; --nh-jewel-ink: #ffffff; }
-  :root:not([data-theme="light"]) [data-accent="aquamarine"], :root:not([data-theme="light"])[data-accent="aquamarine"] { --nh-jewel: #2ed3f2; --nh-jewel-fill: #1cc2e4; --nh-jewel-ink: #031218; }
-  :root:not([data-theme="light"]) [data-accent="peridot"], :root:not([data-theme="light"])[data-accent="peridot"] { --nh-jewel: #b9e34a; --nh-jewel-fill: #a5d335; --nh-jewel-ink: #0e1402; }
+  :root[data-theme="system"] { --nh-fill: #2f5ff0; }
+  :root[data-theme="system"] [data-accent="sapphire"], :root[data-theme="system"][data-accent="sapphire"] { --nh-jewel: #7aa2ff; --nh-jewel-fill: #2f5ff0; --nh-jewel-ink: #ffffff; }
+  :root[data-theme="system"] [data-accent="amethyst"], :root[data-theme="system"][data-accent="amethyst"] { --nh-jewel: #ab8cff; --nh-jewel-fill: #7443ee; --nh-jewel-ink: #ffffff; }
+  :root[data-theme="system"] [data-accent="jade"], :root[data-theme="system"][data-accent="jade"] { --nh-jewel: #2fe0a0; --nh-jewel-fill: #1fcf90; --nh-jewel-ink: #04130d; }
+  :root[data-theme="system"] [data-accent="ruby"], :root[data-theme="system"][data-accent="ruby"] { --nh-jewel: #ff5f86; --nh-jewel-fill: #d61d55; --nh-jewel-ink: #ffffff; }
+  :root[data-theme="system"] [data-accent="aquamarine"], :root[data-theme="system"][data-accent="aquamarine"] { --nh-jewel: #2ed3f2; --nh-jewel-fill: #1cc2e4; --nh-jewel-ink: #031218; }
+  :root[data-theme="system"] [data-accent="peridot"], :root[data-theme="system"][data-accent="peridot"] { --nh-jewel: #b9e34a; --nh-jewel-fill: #a5d335; --nh-jewel-ink: #0e1402; }
 }
 [data-accent] { --nh-level: var(--nh-accent); }
 
@@ -163,7 +163,7 @@ table, time, .nh-timer, .katex .mtable { font-variant-numeric: tabular-nums; }
 @media screen {
   :root[data-theme="dark"] { --nh-sheet: color-mix(in srgb, var(--nh-card) 50%, var(--nh-canvas)); --nh-part: var(--nh-card); --nh-spec: rgb(255 255 255 / .06); --nh-hair: var(--nh-line); --nh-hair-2: var(--nh-line-2); --nh-drop: transparent; --nh-deep: transparent; --nh-cut-ink: transparent; --nh-figure: brightness(1.2) saturate(1.7); }
 }
-@media screen and (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --nh-sheet: color-mix(in srgb, var(--nh-card) 50%, var(--nh-canvas)); --nh-part: var(--nh-card); --nh-spec: rgb(255 255 255 / .06); --nh-hair: var(--nh-line); --nh-hair-2: var(--nh-line-2); --nh-drop: transparent; --nh-deep: transparent; --nh-cut-ink: transparent; --nh-figure: brightness(1.2) saturate(1.7); } }
+@media screen and (prefers-color-scheme: dark) { :root[data-theme="system"] { --nh-sheet: color-mix(in srgb, var(--nh-card) 50%, var(--nh-canvas)); --nh-part: var(--nh-card); --nh-spec: rgb(255 255 255 / .06); --nh-hair: var(--nh-line); --nh-hair-2: var(--nh-line-2); --nh-drop: transparent; --nh-deep: transparent; --nh-cut-ink: transparent; --nh-figure: brightness(1.2) saturate(1.7); } }
 /* .nh-in-topic is a page or a card of one topic: there the topic's own colour takes the place of cobalt, on everything that is chosen,
  * linked, played or pressed. What a box means (a formula, a trap, right, wrong) keeps its colour. Its words are the page's own dark or light */
 [class*="nh-topic-"], [style*="--tc:"] { --nh-topic: var(--hue, var(--tc)); }

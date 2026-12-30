@@ -135,51 +135,72 @@
       };
       layer.sort((a, b) => rank(a) - rank(b));
     });
-    for (let i = 0; i < 3; i++) { sweep(cols, before); sweep(cols.slice().reverse(), after); }
-    // A leaf has no successor to pull it into place. Swap adjacent lanes
-    // whenever doing so strictly reduces crossings on their two sides.
-    function crossings(a, b, near, side) {
-      let count = 0;
-      for (const u of near.get(a) || []) for (const v of near.get(b) || []) {
-        count += Math.sign(side.indexOf(u) - side.indexOf(v));
+    // A leaf can fall on either side of a fork. Try both orders and keep
+    // the one with the fewest inversions between adjacent columns.
+    const segments = paths.flatMap(path => path.slice(1).map((b, i) => [path[i], b]));
+    function crossings() {
+      const rank = new Map();
+      cols.forEach((col, i) => col.forEach((id, j) => rank.set(id, [i, j])));
+      let total = 0;
+      for (const [a, b] of segments) for (const [c, d] of segments) {
+        if (rank.get(a)[0] === rank.get(c)[0] && rank.get(a)[1] < rank.get(c)[1] && rank.get(b)[1] > rank.get(d)[1]) total++;
       }
-      return count;
+      return total;
     }
-    for (let pass = 0; pass < ids.length; pass++) {
-      let changed = false;
-      cols.forEach((col, i) => {
-        for (let j = 1; j < col.length; j++) {
-          const a = col[j - 1], b = col[j];
-          if (crossings(a, b, before, cols[i - 1]) + crossings(a, b, after, cols[i + 1]) <= 0) continue;
-          col[j - 1] = b; col[j] = a; changed = true;
+    const roots = cols[0].slice();
+    let best, fewest = Infinity;
+    for (let pass = 0; pass < roots.length && fewest; pass++) {
+      cols[0] = roots.slice(pass).concat(roots.slice(0, pass));
+      sweep(cols, before);
+      sweep(cols.slice().reverse(), after);
+      let score = crossings();
+      for (const col of cols) for (let j = 0; j < col.length && score; j++) {
+        for (let k = j + 1; k < col.length; k++) {
+          [col[j], col[k]] = [col[k], col[j]];
+          const next = crossings();
+          if (next < score) score = next;
+          else [col[j], col[k]] = [col[k], col[j]];
         }
-      });
-      if (!changed) break;
+      }
+      if (score < fewest) { best = cols.map(col => col.slice()); fewest = score; }
     }
-    const rows = Math.max(2, ...cols.map(c => c.length)), pitch = narrow ? 46 : 100;
-    const w = narrow ? Math.max(308, 44 * cols.length) : Math.max(880, 136 * cols.length);
-    const h = rows * pitch + (narrow ? 0 : 10), pad = narrow ? 22 : 75, at = Object.create(null);
-    cols.forEach((col, i) => col.forEach((id, j) => {
-      at[id] = [Math.round(pad + i * (w - 2 * pad) / Math.max(1, cols.length - 1)),
-        Math.round((h - (col.length - 1) * pitch) / 2 + j * pitch - (narrow ? 0 : 20))];
+    // Budget the halo, two name lines, marks and the next row's flag.
+    // On a phone the names are in the tappable key below the drawing.
+    const rows = Math.max(2, ...best.map(c => c.length)), pitch = narrow ? 76 : 174;
+    const h = rows * pitch + (narrow ? 12 : 8), pad = narrow ? 43 : 86;
+    const w = Math.max(h + 10, narrow ? 322 : 908, 2 * pad + (narrow ? 74 : 170) * (best.length - 1));
+    const at = Object.create(null);
+    best.forEach((col, i) => col.forEach((id, j) => {
+      at[id] = [Math.round(pad + i * (w - 2 * pad) / Math.max(1, best.length - 1)),
+        Math.round((h - (col.length - 1) * pitch) / 2 + j * pitch + (narrow ? 7 : -16))];
     }));
     return { w, h, at, links, paths };
   }
 
   function landscape(o, narrow) {
     const { w, h, at, links, paths } = autoLayout(o.nodes, o.edges, narrow);
-    const by = new Map(o.nodes.map(n => [n.id, n])), radius = narrow ? 13 : 20;
+    const by = new Map(o.nodes.map(n => [n.id, n])), radius = narrow ? 21 : 39, weight = narrow ? 4 : 6;
     const prefix = narrow ? "nh-small-arrow-" : "nh-wide-arrow-";
     const marker = n => prefix + n.num;
     const defs = o.nodes.map(n => '<marker id="' + esc(marker(n)) + '" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="' + (narrow ? 6 : 9) + '" markerHeight="' + (narrow ? 6 : 9) + '" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L8 4L0 8Z" fill="' + esc(n.color) + '"/></marker>').join("");
+    const adjacent = (a, b) => paths.some(p => p.length === 2 && p[0] === a && p[1] === b);
     const arrows = links.map(([a, b, label], i) => {
       const from = by.get(a), to = by.get(b);
       let [x, y] = at[a];
-      x += radius + 3;
+      x += radius + weight;
       let d = "M" + x + " " + y;
       for (const id of paths[i].slice(1)) {
-        const [cx, cy] = at[id], end = id === b ? cx - radius - 4 : cx, mid = (x + end) / 2;
-        d += "C" + mid + " " + y + " " + mid + " " + cy + " " + end + " " + cy;
+        const [cx, cy] = at[id], end = id === b ? cx - radius - weight - 1 : cx, mid = (x + end) / 2;
+        // When two prerequisites lead to the same two topics, converge
+        // at a shared junction instead of drawing a pair of crossing arcs.
+        const shared = paths[i].length === 2 && links.find(([u, v]) => u !== a && v !== b
+          && at[u][0] === at[a][0] && at[v][0] === at[b][0]
+          && adjacent(a, v) && adjacent(u, b));
+        if (shared) {
+          const join = (y + cy + at[shared[0]][1] + at[shared[1]][1]) / 4;
+          d += "C" + mid + " " + y + " " + x + " " + join + " " + mid + " " + join
+            + "S" + mid + " " + cy + " " + end + " " + cy;
+        } else d += "C" + mid + " " + y + " " + mid + " " + cy + " " + end + " " + cy;
         x = end; y = cy;
       }
       return '<path data-from="' + esc(a) + '" data-to="' + esc(b) + '" d="' + d + '" stroke="' + esc(from.color) + '" marker-end="url(#' + esc(marker(from)) + ')"><title>' + esc(from.name + " to " + to.name + (label ? ": " + label : "")) + "</title></path>";
@@ -189,15 +210,16 @@
       const desc = fmt(n.marks) + (+n.marks === 1 ? " mark" : " marks") + " · " + pct + "%";
       const label = lines(n.name, 15), title = n.num + ". " + n.name + ", " + desc + (n.id === o.next ? ", " + o.flag : "");
       return '<a class="nh-map-n" data-map="' + esc(n.id) + '" style="--tc:' + esc(n.color) + '" href="' + esc(n.href) + '" aria-label="' + esc(title) + '" transform="translate(' + x + ' ' + y + ')"><title>' + esc(title) + '</title>'
-        + '<rect x="-22" y="-22" width="44" height="44" fill="transparent"/>'
-        + '<circle class="nh-map-bg" r="' + radius + '" fill="var(--nh-card)" stroke="var(--tc)" stroke-width="1.6"/>'
-        + (pct ? '<circle class="nh-map-p" r="' + (radius - 3) + '" fill="none" stroke="var(--tc)" stroke-width="3" pathLength="100" stroke-dasharray="' + pct + ' 100" transform="rotate(-90)"/>' : "")
-        + '<text class="nh-map-k" y="5" font-size="' + (narrow ? 12 : 15) + '" font-weight="700">' + esc(n.num) + "</text>"
-        + (narrow ? "" : label.map((word, j) => '<text class="nh-map-t" y="' + (38 + j * 15) + '" font-size="13.5" font-weight="600">' + esc(word) + "</text>").join("")
-          + '<text class="nh-map-m" y="' + (39 + label.length * 15) + '" font-size="12" fill="var(--nh-muted)">' + esc(desc) + "</text>") + "</a>";
+        + '<circle class="nh-map-bg" r="' + (radius - weight - 1) + '" fill="color-mix(in srgb, var(--tc) 22%, var(--nh-card))" stroke="var(--tc)" stroke-width="' + (narrow ? 1.5 : 2) + '"/>'
+        + '<circle class="nh-map-ring" r="' + radius + '" fill="none" stroke="color-mix(in srgb, var(--tc) 34%, var(--nh-card))" stroke-width="' + weight + '"/>'
+        + (pct ? '<circle class="nh-map-p" r="' + radius + '" fill="none" stroke="var(--tc)" stroke-width="' + weight + '" stroke-linecap="round" pathLength="100" stroke-dasharray="' + pct + ' 100" transform="rotate(-90)"/>' : "")
+        + '<text class="nh-map-k" y="' + (narrow ? 5 : 8) + '" font-size="' + (narrow ? 15 : 23) + '" font-weight="700">' + esc(n.num) + "</text>"
+        + (narrow ? "" : label.map((word, j) => '<text class="nh-map-t" y="' + (60 + j * 17) + '" font-size="14" font-weight="600">' + esc(word) + "</text>").join("")
+          + '<text class="nh-map-m" y="' + (61 + label.length * 17) + '" font-size="12" fill="var(--nh-muted)">' + esc(desc) + "</text>")
+        + (n.id === o.next ? flag(0, -radius - 7, o.flag || "Next") : "") + "</a>";
     }).join("");
     return '<svg class="nh-map nh-map-' + (narrow ? "tall" : "wide") + '" viewBox="0 0 ' + w + " " + h + '" role="group" aria-label="Prerequisites, from left to right"><defs>' + defs
-      + '</defs><g class="nh-map-e" stroke-width="' + (narrow ? 1.6 : 2.2) + '" fill="none">' + arrows + '</g><g text-anchor="middle" fill="var(--nh-ink)">' + dots + "</g></svg>";
+      + '</defs><g class="nh-map-e" stroke-width="' + (narrow ? 2.5 : 3.5) + '" fill="none">' + arrows + '</g><g text-anchor="middle" fill="var(--nh-ink)">' + dots + "</g></svg>";
   }
 
   /** both drawings, or "" when fewer than two topics have a place */

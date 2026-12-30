@@ -19,6 +19,8 @@ This page is the contract as it is now. History is in `git log`; how things look
 <script>NHEngine.start({manifest: APP.manifest})</script>
 ```
 
+Light is the first paint. Only a saved dark or system preference opts into a night palette. Both builds set the same fallback in the standalone Quiz 2 copies during assembly.
+
 The options of `start` are listed at the top of `boot.js`. It builds the store, the bank, the router and the plug-ins, draws the shell and opens the
 page for the hash. A surface's files load when its route opens; a data file is tried three more times, a failure is never cached, and the page then
 offers "Try again". Nothing in here may throw at a student.

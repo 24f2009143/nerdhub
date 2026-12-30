@@ -15,7 +15,7 @@ const decl = body => Object.fromEntries([...body.matchAll(/--nh-([\w-]+)\s*:\s*(
 /** the blocks of one selector, in order */
 const blocks = (src, sel) => src.split(sel + " {").slice(1).map(s => decl(s.slice(0, s.indexOf("}"))));
 const at = css.indexOf("@supports"), hexPart = css.slice(0, at), okPart = css.slice(at, css.indexOf("\n}\n", at)), rest = css.slice(css.indexOf("\n}\n", at));
-const [light] = blocks(hexPart, ":root"), [dark] = blocks(hexPart, ':root[data-theme="dark"]'), [system] = blocks(hexPart, ':root:not([data-theme="light"])');
+const [light] = blocks(hexPart, ":root"), [dark] = blocks(hexPart, ':root[data-theme="dark"]'), [system] = blocks(hexPart, ':root[data-theme="system"]');
 const aliases = blocks(rest, ":root")[0];
 const HEX = /^#[0-9a-f]{6}$/;
 
@@ -36,7 +36,7 @@ test("the dark set is written twice and both copies agree", () => {
   assert.ok(Object.keys(dark).length > 35);
   assert.deepEqual(system, dark);
   assert.deepEqual(Object.keys(light).filter(k => !(k in dark)), [], "a colour with no dark value");
-  assert.deepEqual(blocks(okPart, ':root:not([data-theme="light"])')[0], blocks(okPart, ':root[data-theme="dark"]')[0]);
+  assert.deepEqual(blocks(okPart, ':root[data-theme="system"]')[0], blocks(okPart, ':root[data-theme="dark"]')[0]);
 });
 
 for (const [name, set, ok] of [["light", light, blocks(okPart, ":root")[0]], ["dark", dark, blocks(okPart, ':root[data-theme="dark"]')[0]]]) {
@@ -166,7 +166,7 @@ const solid = (fill, ink, what) => {
 };
 for (const id of ACCENTS) {
   test("accent " + id + ": sets the subject's jewel and nothing else, and reads as a line and as a button in both themes", () => {
-    const day = jewel(id, ""), night = jewel(id, ':root[data-theme="dark"] '), system = jewel(id, ':root:not([data-theme="light"]) ');
+    const day = jewel(id, ""), night = jewel(id, ':root[data-theme="dark"] '), system = jewel(id, ':root[data-theme="system"] ');
     assert.deepEqual(system, night, "the two dark copies differ");
     for (const [theme, base, own] of [["light", light, day], ["dark", dark, night]]) {
       assert.deepEqual(Object.keys(own), ["jewel", "jewel-fill", "jewel-ink"], theme + ": a subject never recolours actions, words or surfaces");
@@ -202,7 +202,7 @@ for (const [name, set] of [["light", light], ["dark", dark]]) test(name + ": cal
 });
 test("a solid button's gradient is the one the contrast check above measures, and a page of no subject has a fill", () => {
   for (const [k, from] of [["solid", "fill"], ["gem", "jewel-fill"]]) assert.equal(recipes[k], "linear-gradient(180deg, var(--nh-" + from + "), color-mix(in srgb, var(--nh-" + from + ") 84%, black))");
-  for (const sel of [":root", ':root[data-theme="dark"]', ':root:not([data-theme="light"])']) assert.ok(blocks(rest, sel).some(b => HEX.test(b.fill || "")), sel);
+  for (const sel of [":root", ':root[data-theme="dark"]', ':root[data-theme="system"]']) assert.ok(blocks(rest, sel).some(b => HEX.test(b.fill || "")), sel);
 });
 test("no colour or light token takes a name the engine uses for a measure, such as --nh-top, the height of its bar", () => {
   const sheet = read("engine/v1/theme/surfaces.css").replace(/\/\*[\s\S]*?\*\//g, "");

@@ -58,13 +58,24 @@ const maps = require("../tools/lib/catalog").exams.filter(e => !e.legacy && e.ex
       for (const course of maps) {
         await c.goto("/" + course + "/", "document.querySelector('.nh-mapbox svg')");
         await c.run("document.querySelector('.nh-mapbox').scrollIntoView({block:'center',behavior:'instant'})");
+        assert.equal(await c.run("document.documentElement.dataset.theme"), dark ? "dark" : "light");
         await check(course.split("/")[0] + "-" + tag);
         const count = await c.run("nhApp.manifest.topics.filter(t=>t.status==='ready').length");
         const stats = await c.run(`(()=>{
           const map = [...document.querySelectorAll('.nh-map')].find(m=>m.getClientRects().length);
           const nodes = [...map.querySelectorAll('[data-map]')], bounds = map.getBoundingClientRect();
           const boxes = nodes.map(n=>n.getBoundingClientRect());
-          const x = id => nodes.find(n=>n.dataset.map===id).getBoundingClientRect().left;
+          const x = id => nodes.find(n=>n.dataset.map===id).querySelector(".nh-map-bg").getBoundingClientRect().left;
+          const layout = nhApp.manifest.conceptMap?.[innerWidth < 700 ? "tall" : "wide"];
+          if (layout?.at) {
+            const placed = nodes.every(n=>{
+              const circle=n.querySelector(".nh-map-bg"), point=layout.at[n.dataset.map];
+              return circle.cx.baseVal.value===point[0] && circle.cy.baseVal.value===point[1];
+            });
+            return [nodes.length, placed, !!map.querySelector(".nh-map-e [data-from]"), map.viewBox.baseVal.width===layout.w];
+          }
+          if (map.querySelectorAll(".nh-map-n .nh-map-flag").length!==1 ||
+              map.querySelectorAll(".nh-map-ring").length!==nodes.length || document.querySelector(".nh-map-start")) return [];
           const edges = [...map.querySelectorAll('path[data-from]')];
           return [nodes.length, bounds.width>bounds.height, edges.length>0 && edges.every(e=>x(e.dataset.from)<x(e.dataset.to)),
             boxes.every(b=>b.left>=bounds.left-1 && b.right<=bounds.right+1 && b.bottom<=bounds.bottom+1 && b.top>=bounds.top-1)];

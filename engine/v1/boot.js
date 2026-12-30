@@ -26,7 +26,7 @@
 (function (root) {
   "use strict";
   const NH = root.NHEngine = root.NHEngine || {};
-  const VERSION = "1.50.0";   /* bumped on every engine change (M-2.1 rule 4) */
+  const VERSION = "1.51.0";   /* bumped on every engine change (M-2.1 rule 4) */
   const SELF = typeof document !== "undefined" && document.currentScript ? document.currentScript.src : "";
   const CORE = ["adapt", "merge", "quiz", "router", "store", "bank", "render", "select", "data", "plugins", "theme", "exam", "momentum", "pacing", "session", "share", "reading", "report", "topicmap", "spine"];
   /* a route name -> the surface that draws it; the files each surface needs, in the order they must load */
@@ -303,23 +303,23 @@
     app.accountChanged = () => { paintAccount(); if (current && current.name === "settings") app.refresh(); };
 
     /* ---------- colours and text size ---------- */
-    app.themeMode = () => (["light", "dark"].indexOf(prefs().theme) >= 0 ? prefs().theme : "system");
+    app.themeMode = () => NH.theme.attrFor(prefs().theme);
     app.largeText = () => !!prefs().large || ["lg", "xl"].indexOf(NH.reading.normalise(prefs()).size) >= 0;
     app.reading = () => NH.reading.normalise(prefs());
     app.setReading = patch => { const c = NH.reading.change(prefs(), patch); store.update(s => { s.prefs.reading = c.reading; s.prefs.large = c.large; }); applyLook(); paintReading(); };
     app.quick = () => !!prefs().quick;
     function applyLook() {
-      const el = doc.documentElement, a = NH.theme.attrFor(app.themeMode());
-      if (a) el.setAttribute("data-theme", a); else el.removeAttribute("data-theme");
+      const el = doc.documentElement, a = app.themeMode();
+      el.setAttribute("data-theme", a);
       if (app.largeText()) el.setAttribute("data-large", "on"); else el.removeAttribute("data-large");
       if (app.quick()) el.setAttribute("data-quick", "on"); else el.removeAttribute("data-quick");
       const ra = NH.reading.attrs(prefs());
       Object.keys(ra).forEach(k => { if (k === "data-large") { if (ra[k] || app.largeText()) el.setAttribute(k, "on"); else el.removeAttribute(k); } else if (ra[k]) el.setAttribute(k, ra[k]); else el.removeAttribute(k); });
-      const dark = a ? a === "dark" : !!(win.matchMedia && win.matchMedia("(prefers-color-scheme: dark)").matches);
+      const dark = a === "dark" || (a === "system" && win.matchMedia && win.matchMedia("(prefers-color-scheme: dark)").matches);
       el.style.colorScheme = dark ? "dark" : "light";
       paintTools();
     }
-    app.setTheme = m => { setPref("theme", m === "light" || m === "dark" ? m : "system"); applyLook(); };
+    app.setTheme = m => { setPref("theme", NH.theme.attrFor(m)); applyLook(); };
     app.setLarge = b => { app.setReading({ size: b ? "lg" : "md" }); };
     app.setQuick = b => { setPref("quick", !!b); applyLook(); };
     /* bundled fonts: @font-face rules from the subject's own files, never a remote font */
@@ -502,7 +502,7 @@
       if (rail.dataset.h !== h) { rail.innerHTML = h; rail.dataset.h = h; }
     }
     function paintNav(r) {
-      const key = r.name === "exam" || r.name === "week" || r.name.indexOf("topic") === 0 || r.name === "pyq" ? "home" : r.name === "upsolve" || r.name === "upsolve.topic" || r.name === "mistakes" || r.name === "mock" ? "practice" : r.name === "glossary" || r.name === "proof" || r.name === "analysis" ? "cheat" : r.name;
+      const key = r.name === "exam" || r.name === "week" || r.name.indexOf("topic") === 0 || r.name === "pyq" || r.name === "upsolve.topic" ? "home" : r.name === "upsolve" || r.name === "mistakes" || r.name === "mock" ? "practice" : r.name === "glossary" || r.name === "proof" || r.name === "analysis" ? "cheat" : r.name;
       mount.querySelectorAll("[data-nav]").forEach(a => { if (a.dataset.nav === key) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
     }
     function paintReading() {

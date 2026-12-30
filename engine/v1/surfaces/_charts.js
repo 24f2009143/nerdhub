@@ -101,13 +101,12 @@
       id: t.id, num: next.findIndex(m => m.id === t.id) + 1, name: (names[t.id] && names[t.id][1]) || t.short, marks: t.marks, href: U.topicHref(app, t.id),
       color: "var(--nh-topic-" + (Math.max(0, all.findIndex(m => m.id === t.id)) % 13 + 1) + ")", pct: S.topicProgress(state, t.id, { toc: app.data.toc, counts: app.data.counts, exam }).pct }));
     const up = next.map(m => nodes.find(n => n.id === m.id)).find(n => n && n.pct < 100);
-    const auto = cm.auto || exam === "et", flag = nodes.some(n => n.pct > 0) ? "Next" : "Start here";
+    const auto = cm.auto, flag = nodes.some(n => n.pct > 0) ? "Next" : "Start here";
     const map = T.draw({ nodes, edges: cm.edges, wide: auto ? null : cm.wide, tall: auto ? null : cm.tall, next: up && up.id, flag });
     const key = auto ? '<div class="nh-map-key">' + nodes.slice().sort((a, b) => a.num - b.num).map(n =>
       '<a data-map="' + esc(n.id) + '" href="' + esc(n.href) + '" style="--tc:' + esc(n.color) + '"><b>' + n.num + '</b>' + esc(n.name) + '</a>').join("") + "</div>" : "";
-    const start = auto && up ? '<a class="nh-map-start" data-map="' + esc(up.id) + '" href="' + esc(up.href) + '">' + flag + " · " + up.num + " " + esc(up.name) + "</a>" : "";
     return map && '<section class="nh-panel nh-mapbox"' + (auto ? ' data-auto-map="1"' : "") + '><h2>How the topics connect</h2>'
-      + '<div class="nh-map-guide"><p class="nh-small nh-muted">Select a topic to trace its prerequisites.</p>' + start + "</div>"
+      + '<div class="nh-map-guide"><p class="nh-small nh-muted">Select a topic to trace its prerequisites.</p></div>'
       + map + key + '<div class="nh-mapinfo" data-r="mapinfo" aria-live="polite" hidden></div></section>';
   }
   /** what a tap on a map circle says: the topics to learn before it, in order, where to start inside it, and the way in */

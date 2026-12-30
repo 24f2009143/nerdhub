@@ -39,3 +39,12 @@ test("drawings are found at any depth, and only a listed old figure may break th
   const r = checkFigures(null, { repo, legacy: [hash(old)] });
   assert.match(r.errors.join(), /tools\/banks\/x-et\/site\.json \/topics\/0\/svg: colour only/);
 });
+
+test("only a player uses the engine's 340-unit viewport and all safety checks still apply", () => {
+  const svg = require("../../engine/v1/surfaces/_blocks").plotSvg({ x: [0, 1], y: [0, 1] }, [], "Axes");
+  assert.match(svg, /viewBox="0 0 340 /);
+  assert.deepEqual(lintSvg(svg), []);
+  assert.match(lintSvg(svg.replace(' class="nh-plot"', "")).join(), /viewBox/);
+  assert.match(lintSvg(svg.replace("340 ", "341 ")).join(), /viewBox/);
+  assert.match(lintSvg(svg.replace("</svg>", "<script></script></svg>")).join(), /not allowed/);
+});

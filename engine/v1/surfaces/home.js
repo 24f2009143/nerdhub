@@ -74,6 +74,9 @@
       const holds = built.length ? R.plural(built.length, "topic") + (asked ? ", " + R.plural(asked, app.reservedPapers?.(exam).length ? "public past question" : "past question") + " (" + R.fmt(marks) + " marks)" : "") + (info && info.status !== "ready" ? ", still being written" : "") + "." : "";
       top += '<p class="nh-sub nh-meta">' + [esc(holds), countdown(app, exam, st)].filter(Boolean).join(" ") + "</p>";
       top += U.scopePill(app, exam);
+      if (man.upsolve?.file && built.some(m => man.upsolve.topics?.[m.id])) {
+        top += '<p class="nh-small"><a href="' + esc(app.href("upsolve")) + '">Upsolve</a> · Try unseen problems after the PYQs.</p>';
+      }
       if (stats.answered) top += '<p class="nh-sofar">Covered <b>' + stats.answered + "</b> · Demonstrated <b>" + stats.correct + '</b> correct · <a href="' + esc(app.href("mistakes")) + '"><b>' + stats.mistakes + "</b> need revision</a></p>";
       const next = S.weakConcepts(st, S.conceptRows(man, app.data.toc, exam), ctx.now, 3).filter(w => st.bkt && st.bkt[w.key]);
       if (next.length) top += '<p class="nh-sub">Most worth a look next: ' + next.map(w => esc(app.data.conceptName(w.topic, w.concept))).join(", ") + ".</p>";

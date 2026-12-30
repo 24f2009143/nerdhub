@@ -23,7 +23,7 @@
   --nh-syn-kw: #B9C4FF; --nh-syn-str: #93D5AE; --nh-syn-num: #F2C46D; --nh-syn-com: #A9ACC2; --nh-syn-fn: #9CCDE8; --nh-syn-ty: #CDB8EC;
 }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
+  :root[data-theme="system"] {
   --nh-canvas: var(--nh-paper); --nh-topic-1: #f48cab; --nh-topic-2: #bddd61; --nh-topic-3: #d87cdb; --nh-topic-4: #9ddbf8; --nh-topic-5: #d39d82; --nh-topic-6: #b0fbd7; --nh-topic-7: #b28ec7; --nh-topic-8: #c3bbfb; --nh-topic-9: #be9a11; --nh-topic-10: #fdd1d8; --nh-topic-11: #96a7e7; --nh-topic-12: #fca9f9; --nh-topic-13: #f4b0ab;
     --nh-paper: #12121C; --nh-raised: #1B1B29; --nh-ink: #DCDAEA; --nh-rule: #32324A; --nh-accent: #8FC0FF; --nh-accent-2: #AEB9D4;
     --nh-highlight: #54461A; --nh-good: #DDFCEC; --nh-bad: #E45E63; --nh-warn: #F2C46D;

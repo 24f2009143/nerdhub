@@ -132,7 +132,16 @@ async function open(root) {
     c.send = send;
     await Promise.all([send("Page.enable"), send("Runtime.enable"), send("Network.enable"), send("Fetch.enable", { patterns: [{ urlPattern: "*" }] })]);
     c.size = (width, height, mobile = width < 700) => send("Emulation.setDeviceMetricsOverride", { width, height, deviceScaleFactor: 1, mobile });
-    c.dark = on => send("Emulation.setEmulatedMedia", { features: [{ name: "prefers-color-scheme", value: on ? "dark" : "light" }] });
+    // OS preference alone exercises first visits. Layout sweeps also choose
+    // a palette explicitly, including on static pages without a toggle.
+    let palette;
+    const paint = () => c.run(`document.documentElement.dataset.theme = "${palette}"`);
+    c.dark = async on => {
+      palette = on ? "dark" : "light";
+      await c.osDark(on);
+      await paint();
+    };
+    c.osDark = on => send("Emulation.setEmulatedMedia", { features: [{ name: "prefers-color-scheme", value: on ? "dark" : "light" }] });
     c.run = async expression => {
       const r = await send("Runtime.evaluate", { expression, awaitPromise: true, returnByValue: true });
       if (r.exceptionDetails) throw new Error(r.exceptionDetails.exception?.description || r.exceptionDetails.text);
@@ -151,6 +160,7 @@ async function open(root) {
       await c.until("location.href !== 'about:blank' && document.readyState === 'complete'");
       await c.until(ready);
       await c.idle();
+      if (palette) await paint();
     };
     c.idle = async () => { for (let n = -1, k = 0; k < 40; k++) { const now = [...requests.values()].reduce((a, r) => a + r.bytes + 1, 0); if (now === n) return; n = now; await sleep(250); } };
     c.network = () => { const all = [...requests.values()]; return { requests: all.length, decoded: all.reduce((a, r) => a + r.bytes, 0), urls: all.map(r => r.url) }; };
