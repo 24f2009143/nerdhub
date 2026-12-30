@@ -398,7 +398,7 @@ function themeTokens(extra) {
   const raw = { light: {}, dark: {}, media: {} };
   for (const m of css.matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
     const sel = m[1].trim(), decl = [...m[2].matchAll(/--([\w-]+)\s*:\s*([^;]+)/g)].map(d => [d[1], d[2].trim()]);
-    const into = sel.split(/,\s*/).includes(":root") ? ["light", "dark", "media"] : sel === ':root[data-theme="dark"]' ? ["dark"] : sel === ':root:not([data-theme="light"])' ? ["media"] : [];
+    const into = sel.split(/,\s*/).includes(":root") ? ["light", "dark", "media"] : sel === ':root[data-theme="dark"]' ? ["dark"] : sel === ':root[data-theme="system"]' ? ["media"] : [];
     into.forEach(k => decl.forEach(([n, x]) => { const base = sel.split(/,\s*/).includes(":root"); if (!(k !== "light" && base && raw[k]["!" + n])) raw[k][n] = x; if (!base) raw[k]["!" + n] = 1; }));
   }
   const hex = c => "#" + c.map(x => Math.round(x).toString(16).padStart(2, "0")).join(""), rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));

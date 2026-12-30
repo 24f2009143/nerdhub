@@ -52,7 +52,7 @@ function save() {
   return progress.save(db);
 }
 function theme() {
-  const dark = db.dark ?? matchMedia("(prefers-color-scheme: dark)").matches;
+  const dark = db.dark === true;
   document.documentElement.classList.toggle("dark", dark);
   $("#theme").textContent = dark ? "☀" : "☾";
   $("#theme").onclick = () => {

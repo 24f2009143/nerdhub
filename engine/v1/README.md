@@ -19,6 +19,8 @@ This page is the contract as it is now. History is in `git log`; how things look
 <script>NHEngine.start({manifest: APP.manifest})</script>
 ```
 
+Light is the first paint. Only a saved dark or system preference opts into a night palette. Both builds set the same fallback in the standalone Quiz 2 copies during assembly.
+
 The options of `start` are listed at the top of `boot.js`. It builds the store, the bank, the router and the plug-ins, draws the shell and opens the
 page for the hash. A surface's files load when its route opens; a data file is tried three more times, a failure is never cached, and the page then
 offers "Try again". Nothing in here may throw at a student.
@@ -96,7 +98,7 @@ The lesson bundle registers `cheat` after `_blocks`. The loader checks `NHEngine
 
 ## Prerequisite maps
 
-End Term maps use prerequisite order from the manifest or `shared/topic-graphs.js`. The two drawings in `core/topicmap.js` share a left-to-right layout with a separate phone key. Point, focus or tap to trace predecessors and successors. A tap opens the study path. Other readers can still supply their own coordinates.
+End Term maps use prerequisite order from the manifest or `shared/topic-graphs.js`. Their places come from `shared/topic-grids.js`: rows of topic ids, at most three rows of five, drawn with straight arrows by `gridLayout` in `core/topicmap.js` and turned on its side for a phone. A shared grid that holds every topic of the exam replaces a manifest's own drawing; maps with no shared grid keep their own coordinates. `engine/v1/tests/subjects/topicmap_layouts.test.js` checks fit, direction and clear arrows. Point, focus or tap to trace predecessors and successors. A tap opens the study path.
 
 ## First visit
 

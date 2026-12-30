@@ -210,29 +210,10 @@ html:root :is(.mapcard, .hmap, .nh-mapbox) { background-image: var(--nh-dots); b
 }
 @media print { html:root :is(.mapcard, .hmap, .nh-mapbox), .nh-tc-top { background-image: none; } }
 
-/* Auto-laid-out prerequisite maps: quiet edges at rest, upstream/downstream highlight on tap. */
-.nh-mapbox[data-auto-map="1"] .nh-map-l text { opacity: 0; transition: opacity .15s var(--nh-ease, ease); pointer-events: none; }
-.nh-mapbox[data-auto-map="1"] .nh-map-e [data-from] { opacity: .62; transition: opacity .15s var(--nh-ease, ease), stroke-width .15s var(--nh-ease, ease); }
+/* The prerequisite map: the whole course on one desktop screen, its path lit on tap. */
+.nh-mapbox .nh-map-wide { max-height: calc(100svh - 210px); }
+.nh-mapbox .nh-map-t, .nh-mapbox .nh-map-m { paint-order: stroke; stroke: var(--nh-card); stroke-width: 4px; stroke-linejoin: round; }
 .nh-mapbox[data-focus] .nh-map-n:not([data-rel]) { opacity: .24; transition: opacity .15s var(--nh-ease, ease); }
-.nh-mapbox[data-focus] .nh-map-e [data-from]:not([data-rel]) { opacity: .1; }
+.nh-mapbox[data-focus] .nh-map-e [data-from]:not([data-rel]), .nh-mapbox[data-focus] .nh-map-l text:not([data-rel]) { opacity: .1; }
 .nh-mapbox[data-focus] .nh-map-e [data-rel] { opacity: 1; stroke-width: 5.5; }
-.nh-mapbox[data-focus] .nh-map-l text[data-rel="on"] { opacity: 1; }
 .nh-mapbox[data-focus] .nh-map-n[data-rel="self"] .nh-map-bg { stroke-width: 3; }
-
-/* Auto maps have a separate start link and a phone key, outside the edge lanes. */
-.nh-mapbox[data-auto-map] > h2 { margin: 0; }
-.nh-map-guide { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 12px; }
-.nh-map-guide > p { margin: 4px 0; }
-.nh-map-start { display: inline-flex; align-items: center; min-height: 44px; font: 600 var(--nh-t2)/1.3 var(--nh-font-ui); }
-.nh-mapbox[data-auto-map] .nh-map-e [data-rel] { stroke-width: 2.8; }
-.nh-mapbox[data-auto-map] .nh-map-t, .nh-mapbox[data-auto-map] .nh-map-m { paint-order: stroke; stroke: var(--nh-card); stroke-width: 4px; stroke-linejoin: round; }
-.nh-map-key { display: none; }
-@media (max-width: 700px) {
-  .nh-panel.nh-mapbox[data-auto-map] { padding: 12px; }
-  .nh-mapbox[data-auto-map] .nh-map-e [data-rel] { stroke-width: 2; }
-  .nh-map-key { margin-top: 8px; display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 0 8px; }
-  .nh-map-key a { min-height: 44px; display: flex; align-items: center; gap: 6px; color: var(--nh-ink); font: 550 var(--nh-t1)/1.25 var(--nh-font-ui); text-decoration: none; overflow-wrap: anywhere; }
-  .nh-map-key b { min-width: 2ch; text-align: right; color: var(--tc); font-family: var(--nh-font-mono); }
-  .nh-mapbox[data-focus] .nh-map-key a:not([data-rel]) { opacity: .4; }
-  .nh-map-key a[data-rel="self"] { text-decoration: underline; }
-}

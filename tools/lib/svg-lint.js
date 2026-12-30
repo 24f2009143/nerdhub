@@ -15,7 +15,10 @@ function lintSvg(svg) {
   if (!open || !/<\/svg>\s*$/.test(svg)) return ["must be one whole <svg>…</svg>"];
   const attr = name => { const m = new RegExp("\\s" + name + "\\s*=\\s*(?:\"([^\"]*)\"|'([^']*)')", "i").exec(open); return m ? (m[1] ?? m[2]).trim() : null; };
   const box = (attr("viewBox") || "").split(/[\s,]+/).map(Number);
-  if (box.length !== 4 || !box.every(Number.isFinite) || ![320, 640].includes(box[2]) || !(box[3] > 0)) bad.push("viewBox must be 320 or 640 wide, not " + JSON.stringify(attr("viewBox")));
+  // plotSvg uses a fixed coordinate system. Standalone illustrations keep
+  // their two widths. All drawings still pass the same safety and size checks.
+  const player = attr("class") === "nh-plot" && box[0] === 0 && box[1] === 0 && box[2] === 340;
+  if (box.length !== 4 || !box.every(Number.isFinite) || (!player && ![320, 640].includes(box[2])) || !(box[3] > 0)) bad.push("viewBox must be 320 or 640 wide (340 for a player), not " + JSON.stringify(attr("viewBox")));
   if (attr("role") !== "img") bad.push('needs role="img"');
   const named = (attr("aria-labelledby") || "").split(/\s+/).filter(Boolean);
   if (!attr("aria-label") && !(named.length && named.every(id => svg.includes('id="' + id + '"')))) bad.push("needs an aria-label that says what the picture shows");

@@ -380,5 +380,13 @@
     });
   }
 
-  return { dateForm, bindDate, searchLog, questionBar, submitLabel, notice, empty, link, head, tabs, practiceHead, examChips, examSeg, examHead, icon, hueClass, ring, scopePill, bindScope, meter, stats, learnFirst, topicHref, topicCard, lessonFor, prep, mountQuestion, mountAll, slot, teacherFile, dialog, trap, setInert, fmtClock };
+  // The first attempt, right or missed, is recorded once per local problem.
+  // Use only the manifest and preferences so PYQs never fetch the problem set.
+  function upsolveLabel(app, id) {
+    const total = app.manifest.upsolve.topics[id];
+    const tried = Object.keys(app.pref("upsolve", {}) || {}).filter(k => k.startsWith("up:" + id + ":")).length;
+    return "Upsolve " + (tried ? Math.min(tried, total) + "/" : "") + total;
+  }
+
+  return { upsolveLabel, dateForm, bindDate, searchLog, questionBar, submitLabel, notice, empty, link, head, tabs, practiceHead, examChips, examSeg, examHead, icon, hueClass, ring, scopePill, bindScope, meter, stats, learnFirst, topicHref, topicCard, lessonFor, prep, mountQuestion, mountAll, slot, teacherFile, dialog, trap, setInert, fmtClock };
 });

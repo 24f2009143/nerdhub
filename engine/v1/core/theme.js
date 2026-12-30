@@ -2,7 +2,7 @@
  * their own; each subject's theme/tokens.css supplies them, in a light set and a dark set:
  *
  *   :root                                  the light set
- *   :root[data-theme="dark"]               the dark set (also under @media (prefers-color-scheme: dark) for :root:not([data-theme="light"]))
+ *   :root[data-theme="dark"]               the dark set (also under @media (prefers-color-scheme: dark) for :root[data-theme="system"])
  *
  * Colours:  paper ink rule accent accent-2 highlight good bad warn, and six code tokens: syn-kw syn-str syn-num syn-com syn-fn syn-ty.
  * Others:   font-read font-ui font-mono (font stacks) and measure (the reading width, <= 70ch). radius is optional and defaults to 12px.
@@ -175,8 +175,8 @@
     return { css: out.join("\n"), errors };
   }
 
-  /** the mode a student chose ("system", "light", "dark") as the data-theme attribute value, or null for system */
-  const attrFor = mode => (mode === "light" || mode === "dark" ? mode : null);
+  /** the mode a student chose ("system", "light", "dark") as the data-theme attribute value, defaulting to paper */
+  const attrFor = mode => (mode === "dark" || mode === "system" ? mode : "light");
 
   return { REQUIRED, COLOURS, SYNTAX, OTHERS, DEFAULTS, DERIVED, PAIRS, SURFACES, TEXT, WASHES, MIN, MAX_TYPE_SIZES, MAX_TEXT_COLOURS, parseColor, contrast, check, verdictErrors, fontFaceCss, attrFor };
 });

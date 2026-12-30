@@ -565,7 +565,7 @@ const VISIBLE_MQ = `[].filter.call(document.querySelectorAll('.nh-mq'),function(
   ok(await ev(`(function(c){return !!c&&parseFloat(getComputedStyle(c).borderTopLeftRadius)===12})(document.querySelector('.nh-tc'))`), "the default radius is 12px");
   await mode("system");
   await view(1280, true);
-  ok(await ev(`!document.documentElement.hasAttribute('data-theme')&&getComputedStyle(document.documentElement).getPropertyValue('--nh-paper').trim().toLowerCase()==='#12121c'`), "system mode follows prefers-color-scheme: dark");
+  ok(await ev(`document.documentElement.dataset.theme==='system'&&getComputedStyle(document.documentElement).getPropertyValue('--nh-paper').trim().toLowerCase()==='#12121c'`), "system mode follows prefers-color-scheme: dark");
   await view(1280, false);
   ok(await ev(`getComputedStyle(document.documentElement).getPropertyValue('--nh-paper').trim().toLowerCase()==='#f3f2f9'`), "system mode follows prefers-color-scheme: light");
 

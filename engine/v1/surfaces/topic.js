@@ -500,9 +500,20 @@
     return refs.every(uid => pool.has(uid)) ? refs.map(uid => U.prep(pool.get(uid), topic)) : [];
   }
 
+  function questionModes(app, id, mode, quick, count) {
+    const n = upsolveN(app, id);
+    if (!quick && !n && mode === "topic.pyqs") return "";
+    const chip = (route, label) => '<a class="nh-chip" href="' + esc(app.href(route, { id })) + '"'
+      + (route === mode ? ' aria-current="page"' : "") + '>' + esc(label) + "</a>";
+    return '<nav class="nh-pyq-mode" aria-label="Topic practice">'
+      + chip("topic.pyqs", "All PYQs" + (count == null ? "" : " (" + count + ")"))
+      + (quick ? chip("topic.test", "Quick " + quick + "-Q check") : "")
+      + (n ? chip("upsolve.topic", U.upsolveLabel(app, id)) : "") + "</nav>";
+  }
+
   function testTab(ctx, m, t) {
     const app = ctx.app, qs = testQuestions(app, m.id, t, ctx.exam);
-    const back = '<p class="nh-pyq-mode"><a class="nh-chip" href="' + esc(app.href("topic.pyqs", { id: m.id })) + '">All PYQs</a><a class="nh-chip" href="' + esc(app.href("topic.test", { id: m.id })) + '" aria-current="page">Quick ' + (qs.length || 5) + '-Q check</a></p>';
+    const back = questionModes(app, m.id, "topic.test", qs.length);
     if (!qs.length) return { qs, html: header(ctx, m, t, "pyqs") + back + U.notice("No quick check is available for this topic yet.") };
     const best = ((ctx.state.steps || {})[S.testKey(m.id)] || {}).best;
     return { qs, html: header(ctx, m, t, "pyqs") + back + '<p class="nh-sub">A concept-spread check of ' + R.plural(qs.length, "study question") + ". One attempt each, instant answer." + (best != null ? " Best saved: " + best + "%." : "") + '</p><p class="nh-small" data-r="score" aria-live="polite"></p>' + qs.map((_, i) => U.slot(i)).join("") };
@@ -661,8 +672,7 @@
         const notice = kept.length && app.pyqsFor(m.id, ctx.exam).length > list.length
           ? '<p class="nh-small">' + kept.map(name => '<a href="' + esc(app.href("paper", { paper: name })) + '">' + esc(name) + "</a>").join(" and ") + (kept.length > 1 ? " are kept as full unseen papers." : " is kept as a full unseen paper.") + "</p>" : "";
         const patterns = patternsHtml(app, m, t, ctx.exam);
-        const qc = testQuestions(app, m.id, t, ctx.exam);
-        const modeBar = qc.length ? '<p class="nh-pyq-mode"><a class="nh-chip" href="' + esc(app.href("topic.pyqs", { id: m.id })) + '" aria-current="page">All PYQs (' + list.length + ')</a><a class="nh-chip" href="' + esc(app.href("topic.test", { id: m.id })) + '">Quick ' + qc.length + "-Q check</a></p>" : "";
+        const modeBar = questionModes(app, m.id, "topic.pyqs", testQuestions(app, m.id, t, ctx.exam).length, list.length);
         return {
           /* a topic whose front page is its questions has nowhere else for its clips: folded, above them */
           title: "Past questions · " + m.name, html: header(ctx, m, t, "pyqs") + modeBar + (questionsOnly(app, m, t, ctx.exam) ? V.drawer({ app, topicId: m.id, clips: V.clipsOf(app, m.id, t), pyqs: studyQuestions(app, m.id, ctx.exam), state: ctx.state }) : "") + '<div class="nh-pyq" data-pyq="1">' + (patterns ? '<details class="nh-fold nh-patfold"><summary>Patterns and your first move</summary>' + patterns + "</details>" : "") + pyqList(ctx, m, list, patterns ? "" : askedChips(app, m, list)) + "</div>"
@@ -675,7 +685,10 @@
           }
         };
       }
-      if (n === "upsolve.topic") return UP().render(ctx, { title: "Upsolve · " + m.name, head: header(ctx, m, t, "upsolve") });
+      if (n === "upsolve.topic") {
+        const head = header(ctx, m, t, "upsolve") + questionModes(app, m.id, n, testQuestions(app, m.id, t, ctx.exam).length);
+        return UP().render(ctx, { title: "Upsolve · " + m.name, head });
+      }
       if (n === "topic.test") {
         const r = testTab(ctx, m, t);
         return {

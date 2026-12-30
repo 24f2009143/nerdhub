@@ -119,3 +119,21 @@ test("Upsolve lives under Practice and topic links keep the three topic tabs", a
   assert.ok(!tabs((await draw("#topic/t1/pyqs")).html).includes("upsolve"));
   assert.match((await draw("#upsolve/t1")).html, /data-up="topic"/);
 });
+
+test("the PYQs strip always offers available Upsolve problems, even without a quick check", async () => {
+  const { app, loads } = withUpsolve(), s = surface("topic");
+  const modes = async hash => {
+    const ctx = ctxOf(app, hash);
+    await s.need(ctx);
+    return /<nav class="nh-pyq-mode".*?<\/nav>/.exec(s.render(ctx).html)?.[0] || "";
+  };
+  assert.match(await modes("#topic/t1/pyqs"), /All PYQs.*Quick 2-Q check.*href="#upsolve\/t1">Upsolve 2</);
+  app.setPref("upsolve", { "up:t1:up-a": { ok: 0 }, "up:t2:up-b": { ok: 1 } });
+  assert.match(await modes("#topic/t1/test"), /aria-current="page">Quick.*Upsolve 1\/2/);
+  app.data.topics.t1.test = [];
+  assert.match(await modes("#topic/t1/pyqs"), /All PYQs[^<]*<\/a><a [^>]*>Upsolve 1\/2/);
+  assert.deepEqual(loads, []);
+  assert.match(await modes("#upsolve/t1"), /aria-current="page">Upsolve 1\/2/);
+  delete app.manifest.upsolve;
+  assert.equal(await modes("#topic/t1/pyqs"), "");
+});

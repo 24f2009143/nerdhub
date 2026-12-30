@@ -22,16 +22,17 @@ test("data cannot write markup, and one topic alone is no map", () => {
   assert.equal(M.draw({ nodes: [node("a"), node("b")], edges: [] }), "");
 });
 
-test("autoLayout places edge-only graphs cleanly on both wide and narrow viewports", () => {
-  const nodes = ["a", "b", "c", "d", "e"].map(id => node(id));
-  const edges = [["a", "b", "leads"], ["a", "c"], ["b", "d"], ["c", "d"], ["d", "e"]];
-  const html = M.draw({ nodes, edges, next: "a", flag: "Start here" });
+test("a grid places each topic in its cell, three rows deep at most, and turns on its side for a phone", () => {
+  const rows = ["a b . d", ". c"], g = M.gridLayout(rows);
+  assert.ok(g.wide.at.a[0] < g.wide.at.b[0] && g.wide.at.b[0] < g.wide.at.d[0], "a row reads left to right");
+  assert.equal(g.wide.at.a[1], g.wide.at.b[1]);
+  assert.equal(g.wide.at.b[0], g.wide.at.c[0]);
+  assert.ok(g.tall.at.a[1] < g.tall.at.b[1] && g.tall.at.b[1] === g.tall.at.c[1] && g.tall.at.b[0] < g.tall.at.c[0], "and top to bottom on a phone");
+  assert.deepEqual(Object.keys(g.wide.at).sort(), ["a", "b", "c", "d"], "a dot is a gap");
+  const html = M.draw({ nodes: ["a", "b", "c", "d"].map(id => node(id)), edges: [["a", "b", "leads"], ["b", "c"], ["b", "d"]], wide: g.wide, tall: g.tall, next: "a", flag: "Start here" });
   assert.ok(html.includes('class="nh-map nh-map-wide"') && html.includes('class="nh-map nh-map-tall"'));
-  assert.ok(html.includes('data-from="a" data-to="b"'));
-  assert.ok(html.includes("<path"));
-  const wide = M.autoLayout(nodes, edges, false), narrow = M.autoLayout(nodes, edges, true);
-  assert.ok(wide.at.a[0] < wide.at.b[0] && wide.at.b[0] < wide.at.d[0] && wide.at.d[0] < wide.at.e[0], "columns advance left-to-right");
-  assert.ok(narrow.at.a[0] < narrow.at.b[0] && narrow.at.b[0] < narrow.at.d[0] && narrow.at.d[0] < narrow.at.e[0], "same direction on phone");
+  assert.equal((html.match(/<line /g) || []).length, 6, "three arrows, once for each width");
+  assert.equal(M.draw({ nodes: [node("a"), node("b")], edges: [["a", "b"]] }), "", "no places, no map");
 });
 
 test("the battery: any start lights a cell, the last one waits for the end", () => {
@@ -58,16 +59,3 @@ test("the cover: one next step, in words, and nothing where there is none", () =
   assert.match(M.cover({ ...o, next: { href: "#a", started: true, what: "1. X, lesson 2" } }), /Carry on/);
 });
 
-test("weight order never reverses prerequisites or stacks the map into a wall", () => {
-  const nodes = Array.from({ length: 13 }, (_, i) => node("t" + i, { num: i + 1 })).reverse();
-  const edges = nodes.slice(0, -1).map(n => ["t" + Math.floor((n.num - 2) / 3), n.id]);
-  for (const narrow of [false, true]) {
-    const layout = M.autoLayout(nodes, edges, narrow);
-    for (const [a, b] of edges) assert.ok(layout.at[a][0] < layout.at[b][0]);
-    assert.deepEqual(M.autoLayout(nodes.slice().reverse(), edges, narrow).at, layout.at);
-    assert.equal(new Set(Object.values(layout.at).map(String)).size, nodes.length);
-  }
-  const cyclic = M.autoLayout(nodes, [["t2", "t1"], ["t1", "t2"], ["gone", "t1"]], false);
-  assert.equal(Object.keys(cyclic.at).length, nodes.length);
-  assert.ok(cyclic.links.every(([a, b]) => cyclic.at[a][0] < cyclic.at[b][0]));
-});

@@ -58,18 +58,21 @@ const maps = require("../tools/lib/catalog").exams.filter(e => !e.legacy && e.ex
       for (const course of maps) {
         await c.goto("/" + course + "/", "document.querySelector('.nh-mapbox svg')");
         await c.run("document.querySelector('.nh-mapbox').scrollIntoView({block:'center',behavior:'instant'})");
+        assert.equal(await c.run("document.documentElement.dataset.theme"), dark ? "dark" : "light");
         await check(course.split("/")[0] + "-" + tag);
         const count = await c.run("nhApp.manifest.topics.filter(t=>t.status==='ready').length");
         const stats = await c.run(`(()=>{
           const map = [...document.querySelectorAll('.nh-map')].find(m=>m.getClientRects().length);
           const nodes = [...map.querySelectorAll('[data-map]')], bounds = map.getBoundingClientRect();
-          const boxes = nodes.map(n=>n.getBoundingClientRect());
-          const x = id => nodes.find(n=>n.dataset.map===id).getBoundingClientRect().left;
-          const edges = [...map.querySelectorAll('path[data-from]')];
-          return [nodes.length, bounds.width>bounds.height, edges.length>0 && edges.every(e=>x(e.dataset.from)<x(e.dataset.to)),
-            boxes.every(b=>b.left>=bounds.left-1 && b.right<=bounds.right+1 && b.bottom<=bounds.bottom+1 && b.top>=bounds.top-1)];
+          const boxes = nodes.map(n=>n.getBoundingClientRect()), panel = map.closest('.nh-mapbox').getBoundingClientRect();
+          const bar = Math.max(0, ...[...document.querySelectorAll('.nh-top')].map(t=>t.getBoundingClientRect().bottom));
+          return [nodes.length,
+            map.querySelectorAll('.nh-map-ring').length===nodes.length && map.querySelectorAll('.nh-map-flag').length===1,
+            map.querySelectorAll('.nh-map-e line[data-from]').length > 0,
+            boxes.every(b=>b.left>=bounds.left-1 && b.right<=bounds.right+1 && b.bottom<=bounds.bottom+1 && b.top>=bounds.top-1),
+            innerWidth < 700 || panel.height <= innerHeight - bar];
         })()`);
-        assert.deepEqual(stats, [count, true, true, true], course + " " + tag);
+        assert.deepEqual(stats, [count, true, true, true, true], course + " " + tag);
         const node = (width === 360 ? ".nh-map-tall" : ".nh-map-wide") + " [data-map]";
         await c.run('document.querySelector("' + node + '").dispatchEvent(new PointerEvent("pointerover",{bubbles:true,pointerType:"mouse"}))');
         await c.until("document.querySelector('.nh-mapbox[data-focus] [data-chosen=true]')");

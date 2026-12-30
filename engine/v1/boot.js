@@ -26,7 +26,7 @@
 (function (root) {
   "use strict";
   const NH = root.NHEngine = root.NHEngine || {};
-  const VERSION = "1.50.0";   /* bumped on every engine change (M-2.1 rule 4) */
+  const VERSION = "1.51.0";   /* bumped on every engine change (M-2.1 rule 4) */
   const SELF = typeof document !== "undefined" && document.currentScript ? document.currentScript.src : "";
   const CORE = ["adapt", "merge", "quiz", "router", "store", "bank", "render", "select", "data", "plugins", "theme", "exam", "momentum", "pacing", "session", "share", "reading", "report", "topicmap", "spine"];
   /* a route name -> the surface that draws it; the files each surface needs, in the order they must load */
@@ -303,23 +303,23 @@
     app.accountChanged = () => { paintAccount(); if (current && current.name === "settings") app.refresh(); };
 
     /* ---------- colours and text size ---------- */
-    app.themeMode = () => (["light", "dark"].indexOf(prefs().theme) >= 0 ? prefs().theme : "system");
+    app.themeMode = () => NH.theme.attrFor(prefs().theme);
     app.largeText = () => !!prefs().large || ["lg", "xl"].indexOf(NH.reading.normalise(prefs()).size) >= 0;
     app.reading = () => NH.reading.normalise(prefs());
     app.setReading = patch => { const c = NH.reading.change(prefs(), patch); store.update(s => { s.prefs.reading = c.reading; s.prefs.large = c.large; }); applyLook(); paintReading(); };
     app.quick = () => !!prefs().quick;
     function applyLook() {
-      const el = doc.documentElement, a = NH.theme.attrFor(app.themeMode());
-      if (a) el.setAttribute("data-theme", a); else el.removeAttribute("data-theme");
+      const el = doc.documentElement, a = app.themeMode();
+      el.setAttribute("data-theme", a);
       if (app.largeText()) el.setAttribute("data-large", "on"); else el.removeAttribute("data-large");
       if (app.quick()) el.setAttribute("data-quick", "on"); else el.removeAttribute("data-quick");
       const ra = NH.reading.attrs(prefs());
       Object.keys(ra).forEach(k => { if (k === "data-large") { if (ra[k] || app.largeText()) el.setAttribute(k, "on"); else el.removeAttribute(k); } else if (ra[k]) el.setAttribute(k, ra[k]); else el.removeAttribute(k); });
-      const dark = a ? a === "dark" : !!(win.matchMedia && win.matchMedia("(prefers-color-scheme: dark)").matches);
+      const dark = a === "dark" || (a === "system" && win.matchMedia && win.matchMedia("(prefers-color-scheme: dark)").matches);
       el.style.colorScheme = dark ? "dark" : "light";
       paintTools();
     }
-    app.setTheme = m => { setPref("theme", m === "light" || m === "dark" ? m : "system"); applyLook(); };
+    app.setTheme = m => { setPref("theme", NH.theme.attrFor(m)); applyLook(); };
     app.setLarge = b => { app.setReading({ size: b ? "lg" : "md" }); };
     app.setQuick = b => { setPref("quick", !!b); applyLook(); };
     /* bundled fonts: @font-face rules from the subject's own files, never a remote font */
@@ -502,7 +502,7 @@
       if (rail.dataset.h !== h) { rail.innerHTML = h; rail.dataset.h = h; }
     }
     function paintNav(r) {
-      const key = r.name === "exam" || r.name === "week" || r.name.indexOf("topic") === 0 || r.name === "pyq" ? "home" : r.name === "upsolve" || r.name === "upsolve.topic" || r.name === "mistakes" || r.name === "mock" ? "practice" : r.name === "glossary" || r.name === "proof" || r.name === "analysis" ? "cheat" : r.name;
+      const key = r.name === "exam" || r.name === "week" || r.name.indexOf("topic") === 0 || r.name === "pyq" || r.name === "upsolve.topic" ? "home" : r.name === "upsolve" || r.name === "mistakes" || r.name === "mock" ? "practice" : r.name === "glossary" || r.name === "proof" || r.name === "analysis" ? "cheat" : r.name;
       mount.querySelectorAll("[data-nav]").forEach(a => { if (a.dataset.nav === key) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
     }
     function paintReading() {
@@ -673,7 +673,11 @@
     /* the drawings are filed under the subject's folder ("math2"), which its short name ("Maths 2") does not always spell */
     app.artName = () => (mount.dataset && mount.dataset.art) || String(manifest.short || "").toLowerCase();
     app.art = () => art || (art = Promise.all(artUrls.map(u => loader.load(u))).catch(() => { art = null; }));
-    app.graphs = () => graphsP || (graphsP = (manifest.conceptMap && manifest.conceptMap.wide ? Promise.resolve(true) : loader.load(engineBase + "../../shared/topic-graphs.js").catch(() => { graphsP = null; })));
+    /* nothing for a manifest whose own map already fits a screen; else the shared places, and the shared arrows if it names none */
+    app.graphs = () => {
+      const cm = manifest.conceptMap || {}, need = cm.wide && cm.wide.h <= 520 ? [] : cm.edges?.length ? ["topic-grids"] : ["topic-graphs", "topic-grids"];
+      return graphsP || (graphsP = Promise.all(need.map(f => loader.load(engineBase + "../../shared/" + f + ".js"))).catch(() => { graphsP = null; }));
+    };
     /* the AI follow-up on one question (ai/doubtDrawer.js): asked for by its button on a card, never opened by the page */
     app.askDoubt = (q, at) => loadFiles(FILES.doubt).then(() => NH.doubtDrawer.open(app, q, at), () => toast("Could not load the AI helper"));
     async function loadSurface(name) {
@@ -735,6 +739,7 @@
       if (board) add(siteBase + board);
       if (manifest.upsolve?.file) add(siteBase + manifest.upsolve.file);
       add(engineBase + "../../shared/topic-graphs.js");
+      add(engineBase + "../../shared/topic-grids.js");
       add(ANIME);
       artUrls.forEach(add);
       if (NH.bundle) { add(NH.bundle.own); Object.keys(packed).forEach(f => add(packed[f])); }

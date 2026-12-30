@@ -153,7 +153,7 @@ const WANT = { pdsa: [40, 30], mlt: [20, 5], mad1: [16, 16], mlf: [70, 35], java
   async function layout(tag) {
     for (const [width, height, cols] of [[1280, 800, 3], [800, 900, 2], [360, 760, 1]]) for (const scheme of ["light", "dark"]) {
       where = `${tag} ${width} ${scheme}`;
-      await view(width, scheme, height); await hub(); await ev("document.fonts.ready.then(function(){return true})");
+      await view(width, scheme, height); await hub(); await ev(`document.documentElement.dataset.theme="${scheme}"`); await ev("document.fonts.ready.then(function(){return true})");
       const o = await ev(`(function(){var W=document.documentElement.clientWidth,box=function(e){return e.getBoundingClientRect()};
         var bad=[].filter.call(document.querySelectorAll('main *:not(svg *)'),function(e){var r=box(e);return r.width&&(r.right>W+0.5||r.left<-0.5)&&!e.closest('.db-resume__text,.hub-levels')}).map(function(e){return e.tagName+'.'+(e.getAttribute('class')||'')});
         var cards=[].filter.call(document.querySelectorAll('.card'),function(e){return e.getClientRects().length}).map(box),bar=document.getElementById('db-resume');
@@ -332,7 +332,7 @@ const WANT = { pdsa: [40, 30], mlt: [20, 5], mad1: [16, 16], mlf: [70, 35], java
   await send("Network.setCacheDisabled", { cacheDisabled: true });
   await send("Network.emulateNetworkConditions", { offline: true, latency: 0, downloadThroughput: -1, uploadThroughput: -1 });
   where = "offline hub"; await hub();
-  ok(await ev(cardsReady + "&&"+BG+"==='"+PAPER.dark+"'&&Array.from(document.fonts).some(function(f){return /Inter/.test(f.family)&&f.status==='loaded'})"), "hub with styles and fonts");
+  ok(await ev(cardsReady + "&&"+BG+"==='"+PAPER.light+"'&&Array.from(document.fonts).some(function(f){return /Inter/.test(f.family)&&f.status==='loaded'})"), "hub with styles and fonts");
   strict = false;   /* some study pages still try their optional sign-in; it must fail quietly and nothing else may leave */
   for (const s of SUBJECTS) {
     where = "offline " + s;

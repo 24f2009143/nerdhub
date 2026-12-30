@@ -11,7 +11,7 @@
  *
  * Bump VERSION when a vendor file, font or icon changes, or when PRECACHE changes. */
 "use strict";
-var VERSION = "nerdhub-v42";
+var VERSION = "nerdhub-v43";
 var PREFIX = "nerdhub-";
 var NAV_WAIT = 3500;   /* a page that has not started arriving by then is answered from the saved copy, if there is one (slow data, a bad signal) */
 /* the hub and what every page shares, and nothing that grows with the number of subjects: a subject is saved as it is visited, or whole
@@ -176,8 +176,8 @@ self.addEventListener("activate", function (e) {
 
 function offlinePage() {
   return new Response('<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Offline · nerdhub</title>'
-    + '<body style="margin:0;padding:48px 24px;background:#000000;color:#eceef3;font:16px/1.6 system-ui,sans-serif"><h1>Not saved for offline yet</h1>'
-    + '<p>Open this page once while online and it will work without a connection.</p><p><a style="color:#eceef3" href="/">Back to nerdhub</a></p>',
+    + '<body style="margin:0;padding:48px 24px;background:#faf9f6;color:#1c1a18;font:16px/1.6 system-ui,sans-serif"><h1>Not saved for offline yet</h1>'
+    + '<p>Open this page once while online and it will work without a connection.</p><p><a style="color:#1d4fd0" href="/">Back to nerdhub</a></p>',
     { status: 503, headers: { "Content-Type": "text/html; charset=utf-8" } });
 }
 

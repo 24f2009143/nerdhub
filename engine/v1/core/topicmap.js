@@ -42,6 +42,37 @@
   /** the size of a map's words, and how far below the middle of a circle they reach */
   const type = narrow => { const size = narrow ? 12 : 13.5, R = narrow ? 25 : 34; return { R, RING: R + 6, size, step: size + 3.5, wrap: narrow ? 13 : 19 }; };
   function reach(name, narrow) { const t = type(narrow); return t.RING + 12 + lines(name, t.wrap).length * t.step + 6; }
+  /* does the straight line a-b enter the box? */
+  function enters([ax, ay], [bx, by], [x0, y0, x1, y1]) {
+    const dx = bx - ax, dy = by - ay;
+    let lo = 0, hi = 1;
+    for (const [q, r] of [[-dx, ax - x0], [dx, x1 - ax], [-dy, ay - y0], [dy, y1 - ay]]) {
+      if (!q) { if (r <= 0) return false; continue; }
+      if (q < 0) lo = Math.max(lo, r / q); else hi = Math.min(hi, r / q);
+    }
+    return lo < hi;
+  }
+  const meet = (a, b) => a[0] < b[2] && b[0] < a[2] && a[1] < b[3] && b[1] < a[3];
+  /** where each arrow's words go: the usual place beside its middle, else the first place along it that is clear of the other
+   * arrows, the topics and the words already set, so that no words can be read as another arrow's */
+  function placeWords(arrows, blocks) {
+    const set = [];
+    return arrows.filter(a => a.say).map(a => {
+      const { x1, y1, x2, y2, steep, say } = a, wide = say.length * 6.2, tries = [];
+      for (const t of [0.5, 0.3, 0.7, 0.2, 0.8]) {
+        const x = x1 + (x2 - x1) * t, y = y1 + (y2 - y1) * t;
+        if (steep) tries.push([(t === 0.5 ? x1 : x) - 10, y + 4, "end"], [(t === 0.5 ? x1 : x) + 10, y + 4, "start"]);
+        else tries.push([x, y - 8, "middle"], [x, y + 15, "middle"]);
+      }
+      const box = ([x, y, anchor]) => { const left = anchor === "end" ? x - wide : anchor === "start" ? x : x - wide / 2; return [left, y - 10, left + wide, y + 3]; };
+      const hits = p => { const b = box(p);
+        return arrows.filter(o => o !== a && enters([o.x1, o.y1], [o.x2, o.y2], b)).length + blocks.filter(k => meet(b, k)).length + set.filter(k => meet(b, k)).length; };
+      let best = tries[0], fewest = hits(best);
+      for (let i = 1; i < tries.length && fewest; i++) { const n = hits(tries[i]); if (n < fewest) { best = tries[i]; fewest = n; } }
+      set.push(box(best));
+      return { ...a, at: best };
+    });
+  }
   function svg(o, layout, narrow) {
     const W = +layout.w || 900, H = +layout.h || 430, at = layout.at || {}, { R, RING, size, step, wrap } = type(narrow), id = "nh-arrow-" + (narrow ? "t" : "w");
     const by = {};
@@ -50,6 +81,7 @@
     /* where a line that goes down through a circle's words comes out of them: by their side or under them, whichever is first */
     const clear = (n, ux, uy) => (uy > 0 && Math.abs(ux) / uy * (RING + 8) < half(n) ? Math.min(half(n) / Math.max(Math.abs(ux), 1e-6), (reach(n.name, narrow) + 6) / uy) : 0);
     let edges = "", words = "", circles = "";
+    const straight = [];
     (o.keepAll ? o.edges : direct(o.edges)).forEach(e => {
       const from = by[e[0]], to = by[e[1]];
       if (!from || !to) return;
@@ -66,9 +98,15 @@
         if (!narrow && say) words += '<text data-from="' + esc(from.id) + '" data-to="' + esc(to.id) + '" x="' + mx.toFixed(0) + '" y="' + (my - 7).toFixed(0) + '" text-anchor="middle">' + esc(say) + "</text>";
       } else {
         edges += '<line x1="' + x1.toFixed(1) + '" y1="' + y1.toFixed(1) + '" x2="' + x2.toFixed(1) + '" y2="' + y2.toFixed(1) + '"' + attrs + '><title>' + esc(from.name + " to " + to.name + (say ? ": " + say : "")) + "</title></line>";
-        if (!narrow && say) words += '<text data-from="' + esc(from.id) + '" data-to="' + esc(to.id) + '" x="' + (steep ? x1 - 10 : (x1 + x2) / 2).toFixed(0) + '" y="' + ((y1 + y2) / 2 + (steep ? 4 : -8)).toFixed(0) + '" text-anchor="' + (steep ? "end" : "middle") + '">' + esc(say) + "</text>";
+        straight.push({ x1, y1, x2, y2, steep, say, from: from.id, to: to.id });
       }
     });
+    if (!narrow) {
+      /* what a topic covers: its ring, and its name and marks under it */
+      const blocks = o.nodes.filter(n => by[n.id]).flatMap(n => { const [x, y] = point(at[n.id]), wide = Math.max(86, Math.max.apply(null, label(n).map(s => s.length)) * size * 0.54);
+        return [[x - RING - 3, y - RING - 3, x + RING + 3, y + RING + 3], [x - wide / 2, y + RING + 6, x + wide / 2, y + RING + 10 + (label(n).length + 1) * step]]; });
+      words += placeWords(straight, blocks).map(a => '<text data-from="' + esc(a.from) + '" data-to="' + esc(a.to) + '" x="' + a.at[0].toFixed(0) + '" y="' + a.at[1].toFixed(0) + '" text-anchor="' + a.at[2] + '">' + esc(a.say) + "</text>").join("");
+    }
     o.nodes.forEach(n => {
       if (!by[n.id]) return;
       const [x, y] = point(at[n.id]), pct = Math.max(0, Math.min(100, Math.round(+n.pct || 0))), C = 2 * Math.PI * RING, state = pct >= 100 ? "done" : pct > 0 || n.id === o.next ? "next" : "new";
@@ -94,110 +132,19 @@
     return '<g class="nh-map-flag"><rect x="' + (x - w / 2).toFixed(1) + '" y="' + (y - 17) + '" width="' + w.toFixed(1) + '" height="19" rx="6" fill="var(--tc)"/><text x="' + x + '" y="' + (y - 3.5) + '" text-anchor="middle" font-size="11" font-weight="700" fill="var(--nh-canvas)">' + esc(text) + "</text></g>";
   }
 
-  /** Longest prerequisite path, independent of marks and manifest order. A
-   * disconnected cycle cannot stop the rest of the course from being drawn. */
-  function autoLayout(nodes, edges, narrow) {
-    const ids = nodes.slice().sort((a, b) => a.num - b.num).map(n => n.id);
-    const parents = new Map(ids.map(id => [id, new Set()]));
-    for (const [a, b] of edges) if (parents.has(a) && parents.has(b) && a !== b) parents.get(b).add(a);
-    const depth = new Map(), remaining = new Set(ids);
-    while (remaining.size) {
-      const id = [...remaining].find(x => [...parents.get(x)].every(p => depth.has(p))) || remaining.values().next().value;
-      depth.set(id, Math.max(0, ...[...parents.get(id)].filter(p => depth.has(p)).map(p => depth.get(p) + 1)));
-      remaining.delete(id);
-    }
-    const links = direct(edges.filter(([a, b]) => depth.get(a) < depth.get(b)));
-    const cols = Array.from({ length: Math.max(0, ...depth.values()) + 1 }, () => []);
-    ids.forEach(id => cols[depth.get(id)].push(id));
-    /* Reserve a lane through each intervening column for a long edge. */
-    const paths = links.map(([a, b]) => {
-      const path = [a];
-      for (let i = depth.get(a) + 1; i < depth.get(b); i++) {
-        const slot = Symbol();
-        cols[i].push(slot);
-        path.push(slot);
-      }
-      return path.concat(b);
-    });
-    const before = new Map(), after = new Map();
-    for (const path of paths) for (let i = 1; i < path.length; i++) {
-      const a = path[i - 1], b = path[i];
-      before.set(b, [...before.get(b) || [], a]);
-      after.set(a, [...after.get(a) || [], b]);
-    }
-    /* Stable two-way sweeps keep branches with their parents and siblings. */
-    const sweep = (layers, near) => layers.forEach((layer, i) => {
-      if (!i) return;
-      const prev = layers[i - 1];
-      const rank = id => {
-        const ns = near.get(id);
-        return ns ? ns.reduce((sum, n) => sum + prev.indexOf(n), 0) / ns.length : prev.length;
-      };
-      layer.sort((a, b) => rank(a) - rank(b));
-    });
-    for (let i = 0; i < 3; i++) { sweep(cols, before); sweep(cols.slice().reverse(), after); }
-    // A leaf has no successor to pull it into place. Swap adjacent lanes
-    // whenever doing so strictly reduces crossings on their two sides.
-    function crossings(a, b, near, side) {
-      let count = 0;
-      for (const u of near.get(a) || []) for (const v of near.get(b) || []) {
-        count += Math.sign(side.indexOf(u) - side.indexOf(v));
-      }
-      return count;
-    }
-    for (let pass = 0; pass < ids.length; pass++) {
-      let changed = false;
-      cols.forEach((col, i) => {
-        for (let j = 1; j < col.length; j++) {
-          const a = col[j - 1], b = col[j];
-          if (crossings(a, b, before, cols[i - 1]) + crossings(a, b, after, cols[i + 1]) <= 0) continue;
-          col[j - 1] = b; col[j] = a; changed = true;
-        }
-      });
-      if (!changed) break;
-    }
-    const rows = Math.max(2, ...cols.map(c => c.length)), pitch = narrow ? 46 : 100;
-    const w = narrow ? Math.max(308, 44 * cols.length) : Math.max(880, 136 * cols.length);
-    const h = rows * pitch + (narrow ? 0 : 10), pad = narrow ? 22 : 75, at = Object.create(null);
-    cols.forEach((col, i) => col.forEach((id, j) => {
-      at[id] = [Math.round(pad + i * (w - 2 * pad) / Math.max(1, cols.length - 1)),
-        Math.round((h - (col.length - 1) * pitch) / 2 + j * pitch - (narrow ? 0 : 20))];
-    }));
-    return { w, h, at, links, paths };
-  }
-
-  function landscape(o, narrow) {
-    const { w, h, at, links, paths } = autoLayout(o.nodes, o.edges, narrow);
-    const by = new Map(o.nodes.map(n => [n.id, n])), radius = narrow ? 13 : 20;
-    const prefix = narrow ? "nh-small-arrow-" : "nh-wide-arrow-";
-    const marker = n => prefix + n.num;
-    const defs = o.nodes.map(n => '<marker id="' + esc(marker(n)) + '" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="' + (narrow ? 6 : 9) + '" markerHeight="' + (narrow ? 6 : 9) + '" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L8 4L0 8Z" fill="' + esc(n.color) + '"/></marker>').join("");
-    const arrows = links.map(([a, b, label], i) => {
-      const from = by.get(a), to = by.get(b);
-      let [x, y] = at[a];
-      x += radius + 3;
-      let d = "M" + x + " " + y;
-      for (const id of paths[i].slice(1)) {
-        const [cx, cy] = at[id], end = id === b ? cx - radius - 4 : cx, mid = (x + end) / 2;
-        d += "C" + mid + " " + y + " " + mid + " " + cy + " " + end + " " + cy;
-        x = end; y = cy;
-      }
-      return '<path data-from="' + esc(a) + '" data-to="' + esc(b) + '" d="' + d + '" stroke="' + esc(from.color) + '" marker-end="url(#' + esc(marker(from)) + ')"><title>' + esc(from.name + " to " + to.name + (label ? ": " + label : "")) + "</title></path>";
-    }).join("");
-    const dots = o.nodes.map(n => {
-      const [x, y] = at[n.id], pct = Math.min(100, Math.max(0, Math.round(+n.pct || 0)));
-      const desc = fmt(n.marks) + (+n.marks === 1 ? " mark" : " marks") + " · " + pct + "%";
-      const label = lines(n.name, 15), title = n.num + ". " + n.name + ", " + desc + (n.id === o.next ? ", " + o.flag : "");
-      return '<a class="nh-map-n" data-map="' + esc(n.id) + '" style="--tc:' + esc(n.color) + '" href="' + esc(n.href) + '" aria-label="' + esc(title) + '" transform="translate(' + x + ' ' + y + ')"><title>' + esc(title) + '</title>'
-        + '<rect x="-22" y="-22" width="44" height="44" fill="transparent"/>'
-        + '<circle class="nh-map-bg" r="' + radius + '" fill="var(--nh-card)" stroke="var(--tc)" stroke-width="1.6"/>'
-        + (pct ? '<circle class="nh-map-p" r="' + (radius - 3) + '" fill="none" stroke="var(--tc)" stroke-width="3" pathLength="100" stroke-dasharray="' + pct + ' 100" transform="rotate(-90)"/>' : "")
-        + '<text class="nh-map-k" y="5" font-size="' + (narrow ? 12 : 15) + '" font-weight="700">' + esc(n.num) + "</text>"
-        + (narrow ? "" : label.map((word, j) => '<text class="nh-map-t" y="' + (38 + j * 15) + '" font-size="13.5" font-weight="600">' + esc(word) + "</text>").join("")
-          + '<text class="nh-map-m" y="' + (39 + label.length * 15) + '" font-size="12" fill="var(--nh-muted)">' + esc(desc) + "</text>") + "</a>";
-    }).join("");
-    return '<svg class="nh-map nh-map-' + (narrow ? "tall" : "wide") + '" viewBox="0 0 ' + w + " " + h + '" role="group" aria-label="Prerequisites, from left to right"><defs>' + defs
-      + '</defs><g class="nh-map-e" stroke-width="' + (narrow ? 1.6 : 2.2) + '" fill="none">' + arrows + '</g><g text-anchor="middle" fill="var(--nh-ink)">' + dots + "</g></svg>";
+  /** A map written as rows of topic ids ("." is a gap) -> the two drawings' places. On a phone the grid is turned on its side, so
+   * what reads left to right on a wide screen reads top to bottom there, with the same straight arrows. */
+  function gridLayout(rows) {
+    const cells = {};
+    (rows || []).forEach((row, r) => String(row).trim().split(/\s+/).forEach((id, c) => { if (id !== ".") cells[id] = [c, r]; }));
+    const used = Object.values(cells), deep = Math.max(0, ...used.map(p => p[1])) + 1, long = Math.max(0, ...used.map(p => p[0])) + 1;
+    /* three or four columns keep the spacing of a four-column map, centred */
+    const pitch = long > 4 ? 192 : 245, left = (940 - pitch * (long - 1)) / 2;
+    const place = f => Object.fromEntries(Object.entries(cells).map(([id, [c, r]]) => [id, f(c, r)]));
+    return {
+      wide: { w: 940, h: 55 + 177 * (deep - 1) + 101, at: place((c, r) => [Math.round(left + pitch * c), 55 + 177 * r]) },
+      tall: { w: 340, h: 48 + 148 * (long - 1) + 92, at: place((c, r) => [Math.round(170 + 108 * (r - (deep - 1) / 2)), 48 + 148 * c]) }
+    };
   }
 
   /** both drawings, or "" when fewer than two topics have a place */
@@ -208,8 +155,7 @@
       if (o.nodes.filter(n => own(wide.at, n.id) && point(wide.at[n.id])).length < 2) return "";
       return svg(opts, wide, false) + svg(opts, o.tall && o.tall.at ? o.tall : wide, true);
     }
-    if ((o.nodes || []).length < 2 || !opts.edges.length) return "";
-    return landscape(opts, false) + landscape(opts, true);
+    return "";
   }
 
   /**
@@ -306,5 +252,5 @@
     return "<h1>" + esc(title) + (here ? ' <span class="nh-h-exam">' + esc(here.label) + "</span>" : "") + "</h1>"
       + (list.length > 1 ? '<nav class="nh-exams noprint nh-no-print" aria-label="' + esc(title) + ' for another exam">' + list.map(e => (e.url ? '<a href="' + esc(e.url + page) + '">' : '<a href="' + esc(page) + '" aria-current="page">') + esc(e.label) + "</a>").join("") + "</nav>" : "");
   }
-  return { draw, autoLayout, reach, direct, lines, scale, slots, battery, card, cover, lessonList, panel, examHead };
+  return { draw, gridLayout, reach, direct, lines, scale, slots, battery, card, cover, lessonList, panel, examHead };
 });
