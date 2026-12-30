@@ -1030,14 +1030,13 @@ mark { padding: .06em .3em; border-radius: .6em .2em .5em .25em; background: lin
 }
 @media print { .nh-onward { display: none; } .nh-qmap { flex-wrap: wrap; } }
 
-/* ---------- Teacher mode: one idea per screen ---------- */
+/* ---------- Revision ---------- */
 /* the heading steps back, so the idea is on the first screen */
-.nh-thead[data-tab="teacher"] .nh-sub, .nh-thead[data-tab="teacher"] .nh-rdy, .nh-thead[data-tab="teacher"] .nh-crumbs, .nh-thead[data-tab="teacher"] .nh-chips { display: none; }
-.nh-thead[data-tab="teacher"] .nh-th { align-items: center; }
-.nh-thead[data-tab="teacher"] h1 { margin: 0; font-size: var(--nh-t4); }
-.nh-thead[data-tab="teacher"] .nh-tabs { margin: 2px 0 6px; }
-.nh-thead[data-tab="teacher"] .nh-tile { height: 32px; min-width: 32px; margin: 0; font-size: var(--nh-t3); }
-.nh-thead[data-tab="teacher"] + .nh-sheet-views { margin-bottom: 6px; }
+.nh-thead[data-tab="revise"] .nh-sub, .nh-thead[data-tab="revise"] .nh-rdy, .nh-thead[data-tab="revise"] .nh-crumbs, .nh-thead[data-tab="revise"] .nh-chips { display: none; }
+.nh-thead[data-tab="revise"] .nh-th { align-items: center; }
+.nh-thead[data-tab="revise"] h1 { margin: 0; font-size: var(--nh-t4); }
+.nh-thead[data-tab="revise"] .nh-tabs { margin: 2px 0 6px; }
+.nh-thead[data-tab="revise"] .nh-tile { height: 32px; min-width: 32px; margin: 0; font-size: var(--nh-t3); }
 .nh-main:has(.nh-deck) { padding-top: 10px; }
 .nh-deck { font-family: var(--nh-font-ui); }
 .nh-deck-open { margin-bottom: .8em; }
@@ -1374,10 +1373,8 @@ html[data-focus="on"] .nh-lwrap { grid-template-columns: minmax(0, 1fr); }
 .nh-app[data-pace="on"]:where(:not(:has(.nh-flow[data-view="steps"]))) { --nh-top: 76px; }
 .nh-app[data-pace="on"]:where(:not(:has(.nh-flow[data-view="steps"]))) .nh-top { padding-bottom: 21px; }
 .nh-app:has(.nh-flow[data-view="steps"]) #nh-pace, body:has(.nh-flow) .fp-wrap { display: none; }
-.nh-sheet-views { gap: 4px; margin-bottom: 12px; }
-.nh-sheet-views .nh-chip, [data-dismiss-recall] { min-height: 44px; }
+[data-dismiss-recall] { min-height: 44px; }
 @media (max-width: 600px) {
-  .nh-sheet-views .nh-chip { padding: 0 7px; }
   .nh-tabs[aria-label="Practice"] a { white-space: normal; text-align: center; line-height: 1.15; }
   .nh-bottom { grid-template-columns: 1fr 1fr 1.15fr 1.5fr 1fr; }
 }
@@ -2160,7 +2157,7 @@ html .nh-parts li { background: var(--nh-part); }
 .nh-sol h5 { color: var(--nh-rule-c, var(--nh-accent)); }
 .nh-heat .nh-h1 { background: color-mix(in srgb, var(--nh-pattern, var(--nh-accent)) 13%, var(--nh-card)); }
 .nh-heat .nh-h2 { background: color-mix(in srgb, var(--nh-pattern, var(--nh-accent)) 32%, var(--nh-card)); }
-.nh-heat .nh-h3 { background: var(--nh-pattern, var(--nh-accent)); color: var(--nh-accent-ink); }
+.nh-heat .nh-h3 { background: var(--nh-pattern, var(--nh-ink)); color: var(--nh-paper); }
 .nh-act, .nh-bc, .nh-patterns .nh-card, .nh-q .nh-hint, .nh-bc-ex, .nh-bc-note, .nh-live[data-kind="ex"], .nh-co, .nh-slip, .nh-q .nh-verdict[data-v], .nh-final { position: relative; }
 :is(.nh-bc, .nh-patterns .nh-card, .nh-q .nh-hint, .nh-bc-ex, .nh-bc-note, .nh-live[data-kind="ex"], .nh-co, .nh-slip, .nh-q .nh-verdict[data-v], .nh-final)::before { content: ""; position: absolute; top: 0; left: 18px; width: 44px; height: 2px; background: var(--edge); }
 /* the doors on the home page: a thin mark down the left says which is which */
@@ -2462,11 +2459,49 @@ html .nh-parts li { background: var(--nh-part); }
 .nh-recap-strip .nh-chip { min-height: 36px; display: inline-flex; align-items: center; }
 .nh-pyq-mode { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 12px; }
 .nh-pyq-mode .nh-chip { min-height: 40px; display: inline-flex; align-items: center; }
-.nh-studio-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin: 0 0 14px; }
-.nh-studio-bar .nh-sheet-views { margin: 0; }
-.nh-studio-slides > li[hidden] { display: none; }
-.nh-uc-ask, .nh-uc-plain { margin: 6px 0; font-family: var(--nh-font-ui); font-size: var(--nh-t2); color: var(--nh-ink); }
-.nh-uc-vs { margin: 10px 0; overflow-x: auto; }
-.nh-uc-chain { margin: 10px 0; }
-.nh-uc-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--nh-line); }
+/* The topic sheet uses one reading column, with rule and example side by side when they fit. */
+.nh-revision { max-width: 52rem; margin-inline: auto; overflow-wrap: anywhere; }
+.nh-rev-tools, .nh-idea > footer, .nh-idea > header { display: flex; align-items: center; gap: 12px; }
+.nh-rev-tools, .nh-idea > footer { flex-wrap: wrap; justify-content: space-between; font: 600 var(--nh-t2)/1.4 var(--nh-font-ui); }
+.nh-revision :is(.nh-pin, .nh-btn, footer a), .nh-rev-tools a { min-height: 44px; min-width: 44px; display: inline-flex; align-items: center; justify-content: center; }
+.nh-rev-tools { margin-bottom: 6px; }
+html .nh-revision .nh-idea { margin: 0; padding: 16px 0 20px; border-radius: 0; background: transparent; box-shadow: none; border-bottom: 1px solid var(--nh-line); scroll-margin-top: 100px; }
+.nh-idea > header > span { font: 600 var(--nh-t2)/1 var(--nh-font-mono); color: var(--nh-formula); }
+.nh-idea > header h2 { flex: 1; margin: 0; font-size: var(--nh-t5); line-height: 1.25; }
+.nh-idea :is(p, .nh-prose p) { margin: 6px 0; }
+.nh-idea .nh-signal { font: 450 var(--nh-t2)/1.5 var(--nh-font-ui); color: var(--nh-muted); }
+.nh-signal b { margin-right: 6px; color: var(--nh-pattern); }
+.nh-idea .nh-prose { max-width: 66ch; }
+.nh-method { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: 12px; margin: 14px 0; }
+.nh-method > * { min-width: 0; }
+.nh-method .nh-bc-formula { min-height: 66px; padding: 8px; }
+.nh-method .nh-bc-formula .katex-display > .katex { font-size: var(--nh-t4); }
+.nh-method .nh-parts { margin: 8px 0 0; }
+.nh-worked { padding: 12px 16px; border-radius: var(--r-sm); background: var(--nh-example-wash); line-height: 1.45; overflow-x: auto; }
+.nh-worked h3 { font: 650 var(--nh-t2)/1.4 var(--nh-font-ui); color: var(--nh-example); margin: 0; }
+.nh-result { border-top: 1px solid var(--nh-line); margin-top: 10px; padding-top: 4px; }
+.nh-trace { margin: 8px 0; padding-left: 1.4em; }
+.nh-trace li::marker { color: var(--nh-example); }
+.nh-compare { overflow-x: auto; margin-block: 12px; }
+.nh-idea .nh-vs { font-family: var(--nh-font-ui); }
+.nh-idea .nh-vs :is(td, th) { background: var(--nh-well); padding: 5px 10px; }
+.nh-idea .nh-bc-note { display: grid; grid-template-columns: 5em minmax(0,1fr); gap: 6px; padding: 5px 0; background: none; box-shadow: none; line-height: 1.45; }
+.nh-idea .nh-bc-note > b { padding-top: 2px; color: color-mix(in srgb, var(--tone) 75%, var(--nh-ink)); }
+.nh-idea .nh-bc-note p { margin: 0; }
+.nh-idea .nh-bc-note::before, .nh-idea::before { display: none; }
+.nh-idea > footer { margin-top: 10px; }
+.nh-moves { list-style: none; padding: 0; }
+.nh-moves .nh-lookup-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; align-items: center; gap: 2px 12px; padding: 6px 0; margin: 0; font: 450 var(--nh-t2)/1.45 var(--nh-font-ui); border-bottom: 1px solid var(--nh-line); }
+.nh-moves .nh-look-shows { font-weight: 600; }
+.nh-moves .nh-look-acts { grid-row: 1 / span 2; grid-column: -2; }
+.nh-moves .nh-look-res { grid-column: 2; }
+.nh-idea .nh-recall-prompt, .nh-recalling .nh-idea:has([data-reveal][aria-expanded="false"]) > [data-ans] { display: none; }
+.nh-recalling .nh-recall-prompt { display: block; }
+.nh-recalling .nh-idea:has([data-reveal][aria-expanded="true"]) .nh-recall-prompt p { display: none; }
+.nh-recalling .nh-moves :is(.nh-look-rule, .nh-look-res), .nh-recalling .nh-revision > .nh-tw td:not(:first-child), .nh-recalling .nh-revision > .nh-fold .nh-tw td:not(:first-child) { visibility: hidden; }
+@media (max-width: 700px) {
+  .nh-idea > header h2 { font-size: var(--nh-t4); }
+  .nh-moves .nh-lookup-row { grid-template-columns: minmax(0, 1fr) auto; }
+  .nh-moves .nh-look-res { grid-column: 1; }
+}
 @media (max-width: 520px) { .nh-intel { grid-template-columns: minmax(0, 1fr); } }

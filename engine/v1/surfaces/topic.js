@@ -18,7 +18,7 @@
   const R = core("render"), S = core("select"), Q = core("quiz"), M = core("momentum");
   const U = surf("ui"), C = surf("charts"), O = surf("overview"), V = surf("videos");
   /* what a page of questions has no use for is fetched for the page that has (need, below): these are looked up when they are used */
-  const B = () => surf("blocks"), T = () => surf("teacher"), L = () => surf("lesson"), RC = () => surf("recall"), CH = () => surf("cheat"), UP = () => surf("upsolve");
+  const B = () => surf("blocks"), L = () => surf("lesson"), CH = () => surf("cheat"), UP = () => surf("upsolve");
   const QUESTIONS = /^(topic\.pyqs|topic\.sub|pyq|week|upsolve\.topic)$/;
   const { esc, inline, rich } = R;
   const num = x => parseFloat(String(x).replace(/[^\d.]/g, "")) || 0;
@@ -41,7 +41,7 @@
     const tabs = [
       !only && { href: app.href("topic", { id: m.id }), key: "learn", label: "Lessons", current: tab === "lessons" || tab === "recap" },
       { href: app.href("topic.pyqs", { id: m.id }), key: "pyqs", label: "PYQs", current: tab === "pyqs" || tab === "test" || tab === "upsolve" },
-      (!only || hasRevise(t)) && { href: app.href("topic.revise", { id: m.id }), key: "revise", label: "Cheat sheet", current: tab === "revise" || tab === "teacher" }
+      (!only || hasRevise(t)) && { href: app.href("topic.revise", { id: m.id }), key: "revise", label: "Cheat sheet", current: tab === "revise" }
     ].filter(Boolean);
     const at = S.examTopics(app.manifest, ctx.exam).findIndex(x => x.id === m.id);
     const title = '<div class="nh-th">' + (at >= 0 ? '<span class="nh-tile" aria-hidden="true">' + (at + 1) + "</span>" : "") + "<div>" + U.head(m.name, (t && t.tagline) || m.why) + "</div></div>";
@@ -195,7 +195,7 @@
         + (f.goal ? '<section data-goal="end"><p class="nh-small nh-muted">A real past question. One try, like in the exam.</p><article class="nh-q" data-goalq="end"></article><p class="nh-goal-said" role="status"></p></section>' + x.related : "")
     }));
     const extras = B().list(x.steps.rest, bctx) + (s.deep && s.deep.length ? B().list(s.deep, bctx) : "");
-    const more = '<p class="nh-flow-links">' + [link(app.href("topic", { id: m.id }), "All " + secs.length + " lessons"), U.teacherFile(app.manifest, m.id) ? link(app.href("topic.teacher", { id: m.id }), "Quick slides") : "", link(app.href("topic.pyqs", { id: m.id }), "Past questions"), link(app.href("topic.revise", { id: m.id }), "Cheat sheet"), link(app.href("classroom", { token: m.id }), "Share a class")].filter(Boolean).join("") + "</p>"
+    const more = '<p class="nh-flow-links">' + [link(app.href("topic", { id: m.id }), "All " + secs.length + " lessons"), link(app.href("topic.pyqs", { id: m.id }), "Past questions"), link(app.href("topic.revise", { id: m.id }), "Cheat sheet"), link(app.href("classroom", { token: m.id }), "Share a class")].filter(Boolean).join("") + "</p>"
       + (left ? "<h3>Know this already? Try one</h3>" + left : "") + (vocabulary < 0 ? L().words(s, bctx) : "")
       + V.drawer({ app, topicId: m.id, clips: V.forLesson(app, m.id, t, s), pyqs: x.pyqs, state: ctx.state, lesson: s.id })
       + (extras ? "<h3>More practice</h3>" + extras : "") + (i === 0 ? L().order(app, m) : "");
@@ -508,58 +508,30 @@
     return { qs, html: header(ctx, m, t, "pyqs") + back + '<p class="nh-sub">A concept-spread check of ' + R.plural(qs.length, "study question") + ". One attempt each, instant answer." + (best != null ? " Best saved: " + best + "%." : "") + '</p><p class="nh-small" data-r="score" aria-live="polite"></p>' + qs.map((_, i) => U.slot(i)).join("") };
   }
 
-  /* ---------- unified cheat sheet (List | Slide + Flashcards) ---------- */
-  function sheetHead(ctx, m, view) {
-    const app = ctx.app, flash = view === "topic.flashcards", slide = view === "topic.teacher";
-    const dueCount = (() => {
-      try {
-        const all = RC().cardsOf ? RC().cardsOf(app, m.id) : [], f = (ctx.state && ctx.state.flash) || {};
-        return all.filter(c => S.isDue(f[c.id], ctx.now)).length;
-      } catch { return 0; }
-    })();
-    const flashLabel = "Flashcards" + (dueCount ? " (" + dueCount + ")" : "");
-    return header(ctx, m, app.data.topics[m.id], slide ? "teacher" : "revise")
-      + '<div class="nh-studio-bar nh-no-print">'
-      + '<nav class="nh-chips nh-sheet-views" aria-label="Revision view">'
-      + '<a class="nh-chip" href="' + esc(app.href("topic.revise", { id: m.id })) + '"' + (view === "topic.revise" ? ' aria-current="page"' : "") + ">List</a>"
-      + '<a class="nh-chip" href="' + esc(app.href("topic.teacher", { id: m.id })) + '"' + (slide ? ' aria-current="page"' : "") + ">Slide</a>"
-      + '<a class="nh-chip" href="' + esc(app.href("topic.flashcards", { id: m.id })) + '"' + (flash ? ' aria-current="page"' : "") + ">" + esc(flashLabel) + "</a>"
-      + "</nav>"
-      + (!flash ? '<button type="button" class="nh-btn nh-btn-sm" data-a="hide" aria-pressed="false">Hide answers</button>' : "")
-      + "</div>";
-  }
-  function revise(ctx, m, t, mode = "list") {
-    const app = ctx.app, rem = t.remember || {}, bctx = app.blockCtx(t.id);
-    const board = (app.data.teacher && app.data.teacher[m.id] && Array.isArray(app.data.teacher[m.id].board)) ? app.data.teacher[m.id].board : [];
-    const view = mode === "slide" ? "topic.teacher" : "topic.revise";
-    let h = sheetHead(ctx, m, view);
-    const part = (title, items) => (items && items.length ? "<h2>" + title + "</h2>" + items.join("") : "");
-    const list = (title, xs) => part(title, xs && xs.length ? ["<ul>" + xs.map(x => "<li>" + inline(x, bctx) + "</li>").join("") + "</ul>"] : []);
-    const cards = CH().hasCards(app, m.id), hasBoard = board.length > 0, pins = app.pins ? app.pins() : {}, rows = CH().lookupRows(app, m, pins);
-    if (mode !== "slide") {
-      h += part("If the question says", rows ? ['<ul class="nh-lookup">' + rows + "</ul>"] : rem.cues && rem.cues.length ? [R.table(["If the question says", "First move"], rem.cues)] : []);
-    }
-    if (cards || hasBoard) h += CH().studioHtml(app, m, ctx.exam, pins, board, mode);
-    if (mode !== "slide") {
-      h += list("Facts to keep", rem.facts);
-      const extra = (rem.traps?.length || 0) + (t.methodCards?.length || 0);
-      if ((cards || hasBoard) && extra) h += '<details class="nh-fold"><summary>More traps &amp; methods (' + extra + ')</summary>';
-      h += part("Traps", rem.traps && rem.traps.length ? ["<ul>" + rem.traps.map(x => "<li><b>" + inline(x.text, bctx) + "</b>" + (x.cause ? '<br><span class="nh-muted">Why it happens: ' + inline(x.cause, bctx) + "</span>" : "") + "</li>").join("") + "</ul>"] : []);
-      if (!cards && !hasBoard) h += part("Rules and when they break", rem.formulas && rem.formulas.length ? [R.table(["Rule", "What it means", "When it breaks"], rem.formulas.map(f => [f.tex || "", f.means || "", f.breaksWhen || ""]))] : []);
-      h += part("Method cards", t.methodCards && t.methodCards.length ? [R.table(["Question type", "Recipe"], t.methodCards.map(c => [c.qType, c.recipe]))] : []);
-      if ((cards || hasBoard) && extra) h += "</details>";
-      h += list("I can", t.checklist);
-    }
-    if (!cards && !hasBoard && !rows && !rem.facts && !rem.traps && !rem.formulas && !t.methodCards && !t.checklist) h += U.empty("Nothing to revise for this topic yet.");
-    return h;
-  }
-
-  /* ---------- teacher mode ---------- */
-  function teacherTab(ctx, m, t) {
-    const app = ctx.app, board = T().boardOf(app.data, m.id), head = sheetHead(ctx, m, "topic.teacher");
-    if (!board.length) return { html: head + U.notice("There are no quick slides for this topic yet.") + '<p><a class="nh-btn" href="' + esc(U.topicHref(app, m.id)) + '">Back to the topic</a></p>', mount: null };
-    const pyqs = ordered(studyQuestions(app, m.id, ctx.exam)).map(q => U.prep(q, m.id));
-    return { html: head + T().page(app, m, T().entryOf(app.data, m.id), board), mount: root => T().mount(root, app, m, t, pyqs) };
+  /* One sheet. The lesson's own notes also work offline without a card or board file. */
+  function revise(ctx, m, t) {
+    const app = ctx.app, rem = t.remember || {}, pins = app.pins ? app.pins() : {};
+    const board = app.data.teacher?.[m.id]?.board || [], ch = CH();
+    const sheet = ch?.sheetHtml ? ch.sheetHtml(app, m, ctx.exam, pins, board)
+      : ch?.hasCards?.(app, m.id) && ch.topicCards ? ch.topicCards(app, m, ctx.exam, pins) : "";
+    const rows = ch?.lookupRows?.(app, m, pins, true);
+    const list = xs => "<ul>" + xs.map(x => "<li>" + inline(x) + "</li>").join("") + "</ul>";
+    let h = sheet;
+    if (rows) h += '<h2>First moves</h2><ul class="nh-moves">' + rows + "</ul>";
+    else if (rem.cues?.length) h += R.table(["If the question says", "First move"], rem.cues);
+    if (rem.facts?.length) h += "<h2>Facts to keep</h2>" + list(rem.facts);
+    const extra = (rem.traps?.length || 0) + (t.methodCards?.length || 0);
+    if (sheet && extra) h += '<details class="nh-fold"><summary>More traps &amp; methods (' + extra + ')</summary>';
+    if (rem.traps?.length) h += "<h2>Traps</h2><ul>" + rem.traps.map(x => "<li>" + inline(x.text || x) + (x.cause ? " " + inline(x.cause) : "") + "</li>").join("") + "</ul>";
+    if (!sheet && rem.formulas?.length) h += '<h2>Rules and limits</h2>' + R.table(["Rule", "What it means", "When it breaks"], rem.formulas.map(f => [typeof f === "string" ? f : f.tex || "", f.means || "", f.breaksWhen || ""]));
+    if (t.methodCards?.length) h += "<h2>Methods</h2>" + R.table(["Question type", "Recipe"], t.methodCards.map(c => [c.qType, c.recipe]));
+    if (sheet && extra) h += "</details>";
+    if (t.checklist?.length) h += "<h2>I can</h2>" + list(t.checklist);
+    const practice = studyQuestions(app, m.id, ctx.exam).length ? '<a href="' + esc(app.href("topic.pyqs", { id: m.id })) + '">All PYQs →</a>' : "";
+    const hide = ch?.mountSheet && (sheet || rows || rem.formulas?.length || rem.cues?.length || t.methodCards?.length)
+      ? '<button type="button" class="nh-btn nh-btn-sm" data-a="hide" aria-pressed="false">Hide answers</button>' : "";
+    return header(ctx, m, t, "revise") + '<div class="nh-revision"><div class="nh-rev-tools nh-no-print">' + hide + practice + "</div>"
+      + (h || U.empty("Nothing to revise for this topic yet.")) + "</div>";
   }
 
   /* ---------- week ---------- */
@@ -611,8 +583,8 @@
         return Promise.all(tab.concat([UP().need(ctx)]));
       }
       if (n === "pyq") { const prefix = String(id).split(":")[0], exams = ctx.app.manifest.exams || {}; return ctx.app.ensureExam(Object.prototype.hasOwnProperty.call(exams, prefix) ? prefix : ctx.exam); }
-      /* load both cheat-data and teacher board for the unified Revision Studio (soft-fail either) */
-      const reviseView = n === "topic.revise" || n === "topic.teacher";
+      /* load both cheat-data and teacher board for the topic sheet (soft-fail either) */
+      const reviseView = n === "topic.revise" || n === "topic.teacher" || n === "topic.flashcards";
       const file = reviseView ? U.teacherFile(ctx.app.manifest, id) : "";
       const slides = file ? ctx.app.loadData(file).catch(() => false) : null;
       /* the video list is fetched for the pages that show it; a page without it still opens, and says so */
@@ -620,9 +592,9 @@
       const clips = (n === "topic" || lessonPage) && V.file(ctx.app.manifest) ? ctx.app.loadData(V.file(ctx.app.manifest)) : null;
       /* and a subject's interactive pictures, for lessons: without them the lesson still reads */
       const visuals = lessonPage && L().file(ctx.app.manifest) ? ctx.app.loadData(L().file(ctx.app.manifest)) : null;
-      /* a topic's cheat sheet is read on the unified Revision Studio; without the file the lessons' own rules and traps are shown */
-      const cheat = reviseView && !(ctx.app.manifest.coming || []).includes("cheat") ? ctx.app.loadData("js/data/cheat-data.js") : null;
-      return Promise.all([reviseView && ctx.app.files ? ctx.app.files(["cheat"]) : null, ctx.app.ensureTopic(id), ctx.app.ensurePyqs(id, ctx.exam), slides, clips, visuals, cheat]);
+      /* a topic's cheat sheet is read on the topic sheet; without the file the lessons' own rules and traps are shown */
+      const cheat = reviseView && !(ctx.app.manifest.coming || []).includes("cheat") ? ctx.app.loadData("js/data/cheat-data.js").catch(() => false) : null;
+      return Promise.all([ctx.app.ensureTopic(id), ctx.app.ensurePyqs(id, ctx.exam), slides, clips, visuals, cheat]);
     },
     ordered,
     render(ctx) {
@@ -704,33 +676,6 @@
         };
       }
       if (n === "upsolve.topic") return UP().render(ctx, { title: "Upsolve · " + m.name, head: header(ctx, m, t, "upsolve") });
-      if (n === "topic.teacher") {
-        const board = (app.data.teacher && app.data.teacher[m.id] && Array.isArray(app.data.teacher[m.id].board)) ? app.data.teacher[m.id].board : [];
-        const useUnified = CH().hasCards(app, m.id) || board.length > 0;
-        if (useUnified) {
-          return {
-            title: "Cheat sheet · " + m.name,
-            html: revise(ctx, m, t, "slide"),
-            mount(root) {
-              mountScope(root);
-              CH().wire(root, app, ctx.exam);
-              app.rememberPlace(app.href("topic.teacher", { id: m.id }), "Cheat sheet, " + (m.short || m.name));
-              const stop = CH().mountStudio(root, app, m, "slide");
-              app.math(root);
-              return stop;
-            }
-          };
-        }
-        const r = teacherTab(ctx, m, t);
-        return {
-          title: "Cheat sheet · " + m.name, html: r.html,
-          mount(root) {
-            mountScope(root);
-            app.rememberPlace(app.href("topic.teacher", { id: m.id }), "Cheat sheet, " + (m.short || m.name));
-            return r.mount ? r.mount(root) : null;
-          }
-        };
-      }
       if (n === "topic.test") {
         const r = testTab(ctx, m, t);
         return {
@@ -762,12 +707,11 @@
           }
         };
       }
-      if (n === "topic.flashcards") return {
-        title: "Flashcards · " + m.name,
-        html: sheetHead(ctx, m, n) + (RC().html(app, m.id) || U.empty("No flashcards for this topic yet.")),
-        mount(root) { mountScope(root); RC().mount(root, app, m.id); }
-      };
-      return { title: "Cheat sheet · " + m.name, html: revise(ctx, m, t, "list"), mount(root) { mountScope(root); CH().wire(root, app, ctx.exam); CH().mountStudio(root, app, m, "list"); app.math(root); } };
+      return { title: "Cheat sheet · " + m.name, html: revise(ctx, m, t), mount(root) {
+        mountScope(root);
+        CH()?.wire?.(root, app, ctx.exam);
+        CH()?.mountSheet?.(root);
+      } };
     }
   };
 });

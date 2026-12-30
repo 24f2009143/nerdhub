@@ -83,6 +83,7 @@ const STEP = `document.querySelector('.nh-fs:not([hidden])')`;
     await shot(name);
     if (wrong === "no pencil") return;
     await press(one);
+    await c.until("window.NHWritingStudio?.isOpen() && T.tools().length > 1");
     const box = await c.run("(()=>{const l=T.tools();return l.length>1&&l.every(e=>{const b=e.getBoundingClientRect();return b.left>=0&&b.right<=innerWidth&&b.top>=0&&b.bottom<=innerHeight})})()");
     ok(box, name + ": the pencil does not open the canvas and its tools on the screen");
     const before = await c.run("T.ink()"), size = await c.run("[innerWidth,innerHeight]");
@@ -91,9 +92,11 @@ const STEP = `document.querySelector('.nh-fs:not([hidden])')`;
     await mouse("mouseReleased", size[0] * .6, size[1] * .52, 0);
     ok(await c.run("T.ink()") > before + 50, name + ": a stroke leaves no ink");
     await shot(name + "-drawing");
+    // The phone toolbar scrolls horizontally. Bring its actions into reach before tapping.
+    await c.run('document.querySelector("#nw .nw-acts").scrollIntoView({inline:"end", block:"nearest", behavior:"instant"})');
     await press(`document.querySelector("#nw [data-nw=clear]")`);
     ok(await c.run("T.ink()") === 0, name + ": Clear leaves ink");
-    await press(`document.querySelector("#nw [data-nw=draw]")`);
+    await press(`document.querySelector("#nw [data-nw=close]")`);
     ok(await c.run("T.tools().length") === 0, name + ": the drawing tools stay after they are closed");
   }
   /* pick a choice, submit: nobody's mark, the note is out, and no trace among the mistakes */

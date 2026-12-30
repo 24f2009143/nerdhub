@@ -26,10 +26,10 @@ function worker(net) {
   vm.runInNewContext(SOURCE, box);
   box.NAV_WAIT = 40;   /* the real wait is 3500 */
   /** a navigation to `url`: what the page gets, and what is still being kept after the answer */
-  async function navigate(url) {
+  async function navigate(url, mode = 'navigate') {
     const pending = [];
     let answer;
-    handlers.fetch({ request: { method: "GET", url, mode: "navigate", headers: { has: () => false } }, respondWith: p => { answer = Promise.resolve(p); }, waitUntil: p => pending.push(p) });
+    handlers.fetch({ request: { method: "GET", url, mode, headers: { has: () => false } }, respondWith: p => { answer = Promise.resolve(p); }, waitUntil: p => pending.push(p) });
     const got = await answer;
     return { got, settle: () => Promise.all(pending) };
   }
@@ -151,7 +151,7 @@ test("an update fetches the new engine bundles that the saved pages now name, an
   const file = (body, type) => reply(body, { headers: { get: () => type }, text: () => Promise.resolve(body) });
   const js = b => file(b, "text/javascript");
   const live = {
-    [PAGE]: file(html(now), "text/html"), [name("engine", now)]: js('f={"a":"topic.' + now + '.js","b":"more.' + now + '.js"}'), [name("engine", now, "css")]: file("css", "text/css"),
+    [PAGE]: file(html(now), "text/html"), [name("engine", now, "css")]: file("css", "text/css"),
     [name("mlt-endterm", now)]: js("entry"), [name("topic", now)]: js("topic"), [name("more", now)]: js("more")
   };
   const open = n => {
@@ -159,7 +159,10 @@ test("an update fetches the new engine bundles that the saved pages now name, an
     const m = stores.get(n);
     return Promise.resolve({ put: (k, r) => { m.set(new URL(String(k), ORIGIN).href, r); return Promise.resolve(); }, match: k => Promise.resolve(m.get(new URL(typeof k === "string" ? k : k.url, ORIGIN).href)), keys: () => Promise.resolve([...m.keys()].map(url => ({ url }))) });
   };
-  const before = await open("nerdhub-v1");
+  const before = await open("nerdhub-v41");
+  const split = ["lesson", "palette", "recipes"];
+  for (const chunk of split) live[name(chunk, now)] = js(chunk);
+  live[name("engine", now)] = js(JSON.stringify(["topic", "more", ...split].map(n => n + "." + now + ".js")));
   for (const [k, r] of [[PAGE, file(html(old), "text/html")], [name("engine", old), js("old")], [name("engine", old, "css"), file("old", "text/css")], [name("mlt-endterm", old), js("old")], [name("topic", old), js("old")]]) await before.put(k, r);
   const box = {
     self: { addEventListener: (t, f) => { handlers[t] = f; }, location: { origin: ORIGIN }, skipWaiting() {}, clients: { claim() {} } },
@@ -171,6 +174,20 @@ test("an update fetches the new engine bundles that the saved pages now name, an
   const pending = [];
   handlers.install({ waitUntil: p => pending.push(p) });
   await Promise.all(pending);
-  const kept = [...stores.get(box.VERSION).keys()].filter(k => k.startsWith(APP)).map(k => k.slice(APP.length)).sort();
-  assert.deepEqual(kept, ["engine." + now + ".css", "engine." + now + ".js", "mlt-endterm." + now + ".js", "topic." + now + ".js"], "more.js was never opened here, so it is not fetched");
+  const kept = () => [...stores.get(box.VERSION).keys()].filter(k => k.startsWith(APP)).map(k => k.slice(APP.length)).sort();
+  const base = ["engine." + now + ".css", ...["engine", "mlt-endterm", "palette", "recipes", "topic"].map(n => n + "." + now + ".js")];
+  assert.deepEqual(kept(), base, "a saved PYQ page keeps search and diagram matching but needs neither more nor lesson");
+  await before.put(name("more", old), js("old sheet"));
+  await box.freshBundles(await open(box.VERSION));
+  assert.deepEqual(kept(), [...base, "more." + now + ".js", "lesson." + now + ".js"].sort(), "a saved sheet follows the move into lesson");
+});
+
+test("loose engine fallback revalidates before execution and still opens offline", async () => {
+  const url = ORIGIN + "/engine/v1/surfaces/cheat.js", net = { [url]: reply("current") }, w = worker(net);
+  w.store.set(url, reply("previous API"));
+  assert.equal((await w.navigate(url, "cors")).got.body, "current");
+  delete net[url];
+  assert.equal((await w.navigate(url, "cors")).got.body, "current");
+  net[url] = typed("missing", "text/html");
+  assert.equal((await w.navigate(url, "cors")).got.body, "current");
 });

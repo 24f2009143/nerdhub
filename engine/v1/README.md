@@ -42,7 +42,7 @@ A data file calls `APP.registerTopic(id, topic)`, `patchTopic`, `registerPack(ex
 | Route | File | What it is |
 |---|---|---|
 | `#home`, `#exam/<exam>`, `#today` | `home.js`, `today.js` | cover, one next step, topic map and cards; the day's plan from the exam date |
-| `#topic/<id>` and `/lesson/<section>`, `/teacher`, `/pyqs`, `/test`, `/revise` | `topic.js` | Three tabs: Lessons, PYQs (with `Quick 5-Q check` keeping `/test`), and unified Cheat sheet (`List | Slide` keeping `/teacher`, plus `Flashcards` at `/revise/flashcards`). `/sub/<sub>`, `#pyq/<id>` and `#class/<token>` are answered here too |
+| `#topic/<id>` and `/lesson/<section>`, `/teacher`, `/pyqs`, `/test`, `/revise` | `topic.js` | Three tabs: Lessons, PYQs (with `Quick 5-Q check` keeping `/test`), and Cheat sheet (both `/teacher` and `/revise/flashcards` redirect to `/revise`). `/sub/<sub>`, `#pyq/<id>` and `#class/<token>` are answered here too |
 | `#upsolve`, `#upsolve/<topic>` | `upsolve.js` | original harder problems, when `manifest.upsolve` is set |
 | `#practice`, `#mock`, `#mistakes`, `#sprint`, `#tonight`, `#paper/<paper>` | `practice.js`, `mock.js`, `mistakes.js`, `run.js` | past questions chosen, timed, repeated |
 | `#panic`, `#analysis`, `#cheat`, `#proof`, `#pinned`, `#glossary` | same names | last days and exam intelligence: 24h Panic, PYQ Analysis, cheat sheet, PYQ Proof, pins, terms |
@@ -90,11 +90,13 @@ The hub uses the catalog directory for visits and the subject-exam ID for ordina
 
 ## Revision
 
-The topic Cheat sheet is a single unified Revision Studio merging `cheat-data.js` cards with matching `teacher.js` board slides (joined by concept/section without dropping either). It offers a `List | Slide` layout switch (keeping `#topic/:id/teacher` for `Slide`), a unified `Hide answers` toggle, and `Flashcards` (due count shown when applicable). Open card links stay in the same topic. Both note and formula cards drill only their own study questions, even after reveal. If none are available the card says so.
+The topic Cheat sheet matches `cheat-data.js` cards to `teacher.js` board entries by concept and lesson or title. Worked answers stay with their own prompts. Hide answers works within the page, with individual reveals and no saved changes. Drills load only the card’s own study questions and exclude reserved papers even after reveal.
+
+The lesson bundle registers `cheat` after `_blocks`. The loader checks `NHEngine.surfaces` for surface dependencies, including when another surface requests them. A hashed bundle must never be overwritten by a redundant loose file. The worker revalidates loose engine scripts before use and keeps its offline fallback. The [browser checks](../../tests/README.md) cover cold revision loads and refreshes.
 
 ## Prerequisite maps
 
-`core/topicmap.js` renders hand-placed `manifest.conceptMap` layouts when supplied, or computes deterministic layered DAG layouts (`autoLayout`) with curved connectors for edge-only graphs loaded from `shared/topic-graphs.js`. All 20 End Term courses render `"How the topics connect"` with interactive upstream/downstream path highlighting on tap.
+End Term maps use prerequisite order from the manifest or `shared/topic-graphs.js`. The two drawings in `core/topicmap.js` share a left-to-right layout with a separate phone key. Point, focus or tap to trace predecessors and successors. A tap opens the study path. Other readers can still supply their own coordinates.
 
 ## First visit
 

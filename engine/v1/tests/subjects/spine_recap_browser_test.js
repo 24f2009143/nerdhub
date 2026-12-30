@@ -20,7 +20,7 @@ const { open } = require("../../../../tests/chrome");
           if (document.documentElement.scrollWidth > innerWidth) bad.push("overflow");
           if (main.querySelector(".katex-error, .nh-flow, video, .nh-words")) bad.push("unexpected content");
           if (main.querySelectorAll("a[href$='/pyqs']").length !== 2 || main.querySelector("a").getBoundingClientRect().bottom > innerHeight) bad.push("paper shortcut");
-          if (document.querySelectorAll(".nh-tabs").length !== 1 || document.querySelectorAll(".nh-tabs a").length !== 4 ||
+          if (document.querySelectorAll(".nh-tabs").length !== 1 || [...document.querySelectorAll(".nh-tabs a")].map(a => a.dataset.tab).join("|") !== "learn|pyqs|revise" ||
               document.querySelector(".nh-tabs [data-tab=recap]") || !document.querySelector(".nh-tabs [data-tab=learn][aria-current]")) bad.push("tabs");
           for (const b of document.querySelectorAll(".nh-tabs a, .nh-recap a, .nh-recap summary")) {
             if (b.offsetParent && b.getBoundingClientRect().height < 44) bad.push(b.textContent);

@@ -31,7 +31,7 @@ test("autoLayout places edge-only graphs cleanly on both wide and narrow viewpor
   assert.ok(html.includes("<path"));
   const wide = M.autoLayout(nodes, edges, false), narrow = M.autoLayout(nodes, edges, true);
   assert.ok(wide.at.a[0] < wide.at.b[0] && wide.at.b[0] < wide.at.d[0] && wide.at.d[0] < wide.at.e[0], "columns advance left-to-right");
-  assert.ok(narrow.at.a[1] < narrow.at.b[1] && narrow.at.b[1] < narrow.at.d[1] && narrow.at.d[1] < narrow.at.e[1], "rows advance top-to-bottom on phone");
+  assert.ok(narrow.at.a[0] < narrow.at.b[0] && narrow.at.b[0] < narrow.at.d[0] && narrow.at.d[0] < narrow.at.e[0], "same direction on phone");
 });
 
 test("the battery: any start lights a cell, the last one waits for the end", () => {
@@ -56,4 +56,18 @@ test("the cover: one next step, in words, and nothing where there is none", () =
   assert.ok(!/nh-go/.test(M.cover(o))); assert.match(M.cover(o), /A &amp; B/); assert.match(M.cover(o), /Subject &lt;b&gt;/);
   assert.match(M.cover({ ...o, next: { href: "#a", started: false, what: "1. X, lesson 1" } }), /Start here/);
   assert.match(M.cover({ ...o, next: { href: "#a", started: true, what: "1. X, lesson 2" } }), /Carry on/);
+});
+
+test("weight order never reverses prerequisites or stacks the map into a wall", () => {
+  const nodes = Array.from({ length: 13 }, (_, i) => node("t" + i, { num: i + 1 })).reverse();
+  const edges = nodes.slice(0, -1).map(n => ["t" + Math.floor((n.num - 2) / 3), n.id]);
+  for (const narrow of [false, true]) {
+    const layout = M.autoLayout(nodes, edges, narrow);
+    for (const [a, b] of edges) assert.ok(layout.at[a][0] < layout.at[b][0]);
+    assert.deepEqual(M.autoLayout(nodes.slice().reverse(), edges, narrow).at, layout.at);
+    assert.equal(new Set(Object.values(layout.at).map(String)).size, nodes.length);
+  }
+  const cyclic = M.autoLayout(nodes, [["t2", "t1"], ["t1", "t2"], ["gone", "t1"]], false);
+  assert.equal(Object.keys(cyclic.at).length, nodes.length);
+  assert.ok(cyclic.links.every(([a, b]) => cyclic.at[a][0] < cyclic.at[b][0]));
 });
