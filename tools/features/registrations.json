@@ -6,7 +6,7 @@
     "paper":"paper", "paper.topic":"paper", "sprint":"sprint", "tonight":"tonight", "upsolve":"upsolve",
     "practice":"practice", "mock":"mock", "mistakes":"mistakes", "cards":"practice", "glossary":"glossary",
     "plan":"plan", "things":"things", "traps":"standalone-traps", "coverage":"coverage", "examday":"examday",
-    "cheat":"cheat", "board":"cheat", "search":"filter", "settings":"backup", "panic":"panic", "proof":"proof",
+    "cheat":"cheat", "board":"cheat", "search":"filter", "settings":"backup", "panic":"panic", "proof":"proof", "analysis":"weighting",
     "pinned":"pins", "today":"today", "sheet":"cheat", "pack":"share", "share":"share"
   },
   "oppe":{"learn":"lessons","home":"editor","sets":"sets","mocks":"timed-code","analysis":"distribution","plus":"upsolve","retry":"mistakes","saved":"pins"},

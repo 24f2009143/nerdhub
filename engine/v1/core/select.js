@@ -186,14 +186,15 @@
     const t = obj(obj(state && state.steps)[testKey(topicId)]);
     const part = (key, label, done, total, weight, score) => ({ key, label, done: Math.min(done, total), total, weight, score: score == null ? Math.min(done, total) / total : score });
     const parts = [
-      part("lessons", "lessons read", readN, secs.length, 0.1),
+      part("lessons", "lessons read", readN, secs.length, 0.15),
       part("checks", "checks right", checksRight, checksTotal, 0.15),
-      part("pyqs", "past questions right", right.length, pyqTotal, 0.55, mastery),
-      part("test", "topic test", Math.round(num(t.best)), num(toc.test) > 0 ? 100 : 0, 0.2)
+      part("pyqs", "past questions right", right.length, pyqTotal, 0.7, mastery)
     ].filter(p => p.total > 0);
     const w = parts.reduce((a, p) => a + p.weight, 0);
     const score = w ? parts.reduce((a, p) => a + (p.weight / w) * p.score, 0) : 0;
-    return { pct: Math.round(100 * score), parts, lessons: { done: readN, total: secs.length } };
+    const result = { pct: Math.round(100 * score), parts, lessons: { done: readN, total: secs.length } };
+    if (num(toc.test) > 0 && num(t.best) > 0) result.quickCheck = Math.round(num(t.best));
+    return result;
   }
 
   /* ---------- the adaptive "what next" ---------- */

@@ -52,9 +52,10 @@ test("topic progress renormalises over the parts that exist", () => {
   const counts = { exams: { et: { topics: { a: { pyqs: 4 } } } } };
   const state = { read: { "a:s1": 1 }, ans: { "chk:a:1": { ok: true, topic: "a", pyq: false }, "et:1": { ok: true, topic: "a", exam: "et", pyq: true } }, steps: { "test:a": { best: 60 } } };
   const p = S.topicProgress(state, "a", { exam: "et", toc, counts });
-  assert.deepEqual(p.parts.map(x => [x.key, x.done, x.total]), [["lessons", 1, 2], ["checks", 1, 2], ["pyqs", 1, 4], ["test", 60, 100]]);
-  /* one right answer of the three that count as enough tried: a third ready on past questions */
-  assert.equal(p.pct, Math.round(100 * (0.1 * 0.5 + 0.15 * 0.5 + 0.55 * (1 / 3) + 0.2 * 0.6)));
+  assert.deepEqual(p.parts.map(x => [x.key, x.done, x.total]), [["lessons", 1, 2], ["checks", 1, 2], ["pyqs", 1, 4]]);
+  /* one right answer of the three that count as enough tried: a third ready on past questions; quick check stays a non-gating bonus */
+  assert.equal(p.pct, Math.round(100 * (0.15 * 0.5 + 0.15 * 0.5 + 0.7 * (1 / 3))));
+  assert.equal(p.quickCheck, 60);
   const none = S.topicProgress({}, "zzz", { exam: "et", toc: {}, counts: {} });
   assert.deepEqual([none.pct, none.parts.length], [0, 0]);
   const other = S.topicProgress({ ans: { "q1:1": { ok: true, topic: "a", exam: "q1", pyq: true } } }, "a", { exam: "et", toc, counts });

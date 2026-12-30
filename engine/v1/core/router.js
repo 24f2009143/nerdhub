@@ -18,7 +18,7 @@
     ["topic", "topic/:id"], ["topic.recall", "topic/:id/lesson/:section/recall"], ["topic.flashcards", "topic/:id/revise/flashcards"], ["topic.sub", "topic/:id/sub/:sub"], ["topic.lesson", "topic/:id/lesson/:section"],
     ["topic.teacher", "topic/:id/teacher"], ["topic.pyqs", "topic/:id/pyqs"], ["topic.test", "topic/:id/test"], ["topic.recap", "topic/:id/recap"], ["topic.revise", "topic/:id/revise"],
     ["classroom", "class/:token"], ["upsolve.topic", "upsolve/:id"], ["upsolve.topic", "upsolve/:id/:problem"], ["pyq", "pyq/:id"], ["paper", "paper/:paper"], ["paper.topic", "paper/:paper/:id"], ["sprint", "sprint"], ["tonight", "tonight"]
-  ].concat(["upsolve", "practice", "mock", "mistakes", "cards", "glossary", "plan", "things", "traps", "coverage", "examday", "cheat", "board", "search", "settings", "panic", "proof", "pinned", "today", "sheet", "pack"].map(p => [p, p]), [["share", "share/:token"]]);
+  ].concat(["upsolve", "practice", "mock", "mistakes", "cards", "glossary", "plan", "things", "traps", "coverage", "examday", "cheat", "board", "search", "settings", "panic", "proof", "analysis", "pinned", "today", "sheet", "pack"].map(p => [p, p]), [["share", "share/:token"]]);
 
   /* encodeURIComponent, but a colon stays a colon: ids such as "et:123" are written that way in links */
   const enc = s => encodeURIComponent(s).replace(/%3A/gi, ":");

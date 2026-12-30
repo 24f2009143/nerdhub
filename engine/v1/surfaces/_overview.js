@@ -146,7 +146,9 @@
     const tabs = TABS.filter(x => body[x[0]]);
     if (!tabs.length) return "";
     const left = visitOf(app).get(m.id), at = tabs.some(x => x[0] === left) ? left : tabs[0][0];
-    const closed = !!(state.prefs || {}).bpClosed;
+    const prefs = state.prefs || {}, ownPref = Object.prototype.hasOwnProperty.call(prefs, "bpOpen:" + m.id) ? prefs["bpOpen:" + m.id] : null;
+    const anyRead = list(t.sections).some(s => Object.prototype.hasOwnProperty.call(state.read || {}, S.readKey(m.id, s.id)));
+    const closed = ownPref !== null ? !ownPref : !!prefs.bpClosed || anyRead;
     return '<section class="nh-bp" aria-labelledby="nh-bp-h"><div class="nh-bp-head"><div><h2 id="nh-bp-h">Start here: the big picture</h2><p class="nh-small nh-muted">Read this once: what the topic is about and how the pieces fit.</p></div>'
       + '<button type="button" class="nh-btn nh-btn-sm" data-bp="toggle" aria-expanded="' + !closed + '">' + (closed ? "Show" : "Hide") + "</button></div>"
       + '<div class="nh-bp-body"' + (closed ? " hidden" : "") + '><div class="nh-bp-tabs" role="tablist" aria-label="The big picture">'
@@ -183,7 +185,7 @@
       body.hidden = !body.hidden;
       toggle.textContent = body.hidden ? "Show" : "Hide";
       toggle.setAttribute("aria-expanded", String(!body.hidden));
-      app.setPref("bpClosed", body.hidden);
+      app.setPref("bpOpen:" + topicId, !body.hidden);
     });
   }
 

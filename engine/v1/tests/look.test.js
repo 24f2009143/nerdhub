@@ -67,14 +67,13 @@ test("the rail's exam switcher: only exams, no separate home page, the current e
   noRaw(h, "the switcher");
 });
 
-test("Home: a study-guide title, two ways in and marks by topic; no second menu, no switcher and no empty score board", () => {
+test("Home: a study-guide title, two ways in and Exam Intelligence; no second menu, no switcher and no empty score board", () => {
   const app = makeApp();
   app.manifest.coming = ["proof"];
   const html = surface("home").render({ app, route: app.router.parse("#home"), exam: "e1", state: app.store.get(), now: NOW }).html;
   assert.ok(/<h1>Demo [^<]*study guide<\/h1>/.test(html));
-  assert.ok(html.includes('href="#panic"') && html.includes('href="#today"'));
+  assert.ok(html.includes('href="#panic"') && html.includes('href="#today"') && html.includes('href="#analysis"'));
   assert.ok(!/Study toolkit|href="#(mock|cards|sheet|board|proof)"/.test(html), "the menu is in the bar, not a second time on the page");
-  assert.ok(html.includes("Marks by topic") && html.includes('data-r="heat"'));
   assert.ok(!/aria-label="Exam"/.test(html), "the exam switcher lives in the rail");
   assert.ok(!/none yet|questions answered/.test(html), "nothing answered, nothing to report");
   noRaw(html, "Home");
@@ -117,7 +116,7 @@ test("a topic's Cheat sheet tab holds that topic’s cards, and only that topic'
   app.data.cheat = { t1: { lookup: [["it says one", "do this", "", "c1"]], cards: [{ id: "c1", title: "Card of one", formula: "a", parts: [["a", "what a is", 1]] }] }, t2: { cards: [{ id: "c2", title: "Card of two", parts: [["b", "b"]] }] } };
   const html = surface("topic").render({ app, route: app.router.parse("#topic/t1/revise"), exam: "e1", state: app.store.get(), now: NOW }).html;
   assert.ok(html.includes("Card of one") && html.includes("it says one") && !html.includes("Card of two"));
-  assert.deepEqual([...html.matchAll(/<a [^>]*data-tab="[^"]+"[^>]*>([^<]+)/g)].map(m => m[1]), ["Lessons", "PYQs", "Test", "Cheat sheet"]);
+  assert.deepEqual([...html.matchAll(/<a [^>]*data-tab="[^"]+"[^>]*>([^<]+)/g)].map(m => m[1]), ["Lessons", "PYQs", "Cheat sheet"]);
   assert.match(html, /Card of one[\s\S]*<details class="nh-fold"><summary>More traps &amp; methods \(2\)<\/summary>[\s\S]*Extra trap[\s\S]*Extra method/);
   assert.equal((html.match(/class="nh-tabs"/g) || []).length, 1, "one row of tabs, never a second bar under it");
 });

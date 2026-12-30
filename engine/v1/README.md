@@ -42,12 +42,12 @@ A data file calls `APP.registerTopic(id, topic)`, `patchTopic`, `registerPack(ex
 | Route | File | What it is |
 |---|---|---|
 | `#home`, `#exam/<exam>`, `#today` | `home.js`, `today.js` | cover, one next step, topic map and cards; the day's plan from the exam date |
-| `#topic/<id>` and `/lesson/<section>`, `/teacher`, `/pyqs`, `/test`, `/revise` | `topic.js` | Lessons, PYQs, Test and Cheat sheet. Quick slides keeps the teacher URL and Flashcards adds `/revise/flashcards`. `/sub/<sub>`, `#pyq/<id>` and `#class/<token>` are answered here too |
+| `#topic/<id>` and `/lesson/<section>`, `/teacher`, `/pyqs`, `/test`, `/revise` | `topic.js` | Three tabs: Lessons, PYQs (with `Quick 5-Q check` keeping `/test`), and unified Cheat sheet (`List | Slide` keeping `/teacher`, plus `Flashcards` at `/revise/flashcards`). `/sub/<sub>`, `#pyq/<id>` and `#class/<token>` are answered here too |
 | `#upsolve`, `#upsolve/<topic>` | `upsolve.js` | original harder problems, when `manifest.upsolve` is set |
 | `#practice`, `#mock`, `#mistakes`, `#sprint`, `#tonight`, `#paper/<paper>` | `practice.js`, `mock.js`, `mistakes.js`, `run.js` | past questions chosen, timed, repeated |
-| `#panic`, `#cheat`, `#proof`, `#pinned`, `#glossary` | same names | last days: 24h Panic, cheat sheet, PYQ Proof, pins, terms |
+| `#panic`, `#analysis`, `#cheat`, `#proof`, `#pinned`, `#glossary` | same names | last days and exam intelligence: 24h Panic, PYQ Analysis, cheat sheet, PYQ Proof, pins, terms |
 | `#search`, `#settings`, `#share/<token>`, `#pack` | same names | search (`/` or ⌘K opens it over any page), settings and backup, shared lists, a question pack kept as a file |
-| `#plan`, `#things`, `#traps`, `#coverage`, `#examday`, and any unknown hash | `stub.js` | says what is not there and links to what is |
+| `#plan`, `#things`, `#traps`, `#coverage`, `#examday` | `MOVED` in `boot.js` | redirected cleanly to `#today`, `#cheat`, `#panic`, and `#analysis`; unknown hashes render `stub.js` |
 
 Files that start with `_` are parts: `_qcard` the question card, `_lesson` and `_blocks` lessons, `_teacher` the board, `_interactive` figures that move,
 `_motion` the glide between two frames, `_videos` clips, `_recall` quick recall, `_overview`, `_charts`, `_nudge`, `_palette`, `_classroom`, `_ui`.
@@ -62,7 +62,7 @@ Without packs (`npm run build:oss`) the routes that need past questions are not 
 - **Stepped lessons.** `section.flow` shows one idea at a time, everything else waits under More, and **Read all** shows the whole page. The check in it is answered once; a miss names the step that went wrong and offers `again`, which is not counted. From 1001 px up its type is a fifth larger, and the page is as wide as the lesson and its list, in the middle. Until a lesson is read it is shown for a first visit (`_lesson.js` `firstSteps`): its plain sentence first, no cold check, past questions after the teaching. On every visit the word list follows the intuition, on the authored name step or after the first teaching block for older flows. Flat lessons teach the core before the word list and the ungraded question preview. An interrupted first visit keeps its order until the saved lesson changes.
 - **Teacher board.** Everything on a slide is in sight at once: question, chain, contrast, rule, cue, trap. Holding the answer back is a switch the student may turn on.
 - **Timed paper.** The running mock is data (`core/session.js`) in `prefs.mockRun`, so a closed tab can go on. Times go to `core/pacing.js`. The menus step aside; the pencil is in its top bar.
-- **Drawing on the page.** `shared/writing.js` does it. `NHWriting.pencil()` gives the older sites the same button. Keys: D to draw, F to focus on the question.
+- **Drawing on the page.** `shared/writing.js` is a lightweight synchronous stub (Focus mode, `D`/`F` precedence, `NHWriting.pencil()`). On first activation it lazily loads `shared/writing-studio.js`, a document-space vector annotation studio (pass-through cursor, pen, highlighter, arrow, box, inline text, object eraser, 5 semantic token swatches, undo/redo, clear, drag/collapse, mobile bottom dock).
 - **Saving for offline.** `app.saveOffline` keeps the pages and questions. After an update of the site a saved exam is topped up on its own.
 - **Two tabs.** The store compares before each save and merges what another tab wrote; `store.watch(window)` redraws where nothing is half done.
 - **The exam date** is `manifest.exams[x].examDate`, or the one a student types (`prefs.examDates`). Days are counted in the device's time zone. Inside 48 hours Panic comes first.
@@ -90,7 +90,11 @@ The hub uses the catalog directory for visits and the subject-exam ID for ordina
 
 ## Revision
 
-Cards show curated notes first and keep extra traps and methods in a disclosure. Quick slides loads the board on demand. Flashcards uses an authored deck or labels formula cards with their count. Open card links stay in the same topic. Both note and formula cards drill only their own study questions, even after reveal. If none are available the card says so.
+The topic Cheat sheet is a single unified Revision Studio merging `cheat-data.js` cards with matching `teacher.js` board slides (joined by concept/section without dropping either). It offers a `List | Slide` layout switch (keeping `#topic/:id/teacher` for `Slide`), a unified `Hide answers` toggle, and `Flashcards` (due count shown when applicable). Open card links stay in the same topic. Both note and formula cards drill only their own study questions, even after reveal. If none are available the card says so.
+
+## Prerequisite maps
+
+`core/topicmap.js` renders hand-placed `manifest.conceptMap` layouts when supplied, or computes deterministic layered DAG layouts (`autoLayout`) with curved connectors for edge-only graphs loaded from `shared/topic-graphs.js`. All 20 End Term courses render `"How the topics connect"` with interactive upstream/downstream path highlighting on tap.
 
 ## First visit
 

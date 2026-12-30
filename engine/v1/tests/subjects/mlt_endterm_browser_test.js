@@ -404,7 +404,7 @@ const MATHS = `(function(){var m=document.getElementById('nh-main'),raw='',n;
       return !!drawer && !drawer.open && drawer.querySelectorAll("li").length >= t.remember.traps.length && !!drawer.querySelector("table");
     })()`), "the counted drawer starts closed with extra traps and methods");
   });
-  ok(await ev(`document.querySelectorAll('.nh-tabs').length===1 && document.querySelectorAll('.nh-tabs a').length===4 && document.querySelector('.nh-sheet-views [aria-current]').textContent==='Cards'`), "four tabs with Cards selected");
+  ok(await ev(`document.querySelectorAll('.nh-tabs').length===1 && document.querySelectorAll('.nh-tabs a').length===3 && document.querySelector('.nh-sheet-views [aria-current]').textContent==='List'`), "three tabs with List selected");
   ok(await ev(`document.querySelectorAll('#nh-main [data-card^="et-regression:"]').length`) >= 5 && await ev(`document.querySelectorAll('#nh-main .nh-bc-note[data-kind=trap]').length`) >= 5, "Cheat sheet has the topic's cards, and their traps");
   ok(/If the question says/.test(await text()), "Cheat sheet has the first moves");
 

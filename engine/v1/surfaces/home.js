@@ -1,9 +1,7 @@
 /* Home (#home, #exam/<key>): any quiet prompts for today, what the exam holds and how long is left, three ways in (24h Panic, Today,
- * a 15-minute sprint), the paper scoreboard, the topic map when the subject has one (a tap says what to learn first), a card per
- * topic, the study toolkit, marks by topic, and which paper asked what (each square opens those questions).
- * The first paint needs no topic file: it comes from the manifest, the generated counts and the saved state (M-2.1). The prompts, the
- * scoreboard (once a past question has been answered) and the topics x paper table need the questions; they are filled in after the page is up.
- * The exam switcher is in the course rail (boot.js), not here. */
+ * a 15-minute sprint), the compact 2-tile Exam Intelligence row (PYQ Proof + PYQ Analysis, zero pack fetches), the prerequisite map,
+ * earlier-week recap chips, and a card per topic. Heavy charts and the Topics × paper matrix live on #analysis so #home stays fast and
+ * calm. The scoreboard renders when topic packs are already loaded in memory (no eager full-exam fetch on #home). */
 (function (root, factory) {
   "use strict";
   if (typeof module === "object" && module.exports) module.exports = factory(n => require("../core/" + n + ".js"), n => require("./_" + n + ".js"));
@@ -23,13 +21,6 @@
     const pace = d > 0 && left > 0 ? ", about " + Math.ceil(left / d) + " past questions a day to finish them" : "";
     return "<b>" + (d === 0 ? "Today" : R.plural(d, "day") + " left") + "</b> until " + esc(info.label) + pace + ".";
   }
-  function blocks(app, exam) {
-    const E = (app.data.counts.exams || {})[exam], info = (app.manifest.exams || {})[exam];
-    if (!E || !E.blocks || !info || !info.newWeeks || !info.newWeeks.length) return "";
-    const keys = Object.keys(E.blocks);
-    if (!keys.length) return "";
-    return '<p class="nh-facts">Past-paper marks by block of weeks: ' + keys.map(k => "weeks " + esc(k.replace("-", " to ")) + ": " + R.fmt(E.blocks[k])).join(" · ") + ". This describes our question bank, not official exam weight.</p>";
-  }
   /** the one thing to do next: the first lesson not read yet, in the order of the topics; then the first topic whose past questions are not done */
   function nextUp(app, st, exam, built) {
     const read = (m, s) => Object.prototype.hasOwnProperty.call(st.read || {}, S.readKey(m.id, s.id)), no = m => S.examTopics(app.manifest, exam).indexOf(m) + 1 + ". " + R.plain(m.short || m.name), started = Object.keys(st.read || {}).length > 0 || S.answers(st, { exam }).length > 0;
@@ -40,11 +31,37 @@
     }
     return built.length ? { href: app.href("mock"), started, what: "Sit a timed paper", more: "Every topic is done. See how it holds together." } : null;
   }
+  function proofTile(app, exam, asked) {
+    const coming = (app.manifest.coming || []).includes("proof");
+    if (!asked || coming) return "";
+    const b = app.data.backtest;
+    const ok = b && Array.isArray(b.items) && b.items.length > 0 && (!b.exam || b.exam === exam);
+    let bar = "", sub = "How earlier papers matched the newest one.";
+    if (ok) {
+      const items = b.items, total = items.reduce((a, i) => a + (+i.marks || 0), 0) || 1, by = {};
+      items.forEach(i => { const k = ["direct", "twist", "multi", "new"].includes(i.cat) ? i.cat : "new"; by[k] = (by[k] || 0) + (+i.marks || 0); });
+      const matched = total - (by.new || 0);
+      bar = '<span class="nh-proofbar nh-proofbar-sm" aria-hidden="true">' + ["direct", "twist", "multi", "new"].filter(k => by[k] > 0).map(k => '<i data-cat="' + k + '" style="flex-grow:' + by[k] + '"></i>').join("") + "</span>";
+      sub = S.pct(matched, total) + "% of newest paper matched earlier ones.";
+    }
+    return '<a class="nh-intel-card" href="' + esc(app.href("proof")) + '"><span class="nh-intel-top">' + U.icon("proof") + '<b>PYQ Proof</b></span>' + bar + '<span class="nh-intel-sub">' + esc(sub) + "</span></a>";
+  }
+  function analysisTile(app, exam, rows, asked) {
+    if (!asked) return "";
+    const E = (app.data.counts.exams || {})[exam] || {}, papers = (E.papers || []).length;
+    const P = S.panicRanking(rows, 0.8);
+    const sub = P.cut + " of " + rows.length + " topics carry 80% of marks" + (papers ? " · " + papers + " papers" : "") + ".";
+    return '<a class="nh-intel-card" href="' + esc(app.href("analysis")) + '"><span class="nh-intel-top">' + U.icon("sheet") + '<b>PYQ Analysis</b></span><span class="nh-intel-sub">' + esc(sub) + "</span></a>";
+  }
   const action = (href, cls, name, text, icon) => '<a class="nh-act ' + cls + '" href="' + esc(href) + '">' + U.icon(icon) + '<b>' + esc(name) + "</b><span>" + esc(text) + "</span></a>";
 
   return {
     routes: ["home", "exam"],
-    need: ctx => (ctx.app.art ? ctx.app.art() : null),
+    need: ctx => Promise.all([
+      ctx.app.art ? ctx.app.art() : null,
+      ctx.app.graphs ? ctx.app.graphs() : null,
+      ctx.app.loadData && !(ctx.app.manifest.coming || []).includes("proof") ? ctx.app.loadData("js/data/backtest.js").catch(() => null) : null
+    ]),
     /** @returns {{title: string, html: string, mount: function(Element): function(): void}} */
     render(ctx) {
       const app = ctx.app, exam = ctx.exam, st = ctx.state, man = app.manifest, info = (man.exams || {})[exam];
@@ -62,7 +79,10 @@
       if (next.length) top += '<p class="nh-sub">Most worth a look next: ' + next.map(w => esc(app.data.conceptName(w.topic, w.concept))).join(", ") + ".</p>";
       h += T.cover({ name: app.artName(), kicker: man.subject || name, title: (name + " " + label).trim() + " study guide", html: top, next: nextUp(app, st, exam, built) });
       h += C.marksRule(man, app.data.counts, app.data.toc, st, exam);
-      h += '<div class="nh-actions">' + action(app.href("panic"), "nh-act-panic", "24h Panic", "Exam tomorrow? Start here.", "panic") + action(app.href("today"), "nh-act-today", "Today's plan", "What to study today, in order.", "today") + (asked ? action(app.href("sprint"), "nh-act-sprint", "15-minute sprint", "Six questions from your weak spots.", "sprint") : "") + "</div></section>";
+      h += '<div class="nh-actions">' + action(app.href("panic"), "nh-act-panic", "24h Panic", "Exam tomorrow? Start here.", "panic") + action(app.href("today"), "nh-act-today", "Today's plan", "What to study today, in order.", "today") + (asked ? action(app.href("sprint"), "nh-act-sprint", "15-minute sprint", "Six questions from your weak spots.", "sprint") : "") + "</div>";
+      const intel = proofTile(app, exam, asked) + analysisTile(app, exam, rows, asked);
+      if (intel) h += '<div class="nh-intel" role="region" aria-label="Exam intelligence">' + intel + "</div>";
+      h += "</section>";
       if (exam === "et" && info?.status === "ready") {
         const clock = app.examClock(exam);
         if (clock.state === "undated") h += U.dateForm(app, exam, label, clock, false);
@@ -71,42 +91,25 @@
 
       h += C.conceptMap(app, st, exam);
       const earlier = built.filter(m => m.prior && m.recap);
-      if (earlier.length) h += '<details class="nh-fold nh-recap-links"><summary>Recap earlier weeks</summary><nav class="nh-row" aria-label="Earlier topics">'
-        + earlier.map(m => '<a class="nh-btn" href="' + esc(app.href("topic.recap", { id: m.id })) + '">' + esc(m.short || m.name) + '</a>').join("") + '</nav></details>';
+      if (earlier.length) h += '<nav class="nh-recap-strip" aria-label="Recap earlier weeks"><span class="nh-micro">Recap earlier weeks</span>'
+        + earlier.map(m => '<a class="nh-chip" href="' + esc(app.href("topic.recap", { id: m.id })) + '">' + esc(m.short || m.name) + "</a>").join("") + "</nav>";
       h += built.length ? '<h2>Topics</h2><ul class="nh-tcs nh-topics">' + built.map(m => U.topicCard(app, m, st, exam)).join("") + "</ul>" + (later ? '<p class="nh-facts">' + R.plural(later, "more topic") + " will be added here.</p>" : "") : U.empty("No topics for this exam yet.");
       if (app.data.refreshers.length) h += '<h2>Short refreshers</h2><ul class="nh-list">' + app.data.refreshers.map(r => '<li><b>' + esc(r.title) + "</b><br><span class=\"nh-muted\">" + R.inline(r.summary || "") + "</span>" + (r.upgradesTo && S.isReady(app.data.topicMeta(r.upgradesTo)) ? ' <a href="' + esc(app.href("topic", { id: r.upgradesTo })) + '">Read the full lesson</a>' : "") + "</li>").join("") + "</ul>";
-      const chart = C.bars(rows.map(r => ({ name: r.name, marks: r.marks, pyqs: r.pyqs, href: U.topicHref(app, r.id) })));
-      if (chart) h += "<h2>Marks by topic</h2>" + chart + blocks(app, exam);
-      if (asked && !(man.coming || []).includes("proof")) h += '<p><a href="' + esc(app.href("proof")) + '">PYQ Proof</a> · See which ideas from the newest paper appeared before.</p>';
-      h += '<section data-r="heat"></section>';
 
       return {
         title: man.subject || "Course", html: h,
         mount(root) {
           U.bindScope(root, app);
           U.bindDate(root, app, exam);
-          const host = root.querySelector('[data-r="heat"]');
-          let alive = true, seen = null;
           const stopPrompts = N.mountPrompts(app, root.querySelector('[data-r="prompts"]'), exam);
           const board = root.querySelector('[data-r="score"]');
-          /* the scoreboard waits for a first answer: a column of zeros says nothing, and a first visit fetches no questions */
-          if (board && asked && S.answers(st, { exam, pyq: true }).length) app.ensureExam(exam).then(() => { if (alive) board.innerHTML = N.scoreboard(app, exam); }, () => { /* extra, like the table below */ });
-          C.bindMap(root, app, exam);
-          const draw = () => app.ensureExam(exam).then(() => {
-            if (!alive) return;
-            const m = C.paperMatrix(rows, (app.searchable || app.pyqsFor)(null, exam), 12);
-            const table = C.heatTable(m, id => U.topicHref(app, id), (id, paper) => app.href("paper.topic", { paper, id }));
-            if (table) host.innerHTML = "<h2>Topics × paper (marks)</h2>" + table + '<p class="nh-facts">Tap a square to open exactly those questions. A stronger colour means more marks from that topic in that paper. It shows what was asked before, not what will be asked.</p>';
-          }, () => { /* the table is extra: without the questions the page is still whole */ });
-          /* it needs every question pack, so they are fetched only when the student scrolls near the table */
-          if (host && asked) {
-            if (typeof IntersectionObserver !== "function") draw();
-            else {
-              seen = new IntersectionObserver(list => { if (list.some(e => e.isIntersecting)) { seen.disconnect(); draw(); } }, { rootMargin: "600px 0px" });
-              seen.observe(host);
-            }
+          /* show the scoreboard only when questions are already in memory: never trigger a full-exam pack fetch on #home */
+          if (board && asked && S.answers(st, { exam, pyq: true }).length) {
+            const loaded = (app.pyqsFor && app.pyqsFor(null, exam)) || [];
+            if (loaded.length) board.innerHTML = N.scoreboard(app, exam);
           }
-          return () => { alive = false; stopPrompts(); if (seen) seen.disconnect(); };
+          C.bindMap(root, app, exam);
+          return () => { stopPrompts(); };
         }
       };
     }
