@@ -46,7 +46,7 @@ A data file calls `APP.registerTopic(id, topic)`, `patchTopic`, `registerPack(ex
 | `#home`, `#exam/<exam>`, `#today` | `home.js`, `today.js` | cover, one next step, topic map and cards; the day's plan from the exam date |
 | `#topic/<id>` and `/lesson/<section>`, `/teacher`, `/pyqs`, `/test`, `/revise` | `topic.js` | Three tabs: Lessons, PYQs (with `Quick 5-Q check` keeping `/test`), and Cheat sheet (both `/teacher` and `/revise/flashcards` redirect to `/revise`). `/sub/<sub>`, `#pyq/<id>` and `#class/<token>` are answered here too |
 | `#upsolve`, `#upsolve/<topic>` | `upsolve.js` | original harder problems, when `manifest.upsolve` is set |
-| `#practice`, `#mock`, `#mistakes`, `#sprint`, `#tonight`, `#paper/<paper>` | `practice.js`, `mock.js`, `mistakes.js`, `run.js` | past questions chosen, timed, repeated |
+| `#practice`, `#mock`, `#mistakes`, `#sprint`, `#tonight`, `#paper/<paper>`, `#paper/<paper>/all` | `practice.js`, `mock.js`, `mistakes.js`, `run.js` | past questions chosen, timed, repeated |
 | `#panic`, `#analysis`, `#cheat`, `#proof`, `#pinned`, `#glossary` | same names | last days and exam intelligence: 24h Panic, PYQ Analysis, cheat sheet, PYQ Proof, pins, terms |
 | `#search`, `#settings`, `#share/<token>`, `#pack` | same names | search (`/` or ⌘K opens it over any page), settings and backup, shared lists, a question pack kept as a file |
 | `#plan`, `#things`, `#traps`, `#coverage`, `#examday` | `MOVED` in `boot.js` | redirected cleanly to `#today`, `#cheat`, `#panic`, and `#analysis`; unknown hashes render `stub.js` |
@@ -68,6 +68,8 @@ Without packs (`npm run build:oss`) the routes that need past questions are not 
 - **Saving for offline.** `app.saveOffline` keeps the pages and questions. After an update of the site a saved exam is topped up on its own.
 - **Two tabs.** The store compares before each save and merges what another tab wrote; `store.watch(window)` redraws where nothing is half done.
 - **The exam date** is `manifest.exams[x].examDate`, or the one a student types (`prefs.examDates`). Days are counted in the device's time zone. Inside two weeks, Home, the topic map and the top bar's first step start with the topic that carried the most past marks (`startOrder` in `core/select.js`). Inside 48 hours Panic comes first.
+- **Past papers.** The course home lists every paper newest first, from the counts alone; each opens whole, in question order (`#paper/<paper>/all`). A reserved paper is labelled as the student's mock and opens behind the same keep-it-unseen question as its paper page.
+- **24h Panic** opens with the top topics, the formulas and the traps, with a button to each part; the exam-day checklist waits at the end until the last day.
 - **Send this question.** An answered or revealed past question offers it, with the label the card prints and the question's own link, through the site's Share where the page has it. A reserved question never offers it.
 - **The newest paper** stays unseen until a mock or the student opens it (`prefs.latestOpen`).
 - **Plug-ins** (`core/plugins.js`) add block types, player canvases, badges and data checks, and nothing else.

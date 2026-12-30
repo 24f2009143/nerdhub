@@ -165,8 +165,8 @@ const WANT = { pdsa: [40, 30], mlt: [20, 5], mad1: [16, 16], mlf: [70, 35], java
       ok(o.cols === cols, "columns " + o.cols + " wanted " + cols);
       ok(Math.max(...o.h) <= (width < 640 ? 380 : 520), "cards are compact: " + o.h);
       if (width === 1280) { ok(o.bottom <= 1.75 * height, "all five cards within one short scroll: bottom " + o.bottom); ok(o.art <= height, "first row's drawings and names on the first screen: " + o.art); }
-      ok(o.drawn === (width < 640 ? 0 : destinations.size), "one full-size drawing per subject, a small one on a phone: " + o.drawn);
-      if (width < 640) ok(o.bottom <= 3.25 * height, "a phone shows every course, each with its drawing, in little over three screens: " + o.bottom);
+      ok(o.drawn === (width < 640 ? 0 : destinations.size), "one full-size drawing per subject, none on a phone: " + o.drawn);
+      if (width < 640) ok(o.bottom <= 3.25 * height, "a phone shows every course in little over three screens: " + o.bottom);
       if (o.bar) ok(await ev("Array.from(document.querySelectorAll('.db-resume__text')).every(e=>e.scrollWidth<=e.clientWidth && e.scrollHeight<=e.clientHeight)"), "Resume shows the full subject and destination");
       ok(!o.small, o.small + " links under 40px tall");
       ok(o.bg === PAPER[scheme], "theme background " + o.bg);
@@ -209,7 +209,11 @@ const WANT = { pdsa: [40, 30], mlt: [20, 5], mad1: [16, 16], mlf: [70, 35], java
   await ev("localStorage.removeItem('nerdhub:hub:v1')");
   where = "opened, nothing answered"; await view(1280, "dark");
   await ev(`(localStorage.setItem('nerdhub:visit:mad1',JSON.stringify({hash:'#topic/web-arch',at:Date.now()})),window.dispatchEvent(new Event('storage')),true)`);
-  ok(await quiet(), "a visit alone shows nothing");
+  const back = await ev("[(document.getElementById('db-resume-go')||{getAttribute:function(){return null}}).getAttribute('href'),document.getElementById('db-resume').textContent,[].every.call(document.querySelectorAll('.card__done,.card__meter'),function(e){return e.hidden})]");
+  ok(back[0] === "/mad1/#topic/web-arch" && /MAD 1/.test(back[1]) && back[2], "a screen opened and left is a way back, with no progress claimed: " + back);
+  await ev(`(localStorage.setItem('nerdhub:visit:mad1',JSON.stringify({hash:'#home',at:Date.now()})),window.dispatchEvent(new Event('storage')),true)`);
+  ok(await quiet(), "a course home alone shows nothing");
+  await ev("localStorage.removeItem('nerdhub:visit:mad1')");
 
   /* ---------- seeded ---------- */
   where = "seeded"; await view(1280, "dark");

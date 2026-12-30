@@ -94,7 +94,7 @@ mark { background: var(--nh-highlight); color: var(--nh-ink); padding: 0 .1em; }
 .nh-search span { overflow: hidden; text-overflow: ellipsis; }
 /* squeezed by a long top bar, it shows its icon alone rather than a letter or two of its words */
 .nh-top > .nh-search { container-type: inline-size; }
-@container (max-width: 150px) { .nh-search span, .nh-search kbd { display: none; } }
+@container (max-width: 150px) { .nh-search span, .nh-search kbd { display: none; } .nh-search .nh-ic { margin-inline: auto; } }
 @container (max-width: 210px) { .nh-search kbd { display: none; } }
 .nh-search kbd { margin-left: auto; }
 .nh-search .nh-ic { width: 17px; height: 17px; }
@@ -432,6 +432,8 @@ html[data-quick="on"] .nh-deep, html[data-quick="on"] .nh-co-analogy, html[data-
 .nh-check .nh-timer { min-width: 4.5em; text-align: right; }
 .nh-lock-note { margin: 0 0 1.4em; }
 .nh-panic[data-locked="true"] [data-new] { display: none; }
+.nh-jumps { margin: 0 0 1.2em; }
+.nh-panic [id^="nh-p-"] { scroll-margin-top: calc(var(--nh-top) + 32px); }
 .nh-cover { margin: 0 0 1.4em; font-family: var(--nh-font-ui); }
 .nh-cover .nh-meter { height: 10px; border-radius: 5px; margin: 6px 0; }
 .nh-doneline { display: inline-flex; align-items: center; gap: 8px; min-height: 32px; }
@@ -2527,3 +2529,11 @@ html .nh-revision .nh-idea, html .nh-cheat-slides .nh-idea { margin: 0; padding:
   .nh-moves .nh-look-res { grid-column: 1; }
 }
 @media (max-width: 520px) { .nh-intel { grid-template-columns: minmax(0, 1fr); } }
+
+/* the course home's past papers: a date and its marks to a tile, and the mock marked by the way-on colour */
+.nh-paperlist { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 150px), 1fr)); gap: 8px; list-style: none; margin: 0 0 12px; padding: 0; }
+.nh-paperlist li { margin: 0; }
+.nh-paperlist a.nh-chip { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 2px; width: 100%; min-height: 52px; padding: 8px 12px; border-radius: var(--r-sm); text-decoration: none; }
+.nh-paperlist span { color: var(--nh-muted); font-size: var(--nh-t1); }
+.nh-paperlist a[data-mock] { border-color: var(--nh-accent); background: var(--nh-accent-soft); }
+.nh-paperlist a[data-mock] span { color: var(--nh-ink); font-weight: 700; }

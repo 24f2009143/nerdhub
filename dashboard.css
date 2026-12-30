@@ -100,13 +100,12 @@ a.card__exam:hover { background: var(--nh-on); }
 .card__pin[aria-pressed="true"] { color: var(--nh-text-dim); }
 .card__pin[aria-pressed="true"]::before { background: var(--nh-accent); box-shadow: none; }
 
-/* a phone shows each course's drawing on a lower plate, without its caption, so the list stays a short scroll */
+/* a phone leaves out the drawings and their captions, so twenty courses stay a short scroll */
 @media (max-width: 639px) {
   .card__facts { text-wrap: balance; }
   .hub-levels { margin-bottom: 12px; }
   .cards { gap: 12px; }
-  #subjects .card__plate { height: 138px; }
-  #subjects :is(.card__fig, .card__line) { display: none; }
+  #subjects :is(.card__plate, .card__fig, .card__line) { display: none; }
   .card__facts { margin-top: 10px; margin-bottom: 12px; }
   .card__actions { gap: 4px 6px; }
   .card__actions a:not(.card__go) { font-size: 0.76rem; letter-spacing: -0.01em; }

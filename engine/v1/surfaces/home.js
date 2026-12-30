@@ -52,6 +52,24 @@
   }
   const action = (href, cls, name, text, icon) => '<a class="nh-act ' + cls + '" href="' + esc(href) + '">' + U.icon(icon) + '<b>' + esc(name) + "</b><span>" + esc(text) + "</span></a>";
 
+  const PAPERS_SHOWN = 6;
+  /* every paper by date, newest first, from the counts alone (no question is loaded here). The reserved ones are the student's mock:
+   * named, so they can be found when wanted, and behind the paper page's own "keep it unseen" question. */
+  function papersHtml(app, exam) {
+    const index = (((app.data.counts || {}).exams || {})[exam]) || {}, marks = index.paperMarks || {};
+    const papers = S.papersOf((index.papers || []).map(paper => ({ paper })));
+    if (!papers.length) return "";
+    const kept = app.protectedPapers ? app.protectedPapers(exam) : [];
+    const item = p => {
+      const mock = kept.includes(p.paper);
+      return '<li><a class="nh-chip"' + (mock ? " data-mock" : "") + ' href="' + esc(app.href("paper.topic", { paper: p.paper, id: "all" })) + '"><b>' + esc(p.paper) + "</b> <span>"
+        + (mock ? "your mock" : marks[p.paper] ? R.fmt(marks[p.paper]) + " marks" : "") + "</span></a></li>";
+    };
+    const list = some => '<ul class="nh-paperlist">' + some.map(item).join("") + "</ul>";
+    return '<section class="nh-papers"><h2>Past papers</h2><p class="nh-sub">Newest first, each in question order.' + (kept.length ? " Sit your mock before you read its questions anywhere." : "") + "</p>" + list(papers.slice(0, PAPERS_SHOWN))
+      + (papers.length > PAPERS_SHOWN ? '<details class="nh-fold"><summary>Older papers <span class="nh-small nh-muted">' + (papers.length - PAPERS_SHOWN) + "</span></summary>" + list(papers.slice(PAPERS_SHOWN)) + "</details>" : "") + "</section>";
+  }
+
   return {
     routes: ["home", "exam"],
     need: ctx => Promise.all([
@@ -98,6 +116,7 @@
       const earlier = built.filter(m => m.prior && m.recap);
       if (earlier.length) h += '<nav class="nh-recap-strip" aria-label="Recap earlier weeks"><span class="nh-micro">Recap earlier weeks</span>'
         + earlier.map(m => '<a class="nh-chip" href="' + esc(app.href("topic.recap", { id: m.id })) + '">' + esc(m.short || m.name) + "</a>").join("") + "</nav>";
+      h += papersHtml(app, exam);
       h += built.length ? '<h2>Topics</h2><ul class="nh-tcs nh-topics">' + built.map(m => U.topicCard(app, m, st, exam)).join("") + "</ul>" + (later ? '<p class="nh-facts">' + R.plural(later, "more topic") + " will be added here.</p>" : "") : U.empty("No topics for this exam yet.");
       if (app.data.refreshers.length) h += '<h2>Short refreshers</h2><ul class="nh-list">' + app.data.refreshers.map(r => '<li><b>' + esc(r.title) + "</b><br><span class=\"nh-muted\">" + R.inline(r.summary || "") + "</span>" + (r.upgradesTo && S.isReady(app.data.topicMeta(r.upgradesTo)) ? ' <a href="' + esc(app.href("topic", { id: r.upgradesTo })) + '">Read the full lesson</a>' : "") + "</li>").join("") + "</ul>";
 

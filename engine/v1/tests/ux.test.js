@@ -343,3 +343,39 @@ test("top-nav Cheat sheet loads teacher board slides and renders unmatched slide
   assert.match(h, /data-card="t1:slide-1"[^>]*data-topic="t1"[^>]*data-pinned="0"/, "marks slide for topic and pin filtering");
   assert.equal((h.match(/KKT conditions/g) || []).length, 1, "does not duplicate slide");
 });
+
+test("the course home lists its papers newest first, naming a reserved one as the mock without showing a question", () => {
+  const app = makeApp();
+  app.data.counts.exams.e1.papers = ["2024 Mar 24", "2025 Aug 03"];
+  app.data.counts.exams.e1.paperMarks = { "2024 Mar 24": 2, "2025 Aug 03": 6 };
+  app.protectedPapers = () => ["2025 Aug 03"];
+  const h = surface("home").render(ctxFor(app, "#home")).html, list = h.slice(h.indexOf('class="nh-papers"'), h.indexOf("</section>", h.indexOf('class="nh-papers"')));
+  assert.ok(list.indexOf("2025 Aug 03") < list.indexOf("2024 Mar 24"), "newest first");
+  assert.ok(/data-mock href="[^"]*paper\/[^"]*\/all"><b>2025 Aug 03<\/b> <span>your mock/.test(list), list);
+  assert.ok(list.includes("<b>2024 Mar 24</b> <span>2 marks"), list);
+  assert.ok(!list.includes("PYQ "), "no question text");
+});
+test("#paper/<paper>/all is the whole paper in question order, and asks before opening a reserved one", () => {
+  const app = makeApp(), run = surface("run"), name = encodeURIComponent("2025 Aug 03");
+  const whole = run.render(ctxFor(app, "#paper/" + name + "/all"));
+  assert.ok(whole.title === "The 2025 Aug 03 paper" && whole.html.includes("3 questions") && whole.html.includes("What to solve first") && !whole.html.includes("on this topic"), whole.html);
+  app.protectedPapers = () => ["2025 Aug 03"];
+  app.reservedPapers = () => ["2025 Aug 03"];
+  const kept = run.render(ctxFor(app, "#paper/" + name + "/all"));
+  assert.ok(kept.html.includes('data-a="show"') && !kept.html.includes("data-slot") && kept.html.includes("Keep it unseen"), kept.html);
+});
+
+test("24h Panic leads with topics, formulas and traps, can be jumped about, and keeps the checklist last until the last day", () => {
+  const order = app => {
+    const h = surface("panic").render(ctxFor(app, "#panic")).html, at = text => h.indexOf(text);
+    return { h, topics: at('id="nh-p-topics"'), check: at('id="nh-p-check"'), jumps: at('aria-label="On this page"'), formulas: at('id="nh-p-formulas"'), traps: at('id="nh-p-traps"'), papers: at('id="nh-p-papers"') };
+  };
+  const early = order(makeApp({ examDate: "2026-12-20" }));
+  assert.ok(early.jumps > 0 && early.jumps < early.topics && early.topics < early.traps && early.traps < early.papers && early.papers < early.check, JSON.stringify([early.jumps, early.topics, early.traps, early.papers, early.check]));
+  assert.ok(early.formulas < 0 || (early.topics < early.formulas && early.formulas < early.traps), "formulas sit between topics and traps");
+  for (const id of early.h.match(/data-jump="[a-z]+"/g)) assert.ok(early.h.includes('id="nh-p-' + id.slice(11, -1) + '"'), id + " leads somewhere");
+  const app = makeApp();
+  app.examClock = () => ({ days: 1, state: "soon" });
+  const eve = order(app);
+  assert.ok(eve.check > eve.jumps && eve.check < eve.topics, "on the last day the checklist comes first");
+});
