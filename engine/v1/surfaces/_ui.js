@@ -397,5 +397,11 @@
     return "Upsolve " + (tried ? Math.min(tried, total) + "/" : "") + total;
   }
 
-  return { upsolveLabel, dateForm, bindDate, searchLog, questionBar, submitLabel, notice, empty, link, head, tabs, practiceHead, examChips, examSeg, examHead, icon, hueClass, ring, scopePill, bindScope, meter, stats, learnFirst, topicHref, topicCard, lessonFor, prep, mountQuestion, mountAll, slot, teacherFile, dialog, trap, setInert, fmtClock };
+  // Only an aggregate crosses into the optional, local receipt renderer.
+  function receiptButton(kind, count) {
+    if (!["Practice", "Sprint", "Mock"].includes(kind) || !Number.isSafeInteger(count) || count < 0) return "";
+    return '<button type="button" class="nh-btn ph-no-capture" data-receipt="' + kind + '" data-answered="' + count + '">Study receipt</button>';
+  }
+
+  return { receiptButton, upsolveLabel, dateForm, bindDate, searchLog, questionBar, submitLabel, notice, empty, link, head, tabs, practiceHead, examChips, examSeg, examHead, icon, hueClass, ring, scopePill, bindScope, meter, stats, learnFirst, topicHref, topicCard, lessonFor, prep, mountQuestion, mountAll, slot, teacherFile, dialog, trap, setInert, fmtClock };
 });

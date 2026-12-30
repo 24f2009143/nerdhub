@@ -294,7 +294,7 @@
               + (r.answered < qs.length ? ", " + (qs.length - r.answered) + " not answered" : "") + ". The ones you missed are in Mistakes.</div>"
               + '<div class="nh-row nh-gap">' + (r.wrong ? '<a class="nh-btn nh-btn-primary" href="' + esc(app.href("mistakes")) + '">Review your mistakes</a>' : '<button type="button" class="nh-btn nh-btn-primary" data-a="again">Take another timed paper</button>')
               + (r.wrong ? '<button type="button" class="nh-btn" data-a="again">Take another timed paper</button>' : "") + "</div>"
-              + receiptHtml(r.receipt)
+              + U.receiptButton("Mock", r.answered) + receiptHtml(r.receipt)
               + '<section class="nh-pacing" aria-labelledby="nh-pace-h"><h2 id="nh-pace-h">Pacing review</h2>'
               + (r.pace.enough ? '<p class="nh-sub">The paper allowed ' + esc(P.fmtMs(r.pace.allowedMs)) + " for " + R.plural(r.total, "mark") + ": about " + r.pace.secPerMark + " seconds a mark. You used " + esc(P.fmtMs(r.pace.usedMs)) + ".</p><ul class=\"nh-callouts\">" + r.pace.callouts.map(c => '<li data-kind="' + esc(c.kind) + '">' + esc(c.text) + "</li>").join("") + "</ul>" : '<p class="nh-sub">Not enough time was recorded to say anything useful about pacing.</p>')
               + '<p class="nh-small nh-muted">Times are kept on this device only. They are not part of your progress and are never synced.</p></section>'

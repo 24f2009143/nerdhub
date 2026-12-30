@@ -12,6 +12,16 @@ const { docs, roadmap } = require("../features/inventory");
 const clone = v => JSON.parse(JSON.stringify(v));
 const schema = load("schema");
 
+test("study receipts pass only a session kind and nonnegative integer to the renderer", () => {
+  const { receiptButton } = require("../../engine/v1/surfaces/_ui");
+  for (const kind of ["Practice", "Sprint", "Mock"]) {
+    assert.match(receiptButton(kind, 3), new RegExp('data-receipt="' + kind + '" data-answered="3"'));
+  }
+  assert.equal(receiptButton("secret", 5), "");
+  assert.equal(receiptButton("Mock", "<script>"), "");
+  assert.equal(receiptButton("Practice", -1), "");
+});
+
 test("ET placements replace legacy clips and bind lessons, languages, windows and notes", () => {
   const { prepare } = require("../banks/import-et-clips");
   const { addClips } = require("../banks/lib/et-clips");

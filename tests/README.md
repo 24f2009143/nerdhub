@@ -30,6 +30,13 @@ lists those suites as `NOT RUN`, with the command that makes it.
 
 The [End Term revision and map suite](pdsa-et_smoke_browser_check.js) opens PDSA revision directly, refreshes with a stale cached script, follows both old bookmarks and checks every End Term map at both widths in both themes. Pass `--shots <folder>` to keep screenshots locally.
 
+After a hybrid build, `node tests/studio_browser_test.js --shots /tmp/studio`
+checks the graph, maker panel, club, invitation frequency and receipt export.
+The disconnected configuration has no public total. The test supplies local
+HTTP and WebSocket fixtures for the same feed URL. Each snapshot has the shape
+`{"version":1,"currency":"INR","raised":100,"goal":500}`. Use increasing versions
+and whole currency units. The browser ignores older or malformed snapshots.
+
 The [feature validator](../tools/features/check.js) checks public intent on every run. With the pinned packs it also compares hybrid coverage. [Review procedure](../tools/features/README.md) describes the baseline and release evidence. Run the browser suites serially with `VERIFY_LANES=1 sh tools/verify-nerdhub.sh --fast`.
 
 ## The older subjects

@@ -21,6 +21,68 @@
   }
   if (subject) { note(); window.addEventListener("hashchange", note); window.addEventListener("nh-place", note); }
 
+  // On a course, only fetch the dialogs and receipt renderer after an explicit click.
+  if (document.querySelector("[data-studio]")) {
+    const studio = document.createElement("script");
+    studio.src = "/shared/studio.js";
+    document.head.appendChild(studio);
+  } else if (subject) {
+    const isHome = () => /^(?:#(?:home|hub|exam\/[a-z0-9-]+)?)?$/.test(location.hash) && !new URLSearchParams(location.search).has("pyq");
+    const key = "nh:studio:shown";
+    const interval = 5 * 86400000;
+    let offered = false;
+    const watcher = new MutationObserver(offer);
+
+    function offer() {
+      if (!isHome()) return;
+      const anchor = document.querySelector("#nh-root .nh-actions .nh-act-panic, #main .qstrip, #main #home-extra, #main #home-map");
+      if (!anchor) return;
+      watcher.disconnect();
+      if (document.querySelector(".studio-offer")) return;
+      try {
+        const now = Date.now(), last = Number(localStorage.getItem(key));
+        if (!offered && last <= now && now - last < interval) return;
+        localStorage.setItem(key, String(now));
+      } catch { /* No storage, show once in this document. */ }
+      offered = true;
+      const link = document.createElement("a");
+      link.dataset.studio = "";
+      link.className = "studio-offer";
+      link.href = "https://krishnbhagat.dev/first-run/";
+      link.style.cssText = "display:flex;align-items:center;min-height:44px;width:fit-content;max-width:100%;margin:8px 0;font-size:.88rem;text-underline-offset:3px";
+      link.textContent = "Keep It Weird · Meet the guy behind NerdHub ↗";
+      (anchor.closest(".nh-actions") || anchor).after(link);
+    }
+    function route() {
+      watcher.disconnect();
+      document.querySelector(".studio-offer")?.remove();
+      if (!isHome() || offered) return;
+      const root = document.querySelector("#nh-root, #main");
+      if (root) { watcher.observe(root, { childList:true, subtree:true }); offer(); }
+    }
+    window.addEventListener("hashchange", route);
+    route();
+
+    let loading = false;
+    function activate(event) {
+      const el = event.target.closest("[data-studio],[data-receipt]");
+      if (!el || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      if (loading) return;
+      loading = true;
+      const script = document.createElement("script");
+      script.src = "/shared/studio.js";
+      script.studioTrigger = el;
+      script.onload = () => document.removeEventListener("click", activate);
+      script.onerror = () => {
+        loading = false;
+        if (el.isConnected) el.textContent = "Offline · try again";
+      };
+      document.head.appendChild(script);
+    }
+    document.addEventListener("click", activate);
+  }
+
   /* 3. Founding Pass: one shared file for the pill, Share and invite codes. It makes no network request until someone opens it. */
   if (location.pathname.indexOf("/") === 0) {
     var fp = document.createElement("script");

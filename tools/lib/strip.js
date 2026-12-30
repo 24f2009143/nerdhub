@@ -73,9 +73,9 @@ function stripJs(src, name) {
 }
 
 /** Strings and url(...) are copied exactly. The spaces that go stand beside a brace, a semicolon or a comma, or after a colon, where they
- * mean nothing; a space before a colon or around + - and > stays, since it can. Line breaks stay too.
+ * mean nothing; a space before a colon or around + - and > stays, since it can. Keep line breaks except after a rule boundary or declaration separator.
  * @param {string} src @returns {string} */
 const stripCss = src => src.split(/("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|\/\*[\s\S]*?\*\/|url\([^"')]*\))/).map((part, i) => (i % 2 ? (part.startsWith("/*") ? "" : part) : part
-  .replace(/[ \t]*([{};,])[ \t]*/g, "$1").replace(/:[ \t]+/g, ":").replace(/;\s*\}/g, "}"))).join("").replace(/^[ \t]+|[ \t]+$/gm, "").replace(/\n{2,}/g, "\n").trim() + "\n";
+  .replace(/[ \t]*([{};,])[ \t]*/g, "$1").replace(/:[ \t]+/g, ":").replace(/;\s*\}/g, "}").replace(/([{};])\s*\n\s*/g, "$1"))).join("").replace(/^[ \t]+|[ \t]+$/gm, "").replace(/\n{2,}/g, "\n").trim() + "\n";
 
 module.exports = { stripJs, stripCss };

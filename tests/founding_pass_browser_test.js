@@ -230,10 +230,10 @@ class CDP {
       ok(mine.includes("inv=" + OWN) && !/utm_source/.test(mine) && mine.endsWith(hash) && !/sub=/.test(mine) && mine.includes(base), "signed-in share link is this page + #hash + ?inv, never ?sub: " + mine);
       await modalOpen();
       const ready = await ev("(function(){var c=document.querySelector('.fp-card');return {t:c.innerText,chips:c.querySelectorAll('.fp-chip').length,wa:(c.querySelector('[data-act=wa]')||{}).href||''}})()");
-      ok(ready.t.includes(OWN) && /Passes:\s*1\s*unused of 3 earned/.test(ready.t), "balance and code: " + ready.t.slice(0, 160));
-      ok(/This month:\s*2 \/ 3\s*subjects/.test(ready.t) && /All-Access Passes:\s*1/.test(ready.t), "month progress and All-Access count");
+      ok(ready.t.includes(OWN) && /Stamps:\s*1\s*unused of 3 earned/.test(ready.t), "balance and code: " + ready.t.slice(0, 160));
+      ok(/This month:\s*2 \/ 3\s*subjects/.test(ready.t) && /Collector badges:\s*1/.test(ready.t), "month progress and collector count");
       ok(ready.chips === P.SUBJECTS.length, "one chip per subject: " + ready.chips);
-      ok(ready.wa.startsWith("https://wa.me/?text=") && decodeURIComponent(ready.wa).includes("https://nerdhub.tech/?inv=" + OWN) && !/sub=|#/.test(decodeURIComponent(ready.wa).split("bank a Pass: ")[1] || "x#"), "WhatsApp link is the clean hub link: " + decodeURIComponent(ready.wa));
+      ok(ready.wa.startsWith("https://wa.me/?text=") && new URL(ready.wa).searchParams.get("text").endsWith("collector stamp: https://nerdhub.tech/?inv=" + OWN), "WhatsApp link is the clean hub link: " + decodeURIComponent(ready.wa));
       await ev("window.__copied=null;Object.defineProperty(navigator,'clipboard',{value:{writeText:function(t){window.__copied=t;return Promise.resolve()}},configurable:true});document.querySelector('[data-act=copy]').click();true");
       await settle(150);
       ok(await ev("window.__copied") === "https://nerdhub.tech/?inv=" + OWN, "dialog Copy link is the clean hub link: " + await ev("window.__copied"));

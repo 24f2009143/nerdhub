@@ -36,6 +36,7 @@
 <script defer src="/dashboard.js"></script>
 <script defer src="/search.js"></script>
 <script defer src="/pwa.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://nerdhub.tech/#website","url":"https://nerdhub.tech/","name":"NerdHub","creator":{"@id":"https://krishnbhagat.dev/#krishn"},"mainEntity":{"@id":"https://nerdhub.tech/#app"}},{"@type":"WebApplication","@id":"https://nerdhub.tech/#app","url":"https://nerdhub.tech/","name":"NerdHub","applicationCategory":"EducationalApplication","operatingSystem":"Web","isAccessibleForFree":true,"creator":{"@id":"https://krishnbhagat.dev/#krishn"}},{"@type":"Person","@id":"https://krishnbhagat.dev/#krishn","name":"Krishn Bhagat","url":"https://krishnbhagat.dev/","sameAs":["https://github.com/krishnbhagat"]}]}</script>
 </head>
 <body class="hub">
 <a class="nh-skip" href="#main">Skip to content</a>
@@ -51,13 +52,22 @@
 
 <main id="main">
   <div class="nh-wrap">
-    <section class="hub-intro" aria-labelledby="hub-title">
-      <h1 class="hub-title" id="hub-title">nerdhub</h1>
-      <p class="hub-sub">IITM BS End Term practice. Pick a subject or open its notes. Free, no sign-up.</p>
-      <p class="hub-links"><a href="/guide/">How to use nerdhub →</a><a href="/key-ledger/">Wrong official keys →</a><button type="button" class="nh-btn nh-btn--ghost db-install" id="db-install" hidden>Install app</button></p>
-    </section>
-
-    <button type="button" class="hub-find" aria-haspopup="dialog" aria-keyshortcuts="/ Control+k Meta+k"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>Search all subjects <kbd>/</kbd></button>
+    <div class="notebook">
+      <section class="cover" aria-labelledby="hub-title">
+        <div class="imprint">IIT Madras BS · Drop 01 <a href="https://krishnbhagat.dev/" data-maker>KB—001 ↗</a></div>
+        <h1 class="hub-title" id="hub-title">nerdhub</h1>
+        <p>20 subjects. Free practice. No sign-up.</p>
+        <button type="button" class="hub-find" aria-haspopup="dialog" aria-keyshortcuts="/ Control+k Meta+k"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>Search all subjects <kbd>/</kbd></button>
+      </section>
+      <details class="instrument">
+        <summary><span>Play with the&nbsp;</span>PDSA graph</summary>
+        <div class="graph-box">
+          <div class="graph-map"></div>
+          <p><span>Pick a destination from A</span> <output aria-live="polite"></output></p>
+        </div>
+      </details>
+      <a class="studio-strip" href="https://krishnbhagat.dev/first-run/" data-studio><strong>Keep It Weird</strong><span>Made by Krishn on an 8GB Mac.</span><span data-total class="studio-track" hidden><i></i></span><span>Backer Club ↗</span></a>
+    </div>
     <dialog class="hub-search" aria-label="Search all subjects">
       <div><input type="search" placeholder="Topic, lesson, board or PYQ" aria-label="Search all subjects" autocomplete="off" spellcheck="false" autofocus><button type="button">Close</button></div>
       <p role="status"></p>
@@ -358,6 +368,7 @@
         <!-- catalog:cards --><!-- end catalog:cards -->
     </ul>
 
+    <p class="hub-links"><a href="/guide/">How to use nerdhub →</a><a href="/key-ledger/">Wrong official keys →</a><button type="button" class="nh-btn nh-btn--ghost db-install" id="db-install" hidden>Install app</button></p>
     <p class="hub-tags nh-eyebrow"><a href="https://krishnbhagat.dev/#kb-001">KB-001</a> · IITM BS · Quiz 1, Quiz 2 and End term · <!-- catalog:tags -->PDSA · MLT · MAD 1 · MLF · Java · Maths 2 · Stats 1 · Maths 1 · Stats 2 · CT · DBMS · Python · TDS · SC · BA · BDM · English I · English II · MLP · MAD 2<!-- end catalog:tags --> · Notes · PYQ · Mock tests · PDSA OPPE</p>
 
     <p class="hub-note">Every study site works without signing in; progress stays in your browser. Sign in with Google to sync course progress across devices. OPPE drafts stay in this browser. <a href="/privacy.html">Privacy</a> · Report a mistake or ask for something: <a href="mailto:support@nerdhub.tech?subject=nerdhub%20feedback">support@nerdhub.tech</a></p>

@@ -26,6 +26,7 @@ test("stripping leaves strings, templates and regular expressions alone", () => 
   assert.equal(stripJs("  // only this\n  a;  // and this\n\n\n    b;\n"), "a;\nb;\n");
   assert.throws(() => stripJs("var a = 'open", "x.js"), /x\.js: a string does not end/);
   assert.equal(stripCss('/* a */\n  b { content: "/* c */"; }\n\n'), 'b{content:"/* c */"}\n');
+  assert.equal(stripCss('p {\n color: red;\n}\na:hover {\n content: "; }";\n}'), 'p{color:red}a:hover{content:"; }"}\n');
   /* only spaces that mean nothing go: not one in a string, before a colon, or around + and - */
   assert.equal(stripCss('a :hover, a > b { width: calc(1px + 2px); content: " ; } "; background: url(x; y), none; }'), 'a :hover,a > b{width:calc(1px + 2px);content:" ; } ";background:url(x; y),none}\n');
 });

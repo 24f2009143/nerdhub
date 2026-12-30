@@ -11,7 +11,7 @@
  *
  * Bump VERSION when a vendor file, font or icon changes, or when PRECACHE changes. */
 "use strict";
-var VERSION = "nerdhub-v43";
+var VERSION = "nerdhub-v44";
 var PREFIX = "nerdhub-";
 var NAV_WAIT = 3500;   /* a page that has not started arriving by then is answered from the saved copy, if there is one (slow data, a bad signal) */
 /* the hub and what every page shares, and nothing that grows with the number of subjects: a subject is saved as it is visited, or whole
@@ -22,6 +22,8 @@ var PRECACHE = [
   "/dashboard.js",
   "/search.js",
   "/pwa.js",
+  "/shared/studio.js",
+  "/shared/studio.css",
   "/shared/analytics.js",
   "/shared/founding-pass.js",
   "/shared/founding-pass.css",
@@ -199,7 +201,7 @@ function navigate(e, req, key) {
 
 self.addEventListener("fetch", function (e) {
   var req = e.request;
-  if (req.method !== "GET" || req.headers.has("range")) return;
+  if (req.method !== "GET" || req.headers.has("range") || req.cache === "no-store") return;
   if (new URL(req.url).pathname.indexOf("/e/") === 0) return;   /* the analytics proxy is never cached or intercepted */
   var url = ours(req.url);
   if (!url) return;

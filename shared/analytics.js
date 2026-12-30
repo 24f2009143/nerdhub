@@ -16,7 +16,7 @@
   var KEY = "phc_BN4so5twehKdfVxGS7acZmouUnbt99stmdeQZRojtvba";   /* PostHog project token: public and write-only; nothing loads without one */
   var REGION = "eu";            /* "eu" or "us" */
 
-  var REPLAY = 1;               /* every visit is recorded; this wins over the sampling set in the PostHog project */
+  var REPLAY = 0;               /* Keep replay off even if the project default changes. */
   var SCHEMA = 2;               /* bump when an event or property changes meaning */
   var IDLE = 30 * 60 * 1000;    /* a visit ends after this long with nothing happening */
 
@@ -326,6 +326,7 @@
       custom_campaign_params: ["inv", "sub", "pyq"],
       persistence: "localStorage+cookie",
       disable_surveys: true,
+      disable_session_recording: REPLAY === 0,
       enable_recording_console_log: false,   /* a console line can hold anything at all */
       session_recording: {
         sampleRate: REPLAY, blockSelector: ".nw-private", maskAllInputs: true,

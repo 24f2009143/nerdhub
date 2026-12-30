@@ -341,7 +341,7 @@
       st = display(nd, month); writeCache(st); busy = false; paint();
       note = gained ? { kind: "allaccess" } : { kind: "used", sub: sub };
       render();
-    }).catch(function (e) { busy = false; note = { kind: "err", text: e && e.message === "no pass" ? "You have no unused pass right now." : friendly(e) }; render(); });
+    }).catch(function (e) { busy = false; note = { kind: "err", text: e && e.message === "no pass" ? "You have no unused stamp right now." : friendly(e) }; render(); });
   }
   function signIn() {
     if (inApp()) { render(); return; }
@@ -379,7 +379,7 @@
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(function () { done(true); }, fallback); else fallback();
   }
   /* what a student sends a classmate, on WhatsApp and in the phone's share sheet */
-  function inviteText(code) { return "I'm using NerdHub for the IITM BS course material. Join with my code " + code + " using your IITM email and we both bank a Pass"; }
+  function inviteText(code) { return "I'm using NerdHub for the IITM BS course material. Join with my code " + code + " using your IITM email and we each get a collector stamp"; }
   function waLink(code) {
     var msg = inviteText(code) + ": " + hubLink(code);
     return "https://wa.me/?text=" + encodeURIComponent(msg);
@@ -407,7 +407,7 @@
     if (!pill) return;
     var v = fresh(st);
     pill.textContent = "Invites · " + (v ? v.passesEarned : 0) + "/" + MAX;
-    pill.setAttribute("aria-label", pill.textContent + " · Founding Pass");
+    pill.setAttribute("aria-label", pill.textContent + " · Founding Member");
     pill.hidden = !(v || pending() || solved() >= EARNED);
   }
   function recheck() { if (pill && pill.hidden) setTimeout(paint, 500); }   /* after the answer has been saved */
@@ -455,33 +455,33 @@
     return '<ul class="fp-chips" aria-label="Subjects">' + SUBJECTS.map(function (s) {
       var n = v.subjectPasses[s.key] || 0, inMonth = v.monthSubs.indexOf(s.key) >= 0;
       return '<li class="fp-chip' + (s.key === cur ? " is-cur" : "") + (inMonth ? " is-month" : "") + '"><span class="fp-chip__t">' + esc(s.label) + ' · ' + n + (inMonth ? ' <span class="fp-tick" title="Counts toward this month">✓</span>' : "") + "</span>"
-        + (canUse ? '<button type="button" class="fp-btn fp-btn--sm" data-use="' + s.key + '">Use a pass</button>' : "") + "</li>";
+        + (canUse ? '<button type="button" class="fp-btn fp-btn--sm" data-use="' + s.key + '">Add a stamp</button>' : "") + "</li>";
     }).join("") + "</ul>";
   }
   function body() {
-    var p = pending(), intro = "You’re early to NerdHub. Sign in with your IITM email to claim your invite code. Every classmate who joins with your code banks +1 Pass for both of you (up to " + MAX + "). Use a pass to unlock a subject, and unlock " + GOAL + " different subjects in one calendar month for an All-Access Pass. Everything here stays open.";
+    var p = pending(), intro = "You’re early to NerdHub. Sign in with your IITM email to claim your invite code. You and each classmate who joins with your code get a stamp (up to " + MAX + "). Collect stamps on " + GOAL + " different subjects in one calendar month for a collector badge. Everything here stays open.";
     var sync = '<p class="fp-small">Signing in also syncs your progress across devices. <a href="/privacy.html">Privacy</a></p>';
     var err = note && note.kind === "err" ? '<p class="fp-note fp-note--err" role="alert">' + esc(note.text) + "</p>" : "";
     var v = fresh(st);
-    if (phase === "loading") return '<p class="fp-p">Setting up your pass…</p>';
+    if (phase === "loading") return '<p class="fp-p">Loading your collection…</p>';
     if (user && !eligible && phase === "other") {
-      return '<p class="fp-p">Founding Passes are for IITM accounts (' + esc("@study.iitm.ac.in") + '). You are signed in as <b>' + esc(user.email) + '</b>. Your normal sync keeps working.</p>'
+      return '<p class="fp-p">Founding Member stamps are for IITM accounts (' + esc("@study.iitm.ac.in") + '). You are signed in as <b>' + esc(user.email) + '</b>. Your normal sync keeps working.</p>'
         + '<p class="fp-p">To join, switch to your IITM Google account.</p>' + err
         + '<div class="fp-row"><button type="button" class="fp-btn" data-act="switch">Use my IITM account</button></div>';
     }
     if ((phase === "ready" || (phase === "error" && v)) && v) {
       var mine = !!(user && eligible), bal = v.passesEarned - v.passesAllocated, head = "";
-      if (note && note.kind === "claimed") head = '<p class="fp-note fp-note--ok" role="status">You banked +1 Pass. Your code <b>' + esc(v.inviteCode) + '</b> is ready — share it with 3 classmates this month to unlock an All-Access Pass.</p>';
-      else if (note && note.kind === "allaccess") head = '<p class="fp-note fp-note--ok" role="status">That is ' + GOAL + ' different subjects this month. You earned an All-Access Pass.</p>';
-      else if (note && note.kind === "used") head = '<p class="fp-note fp-note--ok" role="status">Pass used on ' + esc(labelOf(note.sub)) + ".</p>";
+      if (note && note.kind === "claimed") head = '<p class="fp-note fp-note--ok" role="status">You got a stamp. Your code <b>' + esc(v.inviteCode) + '</b> is ready. Pick a subject to stamp.</p>';
+      else if (note && note.kind === "allaccess") head = '<p class="fp-note fp-note--ok" role="status">That is ' + GOAL + ' different subjects this month. You earned a collector badge.</p>';
+      else if (note && note.kind === "used") head = '<p class="fp-note fp-note--ok" role="status">Stamp added to ' + esc(labelOf(note.sub)) + ".</p>";
       else if (note && note.kind === "claimfail") head = '<p class="fp-note" role="status">That invite could not be used (it may be your own, or already claimed). Your own code is ready below.</p>';
-      else if (note && note.kind === "fresh" || v.passesEarned === 0) head = '<p class="fp-note fp-note--ok" role="status">Your code <b>' + esc(v.inviteCode) + '</b> is ready. When a classmate joins with it, you both bank +1 Pass.</p>';
+      else if (note && note.kind === "fresh" || v.passesEarned === 0) head = '<p class="fp-note fp-note--ok" role="status">Your code <b>' + esc(v.inviteCode) + '</b> is ready. When a classmate joins with it, you each get a stamp.</p>';
       var share = '<div class="fp-code"><span class="fp-code__l">Your code</span><b class="fp-code__v">' + esc(v.inviteCode) + '</b></div>'
         + '<div class="fp-row"><button type="button" class="fp-btn" data-act="copy">Copy link</button><a class="fp-btn fp-btn--wa" data-act="wa" href="' + esc(waLink(v.inviteCode)) + '" target="_blank" rel="noopener">Share on WhatsApp</a></div>';
       return head + err + share
-        + '<p class="fp-stat">Passes: <b>' + bal + "</b> unused of " + v.passesEarned + " earned (max " + MAX + ")</p>"
-        + '<p class="fp-stat">This month: <b>' + v.monthCount + " / " + GOAL + "</b> subjects → All-Access Pass</p>"
-        + '<p class="fp-stat">All-Access Passes: <b>' + v.allAccessPasses + "</b></p>"
+        + '<p class="fp-stat">Stamps: <b>' + bal + "</b> unused of " + v.passesEarned + " earned (max " + MAX + ")</p>"
+        + '<p class="fp-stat">This month: <b>' + v.monthCount + " / " + GOAL + "</b> subjects → collector badge</p>"
+        + '<p class="fp-stat">Collector badges: <b>' + v.allAccessPasses + "</b></p>"
         + chips(v, mine) + (offline ? '<p class="fp-small">Offline: showing what this device last saw.</p>' : "");
     }
     /* signed out, or the account could not be reached */
@@ -493,7 +493,7 @@
         + '<div class="fp-row"><button type="button" class="fp-btn" data-act="copylink">Copy link to open in Chrome / Safari</button></div></div>';
     }
     return '<p class="fp-p">' + esc(intro) + "</p>"
-      + (p ? '<p class="fp-note fp-note--ok" role="status">A classmate’s invite is saved. Sign in with your IITM email to bank +1 Pass for both of you.</p>' : "")
+      + (p ? '<p class="fp-note fp-note--ok" role="status">A classmate’s invite is saved. Sign in with your IITM email to get a stamp for each of you.</p>' : "")
       + err + guard
       + (inApp() ? "" : '<div class="fp-row"><button type="button" class="fp-btn" data-act="signin">Sign in with Google</button></div>')
       + sync;
@@ -501,7 +501,7 @@
   function render(first) {
     if (!overlay) return;
     overlay.innerHTML = '<div class="fp-card" role="dialog" aria-modal="true" aria-labelledby="fp-title" tabindex="-1">'
-      + '<button type="button" class="fp-x" data-act="close" aria-label="Close">×</button><h2 class="fp-h" id="fp-title">Founding Pass</h2>' + body() + "</div>";
+      + '<button type="button" class="fp-x" data-act="close" aria-label="Close">×</button><h2 class="fp-h" id="fp-title">Founding Member</h2>' + body() + "</div>";
     var card = overlay.firstChild;
     card.addEventListener("click", function (e) {
       var t = e.target.closest("[data-act],[data-use]"); if (!t) return;

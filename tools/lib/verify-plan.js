@@ -34,6 +34,7 @@ const quickSuites = s => files(s + "/tests").filter(f => PYTHON.test(f)).map(f =
 /* the suites over all sites: what each one is about, and how it is told to look at one subject only */
 const SYNC = /^shared\/(sync-core|exam-sync|progress-transfer)|^[a-z0-9]+\/js\/(sync|merge|firebase-config)\.js$/;
 const HUB = {
+  studio_browser_test: { on: /^(shared\/studio\.|assets\/js\/main\.js|engine\/v1\/surfaces\/(run|practice|mock)\.js|pwa\.js|index\.html|dashboard\.css)/, dist: true },
   // This suite builds both targets itself. Start in the original checkout so the
   // public copy is clean and the production build can resolve the pinned packs.
   analytics_test: { on: /^(functions\/|privacy\.html$|shared\/analytics\.js)/, dist: true },

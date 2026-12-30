@@ -6,6 +6,10 @@ the look, the topic map and `shared/`.
 This page is the contract as it is now. History is in `git log`; how things look is in `DESIGN.md`; the format of lessons and solutions is in
 `tools/banks/README.md`; how to test is in `tests/README.md`. `VERSION` in `boot.js` is raised on every engine change.
 
+## Local study receipts and First Run
+
+After a practice card, sprint or mock, the surface supplies only its session kind and answered count to the optional receipt view in `shared/studio.js`. Returning to a practice card cannot increase the count. The shared version omits the count. Neither version reads the question bank, account or saved answers. The only new local preference is the five-day invitation timestamp, outside study progress. No progress version or sync change.
+
 ## Starting a page
 
 `tools/lib/exam-pages.js` writes these pages; an exam marked `ownPage` in `catalog.json` has one written by hand.

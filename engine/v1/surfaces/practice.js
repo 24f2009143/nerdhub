@@ -32,7 +32,7 @@
     render(ctx) {
       const app = ctx.app, N = pool(app, ctx.exam);
       const html = U.practiceHead(app, "practice", "The question below is the one most worth your time right now. A wrong first try is not final: you get a second go, without the answer.", S.mistakeCount(ctx.state, { exam: "all" }))
-        + U.scopePill(app, ctx.exam) + (N.length ? '<div data-r="stage"></div><div data-r="card"></div><div class="nh-row" data-r="after" hidden><button type="button" class="nh-btn nh-btn-primary" data-a="next">Next question</button><span class="nh-small nh-muted" data-r="closure"></span></div>'
+        + U.scopePill(app, ctx.exam) + (N.length ? '<div data-r="stage"></div><div data-r="card"></div><div class="nh-row" data-r="after" hidden><button type="button" class="nh-btn nh-btn-primary" data-a="next">Next question</button><span class="nh-small nh-muted" data-r="closure"></span><span data-r="receipt"></span></div>'
           : U.notice("There are no practice questions for this exam yet."));
       return {
         title: "Practice", html,
@@ -51,6 +51,9 @@
             card.innerHTML = '<article class="nh-q" data-q="0"></article>';
             const finished = () => {
               after.hidden = false;
+              x.completed = true;
+              const receipt = after.querySelector?.('[data-r="receipt"]');
+              if (receipt) receipt.innerHTML = U.receiptButton("Practice", seen.filter(item => item.completed).length);
               /* chosen now, so the button can say what it leads to, and leads exactly there */
               if (at === seen.length - 1 && !queued) queued = choose();
               const n = at < seen.length - 1 ? seen[at + 1] : queued;

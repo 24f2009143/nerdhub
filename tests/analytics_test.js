@@ -122,7 +122,8 @@ async function engine({ go, ev, until, events, clear, hash, settle, click }) {
   const topic = "et-estimation";
   const section = await ev(`nhApp.ensureTopic('${topic}').then(function(){return nhApp.data.topics['${topic}'].sections.find(function(s){return (s.flow||[]).some(function(f){return f.recall})}).id})`);
   await ev(`(nhApp.markRead('${topic}','${section}'),true)`);
-  await clear(); await hash(`#topic/${topic}/lesson/${section}`); await has("lesson_started");
+  // A read lesson still teaches by default. Cold recall requires opting into the recall route.
+  await clear(); await hash(`#topic/${topic}/lesson/${section}/recall`); await has("lesson_started");
   const began = await first("lesson_started");
   ok(began.topic === topic && began.section === section && began.topic_id === topic && began.route_kind === "lesson" && began.already_read === true && began.has_cold_check === true && began.steps_total > 1 && began.lesson_no > 0, "lesson_started " + JSON.stringify(began));
   ok((await first("lesson_step_viewed")).step === 1, "the first step is told");
@@ -245,7 +246,7 @@ async function browser() {
     where = s;
     await go(`${SITE}/${s}/`); await until("!!window.__cfg", "SDK configured");
     ok(await ev('__cfg.session_recording.blockSelector === ".nw-private"'), "private writing tools excluded from replay");
-    ok(await ev("__cfg.session_recording.sampleRate === 1"), "every visit is recorded");
+    ok(await ev("__cfg.session_recording.sampleRate === 0 && __cfg.disable_session_recording"), "replay is disabled");
     const cfg = await ev("({h:__cfg.api_host,u:__cfg.ui_host,p:__cfg.person_profiles,m:__cfg.session_recording.maskAllInputs,s:__cfg.persistence,a:__cfg.autocapture,l:__cfg.capture_pageleave,c:__cfg.enable_recording_console_log,f:__cfg.capture_performance})");
     ok(cfg.h === "/e" && /^https:\/\/(eu|us)\.posthog\.com$/.test(cfg.u) && cfg.p === "identified_only" && cfg.m === true && cfg.s === "localStorage+cookie" && cfg.a && cfg.l && cfg.c === false && cfg.f.web_vitals === true && cfg.f.network_timing === false, "config " + JSON.stringify(cfg));
     await until("JSON.parse(sessionStorage.getItem('__ph')||'[]').some(function(x){return x[1].event==='subject_opened'})", "subject_opened");
