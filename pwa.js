@@ -48,6 +48,7 @@
   window.addEventListener("nh-cat", e => cat(e.detail));
   document.addEventListener("click", e => { if (/sign in/i.test(e.target.closest("#btn-sync")?.textContent)) cat("signin"); });
   function wake() {
+    if (!navigator.onLine) return;
     for (const on of ["click", "keydown"]) removeEventListener(on, wake, true);
     load("nudge");
   }
