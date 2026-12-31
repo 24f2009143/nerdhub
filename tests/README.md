@@ -30,7 +30,7 @@ lists those suites as `NOT RUN`, with the command that makes it.
 
 The [End Term revision and map suite](pdsa-et_smoke_browser_check.js) opens PDSA revision directly, refreshes with a stale cached script, follows both old bookmarks and checks every End Term map at both widths in both themes. Pass `--shots <folder>` to keep screenshots locally.
 
-After a hybrid build, `node tests/nudge_browser_test.js --shots /tmp/nudge` checks when the study nudge may speak, and `node tests/studio_browser_test.js --shots /tmp/studio`
+After a hybrid build, `node tests/nudge_browser_test.js --shots /tmp/nudge` checks when the study nudge may speak and the cat it leaves on the right edge, and `node tests/studio_browser_test.js --shots /tmp/studio`
 checks the graph, maker panel, separate backing slip, optional follow flow,
 zero-answer suppression, local seals and share-safe receipt export. The meter
 shows a goal until a public snapshot arrives. Both HTTP and WebSocket use

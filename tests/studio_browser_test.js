@@ -142,6 +142,22 @@ const shots = process.argv.includes("--shots") && process.argv[process.argv.inde
       await click(".studio-sheet input");
       assert.equal(await c.run("document.querySelector('.studio-paper').toDataURL()===window.expected"),true);
       await step("close");
+      // A closed Backer Club card waits as the cat on the right edge: tap it, get the card, get the sliders, and it returns.
+      await c.goto("/", "document.querySelector('.studio-strip')");
+      await c.run("localStorage.removeItem('nh:studio:backer');localStorage.setItem('nh:nudge:backer',JSON.stringify({n:1,at:Date.now()}));document.querySelector('h1').click()");
+      const perched = "(p=>p&&getComputedStyle(p).visibility==='visible')(document.querySelector('.nudge-perch'))";
+      await c.until(perched);
+      await click(".nudge-perch button");
+      await c.until("document.querySelector('.nudge[data-nudge=backer] .kbcat-says')?.textContent");
+      await snap("reopened-" + label);
+      await click(".nudge [data-studio]");
+      await c.until("document.querySelector('.studio-sheet[open] .studio-buckets')");
+      assert.ok(!await c.run(perched));
+      await step("close");
+      await c.until("document.querySelector('.kbcat-visit')");
+      assert.ok(!await c.run(perched), "one cat at a time");
+      await c.until("!document.querySelector('.kbcat-visit') && " + perched);
+      await snap("perch-" + label);
       // Keep fixtures isolated from the real study route and any production providers.
       await c.goto("/privacy.html","document.body");
       await c.run(`document.querySelectorAll('head style,head link[rel="stylesheet"]').forEach(el=>el.remove());

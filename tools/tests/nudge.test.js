@@ -5,17 +5,17 @@ const fs = require("node:fs"), path = require("node:path"), vm = require("node:v
 
 const box = { window: {} };
 vm.runInNewContext(fs.readFileSync(path.join(__dirname, "../../shared/nudge.js"), "utf8"), box);
-const { due, place } = box.window.nhNudge;
+const { due, held, place } = box.window.nhNudge;
 const HOUR = 3600000, DAY = 24*HOUR, NOW = Date.parse("2027-01-02T10:00:00Z");
 const card = (work, state = {}, now = NOW) => { const d = due(work, state, now); return d && d.name + ":" + d.why; };
 const DEEP = { lessons: 9, pyqs: 90, minutes: 300 };
 
 test("nothing is asked before something is earned, and community speaks first", () => {
   assert.equal(card({}), null);
-  assert.equal(card({ lessons: 0, pyqs: 4, minutes: 4.9 }), null);
+  assert.equal(card({ lessons: 0, pyqs: 4, minutes: 1.9 }), null);
   assert.equal(card({ lessons: 1 }), "community:lessons");
   assert.equal(card({ pyqs: 5 }), "community:pyqs");
-  assert.equal(card({ minutes: 5 }), "community:minutes");
+  assert.equal(card({ minutes: 2 }), "community:minutes", "two minutes of study, no more");
   assert.equal(card(DEEP), "community:lessons", "never the money first");
 });
 
@@ -39,6 +39,15 @@ test("each card keeps its own silence, twice as long every time, and gives up af
   assert.equal(card(DEEP, club(1, 29)), null);
   assert.equal(card(DEEP, club(1, 30)), "backer:lessons");
   assert.equal(card(DEEP, club(3, 4000)), null);
+});
+
+test("the cat on the edge holds the last card shown, until its door is taken", () => {
+  assert.equal(held({}), "");
+  assert.equal(held({ community: {}, backer: {} }), "");
+  assert.equal(held({ community: { at: 5, n: 1 } }), "community");
+  assert.equal(held({ community: { at: 5, n: 3 }, backer: { at: 9, n: 1 } }), "backer");
+  assert.equal(held({ community: { at: 5, n: 1 }, backer: { at: 9, n: 1, done: 1 } }), "community");
+  assert.equal(held({ community: { at: 5, n: 1, done: 1 }, backer: { done: 1 } }), "");
 });
 
 test("timed papers are out of bounds, and a question has to be answered first", () => {

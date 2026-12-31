@@ -21,23 +21,22 @@
     if (navigator.share) {
       var data = { title: "NerdHub", url: u };
       if (text) data.text = text;
-      navigator.share(data).then(function () { said("handoff"); }, function (e) { said(e && e.name === "AbortError" ? "cancel" : "failed"); });
+      navigator.share(data).then(() => said("handoff"), e => said(e?.name === "AbortError" ? "cancel" : "failed"));
     } else copy(text ? text + "\n" + u : u, function (ok) { said(ok ? "copied" : "failed"); toast(ok ? (text ? "Copied. Paste it in your group." : "Link copied") : rel ? "Copy did not work here" : "Press and hold the address bar to copy"); });
   }
   /* each past-question card has its own Share (NHPyq.shareHTML); capture phase, so a card header never also opens or closes */
   function questionShare(e) {
     /* only that button: the study planner and Mistakes have their own data-share buttons, which answer for themselves */
-    var b = e.target.closest && e.target.closest("button.nh-qshare[data-share]");
+    var b = e.target.closest?.("button.nh-qshare[data-share]");
     if (!b) return;
     e.preventDefault(); e.stopPropagation();
     share(b.getAttribute("data-share"));
   }
 
   function inApp() {
-    var ua = navigator.userAgent || "";
-    if (/FBAN|FBAV|FB_IAB|Instagram|Telegram|LinkedInApp|WhatsApp|Line\/|Snapchat|MicroMessenger|; wv\)/i.test(ua)) return true;
-    if (/iPhone|iPad|iPod/.test(ua) && !/Safari\//.test(ua) && !navigator.standalone) return true;   /* a WKWebView has no "Safari/" token */
-    return false;
+    const ua = navigator.userAgent;
+    return /FBAN|FBAV|FB_IAB|Instagram|Telegram|LinkedInApp|WhatsApp|Line\/|Snapchat|MicroMessenger|; wv\)/i.test(ua) ||
+      (/iPhone|iPad|iPod/.test(ua) && !/Safari\//.test(ua) && !navigator.standalone);   /* a WKWebView has no "Safari/" token */
   }
   function toast(t) {
     var el = document.getElementById("share-toast");
@@ -52,7 +51,7 @@
       try { ok = document.execCommand("copy"); } catch (e) {}
       ta.remove(); done(ok);
     }
-    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(function () { done(true); }, fallback); else fallback();
+    if (navigator.clipboard?.writeText) navigator.clipboard.writeText(text).then(() => done(true), fallback); else fallback();
   }
 
   window.NHShare = { share, shareUrl, inApp };

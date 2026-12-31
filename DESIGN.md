@@ -158,6 +158,7 @@ formula, table or number strip inside its own box.
 One character in one file, `shared/cat.js`, copied from the portfolio by its `tools/build-home.py --studio`. Change it there. Every line it says lives in that file, is drawn at random and is not repeated until its pool is spent.
 - It stands where a person would: the Backer Club, sign-in, following, the community. Never on a question, a timed paper or 24h Panic, and it says nothing on exam day.
 - It is fetched on first use. No page load may include it.
+- The study nudge comes after one lesson, five past questions or two minutes of study. Closed, it becomes the cat on the right edge, and a tap there brings the same card back. The cat leans out over empty page and ducks to two ears and a crown beside text, buttons and questions, above the phone's bar. It is gone during a timed paper and in focus mode.
 - One card, one ask. Community and the Backer Club are never on the same card, nor in the same sitting. `shared/nudge.js` holds the rules, `tools/tests/nudge.test.js` pins them.
 - Dry, a little dramatic, never needy. A no is taken as a no. Payment pages carry no jokes.
 - Reduced motion stills it. Screen readers get the line, not the drawing.

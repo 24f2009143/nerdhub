@@ -23,3 +23,26 @@
 @media (prefers-reduced-motion:no-preference) { .nudge { animation:nudge-in .32s cubic-bezier(.2,.7,.2,1); } }
 @keyframes nudge-in { from { opacity:0; transform:translateY(16px); } }
 @media print { .nudge { display:none; } }
+/* The cat on the right edge, after a card is closed. It leans out over empty page and ducks beside anything to read or press, until only two ears and a crown are out.
+ * Ducked, it stays inside the page's own margin (14px on a phone, 24px on a wide screen), where no line of text reaches.
+ * The box never moves, so nothing hangs outside the page: the drawing slides behind its edge, and clip-path takes the taps with it. */
+.nudge-perch { --perch:52px; --ears:14px; position:fixed; z-index:33; right:0; bottom:calc(132px + env(safe-area-inset-bottom,0px)); width:var(--perch); pointer-events:none; }
+.nudge-perch button { position:relative; display:block; width:100%; height:calc(var(--perch)*1.62); margin:0; padding:0; overflow:hidden; border:0; background:none; cursor:pointer; pointer-events:auto; touch-action:manipulation; -webkit-tap-highlight-color:transparent; }
+.nudge-perch button > span { position:absolute; top:calc(var(--perch)*.08); left:calc(var(--perch)*.08); width:calc(var(--perch)*1.5); rotate:-34deg; transform-origin:50% 60%; }
+.nudge-perch :is(.sky,.tail) { display:none; }
+.nudge-perch button:focus-visible { outline:3px solid var(--nh-accent,Highlight); outline-offset:-3px; }
+.nudge-perch.is-tucked button:not(:focus-visible) { clip-path:inset(0 0 0 calc(100% - 28px)); }
+.nudge-perch.is-tucked button:not(:focus-visible) > span { translate:calc(var(--perch) - var(--ears)) 0; rotate:-90deg; }
+.nudge-perch.is-away button > span, :root:has(.nudge:not([hidden]),.kbcat-visit,dialog[open],.nh-modal,[data-chrome=mock]) .nudge-perch button > span { translate:calc(var(--perch)*1.4) 0; }
+:root:has(.nudge:not([hidden]),.kbcat-visit,dialog[open],.nh-modal,[data-chrome=mock]) .nudge-perch, html[data-focus=on] .nudge-perch { visibility:hidden; }
+.nudge-perch p { position:absolute; right:calc(100% + 8px); bottom:calc(var(--perch)*.45); box-sizing:border-box; width:max-content; max-width:min(230px,calc(100vw - 90px)); margin:0; padding:9px 12px; border:1px dashed var(--nh-line-2,GrayText); border-radius:2px; background:var(--nh-card,Canvas); color:var(--nh-ink,CanvasText); font:italic 450 .95rem/1.35 var(--nh-font-serif,Georgia,serif); }
+.nudge-perch p:empty { display:none; }
+.nudge.is-gone { opacity:0; transform:translateX(60%) scale(.55); transform-origin:100% 100%; }
+@media (min-width:1001px) { .nudge-perch { --perch:76px; --ears:24px; bottom:96px; } }
+@media (hover:hover) { .nudge-perch:not(.is-tucked) button:hover > span { translate:-4px 0; rotate:-27deg; } }
+@media (prefers-reduced-motion:no-preference) {
+  .nudge-perch button > span { transition:translate .42s cubic-bezier(.3,1.5,.5,1), rotate .42s cubic-bezier(.3,1.5,.5,1); }
+  .nudge-perch.is-tucked button > span { transition-duration:.18s; transition-timing-function:ease-out; }
+  .nudge.is-gone { transition:transform .3s cubic-bezier(.6,0,.9,.4), opacity .3s ease-in; }
+}
+@media print { .nudge-perch { display:none; } }

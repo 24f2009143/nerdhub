@@ -38,12 +38,12 @@ const PAST = `(()=>{const t=document.querySelector('.nh-top');return Math.round(
         c.errors.length = 0;
         await c.goto(page, page.startsWith(QUESTIONS) ? "document.querySelector('.nh-opt')" : undefined);
         await sleep(300);
-        const net = c.network(), kb = Math.round(net.decoded / 1024), look = await c.run(`({ wide: document.documentElement.scrollWidth - innerWidth, paper: (() => { const x = document.createElement('canvas').getContext('2d'); x.fillStyle = getComputedStyle(document.body).backgroundColor; x.fillRect(0, 0, 1, 1); return [...x.getImageData(0, 0, 1, 1).data]; })() })`);
+        const net = c.network(), kb = net.decoded / 1024, look = await c.run(`({ wide: document.documentElement.scrollWidth - innerWidth, paper: (() => { const x = document.createElement('canvas').getContext('2d'); x.fillStyle = getComputedStyle(document.body).backgroundColor; x.fillRect(0, 0, 1, 1); return [...x.getImageData(0, 0, 1, 1).data]; })() })`);
         ok(!c.errors.length, at + ": " + c.errors.slice(0, 3).join(" | "));
         ok(look.wide <= 0, at + ": scrolls sideways by " + look.wide);
         ok(look.paper[3] === 255 && Math.max(...look.paper.slice(0, 3)) < 80, at + ": not dark, " + look.paper);
-        if (LIMITS[page]) ok(net.requests <= LIMITS[page][0] && kb <= LIMITS[page][1], at + ": " + net.requests + " requests, " + kb + " KB");
-        let line = net.requests + " requests, " + kb + " KB";
+        if (LIMITS[page]) ok(net.requests <= LIMITS[page][0] && kb < LIMITS[page][1], at + ": " + net.requests + " requests, " + kb.toFixed(1) + " KB");
+        let line = net.requests + " requests, " + kb.toFixed(1) + " KB";
         if (page === QUESTIONS && width === 360) {
           const m = await c.run(`(()=>{const at=s=>{const b=document.querySelector(s).getBoundingClientRect();return [Math.round(b.top),Math.round(b.bottom)]};return {stem:at('.nh-q-stem'),option:at('.nh-opt')}})()`);
           const fixed = await c.run(FIXED);

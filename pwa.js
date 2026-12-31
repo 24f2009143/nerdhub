@@ -47,48 +47,41 @@
   const cat = about => window.nhCat ? window.nhCat.desk(about) : load("cat", () => window.nhCat.desk(about));
   window.addEventListener("nh-cat", e => cat(e.detail));
   document.addEventListener("click", e => { if (/sign in/i.test(e.target.closest("#btn-sync")?.textContent)) cat("signin"); });
+  const touches = ["click", "keydown", "pointerdown", "wheel"];   /* the last two: someone who only scrolls is studying too */
   function wake() {
     if (!navigator.onLine) return;
-    for (const on of ["click", "keydown"]) removeEventListener(on, wake, true);
+    for (const on of touches) removeEventListener(on, wake, true);
     load("nudge");
   }
-  for (const on of ["click", "keydown"]) addEventListener(on, wake, true);
+  for (const on of touches) addEventListener(on, wake, true);
 
   load("life");
 
-  if (location.pathname.indexOf("/") === 0) {
-    load("page-share");
-  }
+  load("page-share");
 
   /* calls made before analytics.js arrives wait in a short queue */
-  if (location.pathname.indexOf("/") === 0) {
-    if (!window.nhTrack) {
-      window.nhq = window.nhq || [];   /* a study page may have queued something already */
-      window.nhTrack = function () { if (window.nhq && window.nhq.length < 300) window.nhq.push(["track", arguments]); };
-      window.nhIdentify = function () { if (window.nhq && window.nhq.length < 300) window.nhq.push(["identify", arguments]); };
-    }
-    load("analytics");
+  if (!window.nhTrack) {
+    window.nhq = window.nhq || [];   /* a study page may have queued something already */
+    const queue = kind => function () { if (window.nhq?.length < 300) window.nhq.push([kind, arguments]); };
+    window.nhTrack = queue("track");
+    window.nhIdentify = queue("identify");
   }
+  load("analytics");
 
-  if (!("serviceWorker" in navigator)) return;
-  if (!(location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) return;
+  /* browsers offer a worker on https and on this computer only; a page opened as a file gets none */
+  if (!navigator.serviceWorker || location.protocol === "file:") return;
 
   function toast() {
     if (document.getElementById("nh-update")) return;
     var box = document.createElement("div");
     box.id = "nh-update"; box.setAttribute("role", "status");
     box.style.cssText = "position:fixed;z-index:2147483000;left:50%;transform:translateX(-50%);bottom:calc(88px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:10px;max-width:calc(100vw - 24px);box-sizing:border-box;padding:8px 10px 8px 16px;border-radius:12px;background:#060608;color:#eceef3;border:1px solid #1d1d21;box-shadow:0 20px 44px -18px rgba(0,0,0,.72);font:14px/1.4 system-ui,-apple-system,sans-serif;white-space:nowrap";
-    var text = document.createElement("span"); text.textContent = "Update ready";
-    function button(label, css, fn) {
-      var b = document.createElement("button"); b.type = "button"; b.textContent = label;
-      b.style.cssText = "min-height:32px;border:0;border-radius:8px;cursor:pointer;font:600 14px system-ui,sans-serif;" + css;
-      b.addEventListener("click", fn); return b;
-    }
-    var close = button("×", "min-width:32px;background:transparent;color:#959dae", function () { box.remove(); });
-    close.setAttribute("aria-label", "Dismiss");
-    box.appendChild(text);
-    box.appendChild(button("Refresh", "padding:0 14px;background:#f4f6fa;color:#000000", function () { location.reload(); }));
-    box.appendChild(close);
+    const look = "min-height:32px;border:0;border-radius:8px;cursor:pointer;font:600 14px system-ui,sans-serif;";
+    box.innerHTML = `<span>Update ready</span><button type="button" style="${look}padding:0 14px;background:#f4f6fa;color:#000000">Refresh</button>
+      <button type="button" aria-label="Dismiss" style="${look}min-width:32px;background:transparent;color:#959dae">×</button>`;
+    const [refresh, close] = box.querySelectorAll("button");
+    refresh.onclick = () => location.reload();
+    close.onclick = () => box.remove();
     document.body.appendChild(box);
   }
   /* the first worker taking control is not an update; any later change of controller is */
