@@ -10,7 +10,7 @@ const TEXT = ['idea', 'method', 'verify', 'trap', 'rule'];
 const NAMES_A_LETTER = /\b[Oo]ptions?\s+\*{0,2}\(?[A-H]\b(?!['’])|\([A-H] (?:is )?(?:true|false)\)/;
 /* a trap is also printed in the topic's public revision notes, far from its question: a decimal, a number of two digits or a point there is the question's own */
 const QUOTES_THE_QUESTION = /\d\.\d|\d{2}|\(\s*[−-]?\d+\s*,\s*[−-]?\d+\s*\)/;
-const KNOWN = new Set(['hint', 'steps', 'whyWrong', 'figure', 'visual', 'keyNote', 'slips', 'checkedBy', 'stemFigure', 'optionFigures', ...TEXT]);
+const KNOWN = new Set(['hint', 'steps', 'whyWrong', 'figure', 'visual', 'keyNote', 'slips', 'checkedBy', 'stemFigure', 'optionFigures', 'viz', ...TEXT]);
 
 const isText = (v) => typeof v === 'string' && v.trim() !== '';
 const isDrawing = (svg) => isText(svg) && /^<svg[\s>]/.test(svg) && !/<script|<foreignObject|\son[a-z]+\s*=|href\s*=/i.test(svg);
@@ -148,6 +148,7 @@ function readSolutions(data, bankId, blocks, keys) {
     const hints = s.hint === undefined ? [] : [].concat(s.hint);
     if (!hints.every(isText)) fail('"hint" must be text, or a list of texts');
     const add = hints.length ? { hints, sol } : { sol };
+    if (s.viz !== undefined) add.viz = s.viz;   /* the inputs of its own picture: checked against the finished record (lib/viz.js) */
     // pictures the question itself needs before it is answered: one beside the text, or one per choice
     if (s.stemFigure !== undefined) {
       if (!isDrawing(s.stemFigure.svg)) fail('"stemFigure" needs an "svg" that only draws');

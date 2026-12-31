@@ -219,6 +219,7 @@ shows the official key and says that its solution is not written yet.
   fields are listed at the top of `engine/v1/surfaces/_interactive.js`, which the build uses to check them. For example:
   `{ "type": "proj-ortho", "alt": "the picture in words", "column": [3, 1], "target": [2, 3], "w": { "symbol": "w", "min": -0.2, "max": 1.6, "step": 0.01, "value": 0.3 } }`
 - `visual` is a stepped picture under the worked method: `{"t": "player", "title", "ax": {"x", "y"}, "frames": [{"el": [...], "say": "the picture in words"}]}` or `{"t": "trace", "cols", "rows", "notes"}`. The build checks its shape; recompute its numbers in a test.
+- `viz` plays the question's own numbers in step with the working: `{"kind": "probing", "input": {"hash": "k mod 5", "keys": [9, 14, 3]}, "ask": "slot of 14", "at": [1, 3, 4]}`. `at` is the state each step ends on; results and captions are never written. `emit` and `check` refuse it unless four checks pass (`lib/viz.js`): **source**, every input stands in the question, in order and complete; **key**, the simulator's answer, marked by the engine's grader, is exactly the official key; **steps**, every number and element a step states holds in the states it covers and not one state sooner, and a value nothing can read is refused; **fingerprint**, one hash of question, key, steps, inputs and states, so any change asks for a new `emit`. A disputed key, the paper kept unseen or a solution with a picture of its own takes none. A family is a simulator (`engine/v1/viz/kernels/<kind>.js`) and a reader (`tools/banks/viz/<kind>.js`: `source`, `claims`, perhaps `judge`). `suggestAt` proposes `at`.
 - `stemFigure` (`{"svg": ...}`) is a picture the question needs before it is answered. `optionFigures` is for choices that are pictures:
   one `{"label", "svg"}` per choice in the bank's order. The label replaces the bank's description of the picture, and is what print shows.
 - No text may name a choice by its letter ("option C"): the page shuffles the choices, so the check refuses it. Say what the choice states.
@@ -229,8 +230,7 @@ shows the official key and says that its solution is not written yet.
   choice listed is right), or typed answers (`["0.5"]`, `["6.9 to 7"]`). The question is then shown with both answers and never counted, and left out of timed papers and scores. A misprint
   or loose wording under a key that still holds has no `answer`.
   Add `"hold": true` instead of `answer` when the question as set has no one answer to mark against: it is shown as **Under review** and never counted.
-- After any change: `node tools/banks/cli.js emit mlt-et` (add `--from-packs` where the sources are not to hand), then `node --test tools/banks/tests/*.test.js`. `check` fails if the sidecar and
-  the packs are out of step.
+- After any change: `node tools/banks/cli.js emit mlt-et` (add `--from-packs` where the sources are not to hand), then `node --test tools/banks/tests/*.test.js`. `check` fails if the sidecar and the packs are out of step.
 - Recompute every number in the private `solutions.test.js` or a script of its own before adding it.
 
 ## Week map

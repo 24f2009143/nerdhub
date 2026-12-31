@@ -30,6 +30,8 @@ lists those suites as `NOT RUN`, with the command that makes it.
 
 The [End Term revision and map suite](pdsa-et_smoke_browser_check.js) opens PDSA revision directly, refreshes with a stale cached script, follows both old bookmarks and checks every End Term map at both widths in both themes. Pass `--shots <folder>` to keep screenshots locally.
 
+`node tests/solution_picture_browser_test.js` plays every picture that runs in step with worked steps, in both directions, by button, slider, tap and key, offline and with less motion, then checks the question beside its working on its trial topics and, with its switch thrown, in every subject. `--part own|beside|sweep` runs one part, `--shots <folder>` keeps screenshots.
+
 After a hybrid build, `node tests/nudge_browser_test.js --shots /tmp/nudge` checks when the study nudge may speak and the cat it leaves on the right edge, and `node tests/studio_browser_test.js --shots /tmp/studio`
 checks the graph, maker panel, separate backing slip, optional follow flow,
 zero-answer suppression, local seals and share-safe receipt export. The meter

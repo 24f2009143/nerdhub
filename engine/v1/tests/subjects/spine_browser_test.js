@@ -21,7 +21,7 @@ const s = readCourse(data(EXAM)).topics["pd-paths"].sections.find(x => x.id === 
 const cold = s.flow[0].recall.ask;
 /* the packs of the topic, for the key of the question the lesson asks */
 const pyqs = new Map();
-(function walk(d) { for (const f of fs.readdirSync(d, { withFileTypes: true })) if (f.isDirectory()) walk(path.join(d, f.name)); else vm.runInNewContext(fs.readFileSync(path.join(d, f.name), "utf8"), { APP: { registerPack: (e, t, p) => p.pyqs.forEach(q => pyqs.set(String(q.id), q)) } }); })(path.join(data(EXAM), "pyqs"));
+(function walk(d) { for (const f of fs.readdirSync(d, { withFileTypes: true })) if (f.isDirectory()) { if (f.name !== "viz") walk(path.join(d, f.name)); } else vm.runInNewContext(fs.readFileSync(path.join(d, f.name), "utf8"), { APP: { registerPack: (e, t, p) => p.pyqs.forEach(q => pyqs.set(String(q.id), q)) } }); })(path.join(data(EXAM), "pyqs"));
 const paper = pyqs.get(s.flow.find(f => f.pyq && pyqs.get(f.pyq).options?.length).pyq);
 
 const STEP = "document.querySelector('.nh-fs:not([hidden])')", STORE = `JSON.parse(localStorage.getItem(${JSON.stringify(MINE)})||"{}")`;

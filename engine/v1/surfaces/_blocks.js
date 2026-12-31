@@ -644,7 +644,7 @@
     }
     /* a step may carry its own question (ask) */
     const n = b.frames.length, g = guessFirst(w, ctx, i => (b.frames[i].ask ? "<b>Before step " + (i + 1) + ".</b> " + inline(b.frames[i].ask) : "<b>What changes in step " + (i + 1) + "?</b> Decide, then press Show."));
-    const go = (k, instant) => { g.clear(); drawPlayer(w, b, k, ctx, onDraw, instant); }, at = () => +w.dataset.i, play = w.querySelector('[data-a="play"]');
+    const go = (k, instant) => { g.clear(); drawPlayer(w, b, k, ctx, onDraw, instant); if (ctx.onFrame) ctx.onFrame(at()); }, at = () => +w.dataset.i, play = w.querySelector('[data-a="play"]');
     let timer = null;
     const stop = () => {
       if (timer) clearInterval(timer);
@@ -661,6 +661,7 @@
         if (at() >= b.frames.length - 1) stop();
       }, PLAY_MS);
     };
+    w.nhGo = (k, instant) => { stop(); go(k, instant); };   /* moved from outside: the working beside it (viz/viz.js) */
     w.addEventListener("click", e => {
       const a = e.target.closest("[data-a]");
       if (!a) return;

@@ -8,7 +8,8 @@
   "use strict";
   const { esc } = render;
   const fmt = n => String(+n.toFixed(2));
-  const color = c => c === "none" ? c : "var(--nh-" + c + ")";
+  /* every tone has a "-wash" but the accent, whose pale tint the theme calls soft */
+  const color = c => c === "none" ? c : "var(--nh-" + (c === "accent-wash" ? "accent-soft" : c) + ")";
   const key = (id, content) => '<g data-viz-id="' + esc(id) + '">' + content + '</g>';
   const label = (x, y, s, c = "ink", size = 16, anchor = "middle") =>
     `<text x="${x}" y="${y}" fill="${color(c)}" font-size="${size}" text-anchor="${anchor}" dominant-baseline="central">${esc(String(s))}</text>`;
@@ -29,5 +30,5 @@
     const draw = MODULES.map(n => { try { return moduleFor(n)?.[model.kind]; } catch { return null; } }).find(Boolean);
     return { t: "player", exact: model.kind, ...draw(model, pen) };
   }
-  return { player };
+  return { player, pen };
 });

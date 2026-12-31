@@ -17,6 +17,8 @@
  *  - a solution with a keyNote says, above the method, what the official key says and what the maths gives; a note with an `answer` is a wrong key, and the question is shown but never counted
  *  - opts.calm (a lesson in steps): after a miss only three things show: why this answer is wrong, the one step that was missed, and "Try one
  *    like it"; the whole working, the notes on the other choices and the rest wait in one fold
+ *  - a question with inputs of its own to run (q.viz) plays them in step with the working: one position moves both (viz/viz.js)
+ *  - with no picture at all the question itself can stand beside the working, the words of the step in hand lit, and the lesson's example one tap away (rollout.beside)
  *  - without a figure, the trap and the rule are margin notes beside the steps on a wide card; the verdict and the slip sit beside the choices
  *  - a step that says which words of the question it uses (sol.stepUses) can show them: highlighted in the question and repeated under the step
  *  - once a past question is done the card offers a similar one, opened right there (opts.similar)
@@ -235,12 +237,27 @@
   }
   const doubtHtml = (o, written) => (o.doubt ? '<div class="nh-doubt-open"><button type="button" class="nh-btn nh-btn-quiet nh-btn-sm" data-act="doubt" aria-haspopup="dialog">' + (written ? "Still have a doubt? Ask AI" : "Ask AI about this question") + "</button></div>" : "");
   const VIEWS = [["split", "Split"], ["steps", "Steps"], ["visual", "Visual"]];
-  function splitHtml(st, steps, visual, o) {
-    const kept = o.view && o.view.get(), view = st.view || (VIEWS.some(v => v[0] === kept) ? kept : "split");
-    return '<div class="nh-solx" data-view="' + view + '"><div class="nh-solx-bar nh-no-print" role="group" aria-label="Solution view">'
-      + VIEWS.map(v => '<button type="button" data-act="view" data-view="' + v[0] + '" aria-pressed="' + (view === v[0]) + '">' + v[1] + "</button>").join("")
+  /** The question beside its working, for a solution with no picture of its own: true for every subject, or the topics it is on trial in. */
+  const rollout = { beside: ["pd-linear"] };
+  const isBeside = (q, o) => (o.beside != null ? !!o.beside : rollout.beside === true || rollout.beside.includes(q.topic));
+  function splitHtml(st, steps, visual, o, kind) {
+    /* the question is no picture: its views are both sides, or the steps alone */
+    const VIEWS_ = kind === "ask" ? VIEWS.slice(0, 2) : VIEWS, known = v => VIEWS_.some(x => x[0] === v);
+    const kept = o.view && o.view.get(), view = known(st.view) ? st.view : known(kept) ? kept : "split";
+    return '<div class="nh-solx' + (kind ? " nh-solx-" + kind : "") + '" data-view="' + view + '"><div class="nh-solx-bar nh-no-print" role="group" aria-label="Solution view">'
+      + VIEWS_.map(v => '<button type="button" data-act="view" data-view="' + v[0] + '" aria-pressed="' + (view === v[0]) + '">' + v[1] + "</button>").join("")
       + '</div><div class="nh-solx-grid"><div class="nh-solx-steps">' + steps + '</div><div class="nh-solx-vis">' + visual + "</div></div></div>";
   }
+  const lentHtml = l => '<p class="nh-lent">From the lesson <a href="' + esc(l.href) + '">' + inline(l.title) + '</a>: the same idea on a different example, not this question\u2019s numbers.</p>';
+  /** the question again, where its working is read; the step in hand lights the words it uses (showUse) */
+  function askHtml(q) {
+    const marks = { uses: usesOf(q) }, drawn = visualsOf(q, "stem").length > 0, p = q.parent;
+    return '<section class="nh-beside nh-prose" aria-label="The question" tabindex="0"><h5>The question</h5>' + (p && p.text ? withFigure(p.text, drawn ? null : p.figureNote, p.figureAfter, marks) : "")
+      + withFigure(q.stem, drawn ? null : q.figureNote, q.figureAfter, marks) + (drawn ? '<div class="nh-q-visual" data-visual="stem"></div>' : "") + "</section>";
+  }
+  /** the lesson's example, one tap away and always named as another example */
+  const smallerHtml = (st, o) => (!o.lent ? "" : '<div class="nh-smaller nh-no-print"><button type="button" class="nh-btn nh-btn-sm" data-act="smaller" aria-expanded="' + !!st.smaller + '">See a smaller example</button><div' + (st.smaller ? "" : " hidden") + ">"
+    + lentHtml(o.lent) + '<div class="nh-sol-visual" data-lent' + (st.smaller ? ' data-visual="lent"' : "") + "></div></div></div>");
   function solHtml(q, st, o) {
     const s = q.sol, show = st.phase === "done" || st.shown;
     if (!show) return "";
@@ -248,7 +265,9 @@
     const stage = visualsOf(q, "steps").some(b => b.t === "player" || b.t === "trace"), side = visualsOf(q, "sol").length;
     /* A course's own art wins. Only a revealed, otherwise unillustrated solution can ask for a computed diagram. */
     const bare = s && !side && !visualsOf(q, "steps").length;
-    const exact = bare && o.exact && o.exact(), lent = bare && !exact && o.lent;
+    const own = bare && !!o.own && o.own(), exact = bare && !own && o.exact && o.exact(), beside = bare && !own && !exact && isBeside(q, o), lent = bare && !own && !exact && !beside && o.lent;
+    /* words that cannot be marked (inside code, or across another mark) leave nothing to light */
+    const pane = beside && Array.isArray(s.stepUses) ? askHtml(q) : "", ask = pane.includes("data-use=");
     let h = "";
     if (st.shown) h += '<p class="nh-small nh-muted">' + esc(Q.shownLabel(st.tried ? 1 : 0)) + ".</p>";
     if (q.explain) h += '<div class="nh-prose">' + rich(q.explain) + "</div>";
@@ -274,11 +293,14 @@
       if (s.verify) h += box("nh-co-ok", "Check it", s.verify);
       const notes = (s.trap ? box("nh-co-warn", "The trap", s.trap) : "") + (s.rule ? box("nh-co-formula", "The rule", s.rule) : "");
       /* beside the method as margin notes, unless a picture already has that side */
-      if (notes) h = side || stage || exact || lent ? h + notes : '<div class="nh-sol-cols"><div class="nh-sol-body">' + h + '</div><div class="nh-margin">' + notes + "</div></div>";
+      if (notes) h = side || stage || own || exact || ask || lent ? h + notes : '<div class="nh-sol-cols"><div class="nh-sol-body">' + h + '</div><div class="nh-margin">' + notes + "</div></div>";
     }
     if (stage) h = splitHtml(st, h, '<div class="nh-sol-visual" data-visual="steps"></div>' + (side ? '<div class="nh-sol-side" data-visual="sol"></div>' : ""), o);
+    else if (own) h = splitHtml(st, h, '<div class="nh-sol-visual" data-visual="viz"><p class="nh-small nh-muted">Drawing this question\u2026</p></div>', o, "own");
+    else if (ask) h = splitHtml(st, h, pane + smallerHtml(st, o), o, "ask");
+    else if (beside) h += smallerHtml(st, o);
     else if (exact) h = splitHtml(st, h, '<div class="nh-sol-visual" data-visual="exact"></div>', o);
-    else if (lent) h = splitHtml(st, h, '<p class="nh-lent">From the lesson <a href="' + esc(lent.href) + '">' + inline(lent.title) + '</a>: the same idea on a different example, not this question\u2019s numbers.</p><div class="nh-sol-visual" data-visual="lent"></div>', o).replace('class="nh-solx"', 'class="nh-solx nh-solx-lent"');
+    else if (lent) h = splitHtml(st, h, lentHtml(lent) + '<div class="nh-sol-visual" data-visual="lent"></div>', o, "lent");
     else if (side) h = '<div class="nh-sol-grid"><div class="nh-sol-main">' + h + '</div><div class="nh-sol-side" data-visual="sol"></div></div>';
     h += doubtHtml(o, !!(s || q.explain));
     if (s && s.transfer && typeof s.transfer === "object") h += "<h5>Now a twist" + (s.transfer.twist ? " · " + esc(s.transfer.twist) : "") + '</h5><div class="nh-transfer" data-transfer="1"></div>';
@@ -404,6 +426,52 @@
     return h;
   }
 
+  /* ---------- pictures ---------- */
+  /**
+   * What a page lends a card to draw with (mount's exact, own and visuals). It lives here so a page with no question never loads it.
+   * own() is true while the question has a picture of its own to try; when that cannot be drawn the card goes on without it.
+   * @param {object} app @param {object} q @param {Element} host @param {function(string): object} surf an engine file by name @param {function(): void} redraw
+   */
+  function pictures(app, q, host, surf, redraw) {
+    const study = !(app.isReserved && app.isReserved(q)), here = () => host.isConnected && host.dataset.uid === (q.uid || q.id);
+    let model, lost = !(q.viz && study && app.files);
+    /* The card calls this only for an uncovered solution without its own art.
+     * Keep the working readable while the matcher loads, including offline. */
+    const exact = () => {
+      if (model !== undefined) return model;
+      model = null;
+      if (q.exam !== "et" || !study) return null;
+      if (surf("recipes")) model = surf("recipes").match(q);
+      else if (app.files) app.files(["_recipes"]).then(() => {
+        if (!here()) return;
+        model = surf("recipes").match(q);
+        if (model) redraw();
+      }, () => { model = undefined; });
+      return model;
+    };
+    function put(el, blocks, memo, stage, onFrame) {
+      const B = surf("blocks"), bctx = app.blockCtx();
+      Object.assign(bctx, { memo, stage, onFrame });
+      el.innerHTML = B.list(blocks, bctx);
+      B.mount(el, bctx, x => app.math(x));
+      app.math(el);
+    }
+    /* the picture code is fetched only when a card has a picture to show */
+    function visuals(el, blocks, memo, stage, card) {
+      if (el.dataset.visual === "viz") {   /* the question's own picture, one position with the working */
+        app.files("viz").then(() => surf("viz").mount(app, q, el, memo, card, put, surf("ink").pen)).catch(() => { lost = true; if (here()) redraw(); });
+        return;
+      }
+      const recipe = el.dataset.visual === "exact" ? exact() : null, draw = () => put(el, recipe ? [surf("ink").player(recipe)] : blocks, memo, stage);
+      if (!app.files) { draw(); return; }
+      const files = (blocks.some(b => b && b.interactive) ? ["_interactive"] : []).concat("_motion", "_blocks");
+      const pack = recipe && surf("recipes") && surf("recipes").packOf ? surf("recipes").packOf(recipe.kind) : null;
+      Promise.all([app.files(files), recipe && app.files("diagrams"), pack && app.files(pack)]).then(() => { if (el.isConnected) draw(); })
+        .catch(() => { el.innerHTML = '<p class="nh-notice" role="status">The picture could not be loaded. Reload the page to try again.</p>'; });
+    }
+    return { exact, own: () => !lost, visuals };
+  }
+
   /* ---------- behaviour ---------- */
   /**
    * Draw a card into `host` and make it work.
@@ -412,7 +480,7 @@
    *   onDraw?: function(Element): void, conceptName?: string, badges?: object[], pyq?: boolean, exam?: string, readonly?: boolean, bare?: boolean, state?: object,
    *   pinned?: function(): boolean, togglePin?: function(): boolean, visuals?: function(Element, object[], object=): void,
    *   cover?: {get: function(): boolean, set: function(boolean): void},
-   *   exact?: function(): ?object, view?: {get: function(): string, set: function(string): void}, lent?: {blocks: object[], title: string, href: string},
+   *   exact?: function(): ?object, own?: function(): boolean, beside?: boolean, view?: {get: function(): string, set: function(string): void}, lent?: {blocks: object[], title: string, href: string},
    *   doubt?: function({seed: *, picked: number[], text: string}): void,
    *   link?: {url: string, copy: function(string): Promise<boolean>},
    *   send?: function(): ?Promise<boolean>,
@@ -448,34 +516,61 @@
       n.mount(card, st.next.state);
       return card;
     }
+    const mine = sel => Array.from(host.querySelectorAll(sel)).filter(el => !inner(el));
+    let link = null;   /* the picture in step with the working (viz/viz.js), once it is drawn */
+    const besideNow = () => mine(".nh-solx-ask").length > 0;
+    /** open the working to `seen` steps where it stands, and mark step k as the one in hand. Nothing else on the card is drawn again */
+    function showStep(k, seen) {
+      const lis = mine(".nh-sol .nh-step"), n = lis.length, led = link || besideNow();
+      st.steps = Math.max(st.steps, seen);
+      lis.forEach((li, i) => {
+        if (li.hidden && i < st.steps) { li.hidden = false; li.classList.add("nh-step-in"); }   /* only the newly opened steps move */
+        li.classList.toggle("nh-at", !!led && i === k);
+        if (led && i === k) li.setAttribute("aria-current", "step"); else li.removeAttribute("aria-current");
+      });
+      const label = mine(".nh-sol .nh-stepper-n")[0];
+      if (label) {
+        label.textContent = "Step " + (link ? k + 1 : Math.min(n, st.steps)) + " of " + n;
+        if (link) label.removeAttribute("aria-live");   /* the picture speaks for both */
+        if (st.steps >= n) label.parentElement.querySelectorAll("button").forEach(b => {
+          if (b === host.ownerDocument.activeElement && lis[k]) { lis[k].setAttribute("tabindex", "-1"); lis[k].focus({ preventScroll: true }); }
+          b.remove();
+        });
+      }
+      if (besideNow()) { st.use = k; showUse(); }
+    }
     /* light the words the chosen step uses, and repeat them under it so a phone need not scroll back up */
     function showUse() {
-      const mine = sel => Array.from(host.querySelectorAll(sel)).filter(el => !inner(el));
-      const lit = mine(".nh-q-stem [data-use], .nh-q-parent [data-use]").filter(el => {
+      const lit = mine(".nh-q-stem [data-use], .nh-q-parent [data-use], .nh-beside [data-use]").filter(el => {
         const on = st.use != null && el.getAttribute("data-use").split(" ").indexOf(String(st.use)) >= 0;
         el.classList.toggle("nh-on", on);
         return on;
-      });
+      }), again = lit.filter(el => el.closest(".nh-beside"));
+      if (again.length) { const box = again[0].closest(".nh-beside"), r = box.getBoundingClientRect(), t = again[0].getBoundingClientRect(); if (t.top < r.top || t.bottom > r.bottom) box.scrollTop += t.top - r.top - r.height / 3; }
       mine('[data-act="uses"]').forEach(b => {
         const on = +b.dataset.step === st.use, from = b.nextElementSibling;
         b.setAttribute("aria-pressed", String(on));
         if (!from) return;
         from.hidden = !on;
         from.textContent = "";
-        if (on) lit.forEach(el => { const copy = el.cloneNode(true); copy.removeAttribute("data-use"); from.appendChild(copy); });
+        if (on) lit.filter(el => again.indexOf(el) < 0).forEach(el => { const copy = el.cloneNode(true); copy.removeAttribute("data-use"); from.appendChild(copy); });
       });
     }
+    function drawVisual(el) {
+      const where = el.getAttribute("data-visual"), figs = st.figs || (st.figs = {});
+      o.visuals(el, where === "lent" ? o.lent.blocks : visualsOf(q, where), figs[where] || (figs[where] = {}), where !== "stem" && where !== "sol",   /* a figure a student has moved stays moved when the card redraws */
+        { steps: () => mine(".nh-sol .nh-step"), show: k => showStep(k, k + 1), link: l => { link = l; } });
+    }
     function draw(focusResult) {
+      link = null;
       host.innerHTML = html(q, st, o);
-      if (o.visuals) host.querySelectorAll("[data-visual]").forEach(el => {
-        const where = el.getAttribute("data-visual"), figs = st.figs || (st.figs = {});
-        o.visuals(el, where === "lent" ? o.lent.blocks : visualsOf(q, where), figs[where] || (figs[where] = {}), where !== "stem" && where !== "sol");   /* a figure a student has moved stays moved when the card redraws */
-      });
+      if (o.visuals) host.querySelectorAll("[data-visual]").forEach(drawVisual);
       const t = host.querySelector('[data-transfer="1"]');
       if (t && q.sol && q.sol.transfer) transferCtl = mount(t, q.sol.transfer, { mode: "practice", secondTry: true, seed: (o.seed || 0) + "|t", readonly: false, onDraw: o.onDraw, observe: o.observe, state: st.twist || (st.twist = newState()) });
       if (st.next) openNext();
       if (o.onDraw) o.onDraw(host);
-      showUse();   /* after the maths is drawn: what is repeated under a step is copied from the question */
+      mine('[data-act="uses"]').forEach(b => { if (!mine('[data-use~="' + b.dataset.step + '"]').length) b.remove(); });   /* nothing to show, no button */
+      if (besideNow()) showStep(st.use || 0, st.steps); else showUse();   /* after the maths is drawn: what is repeated under a step is copied from the question */
       if (focusResult) {
         /* only what the click just revealed moves in; a later redraw of the same card stays still */
         host.querySelectorAll(".nh-verdict, .nh-slip, .nh-calm-r, .nh-sol").forEach(el => el.classList.add("nh-in"));
@@ -580,16 +675,25 @@
     host.addEventListener("submit", e => { e.preventDefault(); e.stopPropagation(); if (!mock && st.phase !== "done") submit(); });
     host.addEventListener("click", e => {
       const b = e.target && e.target.closest && e.target.closest("[data-act]");
+      /* beside the question, a tap on a step takes it in hand */
+      const li = !b && e.target.closest && !e.target.closest("a, button, summary, input") && e.target.closest(".nh-step");
+      if (li && !inner(li) && !link && besideNow()) { showStep(mine(".nh-sol .nh-step").indexOf(li), st.steps); return; }
       if (!b || !host.contains(b) || inner(b)) return;
       const act = b.dataset.act;
       if (act === "send" && o.send) { const copied = o.send(); if (copied) copied.then(ok => { b.textContent = ok ? "Copied. Paste it in your group" : "Could not copy"; }); return; }
       if (act === "hint") { st.hints++; tell("hint", { hint_no: st.hints }); draw(false); const hs = host.querySelectorAll(".nh-hint"); if (hs.length) hs[hs.length - 1].setAttribute("tabindex", "-1"); }
       else if (act === "show") { if (!st.shown) tell("solution", { after_attempts: !st.tried ? 0 : st.phase === "retry" ? 1 : st.attempt }); st.shown = true; if (st.phase !== "done") { st.phase = "done"; st.res = st.res || { verdict: "shown", ok: null }; if (o.onDone) o.onDone(st.res); } draw(false); host.querySelectorAll(".nh-sol").forEach(el => { if (!inner(el)) el.classList.add("nh-in"); }); }
       else if (act === "step" || act === "allsteps") {
-        const open = () => Array.from(host.querySelectorAll(".nh-sol .nh-step:not([hidden])")).filter(li => !inner(li)), had = open().length;
-        st.steps = act === "step" ? Math.max(1, st.steps) + 1 : 9999;
-        draw(false);
-        open().slice(had).forEach(li => li.classList.add("nh-step-in"));   /* only the newly opened steps move */
+        const had = Math.max(1, st.steps);
+        if (act === "allsteps") st.steps = 9999;
+        if (link) link[act === "step" ? "next" : "end"]();
+        else showStep(act === "step" ? had : st.use || 0, act === "step" ? had + 1 : 9999);
+      }
+      else if (act === "smaller") {
+        const box = b.nextElementSibling, el = box.querySelector("[data-lent]");
+        st.smaller = !st.smaller;
+        box.hidden = !st.smaller; b.setAttribute("aria-expanded", String(st.smaller));
+        if (st.smaller && !el.dataset.visual && o.visuals) { el.dataset.visual = "lent"; drawVisual(el); }
       }
       else if (act === "view") {
         const box = b.closest(".nh-solx");
@@ -597,7 +701,7 @@
         st.view = box.dataset.view = b.dataset.view;   /* no redraw: the picture stays where the student left it */
         box.querySelectorAll('[data-act="view"]').forEach(x => x.setAttribute("aria-pressed", String(x === b)));
       }
-      else if (act === "uses") { const i = +b.dataset.step; st.use = st.use === i ? null : i; showUse(); }
+      else if (act === "uses") { const i = +b.dataset.step; if (besideNow()) showStep(i, st.steps); else { st.use = st.use === i ? null : i; showUse(); } }
       else if (act === "cover" && o.cover) {
         o.cover.set(!o.cover.get()); st.uncovered = false; draw(false);
         const s = host.querySelector('[data-act="cover"]'); if (s) s.focus({ preventScroll: true });
@@ -664,5 +768,5 @@
     };
   }
 
-  return { html, mount, newState, drawButton, answered, hintsOf, keyText, outcomeText, causesOf, typedSlip, visualsOf, withFigure, keyNoteHtml, CONF, NUDGE_ONE };
+  return { html, mount, newState, drawButton, answered, hintsOf, keyText, outcomeText, causesOf, typedSlip, visualsOf, withFigure, keyNoteHtml, pictures, rollout, CONF, NUDGE_ONE };
 });

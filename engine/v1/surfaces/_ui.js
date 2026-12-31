@@ -206,23 +206,9 @@
     } : null;
     /* its strip wears the topic's colour, but never in a test or mixed practice, where the topic is part of what is asked */
     if (topic && (o.mode || "pyq") === "pyq" && host.classList) host.classList.add(hueClass(app.manifest, q.topic));
-    /* The card calls this only for an uncovered solution without its own art.
-     * Keep the working readable while the matcher loads, including offline. */
-    let model;
-    const exact = () => {
-      if (model !== undefined) return model;
-      model = null;
-      if (q.exam !== "et" || app.isReserved?.(q)) return null;
-      if (surf("recipes")) model = surf("recipes").match(q);
-      else if (app.files) app.files(["_recipes"]).then(() => {
-        if (!host.isConnected || host.dataset.uid !== (q.uid || q.id)) return;
-        model = surf("recipes").match(q);
-        if (model) card.redraw();
-      }, () => { model = undefined; });
-      return model;
-    };
-    const card = surf("qcard").mount(host, q, {
-      exact,
+    const QC = surf("qcard"), pics = QC.pictures(app, q, host, surf, () => card.redraw());
+    const card = QC.mount(host, q, {
+      ...pics,
       lesson: lesson ? app.href("topic.lesson", { id: q.topic, section: lesson.id }) : "",
       lent: lent ? { blocks: [lent], title: lesson.title, href: app.href("topic.lesson", { id: q.topic, section: lesson.id }) } : null,
       view: app.pref ? { get: () => app.pref("solutionView", "split"), set: v => app.setPref("solutionView", v) } : null,
@@ -234,29 +220,6 @@
       doubt: app.askDoubt ? at => app.askDoubt(q, at) : null,
       report: app.report && q.uid ? { reasons: app.report.reasons, live: () => app.report.live(), signedIn: () => app.report.signedIn(), draft: (reason, note) => app.report.compose(q.uid, reason, note), submit: r => app.report.submit(r), text: r => app.report.text(r), mail: r => app.report.mailto ? app.report.mailto([r]) : "" } : null,
       togglePin: past && app.togglePin ? () => { const on = app.togglePin(pinKey); if (o.onPin) o.onPin(); return on; } : null,
-      /* the picture code is fetched only when a card has a picture to show */
-      visuals: (el, blocks, memo, stage) => {
-        const recipe = el.dataset.visual === "exact" ? exact() : null;
-        const draw = () => {
-          const B = surf("blocks"), bctx = app.blockCtx();
-          bctx.memo = memo;
-          bctx.stage = stage;
-          if (recipe) blocks = [surf("ink").player(recipe)];
-          el.innerHTML = B.list(blocks, bctx);
-          B.mount(el, bctx, x => app.math(x));
-          app.math(el);
-        };
-        if (!app.files) draw();
-        else {
-          const files = (blocks.some(b => b && b.interactive) ? ["_interactive"] : []).concat("_motion", "_blocks");
-          const pack = recipe && surf("recipes") && surf("recipes").packOf ? surf("recipes").packOf(recipe.kind) : null;
-          Promise.all([app.files(files), recipe && app.files("diagrams"), pack && app.files(pack)]).then(() => {
-            if (el.isConnected) draw();
-          }).catch(() => {
-            el.innerHTML = notice("The picture could not be loaded. Reload the page to try again.", "status");
-          });
-        }
-      },
       record: o.record === false ? null : r => {
         const was = app.store.get().ans[q.uid], wasWrong = S.isWrong(was), wasRight = S.isRight(was);   /* read before the record is changed in place */
         app.store.answer(q.uid, r);

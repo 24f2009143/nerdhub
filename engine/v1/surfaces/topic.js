@@ -16,7 +16,7 @@
 })(typeof self !== "undefined" ? self : this, function (core, surf) {
   "use strict";
   const R = core("render"), S = core("select"), Q = core("quiz"), M = core("momentum");
-  const U = surf("ui"), C = surf("charts"), O = surf("overview"), V = surf("videos");
+  const U = surf("ui"), C = surf("charts"), O = surf("overview"), V = () => surf("videos");
   /* what a page of questions has no use for is fetched for the page that has (need, below): these are looked up when they are used */
   const B = () => surf("blocks"), L = () => surf("lesson"), CH = () => surf("cheat"), UP = () => surf("upsolve");
   const QUESTIONS = /^(topic\.pyqs|topic\.sub|pyq|week|upsolve\.topic)$/;
@@ -109,7 +109,7 @@
         + esc(app.href("topic.recall", { id: m.id, section: prior.id })) + '">Studied this for Quiz 1/2? Test out in ' + R.plural(n, "question")
         + '</a><button type="button" class="nh-btn nh-btn-sm" data-dismiss-recall>Dismiss</button></aside>';
     }
-    h += V.drawer({ app, topicId: m.id, clips: V.clipsOf(app, m.id, t), pyqs, state: st });
+    h += V().drawer({ app, topicId: m.id, clips: V().clipsOf(app, m.id, t), pyqs, state: st });
     const big = O.panel(ctx, m, t, pyqs);
     h += big;
     const pre = (t.prereqs || []).map(id => app.data.refreshers.find(r => r.id === id)).filter(Boolean);
@@ -155,7 +155,7 @@
     h += '<div class="nh-lesson-tools"><button type="button" class="nh-btn nh-btn-sm" data-tool="quick" aria-pressed="' + !!app.quick() + '">Quick read</button><span class="nh-small nh-muted">Essentials only: deeper dives and extras fold away.</span></div>';
     if (s.studying) h += '<p class="nh-sub">Studying: ' + inline(s.studying) + (s.why ? ". Why it matters: " + inline(s.why) : "") + "</p>";
     h += shareClass(app, m.id);
-    h += V.drawer({ app, topicId: m.id, clips: V.forLesson(app, m.id, t, s), pyqs, state: ctx.state, lesson: s.id });
+    h += V().drawer({ app, topicId: m.id, clips: V().forLesson(app, m.id, t, s), pyqs, state: ctx.state, lesson: s.id });
     if (i === 0) h += L().order(app, m);
     if (s.invariant) h += '<aside class="nh-co nh-co-formula"><div class="nh-co-title">What stays true</div><div class="nh-prose">' + rich(s.invariant, bctx) + "</div></aside>";
     if (s.levers && s.levers.length) h += '<aside class="nh-co nh-co-cue"><div class="nh-co-title">What an examiner can change</div><ul>' + s.levers.map(x => "<li>" + inline(x, bctx) + "</li>").join("") + "</ul></aside>";
@@ -197,7 +197,7 @@
     const extras = B().list(x.steps.rest, bctx) + (s.deep && s.deep.length ? B().list(s.deep, bctx) : "");
     const more = '<p class="nh-flow-links">' + [link(app.href("topic", { id: m.id }), "All " + secs.length + " lessons"), link(app.href("topic.pyqs", { id: m.id }), "Past questions"), link(app.href("topic.revise", { id: m.id }), "Cheat sheet"), link(app.href("classroom", { token: m.id }), "Share a class")].filter(Boolean).join("") + "</p>"
       + (left ? "<h3>Know this already? Try one</h3>" + left : "") + (vocabulary < 0 ? L().words(s, bctx) : "")
-      + V.drawer({ app, topicId: m.id, clips: V.forLesson(app, m.id, t, s), pyqs: x.pyqs, state: ctx.state, lesson: s.id })
+      + V().drawer({ app, topicId: m.id, clips: V().forLesson(app, m.id, t, s), pyqs: x.pyqs, state: ctx.state, lesson: s.id })
       + (extras ? "<h3>More practice</h3>" + extras : "") + (i === 0 ? L().order(app, m) : "");
     return L().flowHtml({ no: i + 1, of: secs.length, title: s.title, week: U.weekChip(m, true), steps, all: !x.steps.cold.length && !!app.pref("readAll", false), more, nav: '<nav class="nh-lesson-nav" aria-label="Previous and next lesson">'
       + (i > 0 ? '<a class="nh-btn" href="' + esc(lessonHref(app, m.id, secs[i - 1].id)) + '">Previous: ' + esc(R.plain(secs[i - 1].title)) + "</a>" : "<span></span>") + nextLink(app, m, secs, i) + "</nav>" });
@@ -581,7 +581,7 @@
     async need(ctx) {
       const n = ctx.route.name, id = ctx.route.params.id;
       /* a card that has a picture to show asks for the lesson blocks itself (_ui.js) */
-      if (ctx.app.files && !QUESTIONS.test(n)) await ctx.app.files("lesson");
+      if (ctx.app.files && !QUESTIONS.test(n)) await Promise.all([ctx.app.files("lesson"), ctx.app.files("videos")]);
       if (n === "classroom") {
         await ctx.app.files(["_classroom"]);
         return surf("classroom").need(ctx);
@@ -600,12 +600,15 @@
       const slides = file ? ctx.app.loadData(file).catch(() => false) : null;
       /* the video list is fetched for the pages that show it; a page without it still opens, and says so */
       const lessonPage = n === "topic.lesson" || n === "topic.recall";
-      const clips = (n === "topic" || lessonPage) && V.file(ctx.app.manifest) ? ctx.app.loadData(V.file(ctx.app.manifest)) : null;
+      const clips = (n === "topic" || lessonPage) && V().file(ctx.app.manifest) ? ctx.app.loadData(V().file(ctx.app.manifest)) : null;
       /* and a subject's interactive pictures, for lessons: without them the lesson still reads */
       const visuals = lessonPage && L().file(ctx.app.manifest) ? ctx.app.loadData(L().file(ctx.app.manifest)) : null;
       /* a topic's cheat sheet is read on the topic sheet; without the file the lessons' own rules and traps are shown */
       const cheat = reviseView && !(ctx.app.manifest.coming || []).includes("cheat") ? ctx.app.loadData("js/data/cheat-data.js").catch(() => false) : null;
-      return Promise.all([ctx.app.ensureTopic(id), ctx.app.ensurePyqs(id, ctx.exam), slides, clips, visuals, cheat]);
+      await Promise.all([ctx.app.ensureTopic(id), ctx.app.ensurePyqs(id, ctx.exam), slides, clips, visuals, cheat]);
+      /* a topic of questions alone keeps its videos above them; every other page of questions opens without the drawer's code */
+      const m = ctx.app.data.topicMeta(id), t = m && ctx.app.data.topics[m.id];
+      if (ctx.app.files && t && questionsOnly(ctx.app, m, t, ctx.exam)) await ctx.app.files("videos");
     },
     ordered,
     render(ctx) {
@@ -623,7 +626,7 @@
       const mountScope = root => U.bindScope(root, app);
       const asPyqs = n === "topic" && questionsOnly(app, m, t, ctx.exam);
       if (n === "topic" && !asPyqs) return { title: m.name, html: overview(ctx, m, t), mount(root) {
-        mountScope(root); O.mount(root, app, m.id); V.mount(root, app);
+        mountScope(root); O.mount(root, app, m.id); V().mount(root, app);
         root.querySelector("[data-dismiss-recall]")?.addEventListener("click", () => {
           root.querySelector("[data-recall-offer]").remove();
           app.setPref("dismissRecall:" + m.id, true);
@@ -637,7 +640,7 @@
           title: R.plain(r.section.title) + " · " + m.name, html: r.html,
           mount(root) {
             mountScope(root);
-            V.mount(root, app);
+            V().mount(root, app);
             L().mountRail(root, app);
             const read = lessonEvents(app, m, r.section, r.flow ? "steps" : "page", root.querySelectorAll(".nh-flow .nh-fs").length, !!(r.cold && r.cold.length));
             if (r.flow) {
@@ -675,12 +678,12 @@
         const modeBar = questionModes(app, m.id, "topic.pyqs", testQuestions(app, m.id, t, ctx.exam).length, list.length);
         return {
           /* a topic whose front page is its questions has nowhere else for its clips: folded, above them */
-          title: "Past questions · " + m.name, html: header(ctx, m, t, "pyqs") + modeBar + (questionsOnly(app, m, t, ctx.exam) ? V.drawer({ app, topicId: m.id, clips: V.clipsOf(app, m.id, t), pyqs: studyQuestions(app, m.id, ctx.exam), state: ctx.state }) : "") + '<div class="nh-pyq" data-pyq="1">' + (patterns ? '<details class="nh-fold nh-patfold"><summary>Patterns and your first move</summary>' + patterns + "</details>" : "") + pyqList(ctx, m, list, patterns ? "" : askedChips(app, m, list)) + "</div>"
+          title: "Past questions · " + m.name, html: header(ctx, m, t, "pyqs") + modeBar + (questionsOnly(app, m, t, ctx.exam) ? V().drawer({ app, topicId: m.id, clips: V().clipsOf(app, m.id, t), pyqs: studyQuestions(app, m.id, ctx.exam), state: ctx.state }) : "") + '<div class="nh-pyq" data-pyq="1">' + (patterns ? '<details class="nh-fold nh-patfold"><summary>Patterns and your first move</summary>' + patterns + "</details>" : "") + pyqList(ctx, m, list, patterns ? "" : askedChips(app, m, list)) + "</div>"
             /* after the questions, so that on a phone the first one is on the first screen */
             + notice + upsolveBridge(app, m.id) + shareClass(app, m.id),
           mount(root) {
             mountScope(root);
-            V.mount(root, app);
+            if (V()) V().mount(root, app);   /* fetched only where the drawer is shown (need) */
             return mountPyqs(root, app, m, list, n === "topic.sub" ? params.sub : "");
           }
         };

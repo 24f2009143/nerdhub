@@ -10,6 +10,7 @@ const { askable, placePyqs, textKey } = require('./inline-pyqs');
 const { withRecall } = require('./spine');
 const { assertExam, scope } = require('./exam-compiler');
 const { unescapeMinus } = require('./text');
+const { verifyViz } = require('./viz');
 
 const CHOICE = new Set(['MCQ', 'MSQ']);
 // A whole line of the bank describing a picture: \[Image Description: ...\]
@@ -247,6 +248,18 @@ function emitSite({ bank, built, sidecarRows, site, solutions, typed, recordOf }
       return record({ typed, block, meta: q, sidecar: sidecar.get(q.id), parent, ...extra });
     });
     for (const r of records) assertExam(exam, r);
+    /* a question's own picture: checked, then sent in a file of its own that a page asks for only when a solution opens */
+    const pictures = {};
+    for (const r of records) {
+      if (r.viz === undefined) continue;
+      if (reserved.includes(r.paper)) throw new Error(`question ${r.id}: a picture for the paper kept unseen`);
+      const { issues, item } = verifyViz(r.viz, r);
+      if (issues.length) throw new Error(`question ${r.id}: ${issues.join('\n  ')}`);
+      pictures[r.id] = item;
+      r.viz = item.fp;
+    }
+    const drawn = Object.keys(pictures).length > 0;
+    if (drawn) files[`pyqs/${exam}/viz/${t.id}.js`] = `${head}NHEngine.viz.add(${js(exam)}, ${js(t.id)}, {\n${Object.entries(pictures).map(([id, x]) => js(id) + ': ' + js(x)).join(',\n')}\n});\n`;
     cs.share = Number((cs.marks / totalMarks).toFixed(6));
     countTopics[t.id] = cs;
     const study = records.filter(r => !reserved.includes(r.paper));
@@ -276,7 +289,7 @@ function emitSite({ bank, built, sidecarRows, site, solutions, typed, recordOf }
       ...(!sections.length && Object.keys(course).some(k => k !== 'videos') ? { overview: true } : {}),
       ...(course.videos || sections.some(s => s.videos) ? { clips: true } : {}),
       subs: subs.map((s) => ({ id: subIds.get(s.index), name: s.title })),
-      packs: { [exam]: [`${t.id}.js`] },
+      packs: { [exam]: [`${t.id}.js`], ...(drawn ? { [`${exam}/viz`]: [`${t.id}.js`] } : {}) },
     });
     files[`topic-${t.id}.js`] = head + (sections.length ? '' : '/* Lessons are not written yet: no sections. The engine says so on the topic page. */\n') + `APP.registerTopic(${js(t.id)}, ${js({ ...topicNotes({ ...t, sections: lessons }, study), ...course })});\n`;
     files[`pyqs/${exam}/${t.id}.js`] = `${head}APP.registerPack(${js(exam)}, ${js(t.id)}, {"pyqs": [\n${records.map(js).join(',\n')}\n]});\n`;

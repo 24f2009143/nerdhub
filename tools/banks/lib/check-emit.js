@@ -10,14 +10,19 @@ const { issue } = require('./errors');
 const { readSite, readTyped } = require('./io');
 const { typedPin } = require('./emit');
 const { spineOf } = require('./spine');
+const { verifyViz } = require('./viz');
 const { REPO, packsDir, isPrivate, PACK_PARTS, walk } = require('../../lib/packs');
 const { joinManifest, runData } = require('../../lib/page-data');
+
+/** a file of questions, not of their pictures (pyqs/<exam>/viz/) */
+const isPack = (file) => /^pyqs\/[^/]+\/[^/]+\.js$/.test(file);
+const isViz = (file) => /^pyqs\/[^/]+\/viz\/[^/]+\.js$/.test(file);
 
 /** run the data files the way a page does, and collect what they register */
 function loadPacks(texts) {
   const packs = [];
   const APP = { registerPack: (exam, topic, pack) => packs.push({ exam, topic, pack }), registerTopic() {} };
-  for (const [name, text] of texts) vm.runInNewContext(text, { APP }, { filename: name });
+  for (const [name, text] of texts) if (isPack(name)) vm.runInNewContext(text, { APP }, { filename: name });
   return packs;
 }
 
@@ -30,7 +35,7 @@ function checkEmitted({ manifest: m, emitted, target, solutionsText }) {
   if ((solutionsText ? sha256(solutionsText) : undefined) !== emitted.solutionsFp) fail('EMIT_STALE', 'the solutions sidecar changed since the packs were emitted: run node tools/banks/cli.js emit');
   if (typedPin(target.typed).typedFp !== emitted.typedFp) fail('EMIT_STALE', 'typed.json changed since the packs were emitted: run node tools/banks/cli.js emit');
 
-  const texts = [];
+  const texts = [], pictures = new Map();
   for (const [file, hash] of Object.entries(emitted.files)) {
     if (!target.exists(file)) {
       fail('EMIT_MISSING', `${file} is gone`);
@@ -39,6 +44,7 @@ function checkEmitted({ manifest: m, emitted, target, solutionsText }) {
     const text = target.read(file);
     if (sha256(text) !== hash) fail('EMIT_EDITED', `${file} differs from what the emitter wrote`);
     if (file.startsWith('pyqs/')) texts.push([file, text]);
+    if (isViz(file)) vm.runInNewContext(text, { NHEngine: { viz: { add: (exam, topic, list) => { for (const [id, x] of Object.entries(list)) pictures.set(`${exam}|${topic}|${id}`, x); } } } }, { filename: file });
   }
   for (const f of target.list('pyqs')) if (!emitted.files[f]) fail('EMIT_EXTRA', `${f} was not written by the emitter`);
   for (const f of target.leaks()) fail('EMIT_LEAK', `${f} holds private data in the public repository: run node tools/banks/cli.js emit`);
@@ -50,6 +56,14 @@ function checkEmitted({ manifest: m, emitted, target, solutionsText }) {
     for (const r of pack.pyqs) {
       if (seen.has(r.uid)) fail('DUPLICATE_ID', `${r.uid} is in two packs (${seen.get(r.uid).topic}, ${topic})`, { id: r.id });
       seen.set(r.uid, { ...r, topic, exam });
+      /* every picture is checked again here, so a changed simulator or reader cannot leave an old one standing */
+      const at = `${exam}|${topic}|${r.id}`, x = pictures.get(at);
+      pictures.delete(at);
+      if (!x && !r.viz) continue;
+      if (!x || x.fp !== r.viz) { fail('EMIT_VIZ', `${r.uid}: the question and its picture do not belong together: run node tools/banks/cli.js emit`, { id: r.id }); continue; }
+      const again = verifyViz({ kind: x.kind, input: x.input, ask: x.ask, at: x.at }, JSON.parse(JSON.stringify(r)));
+      if (again.issues.length) fail('EMIT_VIZ', `${r.uid}: ${again.issues.join('; ')}`, { id: r.id });
+      else if (JSON.stringify(again.item) !== JSON.stringify(x)) fail('EMIT_VIZ', `${r.uid}: its picture was checked against something older: run node tools/banks/cli.js emit`, { id: r.id });
     }
   }
   for (const q of m.questions) {
@@ -64,6 +78,7 @@ function checkEmitted({ manifest: m, emitted, target, solutionsText }) {
     const keyOk = q.key.indices ? JSON.stringify(r.key) === JSON.stringify(q.key.indices) : Array.isArray(r.key) && r.key.length === q.key.accepted;
     if (!keyOk) fail('EMIT_MISMATCH', `${q.uid}: key differs from the bank manifest`, { id: q.id });
   }
+  for (const at of pictures.keys()) fail('EMIT_VIZ', `${at.split('|').pop()} has a picture and no question`);
   const known = new Set(m.questions.map((q) => q.uid));
   for (const uid of seen.keys()) if (!known.has(uid)) fail('EMIT_EXTRA', `${uid} is in a pack but not in the bank manifest`);
   return { issues, warnings: [] };

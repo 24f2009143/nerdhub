@@ -26,7 +26,7 @@
 (function (root) {
   "use strict";
   const NH = root.NHEngine = root.NHEngine || {};
-  const VERSION = "1.59.0";   /* bumped on every engine change (M-2.1 rule 4) */
+  const VERSION = "1.60.0";   /* bumped on every engine change (M-2.1 rule 4) */
   const SELF = typeof document !== "undefined" && document.currentScript ? document.currentScript.src : "";
   const CORE = ["adapt", "merge", "quiz", "router", "store", "bank", "render", "select", "data", "plugins", "theme", "exam", "momentum", "pacing", "session", "share", "reading", "report", "topicmap", "spine"];
   /* a route name -> the surface that draws it; the files each surface needs, in the order they must load */
@@ -43,11 +43,13 @@
   const cardFiles = ["_qcard"];
   const FILES = {
     recipes: ["_recipes"],
+    viz: ["_ink", "viz/viz"],   /* a question's own picture; its simulators are every file of viz/kernels/ */
+    videos: ["_videos"],   /* the drawer of clips on a topic and its lessons */
     diagrams: ["_ink", "_matching", "_geometry", "_systems", "_arrays", "_graphs", "_ml"],
     diagramsMath: ["_linalg", "_stats"],
     diagramsData: ["_relational", "_business"],
     diagramsCode: ["_traces"],
-    home: ["_ui", "_charts", "_nudge", "home"], topic: ["_ui", "_charts", ...cardFiles, "_overview", "_videos", "topic"], practice: ["_ui", ...cardFiles, "practice"], run: ["_ui", ...cardFiles, "_nudge", "run"], mock: ["_ui", ...cardFiles, "mock"], mistakes: ["_ui", ...cardFiles, "mistakes"],
+    home: ["_ui", "_charts", "_nudge", "home"], topic: ["_ui", "_charts", ...cardFiles, "_overview", "topic"], practice: ["_ui", ...cardFiles, "practice"], run: ["_ui", ...cardFiles, "_nudge", "run"], mock: ["_ui", ...cardFiles, "mock"], mistakes: ["_ui", ...cardFiles, "mistakes"],
     panic: ["_ui", ...cardFiles, "panic"], proof: ["_ui", ...cardFiles, "_weeks", "proof"], analysis: ["_ui", "_charts", "_weeks", "analysis"], pinned: ["_ui", ...cardFiles, "_interactive", "_blocks", "cheat", "pinned"], cheat: ["_ui", ...cardFiles, "_interactive", "_blocks", "cheat"], glossary: ["_ui", "glossary"], guide: ["_ui", "guide"], search: ["_ui", "search"], settings: ["_ui", "settings"], stub: ["_ui", "stub"],
     upsolve: ["_ui", ...cardFiles, "upsolve"],
     today: ["_ui", ...cardFiles, "_nudge", "today"], palette: ["_ui", "_palette"], share: ["_ui", ...cardFiles, "share"],

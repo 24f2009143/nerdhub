@@ -9,6 +9,8 @@
  *   assets/app/lesson.<hash>.js   lesson blocks, movable figures, Teacher mode: for a lesson, or a card with a picture to show
  *   assets/app/palette.<hash>.js  search overlay, on demand
  *   assets/app/recipes.<hash>.js   match inputs on a solution reveal
+ *   assets/app/viz.<hash>.js       the picture beside a question's own steps, with every simulator in engine/v1/viz/kernels/
+ *   assets/app/videos.<hash>.js    the video drawer of a topic and its lessons
  *   assets/app/diagrams.<hash>.js  computed pictures, only on a matching solution reveal
  *   assets/app/engine.<hash>.css  the design tokens and the engine's styles
  *   assets/app/<entry>.<hash>.js  one per entry page: its manifest, counts, contents, sync and start
@@ -46,10 +48,10 @@ export function plan(bootSource) {
   const upsolve = FILES.upsolve.filter(f => !first.has(f) && !second.has(f)), own = new Set(upsolve);
   /* so is what only a lesson needs: a page of questions opens without it */
   const lesson = FILES.lesson.filter(f => !first.has(f) && !second.has(f));
-  const diagrams = FILES.diagrams, diagramsMath = FILES.diagramsMath, diagramsData = FILES.diagramsData, diagramsCode = FILES.diagramsCode;
-  const extra = new Set([...palette, ...recipes, ...diagrams, ...diagramsMath, ...diagramsData, ...diagramsCode]);
+  const videos = FILES.videos, viz = FILES.viz, diagrams = FILES.diagrams.filter(f => !viz.includes(f)), diagramsMath = FILES.diagramsMath, diagramsData = FILES.diagramsData, diagramsCode = FILES.diagramsCode;
+  const extra = new Set([...palette, ...recipes, ...videos, ...viz, ...diagrams, ...diagramsMath, ...diagramsData, ...diagramsCode]);
   const more = [...new Set(Object.values(FILES).flat())].filter(f => !first.has(f) && !second.has(f) && !own.has(f) && !lesson.includes(f) && !extra.has(f));
-  return { core: ["data", ...CORE.filter(n => n !== "data")].map(n => ENGINE + "core/" + n + ".js"), engine, topic, more, upsolve, lesson, palette, recipes, diagrams, diagramsMath, diagramsData, diagramsCode, at };
+  return { core: ["data", ...CORE.filter(n => n !== "data")].map(n => ENGINE + "core/" + n + ".js"), engine, topic, more, upsolve, lesson, palette, recipes, videos, viz, diagrams, diagramsMath, diagramsData, diagramsCode, at };
 }
 
 /** @param {string} out a finished build @returns {{entries: string[], files: Object<string, number>}} */
@@ -66,8 +68,10 @@ export function bundle(out) {
   };
   const p = plan(read(ENGINE + "boot.js"));
   const chunks = {};
-  for (const name of ["topic", "more", "upsolve", "lesson", "palette", "recipes", "diagrams", "diagramsMath", "diagramsData", "diagramsCode"]) {
-    const file = write(name, "js", join(p[name].map(p.at)));
+  for (const name of ["topic", "more", "upsolve", "lesson", "palette", "recipes", "videos", "viz", "diagrams", "diagramsMath", "diagramsData", "diagramsCode"]) {
+    /* a new simulator is a new file and nothing else, so they are found, not listed */
+    const more = name === "viz" ? fs.readdirSync(path.join(out, ENGINE, "viz/kernels")).filter(f => f.endsWith(".js")).sort().map(f => ENGINE + "viz/kernels/" + f) : [];
+    const file = write(name, "js", join(p[name].map(p.at).concat(more)));
     for (const f of p[name]) chunks[f] = file;
   }
   /* the addresses are worked out from the bundle's own, so a page at any depth can use it */

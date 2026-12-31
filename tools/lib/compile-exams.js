@@ -10,7 +10,8 @@ const { recapOf, validRecap } = require('../banks/lib/recap');
 
 function treeHasForeignPaths(manifest, exam) {
   return manifest.topics.some(t => Object.entries(t.packs).some(([key, files]) =>
-    key !== exam || !Array.isArray(files) || files.some(f => !/^[a-z0-9-]+\.js$/.test(f))));
+    /* a topic's own pictures are listed beside its questions, so "Save for offline" keeps them too */
+    (key !== exam && key !== exam + '/viz') || !Array.isArray(files) || files.some(f => !/^[a-z0-9-]+\.js$/.test(f))));
 }
 
 function checkView(entry, data, live) {

@@ -60,7 +60,7 @@ A data file calls `APP.registerTopic(id, topic)`, `patchTopic`, `registerPack(ex
 | `#plan`, `#things`, `#traps`, `#coverage`, `#examday` | `MOVED` in `boot.js` | redirected cleanly to `#today`, `#cheat`, `#panic`, and `#analysis`; unknown hashes render `stub.js` |
 
 Files that start with `_` are parts: `_qcard` the question card, `_lesson` and `_blocks` lessons, `_teacher` the board, `_interactive` figures that move,
-`_motion` the glide between two frames, `_videos` clips, `_recall` quick recall, `_overview`, `_charts`, `_weeks`, `_nudge`, `_palette`, `_classroom`, `_ui`.
+`_motion` the glide between two frames, `_videos` clips (a chunk of its own), `_recall` quick recall, `_overview`, `_charts`, `_weeks`, `_nudge`, `_palette`, `_classroom`, `_ui`.
 A surface is `{routes, need(ctx), render(ctx) -> {title, html, mount(root)}}`.
 
 Without packs (`npm run build:oss`) the routes that need past questions are not offered.
@@ -132,8 +132,23 @@ The final [emitter](../../tools/banks/lib/emit.js) groups eligible study questio
 
 ## Solution diagrams
 
-The solution slot belongs to the question card. Authored `sol.visual` and `sol.figure` take priority. Once the solution opens, an End Term card with neither can compute a player from its own inputs. The card skips reserved papers even after personal reveal, flagged questions and solutions with key notes. If no reader recognises the inputs, the existing labelled lesson example or text remains. Choices can be shuffled, so diagrams name values and patterns, never option letters.
+The solution slot belongs to the question card. Authored `sol.visual` and `sol.figure` take priority, then the question's own picture (below). Once the solution opens, an End Term card with none of them can compute a player from its own inputs. The card skips reserved papers even after personal reveal, flagged questions and solutions with key notes. If no reader recognises the inputs, the fallback below remains. Choices can be shuffled, so diagrams name values and patterns, never option letters.
 
 To extend coverage across courses, add a concept reader in [the recipe registry](surfaces/_recipes.js). Extract bounded inputs from the stem, shared passage, original options, or structured question-figure `aria-label` descriptions (never `sol.figure`). Return nothing on incomplete or ambiguous data. Leave the question, key, storage and packs alone. Add a drawing function in a module loaded by `FILES.diagrams` (`_matching`, `_geometry`, `_systems`, `_arrays`, `_graphs`, `_ml`) or one of the optional on-demand chunks (`FILES.diagramsMath`: `_linalg`, `_stats`; `FILES.diagramsData`: `_relational`, `_business`; `FILES.diagramsCode`: `_traces`) and map its `kind` in `PACKS`. [The pen](surfaces/_ink.js) escapes labels, materialises SVG on demand and gives stable identities to moving objects. Give every frame a description and keep calculation precision until display. [The player](surfaces/_blocks.js) owns the timeline, drag, keys, prediction, motion preference and redraw position. The matching diagram chunk loads on the first reveal.
+
+### A picture in step with the working
+
+A question whose record has `viz` plays its own numbers beside its worked steps, and one position moves both: *Next step*, a tap on a step, the slider and *Play* all lead to the same place. The bank gives inputs only, `{kind, input, ask, at}`. [The simulator](viz/kernels) of that `kind` computes every state in the browser and in the build, and `at` says which state each step ends on. [viz.js](viz/viz.js) holds the registry and the link between the player and the steps; it knows no subject. The inputs are in `pyqs/<exam>/viz/<topic>.js`, fetched with the `viz` chunk when the first such solution opens. A picture whose fingerprint, simulator version or step count does not match the question is not drawn: the card goes on as if there were none, offline too.
+
+To add a family for any subject, write two files and change nothing else:
+
+1. `viz/kernels/<kind>.js` registers `{version, run(input, ask)}`. `run` returns `{title, height, states, draw(state, pen), answer}`, and each state has `say` (the state in words) and `tel` (the values read under it). Compute from the inputs, throw on anything it cannot read, and raise `version` when a state changes. The bundle finds the file by itself.
+2. `tools/banks/viz/<kind>.js` reads the question and the worked steps for the build's [four checks](../../tools/banks/README.md#solutions-sidecar).
+
+### The question beside its working
+
+A solution with no picture of its own shows the question again beside the steps, with the words of the step in hand lit (`stepUses`), and the lesson's example behind *See a smaller example*, named as another example. On a phone the lit words sit under the step instead. With no words to light the steps take the full width. `rollout.beside` in [_qcard.js](surfaces/_qcard.js) is the one switch: a list of topics on trial, or `true` for every subject. Elsewhere the lesson's example still stands beside the steps.
+
+`node tests/solution_picture_browser_test.js` checks both on a hybrid build, and sweeps every subject with the switch thrown.
 
 The feature probe counts routes with their own pictures. The tier report counts individual study questions and excludes reserved sittings. Test a reader with [invented inputs](tests/diagrams.test.js), then check real bindings in [the hybrid suite](tests/subjects/diagrams.test.js) and run `node engine/v1/tests/subjects/exact_browser_test.js` on the hybrid build.

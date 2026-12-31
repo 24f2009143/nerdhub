@@ -9,7 +9,7 @@ const { unescapeMinus } = require('./text');
 
 const CHOICE = new Set(['MCQ', 'MSQ']);
 /* what the emitter adds on top of a question; all of it is worked out again */
-const ADDED = new Set(['tolerance', 'hints', 'sol', 'figure', 'optionFigures', 'sec']);
+const ADDED = new Set(['tolerance', 'hints', 'sol', 'figure', 'optionFigures', 'sec', 'viz']);
 
 /** @returns {{built: object, sidecarRows: object[], recordOf: function(string, object): object}} the inputs of emitSite */
 function packedSources({ bank, manifest, target }) {

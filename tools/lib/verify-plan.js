@@ -54,9 +54,11 @@ const HUB = {
 const hubSuite = (n, s) => ({ ...node("hub-" + n + (s ? "-" + s : ""), "", "tests/" + n + ".js", ...(s ? HUB[n].only(s) : [])), ...(HUB[n].dist && { dist: true }) });
 const onDist = f => ({ ...node(path.basename(f, ".js"), "", f), dist: true });
 const design = () => onDist("tests/design_browser_check.js");
+/* the pictures beside worked steps, in parts of under a minute or so each */
+const pictures = () => ["own", "beside", "sweep"].map(p => ({ ...node("solution-picture-" + p, "", "tests/solution_picture_browser_test.js", "--part", p), dist: true }));
 const smokes = e => (has(`tests/${e.id}_smoke_browser_check.js`) ? [onDist(`tests/${e.id}_smoke_browser_check.js`)] : []);
 const ownSuite = e => { const f = `engine/v1/tests/subjects/${e.dir.replaceAll("/", "_")}_browser_test.js`; return has(f) ? [node("engine-" + path.basename(f, ".js"), "", f)] : []; };
-const engineSuites = () => [...files("engine/v1/tests/subjects").filter(f => f.endsWith("_browser_test.js")).map(f => ({ ...node("engine-" + f.slice(0, -3), "", "engine/v1/tests/subjects/" + f), ...((f.startsWith("spine_") || f === "exact_browser_test.js") && { dist: true }) })), ...EXAMS.flatMap(smokes), design()];   /* the longest first */
+const engineSuites = () => [...files("engine/v1/tests/subjects").filter(f => f.endsWith("_browser_test.js")).map(f => ({ ...node("engine-" + f.slice(0, -3), "", "engine/v1/tests/subjects/" + f), ...((f.startsWith("spine_") || f === "exact_browser_test.js") && { dist: true }) })), ...EXAMS.flatMap(smokes), design(), ...pictures()];   /* the longest first */
 
 /* ---------- a scope by name ---------- */
 const SCOPES = [...SUBJECTS, ...EXAMS.map(e => e.id), "hub", "engine", "study"];

@@ -36,7 +36,7 @@ const seen = new Set();
         // Select cases outside the page so the real reveal has to load the matcher.
         assert.equal(await c.run("!!NHEngine.recipes"), false, context + " eager matcher");
         const cases = await c.run(`Array.from(document.querySelectorAll(".nh-q[data-uid]"), card => nhApp.findQuestion(card.dataset.uid))`);
-        const selected = cases.map(q => !!match(q));
+        const selected = cases.map(q => !q.viz && !!match(q));   /* a picture of its own comes first: tests/solution_picture_browser_test.js */
         const count = await c.run(`(() => {
           let n = 0;
           const selected = ${JSON.stringify(selected)};

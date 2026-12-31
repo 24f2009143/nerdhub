@@ -32,7 +32,7 @@ const some = (n, what, names) => n + " " + what + (n === 1 ? "" : "s") + (names 
 /** a lesson block a student can step through, drag or watch */
 const moves = b => !!b && ((b.t === "player" && (b.frames || []).length > 1) || (b.t === "trace" && (b.rows || []).length > 1) || (b.t === "fig" && !!b.interactive));
 /** a question whose solution shows something of its own */
-const pictured = q => !!q.sol && ([q.sol.visual, q.sol.figure].some(filled) || !!recipes.match(q));
+const pictured = q => !!q.sol && (!!q.viz || [q.sol.visual, q.sol.figure].some(filled) || !!recipes.match(q));
 
 /** @returns {{errors: string[], gaps: string[], facts: string, still: string[], pictures: string}} still: the topics with lessons and nothing that moves */
 function checkTier(entry, tree) {

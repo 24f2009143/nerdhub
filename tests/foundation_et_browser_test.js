@@ -29,7 +29,7 @@ const words = q => [q.parent && q.parent.text, q.stem, ...(q.options || []).map(
 function course(slug) {
   const dir = path.join(ROOT, slug, "et/js/data"), packs = [], APP = { registerPack: (exam, topic, pack) => packs.push(...pack.pyqs.map(q => Object.assign({ topic }, q))) };
   const box = vm.createContext({ APP });
-  for (const f of ["manifest.js", "counts.js", "backtest.js", ...fs.readdirSync(path.join(dir, "pyqs/et")).map(f => "pyqs/et/" + f)]) vm.runInContext(fs.readFileSync(path.join(dir, f), "utf8"), box);
+  for (const f of ["manifest.js", "counts.js", "backtest.js", ...fs.readdirSync(path.join(dir, "pyqs/et")).filter(f => f.endsWith(".js")).map(f => "pyqs/et/" + f)]) vm.runInContext(fs.readFileSync(path.join(dir, f), "utf8"), box);
   const counts = APP.counts.exams.et, latest = Math.max(...counts.papers.map(day)), reserved = counts.papers.filter(p => day(p) === latest).sort();
   const held = packs.filter(q => reserved.includes(q.paper)), shown = packs.filter(q => !reserved.includes(q.paper));
   /* runs of words that only a reserved question has: finding one on a page is a leak */

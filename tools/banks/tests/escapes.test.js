@@ -18,7 +18,7 @@ test('no emitted stem, passage, choice or quoted word shows a backslash before a
   let seen = 0;
   for (const bank of Object.values(BANKS)) {
     const target = siteOf(bank);
-    for (const file of target.list('pyqs')) {
+    for (const file of target.list('pyqs').filter((f) => !f.includes('/viz/'))) {   /* a picture's inputs are not text */
       let pack;
       vm.runInNewContext(target.read(file), { APP: { registerPack: (_e, _t, p) => (pack = p) } });
       for (const q of Array.isArray(pack) ? pack : pack.pyqs) {
