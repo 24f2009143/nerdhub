@@ -21,7 +21,8 @@ test("only revealed solutions consider computed pictures, behind authored art an
   assert.match(html, /data-visual="exact"/);
   assert.doesNotMatch(html, /nh-lent/);
   assert.equal(calls, 1);
-  assert.match(card.html(fresh, state, { ...opts, exact: () => null }), /data-visual="lent"/);
+  assert.match(card.html(fresh, state, { ...opts, beside: false, exact: () => null }), /data-visual="lent"/);
+  assert.match(card.html(fresh, state, { ...opts, exact: () => null }), /data-act="smaller"/);
 });
 
 test("model is independent of identity and key, retries a mismatch and leaves data untouched", () => {

@@ -136,10 +136,9 @@ async function side(c, x, w, tag) {
   }
   same(c.errors.splice(0), [], tag + ": console");
 }
-/* the topics on trial, as they ship */
-async function trial(c) {
-  const on = await (async () => { await c.goto("/" + topics[0].dir + "/#pyq/" + topics[0].qs[0].uid, "document.querySelector('.nh-q')"); return c.run("NHEngine.qcard.rollout.beside"); })();
-  const list = topics.flatMap(t => t.qs.filter(q => on !== true && on.includes(t.topic) && q.sol && !q.viz && q.uid && (q.sol.steps || []).length).map(q => ({ dir: t.dir, uid: q.uid, lit: (q.sol.stepUses || []).some(u => u && u.length) && !q.sol.visual && !q.sol.figure })));
+/* every solution without a picture, in the topics where others have one */
+async function besideAll(c) {
+  const list = topics.flatMap(t => t.qs.filter(q => q.sol && !q.viz && q.uid && (q.sol.steps || []).length).map(q => ({ dir: t.dir, uid: q.uid, lit: (q.sol.stepUses || []).some(u => u && u.length) && !q.sol.visual && !q.sol.figure })));
   for (const [n, x] of list.entries()) for (const [w, dark] of LOOKS) {
     const tag = `beside ${n + 1} at ${w}${dark ? " dark" : ""}`;
     await c.goto(`/${x.dir}/#pyq/${x.uid}`, "document.querySelector('.nh-q')"); await view(c, w, dark);
@@ -156,12 +155,12 @@ async function trial(c) {
     same(c.errors.splice(0), [], tag + ": console");
   }
 }
-/* the same switch thrown for every subject: one question with words to light and one without, of every topic */
+/* every subject, as it ships: one question with words to light and one without, of every topic */
 async function sweep(c) {
   let n = 0;
   for (const w of [360, 1280]) for (const dir of [...new Set(beside.map(x => x.dir))]) {
     await c.goto("/" + dir + "/", "document.querySelector('#nh-main:not([aria-busy])')"); await view(c, w, w === 360);
-    await c.run("nhApp.files(['_qcard']).then(()=>{NHEngine.qcard.rollout.beside=true})");
+    ok(await c.run("nhApp.files(['_qcard']).then(()=>NHEngine.qcard.rollout.beside===true)"), dir + ": the question-beside view is on");
     for (const x of beside.filter(b => b.dir === dir)) {
       await card(c, dir, x.uid);
       if (await c.run("!document.querySelector('.nh-q')")) continue;
@@ -173,7 +172,7 @@ async function sweep(c) {
 
 (async () => {
   assert.ok(topics.length, "no pictures in " + DIST + ": build with the packs first");
-  for (const [name, run] of Object.entries({ own, beside: trial, sweep })) {
+  for (const [name, run] of Object.entries({ own, beside: besideAll, sweep })) {
     if (PART && PART !== name) continue;
     const c = await open(DIST), t = Date.now();
     try { await run(c); } finally { await c.close(); }

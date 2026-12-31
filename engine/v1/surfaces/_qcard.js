@@ -237,8 +237,8 @@
   }
   const doubtHtml = (o, written) => (o.doubt ? '<div class="nh-doubt-open"><button type="button" class="nh-btn nh-btn-quiet nh-btn-sm" data-act="doubt" aria-haspopup="dialog">' + (written ? "Still have a doubt? Ask AI" : "Ask AI about this question") + "</button></div>" : "");
   const VIEWS = [["split", "Split"], ["steps", "Steps"], ["visual", "Visual"]];
-  /** The question beside its working, for a solution with no picture of its own: true for every subject, or the topics it is on trial in. */
-  const rollout = { beside: ["pd-linear"] };
+  /** The question beside its working, for a solution with no picture of its own: true for every subject, or a list of the only topics that have it. */
+  const rollout = { beside: true };
   const isBeside = (q, o) => (o.beside != null ? !!o.beside : rollout.beside === true || rollout.beside.includes(q.topic));
   function splitHtml(st, steps, visual, o, kind) {
     /* the question is no picture: its views are both sides, or the steps alone */

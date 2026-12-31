@@ -147,8 +147,8 @@ To add a family for any subject, write two files and change nothing else:
 
 ### The question beside its working
 
-A solution with no picture of its own shows the question again beside the steps, with the words of the step in hand lit (`stepUses`), and the lesson's example behind *See a smaller example*, named as another example. On a phone the lit words sit under the step instead. With no words to light the steps take the full width. `rollout.beside` in [_qcard.js](surfaces/_qcard.js) is the one switch: a list of topics on trial, or `true` for every subject. Elsewhere the lesson's example still stands beside the steps.
+A solution with no picture of its own shows the question again beside the steps, with the words of the step in hand lit (`stepUses`), and the lesson's example behind *See a smaller example*, named as another example. On a phone the lit words sit under the step instead. With no words to light the steps take the full width. `rollout.beside` in [_qcard.js](surfaces/_qcard.js) is the one switch: `true` for every subject, as it ships, or a list of topics. With it off the lesson's example stands beside the steps.
 
-`node tests/solution_picture_browser_test.js` checks both on a hybrid build, and sweeps every subject with the switch thrown.
+`node tests/solution_picture_browser_test.js` checks both on a hybrid build, and sweeps every subject.
 
 The feature probe counts routes with their own pictures. The tier report counts individual study questions and excludes reserved sittings. Test a reader with [invented inputs](tests/diagrams.test.js), then check real bindings in [the hybrid suite](tests/subjects/diagrams.test.js) and run `node engine/v1/tests/subjects/exact_browser_test.js` on the hybrid build.

@@ -183,17 +183,17 @@ test("a stepped picture sits under the worked method, not in the figure's side c
   assert.deepEqual(Q.visualsOf({ sol: { visual } }, "steps"), [visual]);
 });
 
-test("a solved question with no picture of its own borrows its lesson's stepper, and says it is another example", () => {
+test("with the question-beside view off, a solution with no picture borrows its lesson's stepper, and says it is another example", () => {
   const lent = { blocks: [{ t: "player", frames: [{}, {}] }], title: "Widen <b>it</b>", href: "#topic/t/lesson/s" }, sol = { steps: ["s"], trap: "t", rule: "r" };
-  const html = card({ sol }, done([0]), { lent });
+  const html = card({ sol }, done([0]), { lent, beside: false });
   assert.ok(html.includes('data-visual="lent"') && html.includes("nh-solx-lent"));
   assert.match(html, /the same idea on a different example, not this question/);
   assert.ok(html.includes('href="#topic/t/lesson/s"') && !html.includes("<b>it</b>"));
   assert.ok(html.indexOf("Worked method") < html.indexOf('data-visual="lent"'), "the working comes first");
   /* never over a picture the question has, before the answer, or with no working to stand beside */
-  for (const own of [{ figure: { svg: "<svg></svg>" } }, { visual: { t: "player", frames: [] } }]) assert.ok(!card({ sol: Object.assign({}, sol, own) }, done([0]), { lent }).includes("nh-solx-lent"));
-  assert.ok(!card({ sol }, Q.newState(), { lent }).includes("nh-lent"));
-  assert.ok(!card({ sol: null }, done([0]), { lent }).includes("nh-lent"));
+  for (const own of [{ figure: { svg: "<svg></svg>" } }, { visual: { t: "player", frames: [] } }]) assert.ok(!card({ sol: Object.assign({}, sol, own) }, done([0]), { lent, beside: false }).includes("nh-solx-lent"));
+  assert.ok(!card({ sol }, Q.newState(), { lent, beside: false }).includes("nh-lent"));
+  assert.ok(!card({ sol: null }, done([0]), { lent, beside: false }).includes("nh-lent"));
 });
 test("a solution opens in the view the student chose last, and an unknown one falls back to both sides", () => {
   const sol = { steps: ["s"], visual: { t: "player", frames: [] } }, view = v => ({ view: { get: () => v, set() {} } });

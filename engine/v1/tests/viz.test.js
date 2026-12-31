@@ -81,6 +81,7 @@ test("no words to light: the working has the full width, with the smaller exampl
 });
 test("one switch turns the question-beside view on: some topics, or true for every subject", () => {
   const was = Q.rollout.beside;
+  assert.equal(was, true, "it ships on, for every subject");
   try {
     Q.rollout.beside = ["t2"]; assert.ok(card(uses, { lent }).includes("nh-solx-lent"));
     Q.rollout.beside = ["t1"]; assert.ok(card(uses, { lent }).includes("nh-solx-ask"));
