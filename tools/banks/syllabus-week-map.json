@@ -29,7 +29,7 @@
         "ba-dashboards": [1],
         "ba-eda": [2],
         "ba-assoc": [3],
-        "ba-hypothesis": [3,7],
+        "ba-hypothesis": [2,3],
         "ba-reg-basics": [4],
         "ba-reg-diag": [5],
         "ba-logreg": [6],
