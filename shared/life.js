@@ -1,14 +1,12 @@
-/* The part of NerdHub that is alive: every joke, stamp line and Easter egg, and the "who else is here" connection.
- * Three rules. Nothing appears on a question being solved, a timed paper or 24h Panic. Nothing about a student is sent anywhere.
- * On exam day there are no jokes.
- * The copy and the pure functions come first; tools/tests/life.test.js runs them without a browser. */
+/* The part of NerdHub that is alive. Nothing appears on a question being solved, a timed paper or 24h Panic, nothing about a student
+ * is sent, and exam day has no jokes. tools/tests/life.test.js runs the copy and the pure functions. */
 (function () {
   "use strict";
   if (window.nhLife) return;
 
   // Generated from portfolio tools/studio.json
   const config = {
-    "liveBarEndpoint": ""
+    "liveBarEndpoint": "https://backing.nerdhub.tech/bar"
   };
   // End studio config
 
@@ -104,26 +102,24 @@
 
   if (typeof document === "undefined" || !document.body) return;
 
-  /* ---------- the page ---------- */
   const css = document.createElement("link");
   css.rel = "stylesheet";
   css.href = "/shared/life.css";
   document.head.appendChild(css);
   const hub = document.querySelector(".hub-find"), notes = /\/study\//.test(location.pathname);
   const read = k => { try { return localStorage.getItem(k); } catch { return null; } };
-  const write = (k, v) => { try { localStorage.setItem(k, v); } catch { /* private browsing */ } };
+  const write = (k, v) => { try { localStorage.setItem(k, v); } catch { } };
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
   /* a course app is quiet everywhere but its front screen; the hub and the notes pages are never mid-question */
   const route = () => (hub || notes ? "" : location.hash.split("/")[0]);
   const busy = () => !["", "#", "#home", "#hub"].includes(route());
   if (calm(Date.now())) document.documentElement.classList.add("life-calm");
 
-  /* how long this browser was away, noted on whichever page it came back to */
   const seen = Number(read("nh:life:seen")), gap = seen ? Math.floor((Date.now() - seen) / DAY) : 0;
-  if (gap >= 4) try { sessionStorage.setItem("nh:life:gap", gap); } catch { /* no storage */ }
+  if (gap >= 4) try { sessionStorage.setItem("nh:life:gap", gap); } catch { }
   write("nh:life:seen", Date.now());
 
-  /* ---------- margin notes ---------- */
+  /* margin notes */
   let turn = Number(read("nh:life:margin")) || 0;
   write("nh:life:margin", turn + 1);
   const margin = el("button", "life-margin");
@@ -131,7 +127,6 @@
   const note = () => { margin.textContent = calm(Date.now()) ? "Go well." : pick(margins, turn); };
   margin.onclick = () => { turn++; note(); };
   note();
-  /* an empty notebook gets its own line */
   const empties = { "#mistakes": "No mistakes on record. Either flawless or untested. Science will decide.", "#pinned": "Nothing pinned. Brave, trusting your memory like that." };
   function placeMargin() {
     if (hub) return;
@@ -145,11 +140,12 @@
   placeMargin();
   window.addEventListener("hashchange", () => { margin.remove(); setTimeout(placeMargin, 700); });
 
-  /* ---------- the connection ---------- */
+  /* the connection */
   function liveUrl(path) {
     try {
       const u = new URL(path, config.liveBarEndpoint.replace(/^wss:/, "https:"));
-      return u.protocol === "https:" && !u.username ? u : null;
+      /* a copy of the site elsewhere is no business of the live counter */
+      return u.protocol === "https:" && !u.username && (location.host === "nerdhub.tech" || !u.host.endsWith("nerdhub.tech")) ? u : null;
     } catch { return null; }
   }
   const here = liveUrl("presence"), tally = liveUrl("live");
@@ -159,7 +155,6 @@
     if (!Number.isSafeInteger(n) || n < 0) throw new Error("No count");
     return (life.count = n);
   }
-  /* everyone counted includes this tab */
   life.others = () => (tally ? ask().then(n => Math.max(0, n - 1), () => 0) : Promise.resolve(0));
   /* One hibernating socket while the tab is on screen, none when it is not. The short wait keeps a flick between tabs from
    * opening a connection. */
@@ -191,7 +186,7 @@
   window.addEventListener("pageshow", join);
   join();
 
-  /* ---------- offline ---------- */
+  /* offline */
   let toast, toastTimer;
   function say(text) {
     if (busy()) return;
@@ -211,7 +206,7 @@
 
   if (!hub) return;
 
-  /* ---------- the home page ---------- */
+  /* the home page */
   const cover = document.querySelector(".cover");
   const line = el("p", "life-line");
   const came = (() => { try { return Number(sessionStorage.getItem("nh:life:gap")); } catch { return 0; } })();
@@ -279,7 +274,7 @@
   document.addEventListener("visibilitychange", () => watch(3000));
   watch(2500);
 
-  /* ---------- the desk: a candle that burns down to the exam, and a margin note ---------- */
+  /* the desk: a candle that burns down to the exam, and a margin note */
   const desk = el("div", "life-desk"), left = daysLeft(Date.now());
   if (left >= 0) {
     const candle = el("button", "life-candle"), tall = 12 + Math.min(left, 30) * 2, top = 82 - tall;
@@ -295,27 +290,24 @@
   desk.append(margin);
   document.querySelector(".hub-links")?.before(desk);
 
-  /* ---------- search eggs ---------- */
+  /* search eggs */
   const search = document.querySelector(".hub-search"), field = search?.querySelector("input"), results = search?.querySelector("ul");
   if (!field) return;
   const egg = el("div", "life-egg");
   egg.setAttribute("aria-live", "polite");
   results.before(egg);
   let shown = "", ticking;
-  const cat = '<svg class="ink" viewBox="0 0 220 150" role="img" aria-label="An engraved cat in a wizard hat, ringed by stars">' +
-    '<ellipse cx="110" cy="92" rx="100" ry="30" transform="rotate(-12 110 92)" stroke-dasharray="1 5"/>' +
-    '<path d="M76 62 111 6q10-5 20 6-10-2-11 6l26 44 M70 66q40-14 82 0-41 10-82 0Z M84 55q27-7 53 0"/>' +
-    '<path d="M80 67 74 96q-2 26 36 30 38-4 36-30l-6-29 M80 70 68 58l8 26 M140 70l12-12-8 26"/>' +
-    '<path d="M88 91q9-9 18 0-9 8-18 0Z M114 91q9-9 18 0-9 8-18 0Z M97 87v8 M123 87v8"/><path d="m106 104 4 4 4-4Z M110 108q-4 8-11 4 M110 108q4 8 11 4"/>' +
-    '<path d="M94 106 58 100 M94 110l-35 4 M94 114l-30 14 M126 106l36-6 M126 110l35 4 M126 114l30 14"/><path d="M84 112l6 8 M90 117l5 7 M136 112l-6 8 M130 117l-5 7 M103 62l2-6 M113 61v-7 M123 62l-2-6"/>' +
-    '<path d="m36 34 3 9 9 3-9 3-3 9-3-9-9-3 9-3Z M180 24l2 7 7 2-7 2-2 7-2-7-7-2 7-2Z M188 112l2 5 5 2-5 2-2 5-2-5-5-2 5-2Z M117 33l2 5 5 2-5 2-2 5-2-5-5-2 5-2Z M52 120a9 9 0 1 0 8 14 12 12 0 0 1-8-14Z"/></svg>';
   function fill(key) {
     clearInterval(ticking);
     egg.innerHTML = "";
     if (!key || calm(Date.now())) return;
     /* `extra` is this file's own markup; every word that varies goes in as text */
     const card = (head, text, extra = "") => { egg.innerHTML = "<b></b><p></p>" + extra; egg.querySelector("b").textContent = head; egg.querySelector("p").textContent = text; };
-    if (key === "cat") card("Fig. 09 — Felis arcana", "Consulting the syllabus. It will not share what it found.", cat);
+    if (key === "cat") {
+      card("Fig. 09 — Felis studii", "Management. Loves being looked up.", "<div></div>");
+      const seat = egg.querySelector("div"), sit = () => { if (seat.isConnected) window.nhCat.mount(seat, { mood: "side", crop: "bust" }).say(window.nhCat.next("egg", window.nhCat.TALK.egg)).react("nod"); };
+      if (window.nhCat) sit(); else document.head.append(Object.assign(document.createElement("script"), { src: "/shared/cat.js", onload: sit }));
+    }
     if (key === "sleep") card("Request approved", "The questions are static files. At 7 AM they will be word for word the same. You will not be, in a good way.");
     if (key === "cooked") {
       const last = document.querySelector("#db-resume")?.dataset.subject || "";

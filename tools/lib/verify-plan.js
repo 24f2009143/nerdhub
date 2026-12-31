@@ -32,12 +32,13 @@ const quickSuites = s => files(s + "/tests").filter(f => PYTHON.test(f)).map(f =
   .concat(has(s + "/tests/lint_selftest.js") ? [{ ...node(s + "-lint_selftest", s, "tests/lint_selftest.js"), quick: true, bank: true }] : []);
 
 /* the suites over all sites: what each one is about, and how it is told to look at one subject only */
-const SYNC = /^shared\/(sync-core|exam-sync|progress-transfer)|^[a-z0-9]+\/js\/(sync|merge|firebase-config)\.js$/;
+const SYNC = /^shared\/(sync-core|exam-sync|progress-transfer|cat)|^[a-z0-9]+\/js\/(sync|merge|firebase-config)\.js$/;
 const HUB = {
-  studio_browser_test: { on: /^(shared\/studio\.|assets\/js\/main\.js|engine\/v1\/surfaces\/(run|practice|mock)\.js|pwa\.js|index\.html|dashboard\.css)/, dist: true },
+  studio_browser_test: { on: /^(shared\/(?:studio|cat)\.|assets\/js\/main\.js|engine\/v1\/surfaces\/(run|practice|mock)\.js|pwa\.js|index\.html|dashboard\.css)/, dist: true },
+  nudge_browser_test: { on: /^(shared\/(?:nudge|cat|studio)\.|pwa\.js)/, dist: true },
   // This suite builds both targets itself. Start in the original checkout so the
   // public copy is clean and the production build can resolve the pinned packs.
-  analytics_test: { on: /^(functions\/|tools\/counter\/|privacy\.html$|shared\/analytics\.js)/, dist: true },
+  analytics_test: { on: /^(functions\/|tools\/counter\/|(?:privacy|terms|refunds|contact)\.html$|shared\/analytics\.js)/, dist: true },
   foundation_et_browser_test: { on: /^(ct|math1|math2|stats1|stats2)\//, dist: true },   /* reads the built site */
   hub_pwa_test: { on: /^(index\.html|dashboard\.|pwa\.js|sw\.js|search\.js|404\.html|manifest\.webmanifest|_headers|_redirects|favicon|icons\/|assets\/(css|js|fonts|[^/]+$))/ },
   pyq_filters_browser_test: { on: /^shared\/(pyq-filters|solve)\.js/, only: s => ["--only", s], core: true },

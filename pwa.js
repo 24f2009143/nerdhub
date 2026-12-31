@@ -1,6 +1,4 @@
-/* Loaded by the nerdhub page and, under / only, by each study site.
- * 1. Notes which screen of a subject was opened last (this browser only), for the dashboard's Resume button.
- * 2. Registers the offline service worker and offers a refresh when a new version takes over. */
+/* On every page: where Resume goes, what loads on first use, sharing, analytics, and the offline worker with its refresh notice. */
 (function () {
   "use strict";
 
@@ -21,54 +19,54 @@
   }
   if (subject) { note(); window.addEventListener("hashchange", note); window.addEventListener("nh-place", note); }
 
-  // On a course, only fetch the dialogs and receipt renderer after an explicit click.
-  if (document.querySelector("[data-studio]")) {
-    const studio = document.createElement("script");
-    studio.src = "/shared/studio.js";
-    document.head.appendChild(studio);
-  } else if (subject) {
+  function load(name, done) {
+    const file = document.createElement("script");
+    file.src = "/shared/" + name + ".js"; file.defer = true;
+    if (done) file.onload = done;
+    return document.head.appendChild(file);
+  }
+  if (document.querySelector("[data-studio]")) load("studio"); else if (subject) {
     let loading = false;
     function activate(event) {
-      const el = event.target.closest("[data-receipt]");
+      const el = event.target.closest("[data-receipt],[data-studio]");
       if (!el || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
       if (loading) return;
       loading = true;
-      const script = document.createElement("script");
-      script.src = "/shared/studio.js";
+      const script = load("studio", () => document.removeEventListener("click", activate));
       script.studioTrigger = el;
-      script.onload = () => document.removeEventListener("click", activate);
       script.onerror = () => {
         loading = false;
-        if (el.isConnected) el.textContent = "Offline · try again";
+        if (el.isConnected && el.dataset.receipt) el.textContent = "Offline · try again";
       };
-      document.head.appendChild(script);
     }
     document.addEventListener("click", activate);
   }
 
-  /* The margin notes, the live count and the rest of the site's personality. */
-  var life = document.createElement("script");
-  life.src = "/shared/life.js"; life.defer = true;
-  document.head.appendChild(life);
+  /* The studio cat (sign-in) and the study nudge load on first use, never with the page. */
+  const cat = about => window.nhCat ? window.nhCat.desk(about) : load("cat", () => window.nhCat.desk(about));
+  window.addEventListener("nh-cat", e => cat(e.detail));
+  document.addEventListener("click", e => { if (/sign in/i.test(e.target.closest("#btn-sync")?.textContent)) cat("signin"); });
+  function wake() {
+    for (const on of ["click", "keydown"]) removeEventListener(on, wake, true);
+    load("nudge");
+  }
+  for (const on of ["click", "keydown"]) addEventListener(on, wake, true);
 
-  /* 3. Share the current page or a single question. */
+  load("life");
+
   if (location.pathname.indexOf("/") === 0) {
-    var share = document.createElement("script");
-    share.src = "/shared/page-share.js"; share.defer = true;
-    document.head.appendChild(share);
+    load("page-share");
   }
 
-  /* 4. Product analytics (shared/analytics.js: live site only). Calls made before it arrives wait in a short queue. */
+  /* calls made before analytics.js arrives wait in a short queue */
   if (location.pathname.indexOf("/") === 0) {
     if (!window.nhTrack) {
       window.nhq = window.nhq || [];   /* a study page may have queued something already */
       window.nhTrack = function () { if (window.nhq && window.nhq.length < 300) window.nhq.push(["track", arguments]); };
       window.nhIdentify = function () { if (window.nhq && window.nhq.length < 300) window.nhq.push(["identify", arguments]); };
     }
-    var an = document.createElement("script");
-    an.src = "/shared/analytics.js"; an.defer = true;
-    document.head.appendChild(an);
+    load("analytics");
   }
 
   if (!("serviceWorker" in navigator)) return;

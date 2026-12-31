@@ -1,5 +1,6 @@
 /* Optional UI. The study engine supplies counts (answered, right, right on a second go), never questions or account data.
- * No follow verification. Timing stays in this dialog and only changes the joke. The words that react to a session are in life.js. */
+ * No follow verification. Timing stays in this dialog and only changes the joke. The words that react to a session are in life.js,
+ * and the cat with all its lines is cat.js. */
 (function () {
   "use strict";
   if (!document.querySelector('link[href="/shared/studio.css"]')) {
@@ -18,14 +19,36 @@
       "GitHub": "https://github.com/krishnbhagat",
       "LinkedIn": "https://www.linkedin.com/in/krishnbhagat01/",
       "Twitch": "https://www.twitch.tv/krishnbhagat",
-      "Discord": "https://discord.gg/TswJEzYHeZ"
+      "Reddit": "https://www.reddit.com/r/NerdHubTech"
     },
-    "checkoutUrl": "",
-    "liveBarEndpoint": ""
+    "checkoutUrl": "https://rzp.io/rzp/nerdhub-backer",
+    "internationalUrl": "",
+    "liveBarEndpoint": "https://backing.nerdhub.tech/bar"
   };
   // End studio config
-  let dialog, toast;
-  window.addEventListener("hashchange", () => { toast?.remove(); if (dialog?.open) dialog.close(); });
+  let dialog, parting;   /* parting: which line the cat leaves with if this dialog is closed unanswered */
+  window.addEventListener("hashchange", () => { parting = null; if (dialog?.open) dialog.close(); });
+
+  /* the cat is a file of its own, fetched the first time a studio dialog wants it. Without it every dialog still works. */
+  let arriving;
+  const fetchCat = () => arriving ||= new Promise(resolve => {
+    if (window.nhCat) return resolve(window.nhCat);
+    const script = document.createElement("script");
+    script.src = "/shared/cat.js";
+    script.onload = () => resolve(window.nhCat);
+    script.onerror = () => { arriving = null; script.remove(); resolve(null); };
+    document.head.append(script);
+  });
+  /* seats a cat in the open dialog's gap. The dialog may have moved on by the time it arrives. */
+  async function seat(options) {
+    const gap = dialog.querySelector("[data-cat]"), nhCat = await fetchCat();
+    if (!nhCat || !gap?.isConnected) return null;
+    dialog.querySelectorAll("[data-mark]").forEach(el => { el.innerHTML = nhCat.MARKS[el.dataset.mark]; });
+    return nhCat.mount(gap, options);
+  }
+  /* every line the cat says is in shared/cat.js, drawn at random and not repeated until its pool is spent */
+  const line = (pool, value) => window.nhCat.next(pool, window.nhCat.TALK[pool], value);
+  const GAP = '<div class="studio-cat" data-cat></div>';
 
   const button = (action, label) => '<button type="button" data-step="' + action + '">' + label + '</button>';
   const link = (url, label) => '<a href="' + url + '" rel="noopener noreferrer" target="_blank">' + label + ' ↗</a>';
@@ -35,9 +58,14 @@
       dialog.className = "studio-sheet ph-no-capture";
       dialog.setAttribute("aria-labelledby","studio-title");
       document.body.append(dialog);
-      dialog.addEventListener("close", refresh);
+      dialog.addEventListener("close", () => {
+        if (parting) window.nhCat?.drop(line(parting));
+        parting = null;
+        refresh();
+      });
     }
-    dialog.onchange = null;
+    parting = null;
+    dialog.onchange = dialog.oninput = null;
     dialog.innerHTML = '<header>KB—001 · NerdHub' + button("close", "Close") + '</header><h2 tabindex="-1" id="studio-title"></h2>' + body;
     const heading = dialog.querySelector("h2");
     heading.textContent = title;
@@ -54,12 +82,26 @@
   }
   // Deliberately local keepsakes. These confer no privileges and never update the ledger.
   const read = key => { try { return localStorage.getItem("nh:studio:" + key); } catch { return null; } };
-  function remember(key) {
-    try { localStorage.setItem("nh:studio:" + key, "1"); } catch { /* Private browsing. */ }
+  function keep(key, value) {
+    try { localStorage.setItem("nh:studio:" + key, value); } catch { /* Private browsing. */ }
+  }
+  const remember = key => keep(key, "1");
+  let backed = false;
+  if (location.pathname === "/" && new URLSearchParams(location.search).get("backed") === "1") {
+    backed = true;
+    remember("backer");
+    const clean = new URL(location.href);
+    /* only the payment page's own additions go; a campaign tag stays */
+    for (const name of [...clean.searchParams.keys()]) if (name === "backed" || name.startsWith("razorpay_")) clean.searchParams.delete(name);
+    history.replaceState(history.state, "", clean.pathname + clean.search + clean.hash);
   }
   if (location.pathname === "/" && /^#seal-(first|backer)$/.test(location.hash)) {
+    backed = location.hash === "#seal-backer";
     remember(location.hash.slice(6));
     history.replaceState(history.state, "", location.pathname + location.search);
+  }
+  if (backed) {
+    keep("backed-at", Date.now());
     const mark = document.querySelector("[data-maker]");
     if (mark) mark.textContent = "KB—001 ✓";
   }
@@ -73,98 +115,199 @@
     let taps = 0;
     sheet("I’m Krishn.", '<button type="button" class="studio-mark" data-step="confess" aria-label="Maker’s mark. Tap it again and again.">' + wing + '</button><p class="studio-confess" role="status"></p><p>I opened my 8GB Mac to revise for an exam. Several thousand worked solutions later, I’m still on the same chapter.</p>' +
       '<p>NerdHub is the first thing out of my studio. The next one might have wings.</p><div class="studio-sign">Krishn Bhagat <small>MAKER &nbsp; / &nbsp; 01</small></div><footer>' +
-      link("https://krishnbhagat.dev/", "Visit the lab") + link(firstRun, "First Run") + '</footer>', action => {
+      link("https://krishnbhagat.dev/", "Visit the lab") + link(firstRun, "First Run") + link(config.social.Reddit, "r/NerdHubTech") + '</footer>', action => {
       if (action === "confess") dialog.querySelector(".studio-confess").textContent = window.nhLife?.confession(taps++) || "";
     });
   }
-  function follow() {
+  /* Leaving through a link and coming back is timed for the joke that greets you. It cannot tell who follows whom. */
+  function errand(done) {
     let start, away = false, elapsed;
     const leave = () => { if (start !== undefined) away = true; };
-    const back = () => { if (away && !document.hidden) elapsed ??= performance.now() - start; };
+    const back = () => { if (away && !document.hidden && elapsed === undefined) done?.(elapsed = performance.now() - start); };
     const visibility = () => document.hidden ? leave() : back();
     function cleanup() {
       window.removeEventListener("blur", leave);
       window.removeEventListener("focus", back);
       document.removeEventListener("visibilitychange", visibility);
     }
-    const chip = (site, handle) => link(config.social[site], '<small>' + site + '</small>@' + handle);
-    sheet("One last question.", '<p>I can explain Dijkstra’s algorithm. Asking you to follow me took six drafts.</p><nav>' +
-      chip("Instagram","krishnbhagat") + chip("X","KrishnBhagat01") + '</nav><aside>' +
-      link(firstRun, "First Run · get the next build by email") + '</aside><footer>' + button("yes","I follow you") + button("skip","Skip") + '</footer>', (action, el) => {
-      if (action === "link") {
-        if (!el.closest("nav")) return;
-        start = performance.now(); elapsed = undefined; away = false;
-        return;
-      }
-      cleanup();
-      remember("answered");
-      if (action === "skip") return why();
-      const quip = start === undefined ? "No link clicked. Either you were here first or my lie detector is a button." :
-        elapsed < 2000 ? (elapsed/1000).toFixed(1) + " seconds. Even the Wi-Fi wants to see the replay." :
-        "You came back. Half my side projects never did.";
-      sheet("I’ll take your word.", '<p class="studio-line">' + quip + '</p><div class="studio-sign">Thank you. <small>KB / HONOUR SYSTEM</small></div><footer>' + button("close","Done") + '</footer>');
-    });
     window.addEventListener("blur", leave);
     window.addEventListener("focus", back);
     document.addEventListener("visibilitychange", visibility);
     dialog.addEventListener("close", cleanup, {once:true});
+    return { go() { start = performance.now(); elapsed = undefined; away = false; }, took: () => (start === undefined ? null : elapsed ?? 0), cleanup };
+  }
+  function follow() {
+    const chip = (site, handle) => link(config.social[site], '<i data-mark="' + site.toLowerCase() + '"></i><small>' + site + '</small>' + handle);
+    let trip;
+    sheet("One last question.", GAP + '<p>I can explain Dijkstra’s algorithm. Asking you to follow me took six drafts.</p><nav>' +
+      chip("Instagram","@krishnbhagat") + chip("X","@KrishnBhagat01") + chip("GitHub","krishnbhagat") + chip("Reddit","r/NerdHubTech") + '</nav><aside>' +
+      link(firstRun, "First Run · get the next build by email") + '</aside><footer>' + button("yes","I follow you") + button("skip","Skip") + '</footer>', (action, el) => {
+      if (action === "link") {
+        if (el.closest("nav")) trip.go();
+        return;
+      }
+      trip.cleanup();
+      remember("answered");
+      if (action === "skip") return why();
+      const took = trip.took(), seconds = (took/1000).toFixed(1);
+      const quip = !window.nhCat ? "I’ll take that as a yes." : took === null ? line("followed0") : took < 2000 ? line("followed1", seconds) :
+        line(took < 45000 ? "followed2" : "followed3", Math.round(took/1000));
+      sheet("I’ll take your word.", GAP + '<p class="studio-line">' + quip + '</p><div class="studio-sign">Thank you. <small>KB / HONOUR SYSTEM</small></div><footer>' + button("close","Done") + '</footer>');
+      seat({ mood: took !== null && took >= 2000 ? "happy" : "side", crop: "bust", speech: false }).then(cat => cat?.react(took >= 2000 ? "hop" : "nod"));
+    });
+    trip = errand();
+    parting = "skipped";
+    seat({ crop: "bust" }).then(cat => cat?.say(line("follow")).react("nod"));
   }
   function why() {
-    sheet("Why though?", '<p>You can skip the follow. Want the closing argument?</p><footer>' + button("sure","Sure") + button("close","Just close") + '</footer>', () => {
+    sheet("Why though?", GAP + '<p>You can skip the follow. Want the closing argument?</p><footer>' + button("sure","Sure") + button("close","Just close") + '</footer>', action => {
+      if (action !== "sure") return;
       dialog.close();
-      toast?.remove();
-      const note = document.createElement("p");
-      toast = note;
-      note.className = "studio-toast";
-      note.setAttribute("role","status");
-      note.textContent = "I built a whole website to get left on read by my own button.";
-      document.body.append(note);
-      setTimeout(() => note.remove(), 6000);
+      window.nhCat?.drop(line("onread"));
     });
+    seat({ mood: "flat", crop: "bust" }).then(cat => cat?.say(line("skipped")).react("shake"));
   }
+  function community() {
+    let cat;
+    sheet("r/NerdHubTech", GAP + '<p>Wrong official keys, better proofs, feature requests and small victories. It’s new and tiny, so your post will actually be read.</p><footer>' +
+      link(config.social.Reddit, "Open the subreddit") + button("close","Not today") + '</footer>', action => { if (action === "link") { parting = null; trip.go(); remember("community"); } });
+    parting = "unjoined";
+    const trip = errand(() => cat?.mood("curious").say(line("posted")).react("hop"));
+    seat({ mood: "side" }).then(c => { cat = c; cat?.say(line("community")).react("nod"); });
+  }
+
   const goals = [["Exam servers",3500],["Retire the 8GB Mac",15000],["Drop 02 design lab",25000],["Founder date fund",2000]];
   const budget = goals.reduce((sum,[,value]) => sum+value,0);
   const rupees = n => "₹" + n.toLocaleString("en-IN",{maximumFractionDigits:2});
   const serial = i => String(i+1).padStart(2,"0");
-  function club() {
-    function choices(name, values, titles) {
-      return '<div class="studio-choices" role="group" aria-label="' + name + '">' + values.map((value,i) =>
-        '<label><input type="radio" name="' + name + '" value="' + value + '"' + (i ? "" : " checked") + '><span>' +
-        (titles ? '<b>' + titles[i] + '</b>' : '') + value + '</span></label>').join("") + '</div>';
+  /* ---------- the Backer Club ----------
+   * Two steps: aim the money, then the hosted payment page, where the backer types any amount. The split is a wish. It goes to the
+   * studio's own counter as five numbers with nobody's name on them, and never to the payment page, whose words stay plain. */
+  const wish = () => {
+    const kept = String(read("split") || "").split("-").map(Number), nhCat = window.nhCat;
+    return kept.length === 5 && kept.every(n => n >= 0 && n % 5 === 0) && kept.reduce((a,b) => a+b, 0) === 100 ? kept : [...nhCat.EVEN];
+  };
+  const slip = split => '<div class="studio-slip" role="img" aria-label="Your split: ' + window.nhCat.BUCKETS.map((b,i) => b.name + " " + split[i] + "%").join(", ") + '">' +
+    split.map((n,i) => n ? '<i style="flex-grow:' + n + '" data-bucket="' + i + '"></i>' : "").join("") + '</div><p class="studio-slip-words">' +
+    window.nhCat.BUCKETS.map((b,i) => [b.name,split[i]]).filter(([,n]) => n).sort((a,b) => b[1]-a[1]).map(([name,n]) => "<span>" + n + "% " + name + "</span>").join(" ") + "</p>";
+
+  async function club() {
+    if (!await fetchCat()) return till(null);
+    const { BUCKETS, EVEN, MONEY, reading, rebalance, next } = window.nhCat;
+    let split = wish(), cat, said = "";
+    sheet("Split the treasury.", '<p>NerdHub stays free either way. If you back the studio, tell it where to aim.</p>' + GAP +
+      '<div class="studio-buckets" role="group" aria-label="Where your backing should go">' + BUCKETS.map((b,i) =>
+        '<div><button type="button" data-step="all" data-bucket="' + i + '" aria-label="Everything into ' + b.name + '">' + b.name + '</button><input type="range" min="0" max="100" step="5" data-bucket="' + i + '" aria-label="' + b.name + '"><output></output></div>').join("") +
+      '</div><small>Drag, or tap a name to go all in.</small><footer>' + button("till","Make it official →") + button("even","Even it out") + '</footer>', (action, el) => {
+      if (action === "till") return till(split);
+      if (action === "even") { split = [...EVEN]; show(true); }
+      if (action === "all") { split = rebalance(split, Number(el.dataset.bucket), 100); show(true); }
+    });
+    function show(settled) {
+      dialog.querySelectorAll(".studio-buckets > div").forEach((row,i) => {
+        const range = row.querySelector("input");
+        range.value = split[i];
+        range.style.setProperty("--at", split[i] + "%");
+        range.setAttribute("aria-valuetext", split[i] + " percent");
+        row.querySelector("output").textContent = split[i] + "%";
+        row.toggleAttribute("data-all", split[i] === 100);
+      });
+      keep("split", split.join("-"));
+      const { key, mood } = reading(split);
+      if (!cat || (key === said && !settled)) return;
+      const entered = key !== said, wild = mood === "frenzy";
+      said = key;
+      cat.mood(mood).say(next(key, MONEY[key], split[4]));
+      if (entered || settled) cat.react(wild ? "riot" : mood === "flat" ? "shake" : mood === "smitten" ? "hop" : "nod");
+      if (wild && !window.nhCat.calm()) try { navigator.vibrate?.([40,60,40,60,120]); } catch { /* No motor. */ }
     }
-    sheet("Keep It Weird", '<p>Every question stays free. Help me make the next thing.</p>' +
+    dialog.oninput = event => {
+      if (event.target.type !== "range") return;
+      split = rebalance(split, Number(event.target.dataset.bucket), Number(event.target.value));
+      show(false);
+    };
+    dialog.onchange = event => { if (event.target.type === "range") show(true); };
+    parting = "leftclub";
+    show(false);
+    cat = await seat();
+    show(true);
+  }
+
+  function till(split) {
+    const nhCat = window.nhCat, india = publicUrl(config.checkoutUrl), abroad = publicUrl(config.internationalUrl);
+    const pay = (url, label) => (url ? '<a data-back href="' + url.href.replace(/"/g, "%22") + '" rel="noopener noreferrer" target="_blank">' + label + ' ↗</a>' : "");
+    let cat;
+    sheet("Make it official.", (split ? GAP + slip(split) : "") + '<p>' + (india ? 'You type the amount on the next page. <b>₹50 or more</b>: ₹99 refills the ink, ₹249 buys a sketchbook, ₹499 a desk lamp.' : 'Backing opens soon. Keep your change.') + '</p>' +
+      '<footer>' + pay(india, "Back with UPI or card") + pay(abroad, "Outside India") + (split ? button("split","← Split") : button("close","Maybe later")) + '</footer><p role="status"></p>' +
+      '<small>One time, no autopay. It buys a digital supporter membership: a backer stamp on your study receipts and a certificate to download. It unlocks nothing, because nothing is locked. The payment keeps NerdHub hosted and maintained. The split is a wish, not a contract. <a href="/terms.html#backing" target="_blank">Terms</a> · <a href="/refunds.html" target="_blank">Refunds</a></small>' +
       '<section class="studio-total" aria-label="Backer Club"><strong data-goal></strong><span data-total></span><div class="studio-track"><i></i></div><small data-stage aria-live="polite"></small></section>' +
       '<details><summary>Where the money goes</summary><small data-legend></small><ol class="studio-ledger">' +
-      goals.map(([title,amount],i) => '<li><span>' + title + '</span><span>' + rupees(amount) + '</span><b data-percent="' + i + '"></b></li>').join("") +
-      '</ol><small>Each goal fills in order. Extra funds go to upkeep.</small></details>' +
-      choices("region", ["India", "International"]) + '<div class="studio-amounts"></div>' +
-      choices("frequency", ["Once", "Monthly"]) + '<small data-terms></small>' +
-      '<footer><a data-back rel="noopener noreferrer" target="_blank"></a>' + button("close","Maybe later") + '</footer><p role="status"></p>');
-    const back = dialog.querySelector("[data-back]");
-    const selected = name => dialog.querySelector('input[name="' + name + '"]:checked').value;
-    function update(event) {
-      const india = selected("region") === "India";
-      if (!event || event.target.name === "region") {
-        dialog.querySelector(".studio-amounts").innerHTML = choices("amount", india ? ["₹99","₹249","₹499"] : ["$5","$10","$20"], ["Ink refill","Sketchbook","Desk lamp"]);
-        dialog.querySelector('input[value="' + (india ? "Once" : "Monthly") + '"]').checked = true;
-      }
-      const monthly = selected("frequency") === "Monthly";
-      dialog.querySelector("[data-terms]").textContent = monthly ? "Renews monthly until cancelled." : "One time. No autopay.";
-      const url = publicUrl(config.checkoutUrl);
-      if (!url) {
-        back.hidden = true;
-        dialog.querySelector("[role=status]").textContent = "Backing opens soon. Keep your change.";
-        return;
-      }
-      const amount = selected("amount");
-      url.searchParams.set("currency", india ? "INR" : "USD");
-      url.searchParams.set("amount", amount.slice(1));
-      url.searchParams.set("frequency", monthly ? "monthly" : "once");
-      back.href = url.href;
-      back.textContent = "Back " + amount + (monthly ? " monthly" : " once") + " ↗";
-    }
-    update();
-    dialog.onchange = update;
+      goals.map(([title,target],i) => '<li><span>' + title + '</span><span>' + rupees(target) + '</span><b data-percent="' + i + '"></b></li>').join("") +
+      '</ol><small>The bar fills in this order and extra goes to upkeep. ' + (endpoint ? 'When you press Back, your split is added to an anonymous total that I read as advice.' : 'Your split stays in this browser.') + '</small></details>', (action, el) => {
+      if (action === "split") return club();
+      if (!el.hasAttribute("data-back")) return;
+      parting = null;
+      went = Date.now();
+      trip.go();
+      dialog.querySelector(":scope > [role=status]").textContent = "Paid already? The stamp arrives when Razorpay sends you back. If it didn’t, write to support@nerdhub.tech.";
+      cat?.mood("happy").say(line("checkout")).react("nod");
+      if (split && endpoint) try { navigator.sendBeacon(new URL("/wish", endpoint), split.join("-")); } catch { /* The wish is optional. */ }
+    });
+    /* Back in this tab: the other one leaves a time here if the payment page sent it home with ?backed=1. */
+    let went = 0;
+    const trip = errand(() => setTimeout(() => {
+      if (!dialog.open) return;
+      if (Number(read("backed-at")) >= went) thanks();
+      else cat?.mood("side").say(line("unpaid")).react("shake");
+    }, 600));
+    if (india) parting = "lefttill";
+    if (split) seat({ crop:"bust", mood: india ? "side" : "flat" }).then(c => { cat = c; cat?.say(line(india ? "till" : "closed")).react("nod"); });
+  }
+
+  /* ---------- the Backer Edition ----------
+   * Back from the payment page (?backed=1, or #seal-backer from the studio's Worker). The address is not proof of anything and nothing
+   * depends on it, so this thanks without claiming to have seen the money: the receipt comes from the payment company. */
+  function thanks() {
+    sheet("You did that on purpose.", GAP + '<p>Thank you. Your study receipts now carry the backer stamp, and there’s a signed certificate to go with it. The payment receipt comes to your email from the payment company.</p><footer>' +
+      button("certificate","See the certificate") + button("close","Back to studying") + '</footer>', action => {
+      if (action === "certificate") certificate();
+    });
+    seat({ mood:"frenzy" }).then(cat => {
+      if (!cat) return;
+      cat.say(line("thanks")).react("riot");
+      setTimeout(() => { if (cat.stage.isConnected) cat.react("riot"); }, 1700);
+      try { navigator.vibrate?.([40,60,40,60,120]); } catch { /* No motor. */ }
+    });
+  }
+  async function certificate() {
+    const nhCat = await fetchCat();
+    if (!nhCat) return;
+    const split = wish(), today = new Date().toLocaleDateString("en-IN", { day:"numeric", month:"long", year:"numeric", timeZone:"Asia/Kolkata" });
+    sheet("It’s official.", '<canvas class="studio-paper" width="1080" height="1350" role="img"></canvas><p>Your receipts now carry the backer stamp. This one is for your wall, or the family group.</p><footer>' +
+      button("save","Download PNG") + button("print","Print") + button("share","Share") + '</footer><p role="status"></p>', action => {
+      if (action === "print") return window.print();
+      if (action === "save" || action === "share") hand(canvas, "nerdhub-backer-edition.png", action === "share");
+    });
+    const canvas = dialog.querySelector("canvas"), ctx = canvas.getContext("2d");
+    const top = nhCat.BUCKETS.map((b,i) => [b.name,split[i]]).filter(([,n]) => n).sort((a,b) => b[1]-a[1]).slice(0,3);
+    canvas.setAttribute("aria-label", "Backer Edition certificate. The bearer paid for a free thing, on purpose. " + top.map(([name,n]) => n + "% " + name).join(", ") + ". " + today + ". Krishn Bhagat, KB—001.");
+    const text = (words, x, y, font, colour = "#191919", align = "center") => { ctx.fillStyle = colour; ctx.font = font; ctx.textAlign = align; ctx.fillText(words, x, y, 920); };
+    ctx.fillStyle = "#faf9f6"; ctx.fillRect(0,0,1080,1350);
+    ctx.strokeStyle = "#191919"; ctx.lineWidth = 3; ctx.strokeRect(40,40,1000,1270);
+    ctx.lineWidth = 1; ctx.setLineDash([3,7]); ctx.strokeRect(54,54,972,1242); ctx.setLineDash([]);
+    text("KB—001  ·  NERDHUB  ·  BACKER EDITION", 540, 112, "500 26px monospace", "#666");
+    text("The bearer paid", 540, 846, "500 76px Georgia");
+    text("for a free thing, on purpose.", 540, 926, "italic 500 62px Georgia");
+    text(top.map(([name,n]) => n + "% " + name).join("   ·   "), 540, 1000, "26px monospace", "#01645a");
+    ctx.fillStyle = "#666"; for (let x=110; x<970; x+=24) ctx.fillRect(x,1050,12,3);
+    text("Krishn Bhagat", 110, 1140, "italic 46px Georgia", "#191919", "left");
+    text("MAKER / 01", 110, 1180, "22px monospace", "#666", "left");
+    text(today, 970, 1140, "30px Georgia", "#191919", "right");
+    text("nerdhub.tech", 970, 1180, "22px monospace", "#666", "right");
+    text("Witnessed by the cat. Unlocks nothing, because nothing is locked.", 540, 1262, "italic 27px Georgia", "#666");
+    const image = new Image(), source = URL.createObjectURL(new Blob([nhCat.markup("frenzy","full",true)], {type:"image/svg+xml"}));
+    image.onload = () => { ctx.drawImage(image, 230, 140, 620, 608); URL.revokeObjectURL(source); canvas.dataset.ready = "1"; };
+    image.src = source;
   }
 
   function publicUrl(raw) {
@@ -176,7 +319,8 @@
   }
 
   // Public snapshots only. Newer revisions can correct totals downward.
-  const endpoint = publicUrl(config.liveBarEndpoint.replace(/^wss:/, "https:"));
+  /* the real ledger answers the real site only, so a local or preview copy does not ask it */
+  const ledger = publicUrl(config.liveBarEndpoint.replace(/^wss:/, "https:")), endpoint = ledger?.host.endsWith("nerdhub.tech") && location.host !== "nerdhub.tech" ? null : ledger;
   let snapshot, stopFeed, connected = false;
   // A closed tab or failed request must never make a previous amount look live.
   function disconnected() {
@@ -283,6 +427,24 @@
   window.addEventListener("pageshow", refresh);
   refresh();
 
+  /* a picture made here, handed over as a file. Nothing is uploaded. */
+  async function hand(canvas, name, share) {
+    const status = dialog.querySelector("[role=status]:not(.kbcat-says)");
+    const file = await new Promise(resolve => canvas.toBlob(resolve, "image/png"));
+    if (!file) { status.textContent = "Couldn’t create the image. You can still print it."; return; }
+    if (share) {
+      const data = {files:[new File([file],name,{type:"image/png"})]};
+      try {
+        if (navigator.canShare?.(data)) { await navigator.share(data); return; }
+      } catch (error) { if (error.name === "AbortError") return; }
+      status.textContent = "Saved a copy to share instead.";
+    }
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(file);
+    a.download = name;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 30000);
+  }
   function receipt(source) {
     const kind = source.dataset.receipt, count = Number(source.dataset.answered);
     if (!["Practice","Sprint","Mock"].includes(kind) || !Number.isSafeInteger(count) || count <= 0) return;
@@ -292,26 +454,11 @@
     sheet("Study receipt", '<canvas class="studio-paper" width="960" height="960" role="img"></canvas>' +
       '<label><input type="checkbox"> Hide details for sharing</label><footer>' +
       button("save","Download PNG") + button("print","Print") + button("share","Share safely") + '</footer><p role="status"></p>' +
-      (offer ? '<aside>' + button("follow","Follow Krishn · get the next drop ↗") + '</aside>' : ''), async action => {
+      (offer ? '<aside>' + button("follow","Follow Krishn · get the next drop ↗") + '</aside>' : ''), action => {
       if (action === "follow") return follow();
       if (action === "print") return window.print();
-      const status = dialog.querySelector("[role=status]");
       if (action === "share") { privacy.checked = true; draw(); }
-      const file = await new Promise(resolve => canvas.toBlob(resolve, "image/png"));
-      if (!file) { status.textContent = "Couldn’t create the image. You can still print it."; return; }
-      const name = privacy.checked ? "nerdhub-public.png" : "nerdhub-receipt.png";
-      if (action === "share") {
-        const data = {files:[new File([file],name,{type:"image/png"})]};
-        try {
-          if (navigator.canShare?.(data)) { await navigator.share(data); return; }
-        } catch (error) { if (error.name === "AbortError") return; }
-        status.textContent = "Saved the share-safe copy instead.";
-      }
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(file);
-      a.download = name;
-      a.click();
-      setTimeout(() => URL.revokeObjectURL(a.href), 30000);
+      if (action === "save" || action === "share") hand(canvas, privacy.checked ? "nerdhub-public.png" : "nerdhub-receipt.png", action === "share");
     });
     const canvas = dialog.querySelector("canvas"), privacy = dialog.querySelector("input");
     function draw() {
@@ -377,7 +524,7 @@
   }
 
   document.addEventListener("click", event => {
-    const el = event.target.closest("[data-maker],[data-studio],[data-receipt]");
+    const el = event.target.closest("[data-maker],[data-studio],[data-community],[data-receipt]");
     if (!el || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
     show(el);
@@ -385,8 +532,29 @@
   function show(el) {
     if (el.hasAttribute("data-maker")) maker();
     else if (el.hasAttribute("data-studio")) club();
+    else if (el.hasAttribute("data-community")) community();
     else receipt(el);
   }
   const trigger = document.currentScript?.studioTrigger;
   if (trigger?.isConnected) show(trigger);
+  if (backed) thanks();
+
+  /* On the home page the cat looks over the edge of the Backer Club strip: asleep after midnight, awake when you come near. */
+  const strip = document.querySelector(".studio-strip");
+  if (strip && window.IntersectionObserver && !window.nhLife?.calm(Date.now())) {
+    const near = new IntersectionObserver(async ([entry]) => {
+      if (!entry.isIntersecting) return;
+      near.disconnect();
+      const nhCat = await fetchCat();
+      if (!nhCat || !strip.isConnected) return;
+      const ledge = document.createElement("span"), rest = new Date(Date.now() + 19800000).getUTCHours() < 5 ? "asleep" : "regal";
+      ledge.className = "studio-peek";
+      ledge.setAttribute("aria-hidden","true");
+      strip.prepend(ledge);
+      const cat = nhCat.mount(ledge, { mood: rest, crop: "peek", speech: false, poke: false });
+      strip.onpointerenter = strip.onfocus = () => cat.mood("curious").react("nod");
+      strip.onpointerleave = strip.onblur = () => cat.mood(rest);
+    }, { rootMargin: "300px" });
+    near.observe(strip);
+  }
 })();

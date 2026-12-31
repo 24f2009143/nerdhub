@@ -14,8 +14,8 @@ function withEndpoint() {
   for (const name of fs.readdirSync(DIST)) if (name !== "shared") fs.symlinkSync(path.join(DIST, name), path.join(out, name));
   fs.mkdirSync(path.join(out, "shared"));
   for (const name of fs.readdirSync(path.join(DIST, "shared"))) if (name !== "life.js") fs.symlinkSync(path.join(DIST, "shared", name), path.join(out, "shared", name));
-  const source = fs.readFileSync(path.join(DIST, "shared/life.js"), "utf8"), live = source.replace(/(["']?liveBarEndpoint["']?\s*:\s*)""/, '$1"https://example.invalid/bar"');
-  assert.notEqual(live, source, "life.js has no empty endpoint to fill");
+  const source = fs.readFileSync(path.join(DIST, "shared/life.js"), "utf8"), live = source.replace(/(["']?liveBarEndpoint["']?\s*:\s*)"[^"]*"/, '$1"https://example.invalid/bar"');
+  assert.notEqual(live, source, "life.js has no endpoint to replace");
   fs.writeFileSync(path.join(out, "shared/life.js"), live);
   return out;
 }

@@ -20,9 +20,13 @@ const shots = process.argv.includes("--shots") && process.argv[process.argv.inde
     }
   };
   try {
-    const fixture = fs.readFileSync(path.join(__dirname, "../shared/studio.js"), "utf8")
+    const source = fs.readFileSync(path.join(__dirname, "../shared/studio.js"), "utf8");
+    const checkoutUrl = source.match(/"checkoutUrl": "([^"]*)"/)[1];
+    assert.equal(new URL(checkoutUrl).protocol + new URL(checkoutUrl).search,"https:");
+    const fixture = source
       .replace(/"liveBarEndpoint": "[^"]*"/, '"liveBarEndpoint": "https://example.invalid/bar"')
-      .replace(/"checkoutUrl": "[^"]*"/, '"checkoutUrl": "https://example.invalid/club"');
+      .replace(/"checkoutUrl": "[^"]*"/, '"checkoutUrl": "https://example.invalid/club"')
+      .replace(/"internationalUrl": "[^"]*"/, '"internationalUrl": "https://example.invalid/abroad?currency=USD"');
     await c.send("Network.setBypassServiceWorker",{bypass:true});
     for (const width of [360,1280]) for (const dark of [false,true]) {
       const label = width + "-" + (dark ? "dark" : "light");
@@ -53,20 +57,34 @@ const shots = process.argv.includes("--shots") && process.argv[process.argv.inde
       for (const type of ["keyDown","keyUp"]) await c.send("Input.dispatchKeyEvent",{type,key:"Escape",code:"Escape",windowsVirtualKeyCode:27});
       await c.until("!document.querySelector('dialog[open]')");
       await click("[data-studio]");
-      await snap("backer-" + label);
-      assert.equal(await c.run("document.querySelector('[data-back]').hasAttribute('href')"),false);
+      // The split always adds up to 100, one tap can send it all to one place, and the cat answers.
+      await c.until("document.querySelector('.kbcat-says')?.textContent");
+      const split = () => c.run("[...document.querySelectorAll('.studio-buckets input')].map(x=>+x.value)");
+      assert.deepEqual(await split(),[20,20,20,20,20]);
+      await snap("split-" + label);
+      await c.run("(()=>{const x=document.querySelector('.studio-buckets input');x.value=60;x.dispatchEvent(new Event('input',{bubbles:true}))})()");
+      const moved = await split();
+      assert.ok(moved[0] === 60 && moved.reduce((x,y)=>x+y) === 100 && moved.every(n=>n%5 === 0),String(moved));
+      const before = await c.run("document.querySelector('.kbcat-says').textContent");
+      await click('.studio-buckets [data-step=all][data-bucket="4"]');
+      assert.deepEqual(await split(),[0,0,0,0,100]);
+      await c.until("document.querySelector('.studio-sheet .kbcat').dataset.mood === 'frenzy' && nhCat.MONEY['date!'].includes(document.querySelector('.kbcat-says').textContent)");
+      assert.notEqual(await c.run("document.querySelector('.kbcat-says').textContent"),before);
+      await snap("date-" + label);
+      await step("till");
+      // The payment link is the page's own address: no split, bucket or joke leaves with it.
+      assert.deepEqual(await c.run("[...document.querySelectorAll('[data-back]')].map(a=>a.href)"),[checkoutUrl]);
       assert.equal(await c.run("document.querySelector('.studio-total [data-total]').textContent"),"Goal ₹3,500");
-      const checked = () => c.run("[...document.querySelectorAll('.studio-sheet input:checked')].map(x=>x.value)");
-      assert.deepEqual(await checked(), ["India","₹99","Once"]);
+      await snap("till-" + label);
       await click(".studio-sheet summary");
       await snap("club-" + label);
-      await click('input[value="International"]');
-      assert.deepEqual(await checked(),["International","$5","Monthly"]);
-      assert.deepEqual(await c.run("[...document.querySelectorAll('.studio-amounts input')].map(x=>x.value)"),["$5","$10","$20"]);
-      await click('input[value="India"]');
-      assert.deepEqual(await checked(),["India","₹99","Once"]);
+      await step("split");
+      assert.deepEqual(await split(),[0,0,0,0,100]);
+      // Closed without paying: one parting line, no second ask.
+      await step("till"); await c.until("document.querySelector('.studio-sheet .kbcat-says')?.textContent");
       await step("close");
-      assert.equal(await c.run("!!document.querySelector('.studio-toast')"),false);
+      await c.until("nhCat.TALK.lefttill.includes(document.querySelector('.kbcat-visit .kbcat-says')?.textContent)");
+      await snap("parting-" + label);
       await c.goto("/pdsa/et/", "document.querySelector('.nh-act-panic')");
       assert.ok(!c.network().urls.some(url=>url.startsWith("/shared/studio.")));
       await snap("course-" + label);
@@ -99,12 +117,12 @@ const shots = process.argv.includes("--shots") && process.argv[process.argv.inde
       await c.send("Emulation.setEmulatedMedia", {media:"screen"});
       await step("follow");
       await snap("follow-" + label);
-      assert.deepEqual(await c.run("[...document.querySelectorAll('.studio-sheet nav a')].map(a=>a.hostname)"),["www.instagram.com","x.com"]);
+      assert.deepEqual(await c.run("[...document.querySelectorAll('.studio-sheet nav a')].map(a=>a.hostname)"),["www.instagram.com","x.com","github.com","www.reddit.com"]);
       await c.run(`document.querySelector('.studio-sheet nav a').addEventListener('click',event=>event.preventDefault());
         document.querySelector('.studio-sheet nav a').dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true}));
         dispatchEvent(new Event("blur")); dispatchEvent(new Event("focus"));`);
       await step("yes");
-      assert.match(await c.run("document.querySelector('.studio-line').textContent"),/seconds/);
+      assert.ok(await c.run("(said => nhCat.TALK.followed1.some(line => said === line(said.match(/[\\d.]+/)[0])))(document.querySelector('.studio-line').textContent)"));
       assert.equal(await c.run("!!document.querySelector('[data-back]')"),false);
       await snap("bluff-" + label);
       await step("close");
@@ -115,9 +133,9 @@ const shots = process.argv.includes("--shots") && process.argv[process.argv.inde
       await click("[data-receipt]"); await step("follow"); await step("skip");
       await snap("why-" + label);
       await step("sure");
-      assert.ok(await c.run("!document.querySelector('dialog[open]') && !!document.querySelector('.studio-toast')"));
+      assert.ok(await c.run("!document.querySelector('dialog[open]') && nhCat.TALK.onread.includes(document.querySelector('.kbcat-visit .kbcat-says').textContent)"));
       await snap("roast-" + label);
-      await c.run("document.querySelector('.studio-toast').remove();localStorage.setItem('nh:studio:backer','1')");
+      await c.run("document.querySelector('.kbcat-visit').remove();localStorage.setItem('nh:studio:backer','1')");
       await click("[data-receipt]");
       await snap("seal-" + label);
       assert.match(await c.run("document.querySelector('.studio-paper').ariaLabel"),/BACKER/);
@@ -137,6 +155,8 @@ const shots = process.argv.includes("--shots") && process.argv[process.argv.inde
       await c.until(`document.querySelector('[data-total]').textContent.includes('1,989') && [...document.querySelectorAll('link[rel="stylesheet"]')].every(el=>el.sheet)`);
       await snap("meter-" + label);
       await click("[data-studio]");
+      await c.until("document.querySelector('.studio-buckets')");
+      await step("till");
       await click(".studio-sheet summary");
       await snap("live-" + label);
       await step("close");
@@ -178,8 +198,23 @@ const shots = process.argv.includes("--shots") && process.argv[process.argv.inde
     await c.until("document.querySelector('.studio-track i').style.transform === 'scaleX(0.2)'");
     assert.equal(await c.run("socket.url"),"wss://example.invalid/bar");
     await click("[data-studio]");
-    await click('input[value="International"]'); await click('input[value="$10"]'); await click('input[value="Monthly"]');
-    assert.equal(await c.run("document.querySelector('[data-back]').href"),"https://example.invalid/club?currency=USD&amount=10&frequency=monthly");
+    await c.until("document.querySelector('.studio-buckets')");
+    await c.run("window.beacons=[];navigator.sendBeacon=(url,body)=>beacons.push([String(url),body]);true");
+    await step("till");
+    assert.deepEqual(await c.run("[...document.querySelectorAll('[data-back]')].map(a=>a.href)"),["https://example.invalid/club","https://example.invalid/abroad?currency=USD"]);
+    await c.run("(()=>{const a=document.querySelector('[data-back]');a.addEventListener('click',e=>e.preventDefault());a.click()})()");
+    assert.deepEqual(await c.run("beacons"),[["https://example.invalid/wish","0-0-0-0-100"]]);
+    // Back in this tab with nothing paid, then with the payment page having sent the other tab home.
+    const trip = async () => { await c.run("dispatchEvent(new Event('blur'));dispatchEvent(new Event('focus'))"); };
+    await trip();
+    await c.until("nhCat.TALK.unpaid.includes(document.querySelector('.studio-sheet .kbcat-says').textContent)");
+    await c.run("(()=>{const a=document.querySelector('[data-back]');a.click();localStorage.setItem('nh:studio:backed-at',Date.now()+1)})()");
+    await trip();
+    await c.until("nhCat.TALK.thanks.includes(document.querySelector('.studio-sheet .kbcat-says')?.textContent)");
+    await step("close");
+    await click("[data-studio]");
+    await c.until("document.querySelector('.studio-buckets')");
+    await step("till");
     await c.run(`for (const [version,raised] of [[2,245000],[1,20],[3,-1]]) {
       socket.onmessage({data:JSON.stringify({version,paise:raised,currency:"INR"})});
     }`);
@@ -195,11 +230,24 @@ const shots = process.argv.includes("--shots") && process.argv[process.argv.inde
     await c.until("document.querySelector('[data-goal]').textContent==='Exam servers'");
     assert.equal(await c.run("document.querySelector('[data-total]').textContent"),"₹1,700 / ₹3,500");
     await c.run("dispatchEvent(new Event('pagehide'))");
-    for (const mark of ["first","backer"]) {
+    await c.run("localStorage.clear()");
+    await c.goto("/#seal-first", "!location.hash && !!localStorage.getItem('nh:studio:first')");
+    assert.equal(await c.run("!!document.querySelector('dialog[open]')"),false);
+    // Back from the payment page: the cat celebrates once, the address is cleaned and a reload is quiet.
+    for (const back of ["/?backed=1&razorpay_payment_id=pay_x&utm_source=test","/#seal-backer"]) {
       await c.run("localStorage.clear()");
-      await c.goto("/#seal-" + mark, "!location.hash && !!localStorage.getItem('nh:studio:" + mark + "')");
+      await c.goto(back, "document.querySelector('dialog[open] .kbcat-says')?.textContent");
+      assert.equal(await c.run("location.search + location.hash"),back.includes("utm") ? "?utm_source=test" : "");
+      assert.equal(await c.run("localStorage.getItem('nh:studio:backer') && document.querySelector('.studio-sheet .kbcat').dataset.mood"),"frenzy");
+      await step("certificate");
+      await c.until("document.querySelector('.studio-paper[data-ready]')");
+      await c.goto("/", "document.querySelector('[data-studio]')");
       assert.equal(await c.run("!!document.querySelector('dialog[open]')"),false);
     }
+    // The address is only a thank-you: a course page ignores it.
+    await c.run("localStorage.clear()");
+    await c.goto("/pdsa/et/?backed=1", "document.querySelector('.nh-act-panic')");
+    assert.equal(await c.run("localStorage.getItem('nh:studio:backer') || !!document.querySelector('dialog[open]')"),false);
     assert.deepEqual(c.errors, []);
     console.log("Studio browser checks passed");
   } finally { await c.close(); }

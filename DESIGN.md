@@ -153,3 +153,11 @@ formula, table or number strip inside its own box.
 - A box inside a box inside a box, or two rings around one thing.
 - Two solid buttons side by side in one part of a page, or a list of features on a card.
 - A hex colour, a font or a shadow written outside `tokens.css`.
+
+## The studio cat
+One character in one file, `shared/cat.js`, copied from the portfolio by its `tools/build-home.py --studio`. Change it there. Every line it says lives in that file, is drawn at random and is not repeated until its pool is spent.
+- It stands where a person would: the Backer Club, sign-in, following, the community. Never on a question, a timed paper or 24h Panic, and it says nothing on exam day.
+- It is fetched on first use. No page load may include it.
+- One card, one ask. Community and the Backer Club are never on the same card, nor in the same sitting. `shared/nudge.js` holds the rules, `tools/tests/nudge.test.js` pins them.
+- Dry, a little dramatic, never needy. A no is taken as a no. Payment pages carry no jokes.
+- Reduced motion stills it. Screen readers get the line, not the drawing.

@@ -11,7 +11,7 @@
  *
  * Bump VERSION when a vendor file, font or icon changes, or when PRECACHE changes. */
 "use strict";
-var VERSION = "nerdhub-v47";
+var VERSION = "nerdhub-v48";
 var PREFIX = "nerdhub-";
 var NAV_WAIT = 3500;   /* a page that has not started arriving by then is answered from the saved copy, if there is one (slow data, a bad signal) */
 /* the hub and what every page shares, and nothing that grows with the number of subjects: a subject is saved as it is visited, or whole
@@ -33,7 +33,7 @@ var PRECACHE = [
   "/shared/writing.js",
   "/shared/sync-core.js",
   "/manifest.webmanifest",
-  "/privacy.html",
+  "/privacy.html", "/terms.html", "/refunds.html", "/contact.html",
   "/icons/icon-192.png",
   "/icons/icon-512.png",
   "/icons/icon-maskable-512.png",
@@ -52,7 +52,7 @@ var PRECACHE = [
 ];
 
 /* the URL a request is handled under, or null when this worker must not touch it */
-var NH_ROOT_FILES = /^\/(?:$|index\.html$|dashboard\.(?:css|js)$|search\.js$|search-index\.json$|study\.css$|pwa\.js$|manifest\.webmanifest$|privacy(?:\.html)?$|favicon\.ico$)/;
+var NH_ROOT_FILES = /^\/(?:$|index\.html$|dashboard\.(?:css|js)$|search\.js$|search-index\.json$|study\.css$|pwa\.js$|manifest\.webmanifest$|(?:privacy|terms|refunds|contact)(?:\.html)?$|favicon\.ico$)/;
 var NH_ROOT_DIRS = /* catalog:folders */ /^\/(?:assets|engine|shared|guide|icons|oppe|key-ledger|pdsa|mlt|mad1|mlf|java|math2|stats1|math1|stats2|ct|dbms|python|tds|sc|ba|bdm|english1|english2|mlp|mad2)\// /* end catalog:folders */;
 function ours(href) {
   var url = new URL(href, self.location.origin);

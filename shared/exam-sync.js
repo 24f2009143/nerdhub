@@ -85,7 +85,9 @@
     var change = function () { app.accountChanged(); };
     var esc = function (t) { return String(t == null ? "" : t).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
     /* the engine's dialog (focus trap, Escape, the page behind it inert); its file is fetched if no page has needed it yet */
-    var ask = function (o) { return app.files(["_ui"]).then(function () { return win.NHEngine.ui.dialog(app, o); }); };
+    var ask = function (o) { return app.files(["_ui"]).then(function () { var said = win.NHEngine.ui.dialog(app, o); if (o.cat) cat(o.cat); return said; }); };
+    /* the studio cat has a line for this moment (pwa.js fetches it); nothing here waits for it */
+    var cat = function (about) { try { win.dispatchEvent(new win.CustomEvent("nh-cat", { detail: about })); } catch (e) { /* no cat today */ } }, wanted = false;
     /* Google refuses sign-in in embedded browsers. */
     var inApp = function () { try { return !!(win.NHShare && win.NHShare.inApp && win.NHShare.inApp()); } catch { return false; } };
     var OPEN_ELSEWHERE = "Open this page in Chrome or Safari to sign in. If you are inside Telegram, Instagram or another app, use its menu to open the page in your browser.";
@@ -217,7 +219,8 @@
           if (u && user && u.uid === user.uid) return;
           out.reset(); linked = false; lastOk = 0;
           user = u; change();
-          if (u) { problem = ""; link(); }
+          if (u) { problem = ""; link(); if (wanted) cat("signedin"); }
+          wanted = false;
         });
       });
     }
@@ -235,6 +238,7 @@
       return "Sign-in did not work. Try again, or " + OPEN_ELSEWHERE.charAt(0).toLowerCase() + OPEN_ELSEWHERE.slice(1);
     }
     function popup() {
+      wanted = true;
       adapter.signIn().catch(function (e) { problem = popupProblem(e); change(); app.go(app.href("settings")); });
     }
     /* sign-in cannot work in these browsers, so say so first, and hand over a link to open elsewhere */
@@ -260,11 +264,12 @@
         if (user || (loading && !known)) return;
         if (inApp()) { openElsewhere(); return; }
         ask({
-          title: "Sign in with Google",
-          body: "<p>Your study progress and quiz answers are stored in a database run by the site owner (Krishn Bhagat) and are visible to him. Usage analytics are described on the <a href=\"/privacy.html\" target=\"_blank\" rel=\"noopener\">Privacy page</a>.</p>",
+          title: "Sign in with Google", cat: "signin",
+          body: "<div data-cat=\"signin\" style=\"min-height:112px\"></div><p>Your study progress and quiz answers are stored in a database run by the site owner (Krishn Bhagat) and are visible to him. Usage analytics are described on the <a href=\"/privacy.html\" target=\"_blank\" rel=\"noopener\">Privacy page</a>.</p>",
           actions: [{ value: "go", label: "Continue to Google", primary: true }, { value: "no", label: "Not now" }],
           cancel: "no"
         }).then(function (v) {
+          if (v === "no") cat("notnow");
           if (v !== "go" || user || (loading && !known)) return;
           problem = "";
           if (ready) return popup();

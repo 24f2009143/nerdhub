@@ -92,7 +92,7 @@ async function counter() {
     await hit("/?email=me@example.com"); ok(rows[5].blobs[1] === "/other", "only a plain path is kept: " + rows[5].blobs[1]);
     ok(m.device("Mozilla/5.0 (Windows NT 10.0)") === "desktop" && m.device("Mozilla/5.0 (iPad; CPU OS 17)") === "tablet", "device classes");
     rows.length = 0;
-    for (const ua of ["Googlebot/2.1", "Mozilla/5.0 (compatible; Discordbot/2.0)", "WhatsApp/2.23.20.0", "facebookexternalhit/1.1", "Mozilla/5.0 HeadlessChrome/131.0", "curl/8.4.0", "python-requests/2.31", "Twitterbot/1.0"]) await hit("/", { "user-agent": ua });
+    for (const ua of ["Googlebot/2.1", "Mozilla/5.0 (compatible; Slackbot 1.0)", "WhatsApp/2.23.20.0", "facebookexternalhit/1.1", "Mozilla/5.0 HeadlessChrome/131.0", "curl/8.4.0", "python-requests/2.31", "Twitterbot/1.0"]) await hit("/", { "user-agent": ua });
     await hit("/", { origin: "https://elsewhere.example" }); await hit("/", { origin: null }); await hit("/", { "user-agent": null }); await hit("/", { "cf-connecting-ip": null });
     await hit("/" + "a".repeat(300)); await hit("/", {}, env, "GET");
     ok(rows.length === 0, "bots, outside posts and oversized bodies are not counted: " + JSON.stringify(rows.map(x => x.blobs)));
