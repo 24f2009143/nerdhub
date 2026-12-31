@@ -52,11 +52,12 @@ function save() {
   return progress.save(db);
 }
 function theme() {
-  const dark = db.dark === true;
+  const dark = db.dark ?? window.nhTheme?.fallback === "dark";
   document.documentElement.classList.toggle("dark", dark);
   $("#theme").textContent = dark ? "☀" : "☾";
   $("#theme").onclick = () => {
     db.dark = !dark;
+    window.nhTheme?.choose(db.dark ? "dark" : "light");
     theme();
     save();
   };

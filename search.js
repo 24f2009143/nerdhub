@@ -111,7 +111,7 @@
         list.append(li);
       }
       const busy = courses.some(c => c.state === 1), left = query.length < 2 ? [] : waiting();
-      status.textContent = (hits.length ? Math.min(count, hits.length) + " of " + hits.length + (hits.length === 1 ? " result" : " results") : busy ? "" : "No matches. Try fewer words.")
+      status.textContent = (hits.length ? Math.min(count, hits.length) + " of " + hits.length + (hits.length === 1 ? " result" : " results") : busy ? "" : window.nhLife?.noMatch(field.value) || "No matches. Try fewer words.")
         + (busy ? (hits.length ? " · " : "") + "Searching every lesson and question…" : "");
       if (hits.length > count) {
         const more = document.createElement("button"), li = document.createElement("li");

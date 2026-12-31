@@ -396,10 +396,10 @@
     return "Upsolve " + (tried ? Math.min(tried, total) + "/" : "") + total;
   }
 
-  // Only an aggregate crosses into the optional, local receipt renderer.
-  function receiptButton(kind, count) {
+  // Only aggregates cross into the optional, local receipt renderer: how many, how many right, how many right on a second go.
+  function receiptButton(kind, count, right, recovered) {
     if (!["Practice", "Sprint", "Mock"].includes(kind) || !Number.isSafeInteger(count) || count <= 0) return "";
-    return '<button type="button" class="nh-btn ph-no-capture" data-receipt="' + kind + '" data-answered="' + count + '">Study receipt</button>';
+    return '<button type="button" class="nh-btn ph-no-capture" data-receipt="' + kind + '" data-answered="' + count + '"' + (Number.isSafeInteger(right) ? ' data-right="' + right + '"' : "") + (recovered > 0 ? ' data-recovered="' + recovered + '"' : "") + ">Study receipt</button>";
   }
 
   return { receiptButton, upsolveLabel, dateForm, bindDate, searchLog, questionBar, submitLabel, notice, empty, link, head, tabs, practiceHead, examChips, examSeg, examHead, icon, hueClass, ring, scopePill, bindScope, meter, stats, learnFirst, topicHref, topicCard, lessonFor, prep, mountQuestion, mountAll, slot, teacherFile, dialog, trap, setInert, fmtClock };

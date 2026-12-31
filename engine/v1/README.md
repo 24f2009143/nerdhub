@@ -8,7 +8,11 @@ This page is the contract as it is now. History is in `git log`; how things look
 
 ## Local study receipts and First Run
 
-After a practice card, sprint or mock, the surface supplies only its session kind and answered count to the optional receipt view in `shared/studio.js`. Returning to a practice card cannot increase the count. The shared version omits the count. Neither version reads the question bank, account or saved answers. Zero answers produce no receipt. A voluntary follow invitation appears only inside a receipt. A local dismissal and studio seals stay outside study progress. No progress version or sync change.
+After a practice card, sprint or mock, the surface supplies only its session kind, answered count, right count and second-attempt recoveries to the optional receipt view in `shared/studio.js`. Returning to a practice card cannot increase the count. The shared version omits the counts, and the stamp, verdict and witness line that `shared/life.js` derives from them. On 10 January 2027 (IST) a receipt carries no joke and no follow invitation. Neither version reads the question bank, account or saved answers. Zero answers produce no receipt. A voluntary follow invitation appears only inside a receipt. A local dismissal and studio seals stay outside study progress. No progress version or sync change.
+
+## Theme handoff, presence and living copy
+
+`shared/theme-boot.js` runs before any page script. Day mode is the default whatever the device prefers. A saved theme locks Dark Reader out. With none saved, Dark Reader arriving switches the page to native night mode without saving a choice; the engine reads that from `window.nhTheme` and repaints on `nh:theme`. `shared/life.js` holds the presence socket only while the page is visible, keeps margin notes off busy study routes and goes quiet on exam day. `tests/life_browser_test.js` owns these behaviours.
 
 ## Starting a page
 

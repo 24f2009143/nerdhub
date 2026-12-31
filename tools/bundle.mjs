@@ -31,7 +31,7 @@ const ENGINE = "engine/v1/";
 const SHARED = ["mlt/vendor/katex/auto-render.min.js", "shared/present.js", "shared/writing.js", "shared/solve.js", "shared/sync-core.js", "shared/exam-sync.js"];
 const STYLES = ["assets/css/tokens.css", "assets/css/topic.css", ENGINE + "theme/surfaces.css"];
 /* a page's own tags that stay as they are */
-const APART = ["mlt/vendor/katex/katex.min.js", "pwa.js"];
+const APART = ["mlt/vendor/katex/katex.min.js", "pwa.js", "shared/theme-boot.js"];
 const REGISTER = "window.APP = NHEngine.data.shared;";
 
 /** the files of each chunk, from the engine's own lists */

@@ -376,7 +376,7 @@ A.boot=function(){
       if(S.prefs.railmin)document.body.classList.add("railmin");
       A.buildGlossary();A.buildIndex();buildTop();
       var sysDark=!!(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches);
-      document.documentElement.setAttribute("data-theme",(S.prefs.dark!=null?S.prefs.dark:sysDark)?"dark":"light");
+      document.documentElement.setAttribute("data-theme",(S.prefs.dark!=null?S.prefs.dark:!!(window.nhTheme&&window.nhTheme.fallback==="dark")||sysDark)?"dark":"light");
       A.setLarge(!!S.prefs.large);A.setTags(!!S.prefs.tags);A.setExpand(!!S.prefs.expandAll);
       if(!A.storeOK)$("#main").insertAdjacentHTML("beforebegin",'<div class="storewarn" role="status">This browser blocks storage, so progress lasts only for this visit. Use Settings → Export to keep it.</div>');
       if(S.migratedFrom){A.toast("Progress carried over from an older version");delete S.migratedFrom;A.save()}

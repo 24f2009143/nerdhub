@@ -47,6 +47,11 @@
     document.addEventListener("click", activate);
   }
 
+  /* The margin notes, the live count and the rest of the site's personality. */
+  var life = document.createElement("script");
+  life.src = "/shared/life.js"; life.defer = true;
+  document.head.appendChild(life);
+
   /* 3. Share the current page or a single question. */
   if (location.pathname.indexOf("/") === 0) {
     var share = document.createElement("script");

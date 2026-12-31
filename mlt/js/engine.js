@@ -934,7 +934,7 @@
   const THEME_KEY = 'mltq.theme';
   function wantsDark() {
     let t = null; try { t = window.localStorage.getItem(THEME_KEY); } catch (e) { /* storage blocked */ }
-    return t ? t === 'dark' : Store.s.theme === 'dark' || !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    return t ? t === 'dark' : !!(window.nhTheme && window.nhTheme.fallback === 'dark') || Store.s.theme === 'dark' || !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
   }
   function paintTheme() { document.documentElement.setAttribute('data-theme', wantsDark() ? 'dark' : 'light'); }
   function applyPrefs() {

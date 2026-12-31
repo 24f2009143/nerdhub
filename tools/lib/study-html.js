@@ -22,6 +22,8 @@ function frame(o) {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<script src="/shared/theme-boot.js"></script>
 <title>${esc(o.title)}</title>
 <meta name="description" content="${esc(o.description)}">
 <link rel="canonical" href="${url}">
@@ -44,6 +46,7 @@ ${o.body}
 <script>addEventListener("DOMContentLoaded",function(){window.renderMathInElement&&renderMathInElement(document.body,{delimiters:[{left:"$$",right:"$$",display:true},{left:"$",right:"$",display:false}],ignoredClasses:["dollar"],throwOnError:false})})</script>
 <script defer src="/shared/analytics.js"></script>
 <script defer src="/shared/page-share.js"></script>
+<script defer src="/shared/life.js"></script>
 </body>
 </html>
 `;

@@ -116,7 +116,7 @@ function keys(e){
 var THEME_KEY="pdsa.theme";
 function paintTheme(d){document.documentElement.setAttribute("data-theme",d?"dark":"light");$("#b-theme").setAttribute("aria-checked",d)}
 function setTheme(d){paintTheme(d);try{localStorage.setItem(THEME_KEY,d?"dark":"light")}catch(e){}P.load().prefs.dark=d;P.save()}
-function wantsDark(){var t=null;try{t=localStorage.getItem(THEME_KEY)}catch(e){}return t?t==="dark":!!P.load().prefs.dark||!!(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)}
+function wantsDark(){var t=null;try{t=localStorage.getItem(THEME_KEY)}catch(e){}return t?t==="dark":!!(window.nhTheme&&window.nhTheme.fallback==="dark")||!!P.load().prefs.dark||!!(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)}
 function setLarge(on){document.documentElement.setAttribute("data-large",on?"on":"off");$("#b-large").setAttribute("aria-checked",on);P.load().prefs.large=on;P.save()}
 function setRail(min){document.body.classList.toggle("railmin",min);var b=$("#b-rail");if(b){b.setAttribute("aria-expanded",!min);b.setAttribute("aria-label",min?"Expand the menu":"Collapse the menu")}var S=P.load();S.prefs.railmin=min;P.save()}
 /* Expand all: opens every collapsed block, trace and question solution in the page, and keeps doing it as new content appears */

@@ -17,6 +17,8 @@ test("study receipts pass only a session kind and positive integer to the render
   for (const kind of ["Practice", "Sprint", "Mock"]) {
     assert.match(receiptButton(kind, 3), new RegExp('data-receipt="' + kind + '" data-answered="3"'));
   }
+  assert.match(receiptButton("Sprint", 9, 8, 2), /data-answered="9" data-right="8" data-recovered="2"/);
+  assert.doesNotMatch(receiptButton("Mock", 9, "<script>", 0), /data-right|data-recovered|<script/);
   assert.equal(receiptButton("Sprint", 0), "");
   assert.equal(receiptButton("secret", 5), "");
   assert.equal(receiptButton("Mock", "<script>"), "");

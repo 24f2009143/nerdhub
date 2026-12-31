@@ -44,6 +44,9 @@
 .studio-sheet aside:last-child { border-bottom:0; margin-bottom:-10px; }
 .studio-sheet small, .studio-sheet [role=status] { font-size:.8rem; color:var(--nh-muted); }
 .studio-sheet .studio-wing { display:block; width:100%; height:146px; margin:16px auto; }
+.studio-sheet .studio-mark { display:block; width:100%; order:-1; }
+.studio-sheet .studio-mark:active .studio-wing { transform:translateY(2px); }
+.studio-sheet .studio-confess { font:italic 400 .95rem/1.4 var(--nh-font-serif,Georgia); color:var(--nh-trap); text-align:center; }
 .studio-sheet:has(.studio-wing) { display:flex; flex-direction:column; }
 .studio-sheet:not([open]) { display:none; }
 .studio-sheet:has(.studio-wing) header { order:-2; }

@@ -26,7 +26,7 @@
 (function (root) {
   "use strict";
   const NH = root.NHEngine = root.NHEngine || {};
-  const VERSION = "1.56.0";   /* bumped on every engine change (M-2.1 rule 4) */
+  const VERSION = "1.57.0";   /* bumped on every engine change (M-2.1 rule 4) */
   const SELF = typeof document !== "undefined" && document.currentScript ? document.currentScript.src : "";
   const CORE = ["adapt", "merge", "quiz", "router", "store", "bank", "render", "select", "data", "plugins", "theme", "exam", "momentum", "pacing", "session", "share", "reading", "report", "topicmap", "spine"];
   /* a route name -> the surface that draws it; the files each surface needs, in the order they must load */
@@ -303,7 +303,7 @@
     app.accountChanged = () => { paintAccount(); if (current && current.name === "settings") app.refresh(); };
 
     /* ---------- colours and text size ---------- */
-    app.themeMode = () => NH.theme.attrFor(prefs().theme);
+    app.themeMode = () => NH.theme.attrFor(prefs().theme || win.nhTheme?.fallback);   /* shared/theme-boot.js */
     app.largeText = () => !!prefs().large || ["lg", "xl"].indexOf(NH.reading.normalise(prefs()).size) >= 0;
     app.reading = () => NH.reading.normalise(prefs());
     app.setReading = patch => { const c = NH.reading.change(prefs(), patch); store.update(s => { s.prefs.reading = c.reading; s.prefs.large = c.large; }); applyLook(); paintReading(); };
@@ -319,7 +319,8 @@
       el.style.colorScheme = dark ? "dark" : "light";
       paintTools();
     }
-    app.setTheme = m => { setPref("theme", NH.theme.attrFor(m)); applyLook(); };
+    app.setTheme = m => { setPref("theme", NH.theme.attrFor(m)); win.nhTheme?.choose(NH.theme.attrFor(m)); applyLook(); };
+    win.addEventListener?.("nh:theme", applyLook);
     app.setLarge = b => { app.setReading({ size: b ? "lg" : "md" }); };
     app.setQuick = b => { setPref("quick", !!b); applyLook(); };
     /* bundled fonts: @font-face rules from the subject's own files, never a remote font */

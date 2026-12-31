@@ -43,6 +43,7 @@ const HUB = {
   pyq_filters_browser_test: { on: /^shared\/(pyq-filters|solve)\.js/, only: s => ["--only", s], core: true },
   question_share_test: { on: /^shared\/page-share\./, only: s => ["--only", s] },
   signin_visibility_browser_test: { on: SYNC, only: s => [s] },
+  life_browser_test: { on: /^(shared\/(theme-boot|life)\.|shared\/studio\.js|pwa\.js|search\.js|index\.html|engine\/v1\/boot\.js)/, dist: true },
   study_share_browser_test: { on: /^(study\.css|(.*\/)?study\/|tools\/build-study\.js|tools\/lib\/(exam-study|static-lesson)\.js|shared\/page-share\.)/ },
   subject_guide_test: { on: /^(shared\/subject-guide\.|guide\/)/, only: s => ["--only", s] },
   sync_writes_browser_test: { on: SYNC, only: s => [s] },

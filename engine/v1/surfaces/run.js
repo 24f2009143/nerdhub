@@ -111,7 +111,7 @@
           root.querySelector('[data-a="end"]').hidden = true;
           const sec = Math.min(SPRINT_SECONDS, Math.round((app.now() - t0) / 1000));
           sum.innerHTML = '<div class="nh-sprint-score" role="status" tabindex="-1"><p class="nh-micro">' + why + '</p><p class="nh-score-line"><b>' + right + " of " + qs.length + " right</b> · " + R.fmt(got) + " of " + R.fmt(marksOf(qs)) + " marks · " + took(sec) + "</p>"
-            + '<div class="nh-row"><button type="button" class="nh-btn nh-btn-primary" data-a="again">Another sprint</button><a class="nh-btn" href="' + esc(app.href("home")) + '">Done for now</a>' + U.receiptButton("Sprint", answered) + '</div></div>';
+            + '<div class="nh-row"><button type="button" class="nh-btn nh-btn-primary" data-a="again">Another sprint</button><a class="nh-btn" href="' + esc(app.href("home")) + '">Done for now</a>' + U.receiptButton("Sprint", answered, right) + '</div></div>';
           sum.firstChild.focus({ preventScroll: false });
         }
         /* a card answered after the time is up still saves, but the score is the score at the bell */

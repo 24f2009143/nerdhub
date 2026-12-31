@@ -1,5 +1,5 @@
-/* Optional UI. The study engine supplies counts, never questions, grades or account data.
- * No follow verification. Timing stays in this dialog and only changes the joke. */
+/* Optional UI. The study engine supplies counts (answered, right, right on a second go), never questions or account data.
+ * No follow verification. Timing stays in this dialog and only changes the joke. The words that react to a session are in life.js. */
 (function () {
   "use strict";
   if (!document.querySelector('link[href="/shared/studio.css"]')) {
@@ -70,9 +70,12 @@
     '<circle cx="150" cy="61" r="4"/><path d="M150 65v23l-6 23m6-23 6 23M138 68l12 6 12-6"/></svg>';
 
   function maker() {
-    sheet("I’m Krishn.", wing + '<p>I opened my 8GB Mac to revise for an exam. Several thousand worked solutions later, I’m still on the same chapter.</p>' +
+    let taps = 0;
+    sheet("I’m Krishn.", '<button type="button" class="studio-mark" data-step="confess" aria-label="Maker’s mark. Tap it again and again.">' + wing + '</button><p class="studio-confess" role="status"></p><p>I opened my 8GB Mac to revise for an exam. Several thousand worked solutions later, I’m still on the same chapter.</p>' +
       '<p>NerdHub is the first thing out of my studio. The next one might have wings.</p><div class="studio-sign">Krishn Bhagat <small>MAKER &nbsp; / &nbsp; 01</small></div><footer>' +
-      link("https://krishnbhagat.dev/", "Visit the lab") + link(firstRun, "First Run") + '</footer>');
+      link("https://krishnbhagat.dev/", "Visit the lab") + link(firstRun, "First Run") + '</footer>', action => {
+      if (action === "confess") dialog.querySelector(".studio-confess").textContent = window.nhLife?.confession(taps++) || "";
+    });
   }
   function follow() {
     let start, away = false, elapsed;
@@ -283,7 +286,9 @@
   function receipt(source) {
     const kind = source.dataset.receipt, count = Number(source.dataset.answered);
     if (!["Practice","Sprint","Mock"].includes(kind) || !Number.isSafeInteger(count) || count <= 0) return;
-    const offer = !read("answered") && !read("first") && !read("backer");
+    const offer = !read("answered") && !read("first") && !read("backer") && !window.nhLife?.calm(Date.now());
+    const facts = { count, right: Number(source.dataset.right ?? NaN), recovered: Number(source.dataset.recovered || 0) };
+    let others = 0;
     sheet("Study receipt", '<canvas class="studio-paper" width="960" height="960" role="img"></canvas>' +
       '<label><input type="checkbox"> Hide details for sharing</label><footer>' +
       button("save","Download PNG") + button("print","Print") + button("share","Share safely") + '</footer><p role="status"></p>' +
@@ -312,8 +317,11 @@
     function draw() {
       const ctx = canvas.getContext("2d");
       const detail = privacy.checked ? "Study session complete" : kind + " · " + count + " answered";
-      const lines = ["nerdhub",detail,"Amount due: ₹0.00","You did the work.","I just made the buttons.","— Krishn Bhagat","nerdhub.tech   /   KB—001"];
-      canvas.setAttribute("aria-label", lines.join(". "));
+      /* the share-safe copy is the same picture whatever happened in the session */
+      const reaction = privacy.checked ? null : window.nhLife?.verdict({ ...facts, now: Date.now() });
+      const seen = privacy.checked ? "" : window.nhLife?.witness(others, Date.now()) || "";
+      const lines = ["nerdhub",detail,"Amount due: ₹0.00",...(reaction?.lines || ["You did the work.","I just made the buttons."]),"— Krishn Bhagat","nerdhub.tech   /   KB—001"];
+      canvas.setAttribute("aria-label", [...lines, reaction?.stamp, seen].filter(Boolean).join(". "));
       ctx.fillStyle = "#faf9f6";
       ctx.fillRect(0,0,960,960);
       [242,500,791].forEach(y => {
@@ -325,6 +333,26 @@
         ctx.font = ["bold 114px Georgia","44px system-ui","bold 58px system-ui","54px Georgia","54px Georgia","italic 44px Georgia","38px monospace"][i];
         ctx.fillText(line, 64, [163,340,439,603,670,740,888][i], 830);
       });
+      if (seen) {
+        ctx.fillStyle = "#666";
+        ctx.font = "italic 30px Georgia";
+        ctx.fillText(seen, 64, 838, 830);
+      }
+      if (reaction) {
+        ctx.save();
+        ctx.translate(696,728);
+        ctx.rotate(-0.09);
+        ctx.strokeStyle = ctx.fillStyle = "#974121";
+        ctx.textAlign = "center";
+        ctx.font = "bold 36px monospace";
+        const wide = Math.min(330, ctx.measureText(reaction.stamp).width + 48);
+        ctx.lineWidth = 4;
+        ctx.strokeRect(-wide/2,-34,wide,68);
+        ctx.lineWidth = 1.5;
+        ctx.strokeRect(-wide/2+7,-27,wide-14,54);
+        ctx.fillText(reaction.stamp,0,12,wide-24);
+        ctx.restore();
+      }
       const stamp = read("backer") ? "BACKER" : read("first") ? "FIRST RUN" : "";
       if (!privacy.checked && stamp) {
         canvas.setAttribute("aria-label", canvas.getAttribute("aria-label") + ". " + stamp);
@@ -345,6 +373,7 @@
     }
     privacy.onchange = draw;
     draw();
+    window.nhLife?.others().then(n => { others = n; if (canvas.isConnected) draw(); });
   }
 
   document.addEventListener("click", event => {

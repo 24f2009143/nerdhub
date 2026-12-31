@@ -53,7 +53,8 @@
               after.hidden = false;
               x.completed = true;
               const receipt = after.querySelector?.('[data-r="receipt"]');
-              if (receipt) receipt.innerHTML = U.receiptButton("Practice", seen.filter(item => item.completed).length);
+              const done = seen.filter(item => item.completed), ok = done.filter(item => item.state?.res?.ok);
+              if (receipt) receipt.innerHTML = U.receiptButton("Practice", done.length, ok.length, ok.filter(item => item.state.attempt > 1).length);
               /* chosen now, so the button can say what it leads to, and leads exactly there */
               if (at === seen.length - 1 && !queued) queued = choose();
               const n = at < seen.length - 1 ? seen[at + 1] : queued;

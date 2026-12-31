@@ -57,14 +57,14 @@ test("every file a page can ask for is in exactly one bundle", () => {
   assert.equal(p.core[0], "engine/v1/core/data.js", "the data files register into it");
 });
 
-test("an entry page asks for four scripts, in an order that works", t => {
+test("an entry page asks for five scripts, in an order that works", t => {
   const out = fs.mkdtempSync(path.join(os.tmpdir(), "nh-bundle-"));
   t.after(() => fs.rmSync(out, { recursive: true, force: true }));
   for (const d of ["engine", "shared", "assets/css", "mlt/vendor/katex", "mlt/js/firebase-config.js", "mlf/et"]) fs.cpSync(path.join(root, d), path.join(out, d), { recursive: true });
   const first = bundle(out), page = fs.readFileSync(path.join(out, "mlf/et/index.html"), "utf8");
   assert.deepEqual(first.entries, ["mlf/et/index.html"]);
   const srcs = [...page.matchAll(/<script[^>]*src="([^"]+)"/g)].map(m => m[1]);
-  assert.match(srcs.join(" "), /^\S+katex\.min\.js \.\.\/\.\.\/assets\/app\/engine\.[0-9a-f]{12}\.js \.\.\/\.\.\/assets\/app\/mlf-et\.[0-9a-f]{12}\.js \.\.\/\.\.\/pwa\.js$/);
+  assert.match(srcs.join(" "), /^\.\.\/\.\.\/shared\/theme-boot\.js \S+katex\.min\.js \.\.\/\.\.\/assets\/app\/engine\.[0-9a-f]{12}\.js \.\.\/\.\.\/assets\/app\/mlf-et\.[0-9a-f]{12}\.js \.\.\/\.\.\/pwa\.js$/);
   assert.match(page, /<script data-siblings="[^"]+" data-mark="&lt;svg [^"]+" src="[^"]*mlf-et\./, "the start script still finds its list of exams and the subject's mark");
   assert.equal(page.match(/rel="stylesheet"/g).length, 2);
   for (const s of srcs.filter(s => s.includes("assets/app"))) assert.ok(fs.existsSync(path.join(out, "mlf/et", s)), s);
