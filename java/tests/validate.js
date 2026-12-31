@@ -306,7 +306,7 @@ function lint(opt) {
   Object.keys(APP.packs).forEach(ex => Object.keys(APP.packs[ex]).forEach(tid => {
     const pk = APP.packs[ex][tid], t = APP.topics[tid], m = M.topics.find(x => x.id === tid), w0 = "pack " + ex + "/" + tid;
     if (!m) return E("resolve", w0, "topic not in manifest");
-    if (!pk.patterns || !pk.patterns.length) E("schema", w0, "patterns[] missing (the last part file supplies it)");
+    if (!pk.patterns || (pk.pyqs.length && !pk.patterns.length)) E("schema", w0, "patterns[] missing (the last part file supplies it)");
     (pk.patterns || []).forEach(p => { if (!p.name || p.count == null || !p.cue || !p.firstMove) E("schema", w0, "pattern needs name, count, cue, firstMove") });
     pk.pyqs.forEach((q, i) => {
       const w = w0 + " " + (q.id || "#" + i);

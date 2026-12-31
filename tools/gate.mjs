@@ -100,7 +100,9 @@ const wordOf = ids => new RegExp("(?<![A-Za-z0-9_])(?:" + ids.map(i => i.replace
  * lessons refer to questions by id. So the public build is also searched, in every file, for the words of each reserved question. */
 function reservedLeaks() {
   const { load } = require("./build-search.js"), tree = openTree(ROOT, packs);
-  const letters = s => s.replace(/\\[nt]/g, " ").toLowerCase().replace(/[^a-z0-9]+/g, ""), questions = new Map();
+  /* every Java program has the same main line, so it is left out on both sides: a shared main line is not a shared question */
+  const MAIN = /public\s+static\s+void\s+main\s*\(\s*String\s*(?:\[\s*\]\s*\w+|\w+\s*\[\s*\])\s*\)(?:\s*throws\s+\w+)?/g;
+  const letters = s => s.replace(/\\[nt]/g, " ").replace(MAIN, " ").toLowerCase().replace(/[^a-z0-9]+/g, ""), questions = new Map();
   for (const e of catalog.ready) {
     const { rows, reserved } = load(e.dir, tree, false);
     for (const q of rows.flatMap(r => r.qs)) if (reserved.has(String(q.id))) questions.set(String(q.id), letters(String(q.stem || q.q || "")));

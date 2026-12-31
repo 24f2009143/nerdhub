@@ -39,7 +39,7 @@ A.topicStats=function(m,ex){
   var cok=Object.keys(S.ans).filter(function(k){var a=S.ans[k];return a.topic===m.id&&a.kind==="quiz"&&a.ok}).length;
   var solved=Math.min(C.pyqs,pyqAnswers(m.id,ex).filter(function(a){return a.ok}).length);
   var tst=(S.steps[m.id]||{}).test||0;
-  var pct=Math.round(100*(0.3*read/Math.max(1,secs.length)+0.15*Math.min(1,cok/Math.max(1,checks))+0.4*solved/Math.max(1,C.pyqs)+0.15*tst));
+  var pct=Math.round(100*(0.3*read/Math.max(1,secs.length)+0.15*Math.min(1,cok/Math.max(1,checks))+0.4*solved/Math.max(1,C.pyqs)+0.15*tst)/(C.pyqs?1:0.6));  /* a topic with no past questions can still reach 100 */
   return {ready:true,pyqs:C.pyqs,marks:C.marks,solved:solved,read:read,secs:secs.length,checks:checks,checksOk:cok,test:tst,pct:pct};
 };
 A.stateOf=function(m,st){if(!A.isReady(m))return "planned";st=st||A.topicStats(m);return st.pct>=80?"visited":(st.read||st.solved)?"frontier":"unvisited"};

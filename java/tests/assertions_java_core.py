@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Checks behind every program, output and key of topic java-core and of the shared refreshers.
-01-03: past questions (bank code). 31-33: their transfers. 101-227: lessons, quizzes, practice, test. 301-303: refreshers.
+31-33: practice, second set. 101-227: lessons, quizzes, practice, test. 301-303: refreshers.
 Run: python3 -I tests/assertions_java_core.py"""
 import os, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -8,8 +8,6 @@ sys.path.insert(0, HERE)
 from javalib import check, eq, main, jdk_lock, run_result  # noqa: E402
 from topiclib import (DATA, Topic, change, ok, fails, boom, wrap, stem_code, result, stdout, typed, ticks,  # noqa: E402
                       keyed, key_text)
-from bank_code_q2 import OPTIONS  # noqa: E402
-from pyqcases import cases  # noqa: E402
 
 T = Topic("java-core")
 
@@ -35,52 +33,16 @@ def true_choices(n, setup, expr=lambda o: o.strip("`"), types=""):
     eq(got, keyed(q))
 
 
-# ---------------------------------------------------------------- past questions
-def printed_choice(qid, letter):
-    c = cases(qid)["stem"]
-    r = run_result(*c)
-    assert r["compiled"] and not r["rc"], r.get("err")
-    right = [L for L, v in OPTIONS[qid].items() if v[-1].rstrip("\n") == r["out"].rstrip("\n")]
-    eq(right, [letter], "%s choice showing the output" % qid)
-    q = T.pyqs[qid]
-    eq(keyed(q), [letter], "stored key")
-    eq(q["sol"]["optionNotes"][letter].get("outcome"), "RUN_OK")
-
-
-@add("01")
-def p01():
-    jdk_lock()
-    printed_choice("6406532158907", "C")
-
-
-@add("02")
-def p02():
-    printed_choice("6406532158908", "B")
-
-
-@add("03")
-def p03():
-    # support for a rule-decided key: two ordinary (non-recursive) calls leave three frames on the stack at once
-    src = """public class Main {
-    static void read() {
-        StackWalker.getInstance().forEach(f -> System.out.println(f.getMethodName()));
-    }
-    static void load() { read(); }
-    public static void main(String[] args) { load(); }
-}"""
-    out = [x for x in stdout(src).split("\n") if x in ("read", "load", "main")]
-    eq(out, ["read", "load", "main"])
-    eq(keyed(T.pyqs["6406532158901"]), ["B", "C", "E"])
-
-
+# ---------------------------------------------------------------- practice, second set
 @add("31")
 def t31():
+    jdk_lock()
     typed(C("31"), T, "out\nin\nin\nout")
 
 
 @add("32")
 def t32():
-    q = T.pyqs["6406532158908"]["sol"]["transfer"]
+    q = T.q(C("32"))
     eq(stdout(stem_code(q)), str(q["key"]))
 
 
@@ -95,7 +57,7 @@ def t33():
     public static void main(String[] args) { load(); }
 }"""
     ok(src, "3")
-    eq(sorted(T.pyqs["6406532158901"]["sol"]["transfer"]["key"]), ["A", "B"])
+    eq(keyed(T.q(C("33"))), ["A", "B"])
 
 
 # ---------------------------------------------------------------- prerequisite checks and diagnostics

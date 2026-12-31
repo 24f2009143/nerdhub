@@ -6,7 +6,7 @@
 const fs = require("fs"), path = require("path"), vm = require("vm"), os = require("os"), crypto = require("crypto"), cp = require("child_process");
 const { loadData, ROOT } = require("./load_data");
 /* sha-256 of every past question's fixed fields. Change it only together with a deliberate, reviewed bank change. */
-const PINNED = "e3fb570f913476e21cbb80d2c128db823f181fe8e46b60432aba975360c3d0cf";
+const PINNED = "dec855714bdda091e0233ffac18c6cad589947906d957908a198ddbfa1076f2e";
 
 function questions(root) {
   const { APP } = loadData({ root }), out = [];

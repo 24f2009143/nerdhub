@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Checks behind every program, output, compile error and key of topic oop-dispatch.
-01-23: the past questions (bank code). 31-53: their transfer questions. 101-227: lessons, quizzes, practice, test.
+01-18: the past questions (bank code). 31-53: their transfer questions and a second set of practice. 101-227: lessons, quizzes, practice, test.
 Run: python3 -I tests/assertions_oop_dispatch.py"""
 import os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -42,13 +42,9 @@ casting("03", "640653771166", {"A": "CE", "B": "OK", "C": cce("Charging SmartPho
 casting("04", "640653854255", {"A": "CE", "B": "OK", "C": cce("Operating Robot"), "D": cce()}, "Operating Robot\nOperating Drone")
 casting("05", "6406531173274", {"A": "OK", "B": "CE", "C": cce("FLW is washable"), "D": cce()}, "FLW is washable\nTLW is washable")
 casting("06", "6406532035156", {"A": "CE", "B": cce(), "C": cce("Check-In Service"), "D": "OK"}, "Check-In Service\nBoarding Service")
-casting("07", "6406532158909", {"A": "CE", "B": "CE", "C": "OK", "D": "OK"}, "Diagonal Matrix\nDeterminant is product of diagonal elements")
-casting("13", "6406532158914", {"A": "OK", "B": "CE", "C": "CE", "D": "CE"}, "Reading: Book A\nReading: Book B\nReading: Book C")
 casting("14", "640653771165", {"A": "CE", "B": "OK", "C": "OK", "D": "OK"}, "Mammal making a sound")
 casting("15", "640653854254", {"A": "OK", "B": "CE", "C": "OK", "D": "CE"}, "Metalloid behavior")
 casting("18", "6406532035145", {"A": "CE", "B": "OK", "C": "CE", "D": "CE"}, "Name: Kepler-452b, Type: Super-Earth")
-casting("19", "6406532158902", {"A": "OK", "B": "CE", "C": "CE", "D": "CE"}, "Dell : 16GB\nDell : 16GB")
-casting("23", "6406532158915", {"A": "CE", "B": "CE", "C": "OK", "D": "CE"}, "101 : Nutan : HR")
 
 
 def stem(qid):
@@ -67,40 +63,6 @@ def p08():
     key_is(q, "C")
 
 
-@add("09")
-def p09():
-    q = "6406532158906"
-    fails(stem(q).replace("class Test", "class Main"), "s1.off(); //LINE 2")
-    ok(change(stem(q), "s1.off(); //LINE 2", "").replace("class Test", "class Main"), "Smart light switched on")
-    key_is(q, "B")
-
-
-@add("10")
-def p10():
-    q = "6406532158910"
-    src = stem(q).replace("class Lab", "class Main")
-    fails(src, "class TemperatureSensor extends Sensor", msg="calibrate")
-    ok(change(src, "extends Sensor {", "extends Sensor {\n    public void calibrate() { }"), "Sensor shows data\nTemperature sensor shows data")
-    key_is(q, "D")
-
-
-def printed_choice(n, qid, letter):
-    """the stem runs; exactly the keyed choice shows its output"""
-    def fn():
-        c = cases(qid)["stem"]
-        r = run_result(*c)
-        assert r["compiled"] and not r["rc"], r.get("err")
-        out = r["out"].rstrip("\n")
-        right = [L for L, v in OPTIONS[qid].items() if v and v[-1].rstrip("\n") == out]
-        eq(right, [letter], "%s choice showing the output" % qid)
-        key_is(qid, letter)
-    add(n)(fn)
-
-
-printed_choice("11", "6406532158911", "A")
-printed_choice("12", "6406532158913", "D")
-
-
 @add("16")
 def p16():
     q = "6406531338647"
@@ -113,42 +75,6 @@ def p17():
     q = "6406532035157"
     ok(stem(q).replace("class Test", "class Main"), "General linear operation\nMatrix computation\nSparse Matrix description")
     key_is(q, "C")
-
-
-@add("20")
-def p20():
-    q = "6406532158904"
-    src = stem(q).replace("class AlgorithmTest", "class Main")
-    lines = src.split("\n")
-    at = {n: next(i for i, l in enumerate(lines) if "// LINE %d" % n in l) for n in (1, 2, 3, 4)}
-    head = lines.index(next(l for l in lines if l.startswith("class MergeSort")))
-    main_at = next(i for i, l in enumerate(lines) if l.startswith("public class Main"))
-    base, rest = lines[:head], lines[main_at:]
-
-    def build(method, body):
-        child = ["class MergeSort extends SortingAlgorithm {", "    public MergeSort(int n) {", "        super(n);", "    }"] + method + ["}"]
-        return "\n".join(base + child + ["public class Main {", "    public static void main(String[] args) {"] + body + ["    }", "}"])
-    plain = ["        System.out.println(1);"]
-    # LINE 1 alone: the override of the final method, with a body that is otherwise legal
-    fails(build([lines[at[1]], "        return 100;", "    }"], plain), "// LINE 1")
-    # LINE 2 alone: the same statement in a method with another name
-    fails(build(["    public int other() {", lines[at[2]], "    }"], plain), "// LINE 2")
-    fails(build([], [lines[at[3]]]), "// LINE 3")
-    ok(build([], [lines[at[4]], "        System.out.println(s1.timeComplexity());"]), "400")
-    key_is(q, "D")
-
-
-@add("21")
-def p21():
-    q = "6406532158903"
-    ok(stem(q).replace("class ResearchLab", "class Main"), "Processing general research data\nAnalyzing genome sequence file: covid_sequence.txt")
-    key_is(q, "D")
-
-
-@add("22")
-def p22():
-    q = "6406532158905"
-    pyq_outcomes(T, q, cases(q), {"A": "CE", "B": "CE", "C": "CE", "D": "OK"}, "m1 and m2 are same")
 
 
 # ---------------------------------------------------------------- transfers

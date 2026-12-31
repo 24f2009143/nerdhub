@@ -278,3 +278,10 @@ test("docs ownership passes and releaseErrors blocks skipped rows and unsigned t
   assert.match(errs.join("\n"), /required check incomplete: tests: private/);
   assert.match(errs.join("\n"), /missing or invalid signed release evidence/);
 });
+
+test("the home page totals are the catalog's question counts", () => {
+  const { all } = require("../lib/catalog"), page = require("node:fs").readFileSync(require("node:path").join(__dirname, "../../dashboard.js"), "utf8");
+  const rows = [...page.matchAll(/\{ slug: "([^"]+)"[^}]*?total: (\d+) \}/g)];
+  assert.ok(rows.length > 5);
+  for (const [, dir, total] of rows) assert.equal(Number(total), all.find(e => e.dir === dir)?.questions, dir);
+});

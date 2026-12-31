@@ -75,7 +75,7 @@
       "accent": "aquamarine",
       "guide": { "topic1": "#topic/oop-dispatch" },
       "exams": {
-        "q2": { "route": "java", "engine": "legacy", "tier": "C", "questions": 135, "progress": true },
+        "q2": { "route": "java", "engine": "legacy", "tier": "C", "questions": 120, "progress": true },
         "et": { "tier": "A", "topicPages": true, "questions": 595, "progress": true }
       }
     },
