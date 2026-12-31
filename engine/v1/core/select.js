@@ -44,6 +44,30 @@
     if (!W.length) return topics.filter(t => !!(t.packs && t.packs[exam] && t.packs[exam].length));
     return topics.filter(t => (t.weeks || []).some(w => W.indexOf(w) >= 0));
   }
+  /* ---------- course weeks ---------- */
+  /** [1, 2] "W1–W2", [3, 7] "W3, W7"; "" for none. Takes sorted week numbers. */
+  function weekLabel(weeks) {
+    const runs = [];
+    (weeks || []).forEach(w => { const r = runs[runs.length - 1]; if (r && w === r[1] + 1) r[1] = w; else runs.push([w, w]); });
+    return runs.map(r => (r[0] === r[1] ? "W" + r[0] : "W" + r[0] + "–W" + r[1])).join(", ");
+  }
+  /** what a topic's week tag says, or null where the course has no week map. A week that could not be confirmed is never shown as a number.
+   * @returns {{short: string, long: string, say: string, known: boolean}|null} */
+  function weekTag(topic) {
+    if (!topic || !topic.weeks || !topic.weeks.length) return null;
+    if (topic.weeksUnconfirmed) return { short: "W?", long: "Week unconfirmed", say: "Course week not confirmed", known: false };
+    const long = weekLabel(topic.weeks);
+    return { short: long, long, say: (topic.weeks.length > 1 ? "Course weeks " : "Course week ") + long.replace(/W/g, "").replace(/–/g, " to "), known: true };
+  }
+  /** "w9", "week 9", "w1-w4", "weeks 1 to 4" inside a search: the weeks asked for and the words left over, or null when none is asked for */
+  function weekQuery(query) {
+    const re = /(^|\s)(?:weeks?|wk|w)[\s.]*0?(\d{1,2})(?:\s*(?:-|–|—|to)\s*(?:weeks?|wk|w)?[\s.]*0?(\d{1,2}))?(?=$|[\s,])/i;
+    const text = String(query == null ? "" : query), m = text.match(re);
+    if (!m) return null;
+    const a = +m[2], b = m[3] ? +m[3] : a;
+    if (a < 1 || b > 12 || a > b) return null;
+    return { weeks: Array.from({ length: b - a + 1 }, (_, i) => a + i), rest: (text.slice(0, m.index) + " " + text.slice(m.index + m[0].length)).trim() };
+  }
   const CRUNCH_DAYS = 14;
   /** The order to start the topics in: the course's own; in the last two weeks before the exam, the ones with the most past marks first. */
   function startOrder(topics, counts, exam, days) {
@@ -385,14 +409,18 @@
    * @returns {object[]} the entries, best first, at most `limit`
    */
   function search(entries, query, limit) {
-    const words = String(query == null ? "" : query).toLowerCase().split(/\s+/).filter(Boolean);
-    if (!words.length) return [];
+    const asked = weekQuery(query);
+    const words = String((asked ? asked.rest : query) || "").toLowerCase().split(/\s+/).filter(Boolean);
+    if (!words.length && !asked) return [];
     const out = [];
+    /* a week is asked: only what carries a week (topics), in any of the weeks asked; one that lies wholly inside them comes first */
+    const inside = e => e.weeks.every(w => asked.weeks.indexOf(w) >= 0);
     entries.forEach((e, i) => {
+      if (asked && !(e.weeks || []).some(w => asked.weeks.indexOf(w) >= 0)) return;
       const title = String(e.title || "").toLowerCase(), text = String(e.text || "").toLowerCase();
       if (!words.every(w => title.indexOf(w) >= 0 || text.indexOf(w) >= 0)) return;
       const score = words.reduce((a, w) => a + (title.indexOf(w) >= 0 ? 3 : 0) + (title === w ? 2 : 0) + (title.indexOf(w) === 0 ? 1 : 0) + 1, 0);
-      out.push({ e, score, i });
+      out.push({ e, score: score + (asked && inside(e) ? 1 : 0), i });
     });
     return out.sort((a, b) => b.score - a.score || a.i - b.i).slice(0, limit || 30).map(x => x.e);
   }
@@ -406,5 +434,5 @@
     return d >= 0 ? d : null;
   }
 
-  return { examList, examTopics, startOrder, recapDue, isReady, examOf, isPyqRec, isWrong, isRight, similar, answers, mistakes, mistakeCount, patternLedger, calibration, interleave, drillPlan, stats, readKey, testKey, topicProgress, conceptRows, weakConcepts, paperTime, prep, parseUid, papersOf, pickPractice, sampleMock, panicRanking, proofEstimate, BOX_DAYS, isDue, nextBox, search, daysLeft, pct };
+  return { examList, examTopics, startOrder, recapDue, isReady, examOf, isPyqRec, isWrong, isRight, similar, answers, mistakes, mistakeCount, patternLedger, calibration, interleave, drillPlan, stats, readKey, testKey, topicProgress, conceptRows, weakConcepts, paperTime, prep, parseUid, papersOf, pickPractice, sampleMock, panicRanking, proofEstimate, weekLabel, weekTag, weekQuery, BOX_DAYS, isDue, nextBox, search, daysLeft, pct };
 });

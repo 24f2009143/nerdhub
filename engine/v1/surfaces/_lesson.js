@@ -114,7 +114,7 @@
   function flowHtml(o) {
     const n = o.steps.length;
     return '<div class="nh-flow" data-view="' + (o.all ? "all" : "steps") + '">'
-      + '<header class="nh-flow-h"><h2 class="nh-flow-t"><span class="nh-muted">' + o.no + "/" + o.of + "</span> " + inline(o.title) + "</h2>"
+      + '<header class="nh-flow-h"><h2 class="nh-flow-t"><span class="nh-muted">' + o.no + "/" + o.of + "</span> " + inline(o.title) + "</h2>" + (o.week || "")
       + '<div class="nh-flow-bar nh-no-print"><button type="button" class="nh-flow-b" data-flow="all" aria-pressed="' + !!o.all + '">Read all</button><button type="button" class="nh-flow-b" data-flow="more" aria-expanded="false" aria-controls="nh-flow-more">More</button>' + surf("qcard").drawButton() + "</div>"
       + '<ol class="nh-flow-p nh-no-print" aria-label="Steps of this lesson">' + o.steps.map((s, i) => '<li><button type="button" data-go="' + i + '" aria-label="Step ' + (i + 1) + " of " + n + ": " + esc(R.plain(s.title)) + '"></button></li>').join("") + "</ol></header>"
       + '<div class="nh-flow-more" id="nh-flow-more" hidden>' + o.more + "</div>"

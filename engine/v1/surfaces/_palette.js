@@ -30,7 +30,8 @@
     }
     S.examTopics(app.manifest, exam).filter(S.isReady).forEach(m => {
       const t = app.data.topics[m.id] || {}, rem = t.remember || {}, name = m.short || m.name, href = app.href("topic", { id: m.id });
-      places.push({ kind: "Topic", title: m.name, text: str(m.short) + " " + str(m.why), href });
+      const w = S.weekTag(m);
+      places.push({ kind: "Topic", title: m.name, text: str(m.short) + " " + str(m.why), href, ...(w && w.known ? { weeks: m.weeks, week: w.long } : {}) });
       app.data.sectionsOf(m.id).forEach(s => places.push({ kind: "Lesson", title: R.plain(s.title), text: R.plain(str(s.plain || s.studying)) + " " + name, href: app.href("topic.lesson", { id: m.id, section: s.id }) }));
       (rem.formulas || []).forEach(f => { if (typeof f === "string") rule("Formula", f, "", name, href); else if (f) rule("Formula", f.tex || f.means, f.tex ? f.means : "", name, href, f.when); });
       (rem.traps || []).forEach(x => { if (x) rule("Trap", x.text, x.cause ? "Why it happens: " + x.cause : "", name, href); });
@@ -66,7 +67,7 @@
     const q = x.q, label = [q.paper, q.qno ? "Q" + q.qno : "", R.plural(+q.marks || 0, "mark")].filter(Boolean).join(" · ");
     return '<li><details><summary data-pk-item><span class="nh-small nh-muted">' + esc(label) + '</span><span class="nh-cmdk-stem">' + inline(oneLine(q.stem)) + '</span></summary><div class="nh-prose">' + R.rich(str(q.stem)) + '</div><p><a class="nh-btn nh-btn-sm" href="' + esc(x.href) + '">Open the question</a></p></details></li>';
   }
-  const placeItem = p => '<li><a class="nh-cmdk-place" href="' + esc(p.href) + '" data-pk-item><span>' + inline(p.title) + '</span> <span class="nh-small nh-muted">' + esc(p.kind) + "</span></a></li>";
+  const placeItem = p => '<li><a class="nh-cmdk-place" href="' + esc(p.href) + '" data-pk-item><span>' + inline(p.title) + '</span> <span class="nh-small nh-muted">' + esc(p.kind) + "</span>" + (p.week ? ' <span class="nh-wk">' + esc(p.week) + "</span>" : "") + "</a></li>";
   const group = (title, items) => (items.length ? '<h3 class="nh-micro">' + title + "</h3><ul>" + items.join("") + "</ul>" : "");
   const resultsHtml = hits => group("Rules and formulas", hits.rules.map(ruleItem)) + group("Past questions", hits.qs.map(qItem)) + group("Topics and lessons", hits.places.map(placeItem));
   const HINT = "Type a few words from a question. The rule that goes with it shows here.";

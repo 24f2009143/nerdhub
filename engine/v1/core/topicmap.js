@@ -184,10 +184,11 @@
   const ARROW = '<svg class="nh-arr" viewBox="0 0 24 12" aria-hidden="true"><path d="M1 6h21M17 1.500L22 6l-5 4.500"/></svg>';
   /**
    * A topic's card, as an <li>. The whole card opens the topic: its drawing on squared dots, its name and what it is, a battery with its percent, and what it is worth.
-   * t: {id, num, name, why?, href, color, pct, ready?, read: [true, false ...], solved, pyqs, marks, more?: "weeks 3, 4", whyHtml?: safe markup}
+   * t: {id, num, name, why?, href, color, pct, ready?, read: [true, false ...], solved, pyqs, marks, week?: {long, say}, isNew?: boolean, more?: "20 min", whyHtml?: safe markup}
    */
   function card(t) {
     const built = t.ready !== false, pct = Math.max(0, Math.min(100, Math.round(+t.pct || 0))), read = t.read || [], facts = [], pic = art() ? art().topic(t.id) : "";
+    if (t.week) facts.push('<b class="nh-wk" title="' + esc(t.week.say) + '"' + (t.week.known ? "" : ' data-unsure="true"') + ">" + esc(t.week.long) + "</b>" + (t.isNew ? " new" : ""));
     if (+t.pyqs) facts.push("<b>" + fmt(t.solved) + "/" + fmt(t.pyqs) + "</b> PYQs");
     if (built && read.length) facts.push("<b>" + read.filter(Boolean).length + "/" + read.length + "</b> " + (read.length === 1 ? "lesson" : "lessons"));
     if (+t.marks) facts.push("<b>" + fmt(t.marks) + "</b> " + (+t.marks === 1 ? "mark" : "marks"));

@@ -15,11 +15,14 @@ function scope(id, exam, topics, map = courses[id], window = windows[exam]) {
   if (!map?.weekMap?.source || !map.weekMap.checked || !window) throw Error(id + ': missing week map');
   const all = weeks(window.weeks, id), fresh = weeks(window.newWeeks, id);
   if (fresh.some(w => !all.includes(w))) throw Error(id + ': newWeeks outside exam');
-  const mapped = topics.map(t => ({ ...t, weeks: weeks(map.topicWeeks[t.id], id + '/' + t.id) }));
+  const unsure = map.unconfirmed || {};
+  for (const [topic, why] of Object.entries(unsure)) if (!map.topicWeeks[topic] || !why) throw Error(id + '/' + topic + ': unconfirmed needs a mapped topic and a reason');
+  /* an unconfirmed topic keeps its provisional weeks, so it stays in its exam, but is never called new or earlier and its weeks are not shown */
+  const mapped = topics.map(t => ({ ...t, weeks: weeks(map.topicWeeks[t.id], id + '/' + t.id), ...(unsure[t.id] ? { weeksUnconfirmed: true } : {}) }));
   const selected = examTopics({ topics: mapped, exams: { [exam]: window } }, exam);
   if (!selected.length || new Set(selected.map(t => t.id)).size !== selected.length) throw Error(id + ': empty or duplicate exam topics');
   return selected.map(t => ({ ...t, weeks: t.weeks.filter(w => all.includes(w)),
-    fresh: intersects(t.weeks, fresh), prior: t.weeks.some(w => all.includes(w) && !fresh.includes(w)) }));
+    fresh: !t.weeksUnconfirmed && intersects(t.weeks, fresh), prior: !t.weeksUnconfirmed && t.weeks.some(w => all.includes(w) && !fresh.includes(w)) }));
 }
 
 function assertExam(exam, q) {

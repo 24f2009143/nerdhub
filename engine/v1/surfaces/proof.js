@@ -9,7 +9,7 @@
 })(typeof self !== "undefined" ? self : this, function (core, surf) {
   "use strict";
   const R = core("render"), S = core("select");
-  const U = surf("ui");
+  const U = surf("ui"), W = surf("weeks");
   const { esc, inline } = R;
   const CATS = { direct: "Same pattern, new numbers or names", twist: "Same core, one change", multi: "Two or more earlier patterns joined", new: "Not asked before" };
   const ORDER = ["direct", "twist", "multi", "new"];
@@ -29,6 +29,12 @@
     const rows = Object.keys(by).sort((a, b) => by[b].marks - by[a].marks || (a < b ? -1 : 1))
       .map(id => { const m = app.data.topicMeta(id); return [(m && (m.short || m.name)) || id, R.fmt(by[id].marks), R.fmt(by[id].seen)]; });
     return "<h2>Where its marks were</h2>" + R.table(["Topic", "Marks", "Had an earlier match"], rows);
+  }
+  /* the same totals by course week; a topic that spans weeks is shared between them */
+  function byWeek(app, exam, items) {
+    const by = {};
+    items.forEach(i => { const r = by[i.topicId] = by[i.topicId] || { id: i.topicId, marks: 0, pyqs: 0 }; r.marks += +i.marks || 0; r.pyqs++; });
+    return W.panel(app, exam, Object.values(by), "Its marks by week");
   }
   /* a range, never one number: how much of the paper the answers so far would plausibly have earned */
   function forecast(app, est, n) {
@@ -56,7 +62,7 @@
       h += "<h2>How the latest paper relates to earlier ones</h2>"
         + (total > 0 ? '<div class="nh-proofbar" aria-hidden="true">' + ORDER.filter(k => by[k] && by[k].marks > 0).map(k => '<i data-cat="' + k + '" style="flex-grow:' + (+by[k].marks) + '"></i>').join("") + "</div>" : "")
         + '<ul class="nh-proofkey">' + ORDER.filter(k => by[k]).map(k => '<li data-cat="' + k + '"><b>' + esc(CATS[k]) + ":</b> " + R.plural(by[k].n, "question") + ", " + R.plural(R.fmt(by[k].marks), "mark") + " (" + S.pct(by[k].marks, total) + "%)</li>").join("") + "</ul>";
-      h += byTopic(app, items) + forecast(app, S.proofEstimate(b, ctx.state), items.length);
+      h += byWeek(app, exam, items) + byTopic(app, items) + forecast(app, S.proofEstimate(b, ctx.state), items.length);
       if (!open) {
         h += '<div class="nh-notice"><b>' + (sittings ? "The latest papers (" : "The latest paper (") + esc(b.latest || "newest") + (sittings ? ") are hidden.</b> Reveal them only when you are ready: they are the best unseen papers you have." : ") is hidden.</b> Reveal it only when you are ready: it is the best unseen paper you have.") + '</div><p><button type="button" class="nh-btn nh-btn-primary" data-a="reveal">' + (sittings ? "Reveal the latest papers" : "Reveal the latest paper") + "</button></p>";
       } else {

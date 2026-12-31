@@ -45,7 +45,7 @@
     ].filter(Boolean);
     const at = S.examTopics(app.manifest, ctx.exam).findIndex(x => x.id === m.id);
     const title = '<div class="nh-th">' + (at >= 0 ? '<span class="nh-tile" aria-hidden="true">' + (at + 1) + "</span>" : "") + "<div>" + U.head(m.name, (t && t.tagline) || m.why) + "</div></div>";
-    return '<div class="nh-thead ' + U.hueClass(app.manifest, m.id) + '" data-tab="' + tab + '"' + (first ? ' data-first="1"' : "") + '><p class="nh-crumbs"><a href="' + esc(app.href("home")) + '">Course</a> / ' + esc(m.short || m.name) + "</p>" + title + ringHtml(p, app.data.sectionsOf(m.id).map(x => Object.prototype.hasOwnProperty.call(ctx.state.read || {}, S.readKey(m.id, x.id)))) + (tab === "lessons" || tab === "pyqs" ? U.learnFirst(m, false, !!(t && t.sections && t.sections.length)) : "") + U.scopePill(app, ctx.exam) + (tabs.length > 1 ? U.tabs(tabs, "Topic sections") : "") + "</div>";
+    return '<div class="nh-thead ' + U.hueClass(app.manifest, m.id) + '" data-tab="' + tab + '"' + (first ? ' data-first="1"' : "") + '><p class="nh-crumbs"><a href="' + esc(app.href("home")) + '">Course</a> / ' + esc(m.short || m.name) + " " + U.weekChip(m, true) + "</p>" + title + ringHtml(p, app.data.sectionsOf(m.id).map(x => Object.prototype.hasOwnProperty.call(ctx.state.read || {}, S.readKey(m.id, x.id)))) + (tab === "lessons" || tab === "pyqs" ? U.learnFirst(m, false, !!(t && t.sections && t.sections.length)) : "") + U.scopePill(app, ctx.exam) + (tabs.length > 1 ? U.tabs(tabs, "Topic sections") : "") + "</div>";
   }
   const notBuilt = (ctx, m) => '<p class="nh-crumbs"><a href="' + esc(ctx.app.href("home")) + '">Course</a> / ' + esc(m.name) + "</p>" + U.head(m.name) + U.notice("This topic is coming soon. " + (m.why ? m.why : "")) + '<p><a class="nh-btn" href="' + esc(ctx.app.href("home")) + '">Back to the course</a></p>';
 
@@ -199,7 +199,7 @@
       + (left ? "<h3>Know this already? Try one</h3>" + left : "") + (vocabulary < 0 ? L().words(s, bctx) : "")
       + V.drawer({ app, topicId: m.id, clips: V.forLesson(app, m.id, t, s), pyqs: x.pyqs, state: ctx.state, lesson: s.id })
       + (extras ? "<h3>More practice</h3>" + extras : "") + (i === 0 ? L().order(app, m) : "");
-    return L().flowHtml({ no: i + 1, of: secs.length, title: s.title, steps, all: !x.steps.cold.length && !!app.pref("readAll", false), more, nav: '<nav class="nh-lesson-nav" aria-label="Previous and next lesson">'
+    return L().flowHtml({ no: i + 1, of: secs.length, title: s.title, week: U.weekChip(m, true), steps, all: !x.steps.cold.length && !!app.pref("readAll", false), more, nav: '<nav class="nh-lesson-nav" aria-label="Previous and next lesson">'
       + (i > 0 ? '<a class="nh-btn" href="' + esc(lessonHref(app, m.id, secs[i - 1].id)) + '">Previous: ' + esc(R.plain(secs[i - 1].title)) + "</a>" : "<span></span>") + nextLink(app, m, secs, i) + "</nav>" });
   }
 

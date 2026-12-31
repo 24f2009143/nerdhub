@@ -8,7 +8,7 @@
 })(typeof self !== "undefined" ? self : this, function (core, surf) {
   "use strict";
   const R = core("render"), S = core("select");
-  const U = surf("ui"), C = surf("charts");
+  const U = surf("ui"), C = surf("charts"), W = surf("weeks");
   const { esc } = R;
 
   function typeMix(counts, exam) {
@@ -24,14 +24,6 @@
     return "<h2>Marks by question type</h2>"
       + '<div class="nh-proofbar nh-typemix" aria-hidden="true">' + rows.map((k, i) => '<i data-mix="' + (i % 4) + '" style="flex-grow:' + by[k] + '"></i>').join("") + "</div>"
       + '<ul class="nh-intel-legend">' + rows.map((k, i) => '<li data-mix="' + (i % 4) + '"><b>' + esc(k) + "</b> " + R.fmt(by[k]) + " marks (" + S.pct(by[k], total) + "%)</li>").join("") + "</ul>";
-  }
-
-  function blocks(app, exam) {
-    const E = (app.data.counts.exams || {})[exam], info = (app.manifest.exams || {})[exam];
-    if (!E || !E.blocks || !info || !info.newWeeks || !info.newWeeks.length) return "";
-    const keys = Object.keys(E.blocks);
-    if (!keys.length) return "";
-    return '<p class="nh-facts">Past-paper marks by block of weeks: ' + keys.map(k => "weeks " + esc(k.replace("-", " to ")) + ": " + R.fmt(E.blocks[k])).join(" · ") + ". This describes our question bank, not official exam weight.</p>";
   }
 
   return {
@@ -61,10 +53,11 @@
         [papers ? String(papers) : String(rows.length), papers ? "papers" : "topics"],
         [P.cut + " of " + rows.length, "topics carry " + paretoPct + "%"]
       ]);
+      h += W.panel(app, exam, rows, "Marks by week");
       h += C.marksRule(man, app.data.counts, app.data.toc, st, exam);
       h += '<div class="nh-intel-note"><a class="nh-btn nh-btn-sm" href="' + esc(app.href("proof")) + '">Open PYQ Proof →</a> <a class="nh-btn nh-btn-sm nh-btn-quiet" href="' + esc(app.href("panic")) + '">24h Panic ranking</a></div>';
       const chart = C.bars(rows.map(r => ({ name: r.name, marks: r.marks, pyqs: r.pyqs, href: U.topicHref(app, r.id) })));
-      if (chart) h += "<h2>Marks by topic</h2>" + chart + blocks(app, exam);
+      if (chart) h += "<h2>Marks by topic</h2>" + chart;
       h += typeMix(app.data.counts, exam);
       h += '<section data-r="heat"><h2>Topics × paper (marks)</h2><p class="nh-small nh-muted">Loading paper matrix…</p></section>';
 

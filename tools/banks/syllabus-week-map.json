@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated": "2026-12-29",
+  "generated": "2026-12-31",
   "windows": {
     "q1": {
       "weeks": [1,2,3,4],
@@ -22,47 +22,58 @@
     "ba-et": {
       "weekMap": {
         "source": "https://study.iitm.ac.in/ds/course_pages/BSMS2002.html",
-        "checked": "2026-12-29",
-        "confidence": "needs-grading-doc-check"
+        "checked": "2026-12-31",
+        "confidence": "partly-confirmed"
       },
       "topicWeeks": {
         "ba-dashboards": [1],
         "ba-eda": [2],
         "ba-assoc": [3],
         "ba-hypothesis": [3,7],
-        "ba-reg-basics": [4,5],
-        "ba-reg-diag": [5,6,7],
-        "ba-logreg": [6,7],
+        "ba-reg-basics": [4],
+        "ba-reg-diag": [5],
+        "ba-logreg": [6],
         "ba-timeseries": [8],
         "ba-dea": [8,9],
         "ba-lp": [5,10,11],
         "ba-conjoint": [10,11,12]
+      },
+      "unconfirmed": {
+        "ba-dea": "not in the current 8-week course page",
+        "ba-lp": "not in the current 8-week course page",
+        "ba-conjoint": "not in the current 8-week course page"
       }
     },
     "bdm-et": {
       "weekMap": {
         "source": "https://study.iitm.ac.in/ds/course_pages/BSMS2001.html",
-        "checked": "2026-12-29",
-        "confidence": "needs-grading-doc-check"
+        "checked": "2026-12-31",
+        "confidence": "partly-confirmed"
       },
       "topicWeeks": {
         "bd-econ": [1,2],
-        "bd-data": [1,4],
+        "bd-data": [1],
         "bd-excel": [4],
         "bd-acct": [5,6,9],
-        "bd-credit": [3,7,8],
+        "bd-credit": [7,8],
         "bd-ops": [7],
         "bd-inv": [6,7],
-        "bd-sales": [5,10,11],
+        "bd-sales": [3,10,12],
         "bd-exp": [5,11,12],
         "bd-hr": [11,12]
+      },
+      "unconfirmed": {
+        "bd-ops": "the current course page does not name it in any week, and the older slides use a different week order",
+        "bd-inv": "the current course page does not name it in any week, and the older slides use a different week order",
+        "bd-exp": "the current course page does not name it in any week, and the older slides use a different week order",
+        "bd-hr": "the current course page does not name it in any week, and the older slides use a different week order"
       }
     },
     "ct-et": {
       "weekMap": {
         "source": "https://study.iitm.ac.in/ds/course_pages/BSCS1001.html",
-        "checked": "2026-12-29",
-        "confidence": "needs-grading-doc-check"
+        "checked": "2026-12-31",
+        "confidence": "confirmed"
       },
       "topicWeeks": {
         "ct-loops": [1,2],
@@ -70,16 +81,16 @@
         "ct-procedures": [3,8],
         "ct-nested": [4],
         "ct-lists": [5,6],
-        "ct-dictionaries": [6,7],
-        "ct-graphs": [7,8,9,10],
-        "ct-recursion": [9,11]
+        "ct-dictionaries": [7,8],
+        "ct-graphs": [9,10],
+        "ct-recursion": [11]
       }
     },
     "dbms-et": {
       "weekMap": {
         "source": "https://study.iitm.ac.in/ds/course_pages/BSCS2001.html",
-        "checked": "2026-12-29",
-        "confidence": "inferred-from-titles"
+        "checked": "2026-12-31",
+        "confidence": "confirmed"
       },
       "topicWeeks": {
         "db-model": [1,2],
@@ -99,8 +110,8 @@
     "english1-et": {
       "weekMap": {
         "source": "https://study.iitm.ac.in/ds/course_pages/BSHS1001.html",
-        "checked": "2026-12-29",
-        "confidence": "inferred-from-titles"
+        "checked": "2026-12-31",
+        "confidence": "confirmed"
       },
       "topicWeeks": {
         "e1-phonetics": [1],
@@ -118,8 +129,8 @@
     "english2-et": {
       "weekMap": {
         "source": "https://study.iitm.ac.in/ds/course_pages/BSHS1002.html",
-        "checked": "2026-12-29",
-        "confidence": "inferred-from-titles"
+        "checked": "2026-12-31",
+        "confidence": "unconfirmed"
       },
       "topicWeeks": {
         "e2-sentences": [1,2,3],
@@ -131,13 +142,24 @@
         "e2-reading": [8],
         "e2-writing": [9,10],
         "e2-social": [11,12]
+      },
+      "unconfirmed": {
+        "e2-sentences": "course slides and course page give different weeks, and past quiz papers do not settle it",
+        "e2-grammar": "course slides and course page give different weeks, and past quiz papers do not settle it",
+        "e2-punctuation": "course slides and course page give different weeks, and past quiz papers do not settle it",
+        "e2-vocab": "course slides and course page give different weeks, and past quiz papers do not settle it",
+        "e2-idioms": "course slides and course page give different weeks, and past quiz papers do not settle it",
+        "e2-speaking": "course slides and course page give different weeks, and past quiz papers do not settle it",
+        "e2-reading": "course slides and course page give different weeks, and past quiz papers do not settle it",
+        "e2-writing": "course slides and course page give different weeks, and past quiz papers do not settle it",
+        "e2-social": "course slides and course page give different weeks, and past quiz papers do not settle it"
       }
     },
     "java-et": {
       "weekMap": {
         "source": "https://study.iitm.ac.in/ds/course_pages/BSCS2005.html",
-        "checked": "2026-12-29",
-        "confidence": "needs-grading-doc-check"
+        "checked": "2026-12-31",
+        "confidence": "confirmed"
       },
       "topicWeeks": {
         "jv-objects": [1,2],
@@ -158,8 +180,8 @@
     "mad1-et": {
       "weekMap": {
         "source": "https://study.iitm.ac.in/ds/course_pages/BSCS2003.html",
-        "checked": "2026-12-29",
-        "confidence": "inferred-from-titles"
+        "checked": "2026-12-31",
+        "confidence": "partly-confirmed"
       },
       "topicWeeks": {
         "md-web": [1,3],
@@ -171,14 +193,17 @@
         "md-rest": [6],
         "md-db": [4,7],
         "md-security": [9],
-        "md-testing": [9,10,12]
+        "md-testing": [10,12]
+      },
+      "unconfirmed": {
+        "md-python": "no week of the course is named for Python"
       }
     },
     "mad2-et": {
       "weekMap": {
         "source": "https://study.iitm.ac.in/ds/course_pages/BSCS2006.html",
-        "checked": "2026-12-29",
-        "confidence": "inferred-from-titles"
+        "checked": "2026-12-31",
+        "confidence": "confirmed"
       },
       "topicWeeks": {
         "md2-js-basics": [1],
@@ -196,8 +221,8 @@
     "math1-et": {
       "weekMap": {
         "source": "https://study.iitm.ac.in/ds/course_pages/BSMA1001.html",
-        "checked": "2026-12-29",
-        "confidence": "inferred-from-titles"
+        "checked": "2026-12-31",
+        "confidence": "confirmed"
       },
       "topicWeeks": {
         "m1-sets": [1],
@@ -207,7 +232,7 @@
         "m1-polynomials": [4],
         "m1-logarithms": [6],
         "m1-sequences": [7],
-        "m1-calculus": [8],
+        "m1-calculus": [7,8],
         "m1-optimisation": [8],
         "m1-integration": [9],
         "m1-graphs": [10,11]
@@ -216,8 +241,8 @@
     "math2-et": {
       "weekMap": {
         "source": "https://study.iitm.ac.in/ds/course_pages/BSMA1003.html",
-        "checked": "2026-12-29",
-        "confidence": "inferred-from-titles"
+        "checked": "2026-12-31",
+        "confidence": "confirmed"
       },
       "topicWeeks": {
         "m2-systems": [1,2],
@@ -234,8 +259,8 @@
     "mlf-et": {
       "weekMap": {
         "source": "https://study.iitm.ac.in/ds/course_pages/BSCS2004.html",
-        "checked": "2026-12-29",
-        "confidence": "inferred-from-titles"
+        "checked": "2026-12-31",
+        "confidence": "confirmed"
       },
       "topicWeeks": {
         "et-learning": [1],
@@ -256,8 +281,8 @@
     "mlf-q1": {
       "weekMap": {
         "source": "https://study.iitm.ac.in/ds/course_pages/BSCS2004.html",
-        "checked": "2026-12-29",
-        "confidence": "inferred-from-titles"
+        "checked": "2026-12-31",
+        "confidence": "confirmed"
       },
       "topicWeeks": {
         "q1-learning": [1],
@@ -273,8 +298,8 @@
     "mlp-et": {
       "weekMap": {
         "source": "https://study.iitm.ac.in/ds/course_pages/BSCS2008.html",
-        "checked": "2026-12-29",
-        "confidence": "needs-grading-doc-check"
+        "checked": "2026-12-31",
+        "confidence": "partly-confirmed"
       },
       "topicWeeks": {
         "mp-data": [1],
@@ -290,13 +315,16 @@
         "mp-neural": [11],
         "mp-cluster": [12],
         "mp-text": [12]
+      },
+      "unconfirmed": {
+        "mp-text": "the topic mixes text, recommenders and time series, and no week is named for all three"
       }
     },
     "mlt-et": {
       "weekMap": {
         "source": "https://study.iitm.ac.in/ds/course_pages/BSCS2007.html",
-        "checked": "2026-12-29",
-        "confidence": "inferred-from-titles"
+        "checked": "2026-12-31",
+        "confidence": "confirmed"
       },
       "topicWeeks": {
         "et-pca": [1,2],
@@ -314,8 +342,8 @@
     "mlt-q1": {
       "weekMap": {
         "source": "https://study.iitm.ac.in/ds/course_pages/BSCS2007.html",
-        "checked": "2026-12-29",
-        "confidence": "inferred-from-titles"
+        "checked": "2026-12-31",
+        "confidence": "confirmed"
       },
       "topicWeeks": {
         "q1-t1": [1],
@@ -327,8 +355,8 @@
     "pdsa-et": {
       "weekMap": {
         "source": "https://study.iitm.ac.in/ds/course_pages/BSCS2002.html",
-        "checked": "2026-12-29",
-        "confidence": "inferred-from-titles"
+        "checked": "2026-12-31",
+        "confidence": "confirmed"
       },
       "topicWeeks": {
         "pd-analysis": [1,2,8],
@@ -349,46 +377,46 @@
     "python-et": {
       "weekMap": {
         "source": "https://study.iitm.ac.in/ds/course_pages/BSCS1002.html",
-        "checked": "2026-12-29",
-        "confidence": "needs-grading-doc-check"
+        "checked": "2026-12-31",
+        "confidence": "confirmed"
       },
       "topicWeeks": {
         "py-values": [1],
-        "py-flow": [2,3,4,5],
-        "py-strings": [1,2,3],
+        "py-flow": [2,3,4],
+        "py-strings": [1,2],
         "py-lists": [4,6,7],
-        "py-dicts": [7,8],
-        "py-functions": [5,6,7,8],
-        "py-recursion": [8,9,10],
-        "py-errors": [10,11],
-        "py-files": [9,10],
-        "py-oop": [11,12]
+        "py-dicts": [6],
+        "py-functions": [5],
+        "py-recursion": [5,8],
+        "py-errors": [11],
+        "py-files": [9],
+        "py-oop": [10]
       }
     },
     "sc-et": {
       "weekMap": {
         "source": "https://study.iitm.ac.in/ds/course_pages/BSSE2001.html",
-        "checked": "2026-12-29",
-        "confidence": "needs-grading-doc-check"
+        "checked": "2026-12-31",
+        "confidence": "confirmed"
       },
       "topicWeeks": {
-        "sc-files": [1,2,3,8,10],
-        "sc-env": [1,2,3,5,10],
+        "sc-files": [1,2,3,8],
+        "sc-env": [1,2,3,5],
         "sc-pipes": [3,4],
         "sc-find": [4,7],
         "sc-procs": [3,5],
         "sc-regex": [4],
-        "sc-sed": [6,8],
-        "sc-awk": [6,9],
-        "sc-scripting": [5,6,7,8],
-        "sc-tools": [2,4,7,8]
+        "sc-sed": [6],
+        "sc-awk": [6],
+        "sc-scripting": [4,5,7],
+        "sc-tools": [4,7,8]
       }
     },
     "stats1-et": {
       "weekMap": {
         "source": "https://study.iitm.ac.in/ds/course_pages/BSMA1002.html",
-        "checked": "2026-12-29",
-        "confidence": "inferred-from-titles"
+        "checked": "2026-12-31",
+        "confidence": "confirmed"
       },
       "topicWeeks": {
         "s1-scales": [1],
@@ -403,8 +431,8 @@
     "stats2-et": {
       "weekMap": {
         "source": "https://study.iitm.ac.in/ds/course_pages/BSMA1004.html",
-        "checked": "2026-12-29",
-        "confidence": "inferred-from-titles"
+        "checked": "2026-12-31",
+        "confidence": "confirmed"
       },
       "topicWeeks": {
         "s2-joint": [1,2],
@@ -419,19 +447,26 @@
     },
     "tds-et": {
       "weekMap": {
-        "source": "https://study.iitm.ac.in/ds/course_pages/BSSE2002.html",
-        "checked": "2026-12-29",
-        "confidence": "needs-grading-doc-check"
+        "source": "https://tds.s-anand.net/",
+        "checked": "2026-12-31",
+        "confidence": "partly-confirmed"
       },
       "topicWeeks": {
         "td-dev": [1],
         "td-deploy": [2],
-        "td-llm": [3,4,5,6,8],
+        "td-llm": [3,4],
         "td-source": [1,3,4],
         "td-prep": [2,3,4],
         "td-analysis": [5,6],
         "td-geo": [7,8],
         "td-visual": [7,8,9]
+      },
+      "unconfirmed": {
+        "td-source": "not in this term's published weeks on the course site, and earlier terms had no fixed week per module",
+        "td-prep": "not in this term's published weeks on the course site, and earlier terms had no fixed week per module",
+        "td-analysis": "not in this term's published weeks on the course site, and earlier terms had no fixed week per module",
+        "td-geo": "not in this term's published weeks on the course site, and earlier terms had no fixed week per module",
+        "td-visual": "not in this term's published weeks on the course site, and earlier terms had no fixed week per module"
       }
     }
   }

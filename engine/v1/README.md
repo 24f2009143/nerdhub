@@ -60,7 +60,7 @@ A data file calls `APP.registerTopic(id, topic)`, `patchTopic`, `registerPack(ex
 | `#plan`, `#things`, `#traps`, `#coverage`, `#examday` | `MOVED` in `boot.js` | redirected cleanly to `#today`, `#cheat`, `#panic`, and `#analysis`; unknown hashes render `stub.js` |
 
 Files that start with `_` are parts: `_qcard` the question card, `_lesson` and `_blocks` lessons, `_teacher` the board, `_interactive` figures that move,
-`_motion` the glide between two frames, `_videos` clips, `_recall` quick recall, `_overview`, `_charts`, `_nudge`, `_palette`, `_classroom`, `_ui`.
+`_motion` the glide between two frames, `_videos` clips, `_recall` quick recall, `_overview`, `_charts`, `_weeks`, `_nudge`, `_palette`, `_classroom`, `_ui`.
 A surface is `{routes, need(ctx), render(ctx) -> {title, html, mount(root)}}`.
 
 Without packs (`npm run build:oss`) the routes that need past questions are not offered.
@@ -118,6 +118,10 @@ The lesson order above applies to Continue and Read all. A saved first visit bel
 ## Recap
 
 `#topic/:id/recap` opens the topic summary under Lessons. Without data a bookmark links back to lessons. On a mapped course, Home links earlier weeks directly and marks topics that intersect the new weeks. Each exam serves only its own questions.
+
+## Course weeks
+
+A topic with mapped weeks shows them (`W1–W2`) in the topic list, on its card, above its title and on its lessons. `weeksUnconfirmed: true` shows "Week unconfirmed" and no number. Search, here and on the front page, reads `w9`, `week 9` and `w1-w4` and lists the topics taught in those weeks, alone or with other words. PYQ Analysis and PYQ Proof break past marks down by week: no question carries a week, so a topic over several weeks is shared equally between them, and unconfirmed topics are counted apart. Reading and search rules are in [core/select.js](core/select.js), the breakdown in [surfaces/_weeks.js](surfaces/_weeks.js); see [week tests](tests/weeks.test.js).
 
 At 30 days since the newest dated read or answer for that topic, the overview leads with Recap. A read imported by the spine retains its timestamp. Opening the summary records no progress. Optional checks use the existing lesson recall box, with a link to the lesson after a miss. See [consumer tests](tests/recap.test.js).
 

@@ -26,7 +26,7 @@
 (function (root) {
   "use strict";
   const NH = root.NHEngine = root.NHEngine || {};
-  const VERSION = "1.57.0";   /* bumped on every engine change (M-2.1 rule 4) */
+  const VERSION = "1.58.0";   /* bumped on every engine change (M-2.1 rule 4) */
   const SELF = typeof document !== "undefined" && document.currentScript ? document.currentScript.src : "";
   const CORE = ["adapt", "merge", "quiz", "router", "store", "bank", "render", "select", "data", "plugins", "theme", "exam", "momentum", "pacing", "session", "share", "reading", "report", "topicmap", "spine"];
   /* a route name -> the surface that draws it; the files each surface needs, in the order they must load */
@@ -48,7 +48,7 @@
     diagramsData: ["_relational", "_business"],
     diagramsCode: ["_traces"],
     home: ["_ui", "_charts", "_nudge", "home"], topic: ["_ui", "_charts", ...cardFiles, "_overview", "_videos", "topic"], practice: ["_ui", ...cardFiles, "practice"], run: ["_ui", ...cardFiles, "_nudge", "run"], mock: ["_ui", ...cardFiles, "mock"], mistakes: ["_ui", ...cardFiles, "mistakes"],
-    panic: ["_ui", ...cardFiles, "panic"], proof: ["_ui", ...cardFiles, "proof"], analysis: ["_ui", "_charts", "analysis"], pinned: ["_ui", ...cardFiles, "_interactive", "_blocks", "cheat", "pinned"], cheat: ["_ui", ...cardFiles, "_interactive", "_blocks", "cheat"], glossary: ["_ui", "glossary"], guide: ["_ui", "guide"], search: ["_ui", "search"], settings: ["_ui", "settings"], stub: ["_ui", "stub"],
+    panic: ["_ui", ...cardFiles, "panic"], proof: ["_ui", ...cardFiles, "_weeks", "proof"], analysis: ["_ui", "_charts", "_weeks", "analysis"], pinned: ["_ui", ...cardFiles, "_interactive", "_blocks", "cheat", "pinned"], cheat: ["_ui", ...cardFiles, "_interactive", "_blocks", "cheat"], glossary: ["_ui", "glossary"], guide: ["_ui", "guide"], search: ["_ui", "search"], settings: ["_ui", "settings"], stub: ["_ui", "stub"],
     upsolve: ["_ui", ...cardFiles, "upsolve"],
     today: ["_ui", ...cardFiles, "_nudge", "today"], palette: ["_ui", "_palette"], share: ["_ui", ...cardFiles, "share"],
     lesson: ["_interactive", "_motion", "_blocks", "cheat", "_teacher", "_lesson", "_recall"],   /* keep the sheet with its block renderer, even on a cold load */
@@ -489,7 +489,7 @@
       const topics = S.examTopics(manifest, exam).filter(S.isReady), info = (manifest.exams || {})[exam];
       let h = U.examSeg(app, exam) + '<h2 class="nh-micro">' + esc(info ? info.label + " topics" : "All topics") + '</h2><ul class="nh-toprows">' + topics.map((m, i) => {
         const p = S.topicProgress(st, m.id, { toc: data.toc, counts: data.counts, exam }), cur = m.id === open ? (r.name === "topic" || !data.sectionsOf(m.id).length ? ' aria-current="page"' : ' aria-current="true"') : "";
-        return '<li class="' + U.hueClass(manifest, m.id) + '"><a href="' + esc(U.topicHref(app, m.id)) + '"' + cur + ">" + U.ring(p.pct) + '<span class="nh-rt">' + (i + 1) + ". " + esc(m.short || m.name) + '</span><span class="nh-pc">' + p.pct + "%" + NH.topicmap.battery(p.pct) + "</span></a></li>";
+        return '<li class="' + U.hueClass(manifest, m.id) + '"><a href="' + esc(U.topicHref(app, m.id)) + '"' + cur + ">" + U.ring(p.pct) + '<span class="nh-rt">' + (i + 1) + ". " + esc(m.short || m.name) + " " + U.weekChip(m) + '</span><span class="nh-pc">' + p.pct + "%" + NH.topicmap.battery(p.pct) + "</span></a></li>";
       }).join("") + "</ul>";
       /* a lesson page carries its own lesson list (surfaces/_lesson.js), so the rail does not repeat it */
       const secs = open && r.name !== "topic.lesson" && r.name !== "topic.recall" ? data.sectionsOf(open) : [];

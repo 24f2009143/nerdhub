@@ -99,6 +99,11 @@
       + list.map(l => '<li><a' + (keepPlace ? ' target="_blank" rel="noopener"' : "") + ' href="' + esc(l.url) + '">' + R.inline(l.title) + (l.from ? " <small>" + esc(l.from) + "</small>" : "") + "</a></li>").join("") + "</ul></nav>";
   }
 
+  /** a topic's course weeks as a small tag, "" where the course has no week map */
+  function weekChip(m, long) {
+    const w = S.weekTag(m);
+    return w ? '<span class="nh-wk"' + (w.known ? "" : ' data-unsure="true"') + ' title="' + esc(w.say) + '"><span aria-hidden="true">' + esc(long ? w.long : w.short) + '</span><span class="nh-sr">' + esc(w.say) + "</span></span>" : "";
+  }
   /** where a topic's name leads: its lessons, or straight to its past questions while it has no lessons yet */
   const topicHref = (app, id) => app.href(app.data.sectionsOf(id).length || app.data.topicMeta(id)?.overview ? "topic" : "topic.pyqs", { id });
   /** one topic as a card on Home. A topic not built yet says so and links nowhere. */
@@ -108,7 +113,7 @@
     const p = built ? S.topicProgress(state, m.id, { toc: app.data.toc, counts: app.data.counts, exam }) : { pct: 0, parts: [] };
     const mins = sections.reduce((a, s) => a + (s.mins || 0), 0), at = all.findIndex(t => t.id === m.id), here = S.examTopics(app.manifest, exam).findIndex(t => t.id === m.id);
     return V.card({ id: m.id, num: (here >= 0 ? here : at) + 1, name: m.name, whyHtml: R.inline(m.why || ""), href: topicHref(app, m.id), color: "var(--nh-topic-" + (Math.max(0, at) % 13 + 1) + ")", pct: p.pct, ready: built,
-      read: sections.map(s => Object.prototype.hasOwnProperty.call(state.read || {}, S.readKey(m.id, s.id))), solved: (p.parts.find(x => x.key === "pyqs") || {}).done, pyqs: c.pyqs, marks: c.marks, more: m.fresh && m.weeks?.length ? "New · W" + m.weeks.filter(w => app.manifest.exams[exam].newWeeks.includes(w)).join(", ") : built && mins ? mins + " min" : "" });
+      read: sections.map(s => Object.prototype.hasOwnProperty.call(state.read || {}, S.readKey(m.id, s.id))), solved: (p.parts.find(x => x.key === "pyqs") || {}).done, pyqs: c.pyqs, marks: c.marks, week: S.weekTag(m), isNew: !!m.fresh, more: built && mins ? mins + " min" : "" });
   }
 
   /* ---------- questions on a page ---------- */
@@ -402,5 +407,5 @@
     return '<button type="button" class="nh-btn ph-no-capture" data-receipt="' + kind + '" data-answered="' + count + '"' + (Number.isSafeInteger(right) ? ' data-right="' + right + '"' : "") + (recovered > 0 ? ' data-recovered="' + recovered + '"' : "") + ">Study receipt</button>";
   }
 
-  return { receiptButton, upsolveLabel, dateForm, bindDate, searchLog, questionBar, submitLabel, notice, empty, link, head, tabs, practiceHead, examChips, examSeg, examHead, icon, hueClass, ring, scopePill, bindScope, meter, stats, learnFirst, topicHref, topicCard, lessonFor, prep, mountQuestion, mountAll, slot, teacherFile, dialog, trap, setInert, fmtClock };
+  return { weekChip, receiptButton, upsolveLabel, dateForm, bindDate, searchLog, questionBar, submitLabel, notice, empty, link, head, tabs, practiceHead, examChips, examSeg, examHead, icon, hueClass, ring, scopePill, bindScope, meter, stats, learnFirst, topicHref, topicCard, lessonFor, prep, mountQuestion, mountAll, slot, teacherFile, dialog, trap, setInert, fmtClock };
 });

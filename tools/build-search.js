@@ -11,7 +11,8 @@ const publicOnly = args.includes("--public-only");
 const rootIdx = args.indexOf("--root");
 const ROOT = rootIdx >= 0 && args[rootIdx + 1] ? path.resolve(args[rootIdx + 1]) : path.resolve(__dirname, "..");
 
-const { paperTime } = require("../engine/v1/core/select.js");
+const { paperTime, weekLabel } = require("../engine/v1/core/select.js");
+const { courses: weekMaps } = require("./banks/syllabus-week-map.json");
 const { packsDir } = require("./lib/packs");
 const { openTree } = require("./lib/tree");
 const { ready, exams, oppes, exam: findExam } = require("./lib/catalog");
@@ -99,6 +100,7 @@ const clean = value => String(value || "")
 function build(tree = siteTree(), without = publicOnly) {
   const index = [];
   index.patterns = new Map();   /* a topic's address -> the pattern names of the questions listed under it */
+  index.weeks = new Map();      /* a topic's address -> its course weeks, where they are confirmed */
   for (const [dir, [name, full]] of Object.entries(courses)) {
     const noPyqs = typeof without === "function" ? without(dir) : without, { rows, reserved } = load(dir, tree, noPyqs);
     const add = (kind, title, detail, hash) => index.push([name, kind, clean(title), clean(detail), dir + "/" + hash]);
@@ -110,6 +112,9 @@ function build(tree = siteTree(), without = publicOnly) {
         : nameOfTopic;
       const base = (dir === "mlt" ? "#t-" : dir === "pdsa" ? "#topic-" : "#topic/") + m.id;
       add("Topic", topic, m.why || m.blurb, base);
+      /* read from the week map itself: the checked-in manifests carry no weeks until the build compiles them */
+      const map = weekMaps[findExam(dir)?.id], weeks = map?.topicWeeks[m.id];
+      if (weeks && !map.unconfirmed?.[m.id]) index.weeks.set(dir + "/" + base, weeks);
       for (const s of t.sections || []) {
         if (dir === "mlt" && (!s.html || ["pyqs", "revision", "test", "checklist"].includes(s.id))) continue;
         if (dir === "pdsa" && ["map", "hub"].includes(s.id)) continue;
@@ -143,7 +148,7 @@ const ROUTER = "search-index.json", SHARDS = "assets/search/";
 const lines = list => "[\n" + list.map(row => JSON.stringify(row)).join(",\n") + "\n]\n";
 /**
  * The files the site serves. One line of the router is one course:
- *   [name, title, detail, address, size of its file in bytes (0: no file), [[topic, address after the course's, [pattern, ...]], ...]]
+ *   [name, title, detail, address, size of its file in bytes (0: no file), [[topic, address after the course's, [pattern, ...], [week, ...]?, "W1–W2"?], ...]]
  * and one line of a course's file is [kind, title, detail, address after the course's].
  * @param {string[][]} index from build() @returns {Map<string, string>} path -> text
  */
@@ -157,7 +162,10 @@ function files(index) {
     const own = index.filter(r => r[0] === name && r[1] !== "Subject"), at = r => r[4].slice(dir.length + 1);
     const text = lines(own.map(r => [r[1], r[2], r[3], at(r)]));
     out.set(shard(url), text);
-    router.push([name, title, detail, url, Buffer.byteLength(text), own.filter(r => r[1] === "Topic").map(r => [r[2], at(r), index.patterns?.get(r[4]) || []])]);
+    router.push([name, title, detail, url, Buffer.byteLength(text), own.filter(r => r[1] === "Topic").map(r => {
+      const weeks = index.weeks?.get(r[4]);
+      return [r[2], at(r), index.patterns?.get(r[4]) || [], ...(weeks ? [weeks, weekLabel(weeks)] : [])];
+    })]);
   }
   return out.set(ROUTER, lines(router));
 }

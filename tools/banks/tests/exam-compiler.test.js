@@ -39,6 +39,15 @@ for (const [subject, expected] of [['mlf', [8, 10, 13]], ['java', [4, 9, 13]], [
   });
 }
 
+test('an unconfirmed topic stays in its exam but is never called new or earlier, and needs a reason', () => {
+  const map = { ...courses['java-et'], topicWeeks: { a: [9], b: [1] }, unconfirmed: { a: 'no source' } };
+  const [a, b] = scope('java-et', 'et', [{ id: 'a' }, { id: 'b' }], map);
+  assert.deepEqual([a.weeks, a.weeksUnconfirmed, a.fresh, a.prior], [[9], true, false, false]);
+  assert.deepEqual([b.weeksUnconfirmed, b.prior], [undefined, true]);
+  assert.throws(() => scope('java-et', 'et', [{ id: 'a' }], { ...map, unconfirmed: { a: '' } }), /reason/);
+  assert.throws(() => scope('java-et', 'et', [{ id: 'a' }], { ...map, unconfirmed: { gone: 'x' } }), /reason/);
+});
+
 test('bad windows, missing topics, mixed PYQs, missing banks and planned or legacy live routes fail closed', () => {
   const id = 'java-et', e = entry(id), m = { defaultExam: 'et', exams: { et: { status: 'ready' } } };
   for (const w of [[], [0], [13], [2, 1], [1, 1], ['1']]) {

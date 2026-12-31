@@ -31,6 +31,13 @@
     name: c.name, kind, title, url: c.url + at, key: normalize(title),
     text: normalize([c.name, kind, title, detail, c.url + at].concat(more || []).join(" "))
   });
+  /* "w9", "week 9", "w1-w4": the weeks asked for and the words left over (the same rule as core/select.js weekQuery) */
+  const weekQuery = text => {
+    const m = text.match(/(^|\s)(?:weeks?|wk|w)[\s.]*0?(\d{1,2})(?:\s*(?:-|–|—|to)\s*(?:weeks?|wk|w)?[\s.]*0?(\d{1,2}))?(?=$|[\s,])/i);
+    if (!m) return null;
+    const from = +m[2], to = m[3] ? +m[3] : from;
+    return from < 1 || to > 12 || from > to ? null : { from, to, rest: text.slice(0, m.index) + " " + text.slice(m.index + m[0].length) };
+  };
   const stored = key => { try { return JSON.parse(localStorage.getItem(key) || "null"); } catch { return null; } };
   function load() {
     if (!pending) pending = fetch("/search-index.json").then(response => {
@@ -41,7 +48,12 @@
       courses = data.map(([name, title, detail, url, size, topics]) => {
         const c = { name, url, size, state: 0 }, subject = url.split("/")[0];
         c.first = row(c, "Subject", title, detail, "");
-        c.rows = [c.first].concat(topics.map(([topic, at, patterns]) => row(c, "Topic", topic, "", at, patterns)));
+        /* kept apart from the rows, which the course's own file replaces */
+        c.weeks = new Map();
+        c.rows = [c.first].concat(topics.map(([topic, at, patterns, weeks, label]) => {
+          if (weeks) c.weeks.set(c.url + at, { weeks, label });
+          return row(c, "Topic", topic, "", at, patterns);
+        }));
         c.mine = term.includes(subject) || !!stored("nerdhub:visit:" + url.replace(/\/$/, "")) || !!stored("nerdhub:visit:" + subject);
         return c;
       });
@@ -81,13 +93,15 @@
   function run(arrived) {
     if (!courses) return;
     if (!arrived) count = 20;
-    const query = normalize(field.value);
+    const asked = weekQuery(field.value), query = normalize(asked ? asked.rest : field.value);
     // Keep dates together so a question number and a word like "separate"
     // cannot accidentally match a paper date.
     const terms = query.match(/\b\d{1,2} [a-z]{3,9} \d{4}\b|\b\d{4} \d{2} \d{2}\b|\S+/g) || [];
-    need(query, terms);
+    if (!asked) need(query, terms);   /* weeks are in the list already: no course file is needed for them */
     const rows = courses.flatMap(c => c.rows);
-    const hits = query ? rows.filter(r => terms.every(t => r.text.includes(t))) : rows.filter(r => r.kind === "Subject");
+    const weekOf = r => r.kind === "Topic" ? courses.find(c => c.name === r.name).weeks.get(r.url) : null;
+    const inWeeks = r => !asked || weekOf(r)?.weeks.some(w => w >= asked.from && w <= asked.to);
+    const hits = query || asked ? rows.filter(r => inWeeks(r) && terms.every(t => r.text.includes(t))) : rows.filter(r => r.kind === "Subject");
     const rank = r => {
       if (r.kind === "PYQ") return 6;
       if (r.key === query || normalize(r.name) === query && r.kind === "Subject") return 0;
@@ -95,7 +109,9 @@
       if (r.key.includes(query)) return 2;
       return r.kind === "Subject" ? 3 : 4;
     };
-    if (query) hits.sort((a, b) => rank(a) - rank(b));
+    const inside = r => weekOf(r).weeks.every(w => w >= asked.from && w <= asked.to);
+    if (asked) hits.sort((a, b) => Number(inside(b)) - Number(inside(a)) || Number(courses.find(c => c.name === b.name).mine) - Number(courses.find(c => c.name === a.name).mine));
+    else if (query) hits.sort((a, b) => rank(a) - rank(b));
     found = hits.length;
     const top = arrived ? list.scrollTop : 0, held = arrived && list.contains(document.activeElement) ? document.activeElement.getAttribute("href") : null;
     list.replaceChildren();
@@ -105,12 +121,13 @@
         a.href = "/" + r.url;
         a.dataset.kind = r.kind;
         a.textContent = r.title;
-        sub.textContent = r.name + " · " + r.kind;
+        const week = weekOf(r);
+        sub.textContent = r.name + " · " + r.kind + (week ? " · " + week.label : "");
         a.prepend(sub);
         li.append(a);
         list.append(li);
       }
-      const busy = courses.some(c => c.state === 1), left = query.length < 2 ? [] : waiting();
+      const busy = !asked && courses.some(c => c.state === 1), left = asked || query.length < 2 ? [] : waiting();
       status.textContent = (hits.length ? Math.min(count, hits.length) + " of " + hits.length + (hits.length === 1 ? " result" : " results") : busy ? "" : window.nhLife?.noMatch(field.value) || "No matches. Try fewer words.")
         + (busy ? (hits.length ? " · " : "") + "Searching every lesson and question…" : "");
       if (hits.length > count) {
