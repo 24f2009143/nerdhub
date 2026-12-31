@@ -64,6 +64,9 @@ for cid, wh in sorted(refs.items()):
         errors.append("%s: no check %s in any assertions_<id>.py" % (wh[0], cid))
     elif results[cid] != "pass":
         errors.append("%s: check %s fails: %s" % (wh[0], cid, results[cid]))
+for cid, why in sorted(results.items()):
+    if why != "pass" and cid not in refs:
+        print("FAIL %s (not referenced from the data): %s" % (cid, why))
 for e in errors[:100]:
     print("ERROR " + e)
 unused = sorted(set(results) - set(refs))

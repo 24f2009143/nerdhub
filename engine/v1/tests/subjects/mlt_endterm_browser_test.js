@@ -1184,13 +1184,15 @@ const MATHS = `(function(){var m=document.getElementById('nh-main'),raw='',n;
   await ev(`navigator.serviceWorker.register('/__sw.js',{scope:'/'}).then(function(){return navigator.serviceWorker.ready}).then(function(){return true})`);
   await ev(`(window.__progress=[],true)`);
   await ev(`(new MutationObserver(function(){__progress.push(document.querySelector('[data-r=offline-msg]').textContent)}).observe(document.querySelector('[data-r=offline-msg]'),{childList:true,characterData:true,subtree:true}),true)`);
+  await until("!!window.nhNudge", "the file the first tap fetches", 100);
+  const saved = await ev(`nhApp.offlineUrls().length`);
   await click("[data-a=offline-save]");
   ok(await ev(`document.querySelector('[data-a=offline-save]').disabled`), "the button waits while it saves");
   ok(await until(`/^Saved \\d+ files on this device/.test(document.querySelector('[data-r=offline-msg]').textContent)`, "saved", 100), "it says how many files were saved");
   ok((await ev(`__progress`)).some(m => /^Saving \d+ of \d+ files/.test(m)), "it counted up while it worked: " + JSON.stringify((await ev(`__progress`)).slice(0, 3)));
-  ok(await ev(`parseInt(document.querySelector('[data-r=offline-msg]').textContent.match(/\\d+/)[0],10)`) === urls.length, "all of them");
+  ok(await ev(`parseInt(document.querySelector('[data-r=offline-msg]').textContent.match(/\\d+/)[0],10)`) === saved, "all of them");
   ok(await ev(`!document.querySelector('[data-a=offline-save]').disabled`), "the button is back");
-  ok(await ev(`(nhApp.pref('offline',null)||{}).n`) === urls.length, "the time is remembered on this device (prefs, never synced)");
+  ok(await ev(`(nhApp.pref('offline',null)||{}).n`) === saved, "the time is remembered on this device (prefs, never synced)");
   await shot("save-offline-360");
   await ev(`(window.name='__keep',location.reload(),true)`);   /* a reload that keeps this device's storage */
   await sleep(300);

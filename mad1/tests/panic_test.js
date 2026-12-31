@@ -85,7 +85,7 @@ class CDP {
   where = "boot";
   const html = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
   const bootScripts = [...html.matchAll(/<script\b[^>]*? src="([^"]+)"/g)].map(m => path.posix.normalize("/" + m[1])).sort();
-  const got = requests.filter(u => u.endsWith(".js") && !/^\/(pwa|shared\/(analytics|page-share))\.js$/.test(u)).sort();   /* pwa.js and the two it adds are on every page */
+  const got = requests.filter(u => u.endsWith(".js") && !/^\/(pwa|shared\/(analytics|page-share|life))\.js$/.test(u)).sort();   /* pwa.js and the three it adds are on every page */
   ok(got.join() === bootScripts.join(), "scripts at #home differ from index.html: " + got.join(" "));
   ok(!LAZY.some(asked), "Panic Mode files fetched at #home");
   ok(!requests.some(u => /\/js\/data\/(topic-|stages-|pyqs\/|teacher)/.test(u)), "data files fetched at #home");
@@ -201,7 +201,8 @@ class CDP {
   await expect("copy blocked", `var t=document.querySelector("dialog.rpt .rpt-text");return t&&/itemId/.test(t.value)?"ok":"no text to select"`);
   await send("Input.dispatchKeyEvent", { type: "keyDown", key: "Escape", code: "Escape", windowsVirtualKeyCode: 27 }); await send("Input.dispatchKeyEvent", { type: "keyUp", key: "Escape", code: "Escape", windowsVirtualKeyCode: 27 }); await sleep(120);
   await expect("escape closes", `return document.querySelector("dialog.rpt")?"still open":"ok"`);
-  ok(!requests.length, "reporting while sync is unavailable made requests: " + requests.join(" "));
+  const beyond = requests.filter(u => u !== "/shared/nudge.js");   /* fetched once, by the first tap anywhere */
+  ok(!beyond.length, "reporting while sync is unavailable made requests: " + beyond.join(" "));
   await load("#pyq/" + uid); await expect("queue survives reload", `return APP.reportQueue().length===1?"ok":"lost"`);
   const file = reason => `(function(){document.querySelector("#main .rptbtn").click();var d=document.querySelector("dialog.rpt");d.querySelector('input[value="${reason}"]').click();d.querySelector("[type=submit]").click();return true})()`;
   const state = want => `var s=document.querySelector("dialog.rpt .rpt-done");return s&&s.dataset.state==="${want}"?"ok":"state "+(s&&s.textContent)`;

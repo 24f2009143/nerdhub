@@ -121,7 +121,7 @@ function statics() {
   SERVED = tmpDir("nerdhub-an-site-");
   execFileSync("node", [path.join(ROOT, "tools/assemble-build.mjs")], { cwd: ROOT, stdio: "pipe", env: { ...process.env, NERDHUB_BUILD_OUT: SERVED, NERDHUB_SKIP_DEPLOY_GATE: "1" } });
   const wrapper = read("shared/analytics.js");
-  ok(/<script[^>]* src="\/?pwa\.js"/.test(read("index.html")) && read("pwa.js").includes('"/shared/analytics.js"'), "homepage loads the wrapper");
+  ok(/<script[^>]* src="\/?pwa\.js"/.test(read("index.html")) && read("pwa.js").includes('load("analytics")'), "homepage loads the wrapper");
   const study = execFileSync("git", ["ls-files", "*/study/*.html"], { cwd: ROOT, encoding: "utf8" }).split("\n").filter(Boolean);
   ok(study.length > 50 && study.every(p => fs.readFileSync(path.join(out, p), "utf8").includes('src="/shared/analytics.js"')), "every study page loads the wrapper");
   for (const s of ["pdsa", "mlt", "mlf", "mad1", "java"]) ok(read(`${s}/js/sync.js`).includes("nhIdentify(u ? u.uid : null"), s + " identifies on sign-in");

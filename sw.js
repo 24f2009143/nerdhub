@@ -27,6 +27,8 @@ var PRECACHE = [
   "/shared/life.css",
   "/shared/studio.js",
   "/shared/studio.css",
+  "/shared/nudge.js",
+  "/shared/nudge.css",
   "/shared/analytics.js",
   "/shared/page-share.js",
   "/shared/page-share.css",

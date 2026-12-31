@@ -71,7 +71,7 @@
   const notes = /\/study\//.test(location.pathname);
   function pause() {
     const root = document.documentElement, typing = document.activeElement?.matches("input:not([type=radio]):not([type=checkbox]),textarea,select,[contenteditable]");
-    if (card || running || typing || document.hidden || document.fullscreenElement || root.dataset.focus === "on" || document.querySelector("dialog[open],.nh-modal,#nh-update,.life-toast,.kbcat-visit,[data-chrome=mock]")) return false;
+    if (card || running || typing || !navigator.onLine || document.hidden || document.fullscreenElement || root.dataset.focus === "on" || document.querySelector("dialog[open],.nh-modal,#nh-update,.life-toast,.kbcat-visit,[data-chrome=mock]")) return false;
     const day = window.nhLife ? window.nhLife.daysLeft(Date.now()) : 9;
     if (day === 0 || day === 1) return false;
     const at = notes ? "open" : place(location.hash);
