@@ -247,7 +247,7 @@
     mine.setAttribute("cy", 55 + Math.floor(seat / COLS) * 26);
     const time = ist(Date.now()).time, [h, m] = time.split(":").map(Number), tip = (turn, long) => (140 + Math.sin(turn * 2 * Math.PI) * long).toFixed(1) + " " + (23 - Math.cos(turn * 2 * Math.PI) * long).toFixed(1);
     library.querySelector(".hands").setAttribute("d", "M" + tip((h % 12 + m / 60) / 12, 4.5) + "L140 23L" + tip(m / 60, 6.5));
-    const caption = "Fig. 02 — The library at " + time + ". " + n + " lamps on" + (n > SEATS ? ", " + SEATS + " windows to show them" : "") + ". Yours is circled.";
+    const caption = "Fig. 03 — The library at " + time + ". " + n + " lamps on" + (n > SEATS ? ", " + SEATS + " windows to show them" : "") + ". Yours is circled.";
     library.querySelector("figcaption").textContent = caption;
     library.querySelector("svg").setAttribute("aria-label", caption);
   }
