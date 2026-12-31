@@ -34,7 +34,7 @@ const shots = process.argv.includes("--shots") && process.argv[process.argv.inde
       await snap("hub-" + label);
       const backdrop = await c.run("document.body.innerHTML");
       const styles = await c.run(`[...document.querySelectorAll('head style,head link[rel="stylesheet"]')].map(s=>s.outerHTML).join("")`);
-      const positions = await c.run("['.hub-find','.card__go'].map(s=>Math.round(document.querySelector(s).getBoundingClientRect().bottom))");
+      const positions = await c.run("['.hub-find','.pad__key'].map(s=>Math.round(document.querySelector(s).getBoundingClientRect().bottom))");
       console.log(label,positions);
       // The whole search field fits in the top 40%, and the course action fits without scrolling.
       const height = await c.run("innerHeight");

@@ -13,6 +13,24 @@ const { sitemap, sitemapPaths } = require("./lib/sitemap");
 const SKIP_DIRS = new Set(["tools", "tests", "node_modules", "dist", "public", "docs"]);
 const NOT_SUBJECTS = new Set(require("./lib/catalog").SHARED_DIRS);
 
+/* The console on the hub: one key for each subject, by level, opening its End term. The function keys above it change what a key opens. */
+function keypad(destinations) {
+  const labels = { foundation: "Foundation", programming: "Programming", "data-science": "Data Science", degree: "Degree" };
+  const home = new Map();
+  for (const e of destinations) if (!home.has(e.subject) || e.exam === "et") home.set(e.subject, e);
+  const rows = require("./lib/catalog").levels.map(level => {
+    const list = [...home.values()].filter(e => e.level === level);
+    if (!list.length) return "";
+    return '        <p class="pad__label" id="pad-' + level + '">' + labels[level] + '</p>\n        <ul class="pad__row" aria-labelledby="pad-' + level + '">\n' + list.map(e => {
+      const also = destinations.filter(o => o.subject === e.subject && o !== e).map(o => o.label);
+      return '          <li><a class="pad__key" href="/' + e.dir + '/" data-subject="' + e.subject + '" data-home="/' + e.dir + '/" data-name="' + esc(e.title) + '" data-facts="' +
+        esc(e.label + (e.questions ? " · " + e.questions + " past questions" : "") + (also.length ? " · also " + also.join(", ") : "")) + '"><b>' + esc(e.short) + "</b>" +
+        (e.questions ? "<small>" + e.questions + "</small>" : "") + "</a></li>";
+    }).join("\n") + "\n        </ul>";
+  }).filter(Boolean);
+  return "\n" + rows.join("\n") + "\n        ";
+}
+
 /* The hub: the exam links on each subject's card, and a plain card for a subject or OPPE course that has no designed one yet. */
 function hub(html, destinations, oppes) {
   const start = "<!-- catalog:cards -->", end = "<!-- end catalog:cards -->";
@@ -115,7 +133,12 @@ function run(write) {
   if (new Set(index.map(r => r[4])).size !== index.length) throw Error("Duplicate search route");
   for (const [file, text] of search.files(index)) outputs.set(file, text);
   for (const [file, text] of generate(catalog, file => outputs.get(file) ?? read(file))) outputs.set(file, text);
-  outputs.set("index.html", hub(outputs.get("index.html"), destinations, oppes));
+  const { fill } = require("./lib/generated");
+  const total = catalog.ready.reduce((sum, e) => sum + (e.questions || 0), 0);
+  let front = hub(outputs.get("index.html"), destinations, oppes);
+  front = fill(front, "keys", keypad(destinations), "index.html");
+  front = fill(front, "total", total.toLocaleString("en-IN"), "index.html");
+  outputs.set("index.html", front);
   const current = file => (fs.existsSync(path.join(root, file)) ? read(file) : null);
   const paths = sitemapPaths(catalog, study.files.keys());
   const now = new Date(), today = [now.getFullYear(), now.getMonth() + 1, now.getDate()].map(n => String(n).padStart(2, "0")).join("-");

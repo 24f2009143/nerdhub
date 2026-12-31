@@ -304,6 +304,8 @@ function main() {
   execFileSync(process.execPath, [path.join(REPO, "tools/build-search.js"), "--root", OUT, ...(mode === "oss" ? ["--public-only"] : [])],
     { stdio: "inherit", env: childEnvWithoutToken() });
   writeStudyPages(mode === "oss");
+  const front = safeJoin(OUT, "index.html"), built = require("./lib/tree").openTree(OUT);
+  fs.writeFileSync(front, require("./lib/home-facts").homeFacts(fs.readFileSync(front, "utf8"), built, require("./lib/catalog").ready));
   const packed = bundle(OUT);
   console.log(`assemble-build [${mode}]: bundled the engine for ${packed.entries.length} entry pages into ${Object.keys(packed.files).length} files`);
 

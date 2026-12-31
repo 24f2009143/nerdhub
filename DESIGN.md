@@ -62,7 +62,7 @@ Colour answers three questions, each in its own place. Never let one answer anot
 - A callout sits on the faint wash of its role (`--nh-*-wash`, 6 to 10% over the card at night), has a hairline tinted with it, the inked edge and a title in words.
 - **The way forward** (`Continue`, `Resume`) is `--nh-cta`: near-white on ink, near-black on paper.
 - **A subject's jewel** is `accent` in `catalog.json`: `sapphire` PDSA, `amethyst` MLT, `jade` MAD 1, `ruby` MLF, `aquamarine` Java, `peridot` free. `data-accent` sets
-  `--nh-jewel`, `--nh-jewel-fill`, `--nh-jewel-ink`. It is seen in three places: the figure plate and the `Open` button on the front page, and the small logo tile.
+  `--nh-jewel`, `--nh-jewel-fill`, `--nh-jewel-ink`. It is seen in three places: the figure plate and the small square on the `Open` button on the front page, and the small logo tile.
 - **Terms of a formula** take `--nh-hue-1` to `-8`; a term has the same hue in the formula, in its line of explanation and in the figure.
 - **Code** uses the `--nh-syn-*` set, in a well.
 - Every text colour reaches 4.5:1 on all five surfaces. Body text is about 92% white, never pure white. No verdict is told by colour alone.
@@ -99,6 +99,13 @@ Every subject has the same pages under the same names, so a student learns the s
   the ink if needed, never redraw them, and keep their ground flat.
 - What a paper printed as a picture is set as type, a table or an SVG drawing, so it follows the theme like every other line.
 - A printed page is always the light set on white paper, whatever the theme on screen: the dark sets of `tokens.css` are for screens only.
+
+## The front page
+
+In order: the title, the console, the PYQ Proof figure, what is inside every subject, the index. The console is the one working thing on the first screen: every subject is a key,
+a function key re-aims them all, and the screen says where a press will go. The screen (`--nh-screen`, `-ink`, `-dim`) is dark on paper and at night.
+Every number on the page comes from the catalog (`<!-- catalog:* -->`, written by `tools/entries.js`) or is written at build from the files it publishes
+(`<!-- build:* -->`, `tools/lib/home-facts.js`). None is typed by hand, and a build without the packs shows words that claim no number.
 
 ## Signature touches
 

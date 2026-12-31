@@ -49,33 +49,150 @@
     <nav class="hub-sections" aria-label="Study sections">
       <a class="hub-mark" href="#hub">nerdhub</a>
       <a class="hub-oppe" href="#oppe">OPPE</a>
+      <a class="hub-more" href="/key-ledger/">Key ledger</a>
+      <a class="hub-more" href="/guide/">Guide</a>
     </nav>
   </div>
 </header>
 
 <main id="main">
   <div class="nh-wrap">
-    <div class="notebook">
-      <section class="cover" aria-labelledby="hub-title">
-        <div class="imprint">IIT Madras BS · Drop 01 <a href="https://krishnbhagat.dev/" data-maker>KB—001</a></div>
-        <h1 class="hub-title" id="hub-title">nerdhub</h1>
-        <p>20 subjects. Free practice. No sign-up.</p>
-        <button type="button" class="hub-find" aria-haspopup="dialog" aria-keyshortcuts="/ Control+k Meta+k"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>Search all subjects <kbd>/</kbd></button>
-      </section>
-      <details class="instrument">
-        <summary><span>Play with the&nbsp;</span>PDSA graph</summary>
-        <div class="graph-box">
-          <div class="graph-title">Fig. 01 &nbsp; / &nbsp; PDSA <span>Shortest path</span></div>
-          <div class="graph-map"></div>
-          <p><span>Pick a stop from A</span> <output aria-live="polite"></output></p>
-        </div>
-      </details>
-      <button type="button" class="studio-strip" data-studio>
-        <strong>Keep It Weird</strong>
-        <span data-goal>Exam servers</span><span class="studio-track"><i></i></span>
-        <span data-total>Goal ₹3,500</span><span class="studio-open">Backer Club ↗</span>
-      </button>
+    <div class="lede">
+      <div class="imprint"><span>IIT Madras BS <span class="imprint__more">· Independent study studio </span>· Drop 01</span> <a href="https://krishnbhagat.dev/" data-maker>KB—001</a></div>
+      <h1 class="hub-title" id="hub-title">Past papers, <span>taken apart.</span></h1>
     </div>
+    <div class="db-resume" id="db-resume" hidden></div>
+    <div class="deck">
+      <section class="cover" aria-labelledby="hub-title">
+        <button type="button" class="hub-find" aria-haspopup="dialog" aria-keyshortcuts="/ Control+k Meta+k"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>Search every subject <kbd>/</kbd></button>
+        <p class="cover__dek"><b><!-- catalog:total -->11,076<!-- end catalog:total --></b> past questions from <b>20</b> IIT Madras BS subjects, sorted by topic and answered. <span class="cover__more">Lessons you can step through, timed papers and a plan for the last 24 hours. </span><strong>Free. No sign-up.</strong></p>
+      </section>
+      <section class="console" id="console" aria-label="Open a subject">
+        <div class="screen">
+          <p class="screen__top"><span data-screen-code>Ready</span><span data-screen-fn>Opens: study</span></p>
+          <p class="screen__name" data-screen-name>Pick a function, press a subject.</p>
+        </div>
+        <div class="functions" role="group" aria-label="What a subject key opens">
+          <button type="button" data-fn="" data-say="study" aria-pressed="true">Study</button>
+          <button type="button" data-fn="#panic" data-say="24h Panic" aria-pressed="false">24h Panic</button>
+          <button type="button" data-fn="#proof" data-say="PYQ Proof" aria-pressed="false">PYQ Proof</button>
+          <button type="button" data-fn="#cheat" data-say="cheat sheet" aria-pressed="false">Cheat sheet</button>
+          <button type="button" data-fn="#practice" data-say="practice" aria-pressed="false">Practice</button>
+          <button type="button" data-fn="study/" data-say="notes" aria-pressed="false">Notes</button>
+        </div>
+        <!-- catalog:keys -->
+        <p class="pad__label" id="pad-foundation">Foundation</p>
+        <ul class="pad__row" aria-labelledby="pad-foundation">
+          <li><a class="pad__key" href="/math2/et/" data-subject="math2" data-home="/math2/et/" data-name="Mathematics for Data Science II" data-facts="End term · 279 past questions"><b>Maths 2</b><small>279</small></a></li>
+          <li><a class="pad__key" href="/stats1/et/" data-subject="stats1" data-home="/stats1/et/" data-name="Statistics for Data Science I" data-facts="End term · 74 past questions"><b>Stats 1</b><small>74</small></a></li>
+          <li><a class="pad__key" href="/math1/et/" data-subject="math1" data-home="/math1/et/" data-name="Mathematics for Data Science I" data-facts="End term · 176 past questions"><b>Maths 1</b><small>176</small></a></li>
+          <li><a class="pad__key" href="/stats2/et/" data-subject="stats2" data-home="/stats2/et/" data-name="Statistics for Data Science II" data-facts="End term · 218 past questions"><b>Stats 2</b><small>218</small></a></li>
+          <li><a class="pad__key" href="/ct/et/" data-subject="ct" data-home="/ct/et/" data-name="Computational Thinking" data-facts="End term · 258 past questions"><b>CT</b><small>258</small></a></li>
+          <li><a class="pad__key" href="/python/et/" data-subject="python" data-home="/python/et/" data-name="Programming in Python" data-facts="End term · 258 past questions"><b>Python</b><small>258</small></a></li>
+          <li><a class="pad__key" href="/english1/et/" data-subject="english1" data-home="/english1/et/" data-name="English I" data-facts="End term · 1406 past questions"><b>English I</b><small>1406</small></a></li>
+          <li><a class="pad__key" href="/english2/et/" data-subject="english2" data-home="/english2/et/" data-name="English II" data-facts="End term · 1104 past questions"><b>English II</b><small>1104</small></a></li>
+        </ul>
+        <p class="pad__label" id="pad-programming">Programming</p>
+        <ul class="pad__row" aria-labelledby="pad-programming">
+          <li><a class="pad__key" href="/pdsa/et/" data-subject="pdsa" data-home="/pdsa/et/" data-name="Programming, Data Structures and Algorithms using Python" data-facts="End term · 654 past questions · also Quiz 2"><b>PDSA</b><small>654</small></a></li>
+          <li><a class="pad__key" href="/mad1/et/" data-subject="mad1" data-home="/mad1/et/" data-name="Modern Application Development I" data-facts="End term · 654 past questions · also Quiz 2"><b>MAD 1</b><small>654</small></a></li>
+          <li><a class="pad__key" href="/java/et/" data-subject="java" data-home="/java/et/" data-name="Programming Concepts using Java" data-facts="End term · 595 past questions · also Quiz 2"><b>Java</b><small>595</small></a></li>
+          <li><a class="pad__key" href="/dbms/et/" data-subject="dbms" data-home="/dbms/et/" data-name="Database Management Systems" data-facts="End term · 483 past questions"><b>DBMS</b><small>483</small></a></li>
+          <li><a class="pad__key" href="/sc/et/" data-subject="sc" data-home="/sc/et/" data-name="System Commands" data-facts="End term · 398 past questions"><b>SC</b><small>398</small></a></li>
+          <li><a class="pad__key" href="/mad2/et/" data-subject="mad2" data-home="/mad2/et/" data-name="Modern Application Development II" data-facts="End term · 575 past questions"><b>MAD 2</b><small>575</small></a></li>
+        </ul>
+        <p class="pad__label" id="pad-data-science">Data Science</p>
+        <ul class="pad__row" aria-labelledby="pad-data-science">
+          <li><a class="pad__key" href="/mlt/endterm/" data-subject="mlt" data-home="/mlt/endterm/" data-name="Machine Learning Techniques" data-facts="End term · 189 past questions · also Quiz 1, Quiz 2"><b>MLT</b><small>189</small></a></li>
+          <li><a class="pad__key" href="/mlf/et/" data-subject="mlf" data-home="/mlf/et/" data-name="Machine Learning Foundations" data-facts="End term · 307 past questions · also Quiz 1, Quiz 2"><b>MLF</b><small>307</small></a></li>
+          <li><a class="pad__key" href="/tds/et/" data-subject="tds" data-home="/tds/et/" data-name="Tools in Data Science" data-facts="End term · 478 past questions"><b>TDS</b><small>478</small></a></li>
+          <li><a class="pad__key" href="/ba/et/" data-subject="ba" data-home="/ba/et/" data-name="Business Analytics" data-facts="End term · 616 past questions"><b>BA</b><small>616</small></a></li>
+          <li><a class="pad__key" href="/bdm/et/" data-subject="bdm" data-home="/bdm/et/" data-name="Business Data Management" data-facts="End term · 516 past questions"><b>BDM</b><small>516</small></a></li>
+          <li><a class="pad__key" href="/mlp/et/" data-subject="mlp" data-home="/mlp/et/" data-name="Machine Learning Practice" data-facts="End term · 792 past questions"><b>MLP</b><small>792</small></a></li>
+        </ul>
+        <!-- end catalog:keys -->
+      </section>
+    </div>
+
+    <section class="proof" aria-labelledby="proof-title">
+      <div class="proof__head">
+        <p class="fig-label">Fig. 01 <span>PYQ Proof</span></p>
+        <h2 id="proof-title">How much of the newest paper had been asked before?</h2>
+        <p class="proof__more"><a href="#console" data-fn-go="#proof">See your subject’s match ↑</a></p>
+      </div>
+      <div class="proof__figure">
+      <!-- build:proof -->
+      <p class="proof__note">Every question of a subject’s newest End Term paper is matched by hand against the papers before it, and marked one of four ways.</p>
+      <ul class="proof__key">
+        <li data-k="direct">Same pattern, new numbers or names</li>
+        <li data-k="twist">Same core, one change</li>
+        <li data-k="multi">Two or more earlier patterns joined</li>
+        <li data-k="new">Not asked before</li>
+      </ul>
+      <!-- end build:proof -->
+      </div>
+    </section>
+
+    <section class="machine" aria-labelledby="machine-title">
+      <h2 id="machine-title">Inside every subject</h2>
+      <ol class="features">
+        <li class="feature feature--wide">
+          <div>
+            <h3>Lessons you can step</h3>
+            <p>Where an idea moves, the picture moves: a pointer jumps, a boundary tilts, a shortest path grows. Step it forwards and back. Try this one.</p>
+          </div>
+          <details class="instrument" open>
+            <summary><span>Play with the&nbsp;</span>PDSA graph</summary>
+            <div class="graph-box">
+              <div class="graph-title">Fig. 02 &nbsp; / &nbsp; PDSA <span>Shortest path</span></div>
+              <div class="graph-map"></div>
+              <p><span>Pick a stop from A</span> <output aria-live="polite"></output></p>
+            </div>
+          </details>
+        </li>
+        <li class="feature">
+          <h3>Past papers, by topic</h3>
+          <p>Sorted by what they ask, with worked answers. Or open a whole paper in question order, against the clock.</p>
+        </li>
+        <li class="feature">
+          <h3>The exam, to scale</h3>
+          <p>PYQ Analysis draws each topic as wide as its past marks, and shows which few carry most of the paper.</p>
+          <p class="ruler" role="img" aria-label="Topics drawn to scale by marks"><i style="flex:34"></i><i style="flex:13"></i><i style="flex:13"></i><i style="flex:11"></i><i style="flex:9"></i><i style="flex:8"></i><i style="flex:7"></i><i style="flex:5"></i></p>
+        </li>
+        <li class="feature">
+          <h3>Practice that keeps score</h3>
+          <p>The next question comes from what you have answered. Each topic’s battery fills as you get ready.</p>
+          <p class="battery" role="img" aria-label="A topic’s battery: 13 of 20 cells lit"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></p>
+        </li>
+        <li class="feature">
+          <h3>24h Panic</h3>
+          <p>Exam tomorrow: where the marks have been, what goes wrong, the methods, and the newest papers. In that order.</p>
+        </li>
+        <li class="feature">
+          <h3>Cheat sheets that ask back</h3>
+          <p>Each rule sits beside its worked example. Hide the answers and the sheet tests you.</p>
+          <details class="drill"><summary>When can Dijkstra get a shortest path wrong?</summary><p>When an edge weight is negative. Use Bellman–Ford.</p></details>
+        </li>
+        <li class="feature">
+          <h3><a href="/key-ledger/">The Key Ledger</a></h3>
+          <p><!-- build:ledger -->Official keys are nearly always right, not always.<!-- end build:ledger --> Where ours differs you see both, with a short proof, and it is not marked against you.</p>
+        </li>
+        <li class="feature">
+          <h3><a href="#oppe">OPPE practice</a></h3>
+          <p>Original Python problems with visual dry runs and timed sets, run in your browser. PDSA is the starter set.</p>
+        </li>
+        <li class="feature">
+          <h3>No account, little network</h3>
+          <p>Progress stays in this browser. A page you have opened keeps working when the Wi-Fi does not.</p>
+        </li>
+      </ol>
+    </section>
+
+    <button type="button" class="studio-strip" data-studio>
+      <strong>Keep It Weird</strong>
+      <span data-goal>Exam servers</span><span class="studio-track"><i></i></span>
+      <span data-total>Goal ₹3,500</span><span class="studio-open">Backer Club ↗</span>
+    </button>
     <dialog class="hub-search" aria-label="Search all subjects">
       <div><input type="search" placeholder="Topic, lesson, board or PYQ" aria-label="Search all subjects" autocomplete="off" spellcheck="false" autofocus><button type="button">Close</button></div>
       <p role="status"></p>
@@ -83,6 +200,7 @@
     </dialog>
     <div class="db-resume" id="db-resume" hidden></div>
 
+    <h2 class="index-title">The index <span>all twenty, with their exams and your progress</span></h2>
     <div class="hub-levels" role="group" aria-label="Show courses">
       <button type="button" data-show="term" aria-pressed="false" hidden>My term</button>
       <button type="button" data-show="all" aria-pressed="true">All</button>

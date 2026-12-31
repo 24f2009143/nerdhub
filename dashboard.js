@@ -1,4 +1,4 @@
-/* The / Continue bar and card progress: reads the progress each study site already keeps in this browser.
+/* The / Continue bar, the subject console and card progress: reads the progress each study site already keeps in this browser.
  * It only reads that. What it keeps of its own, in this browser only: the courses pinned to My term, and which courses are showing.
  *
  *   nerdhub:hub:v1        {term: ["pdsa", ...], show: "term" | "all" | a level}
@@ -195,12 +195,24 @@
     if (solved) solved.style.width = pct(s.solved, s.total) + "%";
   }
 
+  /* a console key carries a line for the share of its End term solved */
+  function drawKey(s) {
+    var key = document.querySelector('.pad__key[data-home="/' + s.slug + '/"]');
+    if (!key) return;
+    var line = key.querySelector("i");
+    if (!s.solved) { if (line) line.remove(); return; }
+    if (!line) key.appendChild(line = el("i"));
+    line.style.width = pct(s.solved, s.total) + "%";
+    key.title = s.solved + " of " + s.total + " solved";
+  }
+
   function render() {
     var resume = document.getElementById("db-resume");
     if (!resume) return;
     var all = SUBJECTS.map(stats);
     drawResume(resume, all);
     all.forEach(drawCard);
+    all.forEach(drawKey);
   }
 
   var home = document.querySelector(".hub-sections .hub-mark");
@@ -260,6 +272,7 @@
       if (b.dataset.show === "term") b.hidden = !v.term.length;
       b.setAttribute("aria-pressed", String(b.dataset.show === show));
     });
+    [].forEach.call(document.querySelectorAll(".pad__key"), function (k) { k.toggleAttribute("data-pinned", v.term.indexOf(k.dataset.subject) >= 0); });
     var shown = 0;
     cards.forEach(function (c) {
       var pinned = v.term.indexOf(c.dataset.subject) >= 0, pin = c.querySelector(".card__pin");
@@ -291,6 +304,42 @@
     var first = choices();
     if (/^#w-/.test(location.hash)) first.show = "all";   /* a link to one course's card */
     drawLevels(first);
+  }
+
+  /* ---------- the console: the function keys choose what a subject key opens; the screen says what is under the pointer ---------- */
+  var desk = document.getElementById("console");
+  if (desk) {
+    var screen = { code: desk.querySelector("[data-screen-code]"), fn: desk.querySelector("[data-screen-fn]"), name: desk.querySelector("[data-screen-name]") };
+    var rest = { code: screen.code.textContent, name: screen.name.textContent };
+    var fnKeys = [].slice.call(desk.querySelectorAll("[data-fn]")), keys = [].slice.call(desk.querySelectorAll(".pad__key"));
+    var choose = function (fn) {
+      var chosen = fnKeys.filter(function (b) { return b.dataset.fn === fn; })[0];
+      if (!chosen) return;
+      fnKeys.forEach(function (b) { b.setAttribute("aria-pressed", String(b === chosen)); });
+      keys.forEach(function (k) { k.setAttribute("href", k.dataset.home + fn); });
+      screen.fn.textContent = "Opens: " + chosen.dataset.say;
+      screen.code.textContent = rest.code;
+      screen.name.textContent = fn ? "Now press a subject for its " + chosen.dataset.say + "." : rest.name;
+    };
+    var look = function (e) {
+      var k = e.target.closest && e.target.closest(".pad__key");
+      if (!k) return;
+      screen.code.textContent = k.querySelector("b").textContent + " · " + k.dataset.facts;
+      screen.name.textContent = k.dataset.name;
+    };
+    desk.addEventListener("pointerover", look);
+    desk.addEventListener("focusin", look);
+    desk.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-fn]");
+      if (b) choose(b.dataset.fn);
+    });
+    var go = document.querySelector("[data-fn-go]");
+    if (go) go.addEventListener("click", function (e) {
+      e.preventDefault();
+      choose(go.dataset.fnGo);
+      desk.scrollIntoView({ block: "start" });
+      keys[0].focus({ preventScroll: true });
+    });
   }
 
   render();

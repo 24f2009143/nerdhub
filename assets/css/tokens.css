@@ -15,6 +15,7 @@
  *   cta        the one loudest action of a page: near-white on ink, ink on paper
  *   jewel      a subject's own colour, set by data-accent: the front page's plate and Open button, and the logo tile, nowhere else
  *   code       syn-kw str num com fn ty
+ *   screen     the readout of the front page's subject console: ink on paper by day, a well at night
  *   level      one tint per degree level, or cobalt inside a subject: the breadcrumb dot and the active marker
  *
  * Every word, code and verdict colour reaches 4.5:1 on all five surfaces in both themes (tests/design_tokens.test.js checks this file).
@@ -35,6 +36,7 @@
   --nh-syn-kw: #6421bf; --nh-syn-str: #036639; --nh-syn-num: #8f4802; --nh-syn-com: #5b5751; --nh-syn-fn: #005b99; --nh-syn-ty: #056569;
   --nh-hue-1: #0c5fc1; --nh-hue-2: #7533ce; --nh-hue-3: #026d64; --nh-hue-4: #a74300; --nh-hue-5: #18702d; --nh-hue-6: #b10b69; --nh-hue-7: #7a5b00; --nh-hue-8: #4b48ce;
   --nh-topic-1: #a62856; --nh-topic-2: #616c19; --nh-topic-3: #8f1995; --nh-topic-4: #1b4e61; --nh-topic-5: #663216; --nh-topic-6: #0c4d35; --nh-topic-7: #552463; --nh-topic-8: #302996; --nh-topic-9: #554f07; --nh-topic-10: #7a0b3c; --nh-topic-11: #5147a4; --nh-topic-12: #795089; --nh-topic-13: #901308;
+  --nh-screen: #1c1a18; --nh-screen-ink: #faf9f6; --nh-screen-dim: #aaa69e;
   --nh-lv-foundation: #118659; --nh-lv-programming: #0f74c5; --nh-lv-data-science: #8152cb; --nh-lv-degree: #a46311;
 }
 @media screen {
@@ -47,6 +49,7 @@
     --nh-syn-kw: #c09aff; --nh-syn-str: #77de96; --nh-syn-num: #fba95b; --nh-syn-com: #9da1ae; --nh-syn-fn: #6fc4fe; --nh-syn-ty: #57dcd7;
     --nh-hue-1: #6fb6ff; --nh-hue-2: #b899ff; --nh-hue-3: #46d8c4; --nh-hue-4: #ff9b60; --nh-hue-5: #6cd981; --nh-hue-6: #f985bf; --nh-hue-7: #ecc74a; --nh-hue-8: #98a6fe;
     --nh-topic-1: #f48cab; --nh-topic-2: #bddd61; --nh-topic-3: #d87cdb; --nh-topic-4: #9ddbf8; --nh-topic-5: #d39d82; --nh-topic-6: #b0fbd7; --nh-topic-7: #b28ec7; --nh-topic-8: #c3bbfb; --nh-topic-9: #be9a11; --nh-topic-10: #fdd1d8; --nh-topic-11: #96a7e7; --nh-topic-12: #fca9f9; --nh-topic-13: #f4b0ab;
+    --nh-screen: #060709; --nh-screen-ink: #eceef3; --nh-screen-dim: #9da1ae;
     --nh-lv-foundation: #5ed8a9; --nh-lv-programming: #6ebcfc; --nh-lv-data-science: #be9df7; --nh-lv-degree: #f2b95a;
   }
 }
@@ -60,11 +63,13 @@
     --nh-syn-kw: #c09aff; --nh-syn-str: #77de96; --nh-syn-num: #fba95b; --nh-syn-com: #9da1ae; --nh-syn-fn: #6fc4fe; --nh-syn-ty: #57dcd7;
     --nh-hue-1: #6fb6ff; --nh-hue-2: #b899ff; --nh-hue-3: #46d8c4; --nh-hue-4: #ff9b60; --nh-hue-5: #6cd981; --nh-hue-6: #f985bf; --nh-hue-7: #ecc74a; --nh-hue-8: #98a6fe;
     --nh-topic-1: #f48cab; --nh-topic-2: #bddd61; --nh-topic-3: #d87cdb; --nh-topic-4: #9ddbf8; --nh-topic-5: #d39d82; --nh-topic-6: #b0fbd7; --nh-topic-7: #b28ec7; --nh-topic-8: #c3bbfb; --nh-topic-9: #be9a11; --nh-topic-10: #fdd1d8; --nh-topic-11: #96a7e7; --nh-topic-12: #fca9f9; --nh-topic-13: #f4b0ab;
+    --nh-screen: #060709; --nh-screen-ink: #eceef3; --nh-screen-dim: #9da1ae;
     --nh-lv-foundation: #5ed8a9; --nh-lv-programming: #6ebcfc; --nh-lv-data-science: #be9df7; --nh-lv-degree: #f2b95a;
   }
 }
 @supports (color: oklch(0 0 0)) {
   :root {
+    --nh-screen: oklch(0.2193 0.0050 67.6); --nh-screen-ink: oklch(0.9820 0.0041 91.4); --nh-screen-dim: oklch(0.7262 0.0123 84.6);
     --nh-well: oklch(0.9523 0.0070 88.6); --nh-canvas: oklch(0.9820 0.0041 91.4); --nh-panel: oklch(0.9668 0.0054 95.1); --nh-card: oklch(1.0000 0.0000 0.0); --nh-hover: oklch(0.9342 0.0070 88.6);
     --nh-line: oklch(0.8949 0.0100 87.5); --nh-line-2: oklch(0.7262 0.0123 84.6); --nh-ink: oklch(0.2193 0.0050 67.6); --nh-ink-2: oklch(0.3550 0.0088 67.5); --nh-muted: oklch(0.4586 0.0109 78.2); --nh-accent: oklch(0.4827 0.2060 263.9); --nh-cta: oklch(0.2193 0.0050 67.6); --nh-cta-ink: oklch(1.0000 0.0000 0.0);
     --nh-good: oklch(0.4805 0.1266 151.8); --nh-bad: oklch(0.4999 0.1903 27.1); --nh-trap: oklch(0.5089 0.1378 47.9); --nh-rule-c: oklch(0.4800 0.1103 240.2); --nh-formula: oklch(0.4998 0.1030 79.4); --nh-example: oklch(0.4748 0.0833 185.9); --nh-pattern: oklch(0.4883 0.2306 289.2);
@@ -75,6 +80,7 @@
   }
   @media screen {
     :root[data-theme="dark"] {
+      --nh-screen: oklch(0.1281 0.0056 262.0); --nh-screen-ink: oklch(0.9490 0.0070 268.5); --nh-screen-dim: oklch(0.7099 0.0194 272.2);
       --nh-well: oklch(0.1281 0.0056 262.0); --nh-canvas: oklch(0.0000 0.0000 0.0); --nh-panel: oklch(0.2227 0.0121 270.8); --nh-card: oklch(0.1738 0.0084 274.4); --nh-hover: oklch(0.2659 0.0152 274.3);
       --nh-line: oklch(0.2913 0.0184 276.3); --nh-line-2: oklch(0.4146 0.0239 272.7); --nh-ink: oklch(0.9490 0.0070 268.5); --nh-ink-2: oklch(0.8268 0.0159 270.0); --nh-muted: oklch(0.7099 0.0194 272.2); --nh-accent: oklch(0.6947 0.1593 266.5); --nh-cta: oklch(0.9765 0.0054 275.0); --nh-cta-ink: oklch(0.0000 0.0000 0.0);
       --nh-good: oklch(0.7799 0.1847 153.1); --nh-bad: oklch(0.6974 0.1931 26.6); --nh-trap: oklch(0.7702 0.1564 54.8); --nh-rule-c: oklch(0.7896 0.1255 232.2); --nh-formula: oklch(0.8411 0.1502 86.2); --nh-example: oklch(0.7845 0.1325 181.9); --nh-pattern: oklch(0.7169 0.1644 294.3);
@@ -86,6 +92,7 @@
   }
   @media screen and (prefers-color-scheme: dark) {
     :root[data-theme="system"] {
+      --nh-screen: oklch(0.1281 0.0056 262.0); --nh-screen-ink: oklch(0.9490 0.0070 268.5); --nh-screen-dim: oklch(0.7099 0.0194 272.2);
       --nh-well: oklch(0.1281 0.0056 262.0); --nh-canvas: oklch(0.0000 0.0000 0.0); --nh-panel: oklch(0.2227 0.0121 270.8); --nh-card: oklch(0.1738 0.0084 274.4); --nh-hover: oklch(0.2659 0.0152 274.3);
       --nh-line: oklch(0.2913 0.0184 276.3); --nh-line-2: oklch(0.4146 0.0239 272.7); --nh-ink: oklch(0.9490 0.0070 268.5); --nh-ink-2: oklch(0.8268 0.0159 270.0); --nh-muted: oklch(0.7099 0.0194 272.2); --nh-accent: oklch(0.6947 0.1593 266.5); --nh-cta: oklch(0.9765 0.0054 275.0); --nh-cta-ink: oklch(0.0000 0.0000 0.0);
       --nh-good: oklch(0.7799 0.1847 153.1); --nh-bad: oklch(0.6974 0.1931 26.6); --nh-trap: oklch(0.7702 0.1564 54.8); --nh-rule-c: oklch(0.7896 0.1255 232.2); --nh-formula: oklch(0.8411 0.1502 86.2); --nh-example: oklch(0.7845 0.1325 181.9); --nh-pattern: oklch(0.7169 0.1644 294.3);

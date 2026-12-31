@@ -47,10 +47,5 @@ for (const [label,[x,y]] of Object.entries(nodes)) {
   map.append(pin);
 }
 trace("E");
-const phone = matchMedia("(max-width: 799px)");
-function arrangeGraph() {
-  // Returning readers have a primary Resume action just below the notebook.
-  panel.open = !phone.matches || document.querySelector("#db-resume").hidden;
-}
-document.addEventListener("DOMContentLoaded", arrangeGraph, { once:true });
-phone.addEventListener("change", arrangeGraph);
+/* folded by hand on a phone; a wider screen has no fold control, so it opens again */
+matchMedia("(max-width: 799px)").addEventListener("change", () => { panel.open = true; });

@@ -158,19 +158,23 @@ const WANT = { pdsa: [40, 30], mlt: [20, 5], mad1: [16, 16], mlf: [70, 35], java
         var bad=[].filter.call(document.querySelectorAll('main *:not(svg *)'),function(e){var r=box(e);return r.width&&(r.right>W+0.5||r.left<-0.5)&&!e.closest('.db-resume__text,.hub-levels')}).map(function(e){return e.tagName+'.'+(e.getAttribute('class')||'')});
         var cards=[].filter.call(document.querySelectorAll('.card'),function(e){return e.getClientRects().length}).map(box),bar=document.getElementById('db-resume');
         var small=[].filter.call(document.querySelectorAll('.card__actions a,#db-resume-go,.hub-links a'),function(a){return box(a).height<39.5}).length;
-        return {sw:document.documentElement.scrollWidth,W:W,bad:bad.slice(0,5),h:cards.map(function(r){return Math.round(r.height)}),bottom:Math.round(Math.max.apply(null,cards.slice(0,${SUBJECTS.length}).map(function(r){return r.bottom+scrollY}))),
-          cols:cards.filter(function(r){return Math.abs(r.top-cards[0].top)<1}).length,bar:bar.hidden?0:Math.round(box(bar).height),drawn:[].filter.call(document.querySelectorAll('.card__plate svg'),function(g){return box(g).height>150&&box(g).width>200}).length,art:Math.round(Math.min(box(document.querySelector('.card h2')).bottom+scrollY,9999)),small:small,bg:${BG}}})()`);
+        var keys=[].map.call(document.querySelectorAll('.pad__key'),box),presses=[].map.call(document.querySelectorAll('.pad__key,.functions button'),box);
+        small+=presses.filter(function(r){return r.height<43.5||r.width<43.5}).length;
+        return {sw:document.documentElement.scrollWidth,W:W,bad:bad.slice(0,5),h:cards.map(function(r){return Math.round(r.height)}),bottom:Math.round(Math.max.apply(null,cards.slice(0,${SUBJECTS.length}).map(function(r){return r.bottom+scrollY}))-box(document.querySelector('.index-title')).top-scrollY),
+          keys:keys.length,pad:Math.round(Math.max.apply(null,keys.map(function(r){return r.bottom+scrollY}))),
+          cols:cards.filter(function(r){return Math.abs(r.top-cards[0].top)<1}).length,bar:bar.hidden?0:Math.round(box(bar).height),drawn:[].filter.call(document.querySelectorAll('.card__plate svg'),function(g){return box(g).height>150&&box(g).width>200}).length,small:small,bg:${BG}}})()`);
       ok(o.sw <= o.W, "horizontal overflow " + o.sw + " > " + o.W);
       ok(!o.bad.length, "elements outside the screen: " + o.bad);
       ok(o.cols === cols, "columns " + o.cols + " wanted " + cols);
       ok(Math.max(...o.h) <= (width < 640 ? 380 : 520), "cards are compact: " + o.h);
-      if (width === 1280) { ok(o.bottom <= 1.75 * height, "all five cards within one short scroll: bottom " + o.bottom); ok(o.art <= height, "first row's drawings and names on the first screen: " + o.art); }
+      ok(o.keys === destinations.size, "one console key per subject: " + o.keys);
+      if (width === 1280) { ok(o.pad <= height, "every subject is one press away on the first screen: the keys end at " + o.pad); ok(o.bottom <= 1.75 * height, "five cards within one short scroll of the index: " + o.bottom); }
       ok(o.drawn === (width < 640 ? 0 : destinations.size), "one full-size drawing per subject, none on a phone: " + o.drawn);
-      if (width < 640) ok(o.bottom <= 3.25 * height, "a phone shows every course in little over three screens: " + o.bottom);
+      if (width < 640) { ok(o.pad <= 1.75 * height, "a phone reaches every subject within one short scroll: the keys end at " + o.pad); ok(o.bottom <= 1.25 * height, "compact index on a phone: five cards in " + o.bottom); }
       if (o.bar) ok(await ev("Array.from(document.querySelectorAll('.db-resume__text')).every(e=>e.scrollWidth<=e.clientWidth && e.scrollHeight<=e.clientHeight)"), "Resume shows the full subject and destination");
       ok(!o.small, o.small + " links under 40px tall");
       ok(o.bg === PAPER[scheme], "theme background " + o.bg);
-      if (scheme === "dark") console.log(`layout ${tag} ${width}x${height}: card heights ${o.h.join("/")}, grid ends at ${o.bottom}px, Continue bar ${o.bar}px`);
+      if (scheme === "dark") console.log(`layout ${tag} ${width}x${height}: card heights ${o.h.join("/")}, keys end at ${o.pad}px, Continue bar ${o.bar}px`);
       await shot(`${tag}-${width}-${scheme}`);
     }
   }
@@ -180,6 +184,12 @@ const WANT = { pdsa: [40, 30], mlt: [20, 5], mad1: [16, 16], mlf: [70, 35], java
   const quiet = () => ev("document.getElementById('db-resume').hidden&&[].every.call(document.querySelectorAll('.card__done,.card__meter'),function(e){return e.hidden&&!e.getBoundingClientRect().height})");
   ok(await quiet(), "no Continue bar or progress on a first visit");
   ok(await ev("[].map.call(document.querySelectorAll('.card__go'),function(a){return a.getAttribute('href')}).join()") === [...destinations.values()].join(), "registered Open buttons");
+  const keyed = () => ev("[].map.call(document.querySelectorAll('.pad__key'),function(a){return a.getAttribute('href')}).sort().join()");
+  ok(await keyed() === [...destinations.values()].sort().join(), "console keys open the same pages as the cards: " + await keyed());
+  await ev("document.querySelector('.functions [data-fn=\\'#panic\\']').click()");
+  ok(await keyed() === [...destinations.values()].map(d => d + "#panic").sort().join(), "a function re-aims every key: " + await keyed());
+  await ev("document.querySelector('.functions [data-fn=\\'\\']').click()");
+  ok(await keyed() === [...destinations.values()].sort().join(), "and Study brings them back: " + await keyed());
   /* Chrome itself may offer the install during the run, so the hidden start state is read from the page source */
   ok(/id="db-install" hidden/.test(fs.readFileSync(path.join(HUB, "index.html"), "utf8")), "install button hidden until the browser offers it");
   for (const s of SUBJECTS) {

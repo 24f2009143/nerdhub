@@ -290,7 +290,7 @@
   }
 
   /* which way a student went: a course or its notes chosen, or a link out of the site */
-  var PLACES = [["plate", ".card__plate"], ["chip", ".card__exam"], ["open", ".card__go"], ["resume", ".db-resume"], ["search", ".hub-search"], ["title", ".card__head h2"]];
+  var PLACES = [["plate", ".card__plate"], ["chip", ".card__exam"], ["open", ".card__go"], ["key", ".pad__key"], ["resume", ".db-resume"], ["search", ".hub-search"], ["title", ".card__head h2"]];
   function placeOf(a, u) {
     for (var i = 0; i < PLACES.length; i++) if (a.closest(PLACES[i][1])) return PLACES[i][0];
     if (a.closest(".card__actions")) return u.hash === "#panic" ? "panic" : u.hash === "#proof" ? "proof" : "notes";
