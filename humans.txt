@@ -1,0 +1,15 @@
+/* STUDIO */
+NerdHub. KB—001, Drop 01.
+An independent study studio. Past papers, taken apart.
+Maker: Krishn Bhagat
+Site: https://krishnbhagat.dev/
+Studio, sponsors, partnerships: founder@nerdhub.tech
+Bugs, data deletion, Key Ledger errata: support@nerdhub.tech
+
+/* INSTRUMENT */
+Plain HTML, CSS and JavaScript. No UI framework.
+Pages you have opened keep working offline. Signed out by default.
+Source: https://github.com/krishnbhagat/nerdhub-oss
+Errata: https://nerdhub.tech/key-ledger/
+
+Unofficial. Not affiliated with, sponsored by or endorsed by IIT Madras.

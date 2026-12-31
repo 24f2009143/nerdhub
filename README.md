@@ -1,70 +1,84 @@
 # NerdHub
 
-An open-source, local-first study engine and visual pedagogy platform for the **IIT Madras BS in Data Science** curriculum.
+`KB—001` · Drop 01 · an independent study studio by Krishn Bhagat
 
-Live site: **[https://nerdhub.tech](https://nerdhub.tech)**
+**Past papers, taken apart.**
+[nerdhub.tech](https://nerdhub.tech/) is a study engine for the IIT Madras BS in Data Science. Free, no sign-up, unofficial.
+
+An old exam paper is a schematic. NerdHub reads it that way: what gets asked, how often, what each question is built from, and where the official key is wrong.
 
 > **Independence notice:** NerdHub is an independent, community-built open-source project. It is **not affiliated with, sponsored by, or endorsed by IIT Madras**. No institutional past exam papers or third-party scraped question banks are stored in this repository.
 
-## Why NerdHub?
+## Receipts
 
-Every course gets its own **subject-native visual model** instead of generic PDF dumps:
+Counted from the build of 31 December 2026.
 
-| Subject | Visual Mental Model |
-|---|---|
-| **PDSA** | Topics arranged as a graph — visited, frontier, and unvisited. |
-| **MLT** | Cited pen-blue notes linking concepts back to their source ideas. |
-| **MAD 1** | Request-and-response framing across Flask, templates, APIs, and SQL. |
-| **MLF** | Matrix transformations drawn geometrically before algebra. |
-| **Java** | Stack-and-heap diagrams showing object identity and references. |
-| **PDSA OPPE** | Zero-backend Python coding sandbox running locally via WebAssembly/Pyodide. |
+| Figure | What it counts |
+| ---: | --- |
+| **20** | IIT Madras BS subjects |
+| **11,076** | past questions, sorted by topic and answered |
+| **79%** | of the marks on the newest End Term papers had an earlier match: 973 questions, each matched by hand |
+| **245** | past questions where the official key is wrong or leaves out a right answer, each with a short proof in the [Key Ledger](https://nerdhub.tech/key-ledger/) |
+| **120** | direct console routes: 20 subjects × Study, 24h Panic, PYQ Proof, Cheat sheet, Practice, Notes |
 
-Students study **100% free, offline-capable, and signed out by default**, with optional Google sign-in for cloud sync and a bring-your-own-key (BYO-key) AI doubt drawer.
+Past weight is no promise about the next paper. The newest paper is held back for the timed mock.
 
-## Course coverage
+## The instrument
 
-[The catalog](catalog.json) lists written exams by subject and the separate OPPE workspaces.
-[The catalog reader](tools/lib/catalog.js) resolves routes, legacy engines and planned entries.
-Use the [study hub](https://nerdhub.tech/) to open available courses. A tier is a teaching target.
-The [tier checks](tools/lib/tiers.js) report gaps in the attached content.
+| Plate | What it does |
+| --- | --- |
+| **Lessons you can step** | Where an idea moves, the picture moves: a pointer jumps, a boundary tilts, a shortest path grows. Forwards and back. |
+| **Prerequisite maps** | End Term topics drawn in the order they depend on each other. Trace what comes before and what it unlocks. |
+| **PYQ Proof** | How much of the newest paper had been asked before, mark by mark. |
+| **PYQ Analysis** | Each topic drawn as wide as its past marks. |
+| **24h Panic** | Where the marks have been, what goes wrong, the methods, the newest papers. In that order. |
+| **Cheat sheets that ask back** | Each rule beside its worked example. Hide the answers and the sheet tests you. |
+| **OPPE lab** | Original Python problems with visual dry runs and timed sets, run in the browser with Pyodide. PDSA is the starter set. |
 
-## Architecture & Dual-Mode Build
+Each subject gets its own visual model: a topic graph for PDSA, pen-blue source notes for MLT, request and response for MAD 1, matrices drawn before the algebra for MLF, stack and heap for Java.
 
-This repository uses a clean **hybrid architecture** so the public codebase stays legally clean while production builds can attach optional private question packs at deploy time:
+## Construction
 
-- **Standalone OSS mode (default, zero secrets required):**
-  ```sh
-  npm run build:oss
-  python3 -m http.server -d dist 8123 --bind 127.0.0.1
-  ```
-  Builds the full study engine, original lessons, visual assets, OPPE Pyodide sandbox and a public search index. Past questions require private packs.
+- Plain HTML, CSS and JavaScript. No UI framework, and `package.json` lists no dependencies.
+- Signed out by default. Progress stays in your browser (**Move your progress** on `/` exports it), and a page you have opened keeps working offline.
+- Google sign-in for sync is optional. The AI doubt drawer uses your own key, kept in your browser.
+- [The catalog](catalog.json) is the only list of subjects and exams. [The catalog reader](tools/lib/catalog.js) resolves routes, and the [tier checks](tools/lib/tiers.js) report where content falls short of its teaching target.
 
-- **Hybrid Production mode (private packs injected at build time):**
-  ```sh
-  # Local pack folder
-  NERDHUB_PACKS_DIR=../nerdhub-packs npm run build:hybrid
+## Build it
 
-  # Cloudflare Pages (CI secret)
-  # Env vars: NERDHUB_PACKS_REPO=owner/nerdhub-packs, NERDHUB_PACKS_TOKEN=<read-only PAT>
-  npm run build:hybrid
-  ```
-  Merges question packs, generates every study page, the guide and the sitemap from that data, rebuilds the search index (`search-index.json` and one file per course in `assets/search/`) with the newest-paper lock enforced, and runs the deploy gate (`tools/lib/check-public.js`).
+The public repository builds and runs on its own. Production adds private question packs at deploy time.
 
-## Check and Ship
+**Standalone, no secrets.** You get the engine, the original lessons, the visual assets, the OPPE sandbox and a public search index. Past questions need the packs.
+
+```sh
+npm run build:oss
+python3 -m http.server -d dist 8123 --bind 127.0.0.1
+```
+
+**Hybrid, packs injected at build time.** This generates every study page, the guide and the sitemap, locks the newest paper out of search and runs the deploy gate (`tools/lib/check-public.js`).
+
+```sh
+# Local pack folder
+NERDHUB_PACKS_DIR=../nerdhub-packs npm run build:hybrid
+
+# Cloudflare Pages (CI secret)
+# Env vars: NERDHUB_PACKS_REPO=owner/nerdhub-packs, NERDHUB_PACKS_TOKEN=<read-only PAT>
+npm run build:hybrid
+```
+
+## Check and ship
 
 ```sh
 npm run gate                  # every check that needs no browser, as a PASS/FAIL table (CI runs this too)
 node tools/ship.mjs mlf-q1    # one exam: validate, emit, study pages, search and sitemap, then the gate (needs the packs)
 ```
 
-`catalog.json` is the only list of subjects and exams. After editing it, run `node tools/entries.js write`.
+After editing `catalog.json`, run `node tools/entries.js write`.
 
-## Progress Export / Import
+## Contribute
 
-Signed-out progress lives locally in `localStorage` (`nerdhub:*`, `pdsa-q2-v1`). You can export or import a JSON snapshot anytime via the **Move your progress** box on `/` or `/privacy.html` (`shared/progress-transfer.js`).
+Original lessons and OPPE problems are welcome: start with [CONTRIBUTING.md](CONTRIBUTING.md). The [operating router](CLAUDE.md) points each task at its governing files. Report vulnerabilities as set out in [SECURITY.md](SECURITY.md). Dual licensed: **MIT** for code, **CC BY-SA 4.0** for original educational content. See [LICENSE](LICENSE).
 
-## Contributing & License
+## Colophon
 
-- See [CONTRIBUTING.md](CONTRIBUTING.md) for original lessons and OPPE starter problems. The [operating router](CLAUDE.md) links each task to its governing files.
-- See [SECURITY.md](SECURITY.md) for vulnerability reporting and privacy details.
-- Dual licensed under **MIT** (code) and **CC BY-SA 4.0** (original educational content). See [LICENSE](LICENSE).
+Designed, written and set by [Krishn Bhagat](https://krishnbhagat.dev/) on an 8GB Mac. Bugs, data deletion and Key Ledger errata: [support@nerdhub.tech](mailto:support@nerdhub.tech). Studio, sponsors and partnerships: [founder@nerdhub.tech](mailto:founder@nerdhub.tech).

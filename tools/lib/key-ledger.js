@@ -42,7 +42,8 @@ ${by.map(({ e, list }) => `<section id="${e.id}"><h2>${esc(name(e))}</h2>\n${lis
 <p>Think a proof is wrong? <a href="mailto:support@nerdhub.tech?subject=${encodeURIComponent("Key Ledger")}">Write to us</a> with the paper and the question number.</p>`;
   return [[REL + "index.html", frame({ rel: REL, site: { level: "data-science", accent: "sapphire" }, about: "IIT Madras BS in Data Science", foot: "Key Ledger", kind: "Errata", katex: "../mlt/vendor/katex/",
     crumbs: [["nerdhub", "/"], ["Key Ledger", "/" + REL]], h1: "Key Ledger", title: "Key Ledger: wrong answers in official keys, with proofs · IITM BS",
-    description: clip("Past questions of the IIT Madras BS exams whose official answer key does not match the maths, by paper and question number, each with a short proof.", 155), body })]];
+    description: clip("Errata for official answer keys: " + (entries.length ? entries.length.toLocaleString("en-IN") + " " : "") +
+      "IIT Madras BS past questions worked again, by paper and question number, each with a short proof.", 155), body })]];
 }
 
 module.exports = { ledgerPages, readEntries, ENTRIES, KINDS };

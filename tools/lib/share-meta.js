@@ -44,8 +44,8 @@ function homeShare(c) {
   const ends = c.ready.filter(e => e.exam === "et"), total = ends.reduce((sum, e) => sum + (e.questions || 0), 0);
   const count = ends.every(e => e.questions) ? num(total) + " past " : "Past ";
   return headTags({
-    title: "IITM BS End Term PYQs & Mock Tests",
-    description: count + "End Term questions across " + ends.length + " IIT Madras BS subjects, with answers and timed papers. Free, no sign-up. Unofficial.",
+    title: "IITM BS End Term PYQs & Mock Tests, Taken Apart",
+    description: count + "End Term questions across " + ends.length + " IIT Madras BS subjects, taken apart by topic and answered, with timed papers. Free, no sign-up. Unofficial.",
     path: ""
   });
 }

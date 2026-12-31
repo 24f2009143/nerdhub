@@ -205,7 +205,8 @@
   window.addEventListener("offline", () => say(calm(Date.now()) ? "Offline. Pages you have opened still work." : "Offline. Everything you have opened still works, which is more than the Wi-Fi can say."));
   window.addEventListener("online", () => say(calm(Date.now()) ? "Back online." : "Back online. The Wi-Fi offers no explanation."));
 
-  console.log("%cnerdhub%c  " + (calm(Date.now()) ? "Go well today." : "You opened the console during revision. I respect it, and I am telling nobody. Search the home page for “cat”."),
+  console.log("%cnerdhub%c  KB—001 · an independent study studio\n" + (calm(Date.now()) ? "Go well today." : "You opened the console during revision. I respect it, and I am telling nobody. Search the home page for “cat”.") +
+    "\nKey errata and bugs: support@nerdhub.tech · Studio: founder@nerdhub.tech",
     "font:700 22px Georgia,serif", "font:italic 13px Georgia,serif");
 
   if (!hub) return;

@@ -71,7 +71,7 @@ function suitesOf(scope) {
 
 /* ---------- a changed file ---------- */
 /* paths the gate covers whole: tools, words, generated lists, and the coding page, whose browser check is run by hand */
-const GATE_ONLY = /(^|\/)[^/]+\.md$|^(tools|oppe|assets\/(search|og)|key-ledger|\.github|bank-sidecars\/mlt-q2|private-tests)\/|^(\.[^/]+|package\.json|packs\.lock\.json|catalog\.json|manifest\.json|firestore\.rules|robots\.txt|sitemap\.xml|search-index\.json|LICENSE)$|(^|\/)favicon\.svg$|\/mark\.svg$/;
+const GATE_ONLY = /(^|\/)[^/]+\.md$|^(tools|oppe|assets\/(search|og)|key-ledger|\.github|bank-sidecars\/mlt-q2|private-tests)\/|^(\.[^/]+|package\.json|packs\.lock\.json|catalog\.json|manifest\.json|firestore\.rules|robots\.txt|humans\.txt|sitemap\.xml|search-index\.json|LICENSE)$|(^|\/)favicon\.svg$|\/mark\.svg$/;
 const ENGINE = /^(engine\/|shared\/(exam-start|exam-sync|topic-art|topic-graphs|topic-grids|vendor|art|ai|present|package)|assets\/(css|js|fonts)\/)/;
 
 /** @returns the suites for one path of this repository or, with "packs/" taken off, of the packs; null when no rule knows it */

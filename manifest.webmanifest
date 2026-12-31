@@ -1,7 +1,7 @@
 {
   "name": "NerdHub — IITM BS Study Hub",
   "short_name": "NerdHub",
-  "description": "Unofficial Quiz 2 study sites for IIT Madras BS: PDSA, MLT, MAD 1, MLF and Java.",
+  "description": "Past papers, taken apart. An independent study studio for IIT Madras BS: visual lessons, timed papers and a last-24-hours plan. Free. Unofficial.",
   "id": "/",
   "start_url": "/",
   "scope": "/",

@@ -2,7 +2,7 @@
 
 ## Reporting a Vulnerability
 
-If you discover a security vulnerability, privacy issue, or accidental leak of restricted material in NerdHub, please open a **private GitHub Security Advisory** on this repository rather than filing a public issue.
+If you discover a security vulnerability, privacy issue, or accidental leak of restricted material in NerdHub, please open a **private GitHub Security Advisory** on this repository rather than filing a public issue. Without a GitHub account, or to have your data deleted, write to [support@nerdhub.tech](mailto:support@nerdhub.tech).
 
 Include:
 - The affected route or file path
