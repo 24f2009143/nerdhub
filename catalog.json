@@ -117,7 +117,7 @@
       "title": "Computational Thinking",
       "level": "foundation",
       "accent": "jade",
-      "exams": { "et": { "tier": "B", "topicPages": true, "questions": 258, "progress": true } }
+      "exams": { "et": { "tier": "B", "topicPages": true, "questions": 384, "progress": true } }
     },
     {
       "id": "dbms",
