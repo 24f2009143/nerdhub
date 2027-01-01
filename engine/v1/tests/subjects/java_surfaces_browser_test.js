@@ -526,7 +526,8 @@ const VISIBLE_MQ = `[].filter.call(document.querySelectorAll('.nh-mq'),function(
         ideas += count;
         ok(count > 0 && await ev(OVERFLOW) <= 0, id + " fits all ideas");
         ok(!await ev(PROBLEMS_IN_TEXT), id + " reads cleanly");
-        ok(await ev(`!!document.querySelector('.nh-rev-tools a[href$="/pyqs"]')`), "direct practice");
+        /* a topic that no paper has asked has nothing to link to */
+        ok(await ev(`!!document.querySelector('.nh-rev-tools a[href$="/pyqs"]') === (app.data.counts.exams[app.exam()].topics[${JSON.stringify(id)}]?.pyqs !== 0)`), id + ": direct practice");
       }
       ok(ideas >= 40, "looked at " + ideas + " ideas");
       await tap('[data-a="hide"]');

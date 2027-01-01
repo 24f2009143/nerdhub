@@ -29,3 +29,16 @@ test("the built page states the numbers; a build without the data states none", 
   assert.equal(homeFacts(home, tree({}), exams), home);
   assert.doesNotMatch(home.slice(home.indexOf("build:proof"), home.indexOf("end build:proof")), /\d%/);
 });
+
+test("the question counts written on the subject cards are the ones in catalog.json", () => {
+  const exams = require("../lib/catalog").ready, label = { "Quiz 1": "q1", "Quiz 2": "q2", "End term": "et" };
+  let seen = 0;
+  for (const card of home.split('<li class="card ').slice(1)) {
+    const subject = /data-subject="([^"]+)"/.exec(card)?.[1], facts = /class="card__facts">(.*?)<\/p>/.exec(card)?.[1];
+    if (!facts || !exams.some(e => e.subject === subject)) continue;
+    const says = [...facts.matchAll(/(Quiz 1|Quiz 2|End term): <b>(\d+)<\/b>/g)].map(m => [label[m[1]], +m[2]]);
+    if (!says.length) says.push(["et", +/<b>(\d+)<\/b> (?:past questions|Qs)/.exec(facts)[1]]);
+    for (const [exam, n] of says) { seen++; assert.equal(n, exams.find(e => e.subject === subject && e.exam === exam).questions, subject + " " + exam + " on its card"); }
+  }
+  assert.ok(seen >= 20, "only " + seen + " counts read");
+});
