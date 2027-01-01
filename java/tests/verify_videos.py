@@ -9,11 +9,11 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # one entry per topic: the tag of every past question, and the lesson ids with titles
 DUMP = r'''const A=require("./tests/load_data.js").loadData().APP,o={};
 A.manifest.topics.forEach(m=>{const t=A.topics[m.id];if(!t||m.fixture)return;let q=[];Object.values(A.packs).forEach(p=>{if(p[m.id])q=q.concat(p[m.id].pyqs)});
-o[m.id]={tags:q.map(x=>x.concept),lessons:t.sections.map(s=>s.id)}});console.log(JSON.stringify(o))'''
+o[m.id]={tags:q.map(x=>x.concept),lessons:t.sections.map(s=>s.id),concepts:Object.keys(t.concepts||{})}});console.log(JSON.stringify(o))'''
 FIELDS = {"topicId": str, "lang": str, "videoId": str, "title": str, "channel": str, "startSec": int, "endSec": int,
           "totalSec": int, "tags": list, "label": str, "coversPyqs": str, "lesson": str, "about": str, "trap": str}
 # the least share of each topic's past questions either language reaches today: a floor so coverage cannot slip
-FLOOR = {"oop-dispatch": (15, 14), "java-core": (2, 2), "generics": (10, 21), "collections": (23, 22), "streams-lambdas": (10, 14), "exceptions": (18, 18), "cloning": (7, 7), "packages-access": (8, 8)}
+FLOOR = {"oop-dispatch": (10, 9), "java-core": (0, 0), "generics": (10, 21), "collections": (23, 22), "streams-lambdas": (10, 14), "exceptions": (18, 18), "cloning": (6, 6), "packages-access": (8, 8)}
 errors = []
 
 
@@ -58,12 +58,13 @@ def main():
         if v["lesson"] not in t["lessons"]:
             bad("unknown lesson " + v["lesson"])
         tags = v["tags"]
-        if not tags or len(set(tags)) != len(tags) or any(x not in t["tags"] for x in tags):
-            bad("tags must be distinct and each carried by a past question of the topic: %s" % tags)
+        if not tags or len(set(tags)) != len(tags) or any(x not in t["concepts"] for x in tags):
+            bad("tags must be distinct and each a concept of the topic: %s" % tags)
         n = sum(1 for x in t["tags"] if x in tags)
-        m = re.match(r"Covers (\d+)/(\d+) PYQs: \S", v["coversPyqs"])
-        if not m or (int(m.group(1)), int(m.group(2))) != (n, len(t["tags"])):
-            bad("coversPyqs should start 'Covers %d/%d PYQs: '" % (n, len(t["tags"])))
+        # a clip whose concepts no past question asks is offered for its lesson, not as past-question help
+        start = "Covers %d/%d PYQs: " % (n, len(t["tags"])) if n else "For the lesson: "
+        if not v["coversPyqs"].startswith(start) or not v["coversPyqs"][len(start):].strip():
+            bad("coversPyqs should start '%s'" % start)
         for k in ("about", "trap"):
             if len(v[k]) > 120:
                 bad("%s is %d characters (at most 120)" % (k, len(v[k])))

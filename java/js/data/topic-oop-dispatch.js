@@ -1090,7 +1090,135 @@ public class Main {
   M("od-p21","callback","hard","REP-SHIFT","On the stack, from bottom to top, the frames are `main`, `send()`, `onSent()`. `send()` was given a callback object. Which frame finishes **first**?",[
     ["`onSent()`","The top frame always returns first."],
     ["`send()`","It is paused until the callback returns.","Treating the callback as separate"],
-    ["`main`","The bottom frame returns last.","Reading the stack upside down"]],["Which call was made last?","A caller resumes only after its callee returns."],"The callback is the newest frame.",A(220))
+    ["`main`","The bottom frame returns last.","Reading the stack upside down"]],["Which call was made last?","A caller resumes only after its callee returns."],"The callback is the newest frame.",A(220)),
+  M("od-p22","instanceof","hard","FLIP","Here the object is a plain parent.\n"+J(`class Pet {
+    void eat() { System.out.println("eats"); }
+}
+class Parrot extends Pet {
+    void talk() { System.out.println("talks"); }
+}
+public class Main {
+    public static void main(String[] args) {
+        Pet p = new Pet();
+        p.eat();
+        /* FILL */
+    }
+}`)+"\nWhich fills print `eats` only and end normally?",[
+    ["`if (p instanceof Parrot) ((Parrot) p).talk();`","The test is false, so nothing else runs."],
+    ["`p.eat(); if (p instanceof Parrot) p.eat();`","This prints `eats` twice.","Ignoring the extra call"],
+    ["`((Parrot) p).talk();`","The object is not a `Parrot`, so it throws.","Casting without a test"],
+    ["`Pet q = p; if (q instanceof Parrot) { q.eat(); }`","The alias is the same plain `Pet`, so the test is false."]],["What is the class of the object?","A guard that is false skips the body."],"Both false guards add no output and no error, even through a second name.",A(37)),
+  M("od-p23","static-type","medium","REVERSE","`interface Lifts { default void lift() { } }` `interface Tows { default void tow() { } }` `class Crane implements Lifts, Tows { }` Which declarations of `c` allow **both** `c.lift();` and `c.tow();`?",[
+    ["`Crane c = new Crane();`","The class type has both inherited defaults."],
+    ["`var c = new Crane();`","`var` takes the static type `Crane`."],
+    ["`Lifts c = new Crane();`","`Lifts` has no `tow()`.","Looking at the object's class"],
+    ["`Tows c = new Crane();`","`Tows` has no `lift()`.","Looking at the object's class"]],["Which type must contain both names?","What type does `var` take?"],"Only a static type containing both names works.",A(39)),
+  T("SA","od-p24","abstract-class","medium","FLIP","Type the printed lines.\n"+J(`abstract class Probe {
+    abstract void zero();
+    void report() { System.out.println("probe report"); }
+}
+class DepthProbe extends Probe {
+    void zero() { }
+    @Override
+    void report() {
+        System.out.println("depth report");
+        super.report();
+    }
+}
+public class Main {
+    public static void main(String[] args) {
+        Probe p = new DepthProbe();
+        p.report();
+    }
+}`),"depth report\nprobe report",["Which body does `p.report()` choose?","Where is the `super` call placed?"],"The override prints first because `super.report()` comes second, so it prints `depth report` then `probe report`.",A(40)),
+  M("od-p25","class-wins","hard","FLIP","`interface Device { default void start() { } }` `interface Power { default void start() { } }` `abstract class Machine { }` What happens when `class Robot extends Machine implements Device, Power { }` declares no `start()`?",[
+    ["Compilation error","Two defaults now clash and the class must override."],
+    ["The first interface's default runs","Interfaces have no order of priority.","Inventing a priority"],
+    ["The second interface's default runs","Interfaces have no order of priority.","Inventing a priority"],
+    ["It compiles and `start()` does nothing","The compiler rejects the class.","Assuming a silent fallback"]],["How many sources are classes now?","How many defaults remain?"],"Without a class method, two defaults are a compile error.",A(41)),
+  T("SA","od-p26","callback","medium","FLIP","The callback line comes **first** inside `fetch`. Type the output.\n"+J(`interface Notice { void ready(String item); }
+class Kiosk {
+    private final Notice to;
+    Kiosk(Notice to) { this.to = to; }
+    void fetch(String item) {
+        to.ready(item);
+        System.out.println("fetched " + item);
+    }
+}
+public class Main {
+    public static void main(String[] args) {
+        new Kiosk(i -> System.out.println("got " + i)).fetch("map");
+    }
+}`),"got map\nfetched map",["Where does the callback sit in the method?","The caller resumes afterwards."],"The callback runs at its line, so it prints `got map` before `fetched map`.",A(42)),
+  M("od-p27","private-inner","hard","FLIP","`Ticket` is a **public** interface with `String code()`. `Hall` has a private inner class `Seat implements Ticket` and a method `Object first()` returning a `Seat`. Which lines compile outside `Hall`?",[
+    ["`Ticket t = (Ticket) new Hall().first();`","The visible interface can be named."],
+    ["`String s = ((Ticket) new Hall().first()).code();`","The cast gives a type that declares `code()`."],
+    ["`Hall.Seat t = (Hall.Seat) new Hall().first();`","The private name cannot be written.","Naming a private class"],
+    ["`String s = new Hall().first().code();`","`Object` has no `code()`.","Looking at the object"]],["Which names are visible?","What is the written return type?"],"Only visible type names may appear outside.",A(43)),
+  T("SA","od-p28","tostring","medium","FLIP","This `toString` has a parameter, so it is not an override. Type what the **second** line prints.\n"+J(`class Pin {
+    public String toString(int n) { return "pin " + n; }
+}
+public class Main {
+    public static void main(String[] args) {
+        Pin p = new Pin();
+        System.out.println(p.toString(4));
+        System.out.println(p.toString().startsWith("Pin@"));
+    }
+}`),"true",["Which `toString()` takes no argument?","What does the inherited text begin with?"],"The inherited method is still used, so the check prints `true`.",A(49)),
+  M("od-p29","final-private","hard","REVERSE","`class Pipe { private int bore = 3; final int size() { return bore; } }` `class Hose extends Pipe { }` Which lines compile?",[
+    ["`Pipe p = new Hose();`","An upcast is always legal."],
+    ["`int n = new Hose().size();`","The `final` method is inherited and callable."],
+    ["`Hose h = new Pipe();`","A parent object is not a `Hose`.","Reading the assignment backwards"],
+    ["`int n = new Hose().bore;`","The field is private to `Pipe`.","Treating private as visible"]],["Which direction is an assignment allowed?","Can `final` methods be called?"],"Calling and upcasting are fine; narrowing and private access are not.",A(50)),
+  M("od-p30","overload-override","hard","REP-SHIFT","Read the signature table.\n\n| Signature | in `Base` | in `Sub extends Base` |\n|---|---|---|\n| `run()` | declared | not declared |\n| `run(int)` | declared | declared |\n| `run(String)` | not declared | declared |\n\nThrough `Base b = new Sub();`, which statements are correct?",[
+    ["`b.run(1)` uses the body in `Sub`","`run(int)` is overridden."],
+    ["`b.run()` uses the body in `Base`","Only `Base` declares it."],
+    ["`b.run(\"x\")` does not compile","`Base` has no `run(String)`."],
+    ["`b.run(\"x\")` uses the body in `Sub`","The compiler rejects the call first.","Looking at the object's class"]],["Which signatures does `Base` list?","Which of them does `Sub` repeat?"],"Only signatures listed in `Base` can be called, and repeated ones dispatch.",A(51)),
+  M("od-p31","equals-cast","hard","BOUNDARY","The names are built with `new String`, and the body compares them with `==`.\n"+J(`class Part {
+    private String name;
+    Part(String name) { this.name = name; }
+    @Override
+    public boolean equals(Object o) {
+        if (!(o instanceof Part)) return false;
+        Part p = (Part) o;
+        return name == p.name;
+    }
+}
+public class Main {
+    public static void main(String[] args) {
+        Part a = new Part(new String("rod"));
+        Part b = new Part(new String("rod"));
+        System.out.println(a.equals(b));
+    }
+}`)+"\nWhat prints?",[
+    ["`false`","The two name strings are different objects."],
+    ["`true`","That needs `name.equals(p.name)`.","Reading `==` as equal contents"],
+    ["Compilation error","Comparing references compiles.","Mixing compile time and run time"]],["How many `rod` strings are made?","What does `==` compare?"],"Distinct string objects are unequal under `==`.",A(52)),
+  T("SA","od-p32","ctor-chain","hard","FLIP","The child writes no `super` call. Type the output.\n"+J(`class Staff {
+    private int badge;
+    private String who;
+    Staff(int badge, String who) {
+        this.badge = badge;
+        this.who = who;
+    }
+    Staff() { this(0, "guest"); }
+    void show() { System.out.print(badge + " " + who + " "); }
+}
+class Lead extends Staff {
+    private String team;
+    Lead(String team) { this.team = team; }
+    @Override
+    void show() {
+        super.show();
+        System.out.println(team);
+    }
+}
+public class Main {
+    public static void main(String[] args) {
+        new Lead("ops").show();
+    }
+}`),"0 guest ops",["Which parent constructor is inserted?","Where does that constructor send you?"],"The hidden `super()` runs `Staff()`, which chains to the defaults, so it prints `0 guest ops`.",A(53))
  ],
  remember:{
   facts:["One `new` builds one object; constructors finish from parent to child.","The static type decides what compiles and which overload; the runtime class decides which override runs.","Fields and `static` methods follow the static type.","A `final` method cannot be overridden; a `private` method is invisible to subclasses.","`toString` and `equals(Object)` must match their `Object` headers.","A class method beats an interface default; equal defaults from unrelated interfaces must be resolved by the class.","A private inner class is used outside only through a visible type."],

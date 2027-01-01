@@ -430,7 +430,39 @@ APP.registerTopic("java-core",{
     ["`m.intValue() == n`","One side is primitive, so values are compared."],
     ["`m <= n && m >= n`","Ordering operators unbox both sides."],
     ["`m == n`","Two different boxes on this JDK.","Expecting `==` to compare values"]],["Which operators force unboxing?","Plain `==` on two boxes does not."],"Only the reference comparison is false.",A(210)),
-  T("TF","jc-p12","boxing-cache","medium",null,"`Character x = 'q', y = 'q';` makes `x == y` `true`.","True",["What is the code of the letter?","Which characters are cached?"],"Characters up to 127 are shared boxes.",A(211))
+  T("TF","jc-p12","boxing-cache","medium",null,"`Character x = 'q', y = 'q';` makes `x == y` `true`.","True",["What is the code of the letter?","Which characters are cached?"],"Characters up to 127 are shared boxes.",A(211)),
+  T("SA","jc-p13","loops","hard","FLIP","A `while` loop runs inside a `do` loop. Type the output.\n"+J(`public class Main {
+    public static void main(String[] args) {
+        int m = 0;
+        do {
+            System.out.println("out");
+            while (m < 2) {
+                System.out.println("in");
+                m++;
+            }
+            m++;
+        } while (m < 4);
+    }
+}`),"out\nin\nin\nout",["The inner test comes first.","What is `m` in the second outer round?"],"In the second round the inner test is false at once, so the program prints `out`, `in`, `in`, `out`.",A(31)),
+  T("NUM","jc-p14","array-refs","medium","FLIP","The method copies the array before writing. What prints?\n"+J(`public class Main {
+    static int[] boost(int[] x) {
+        int[] y = x.clone();
+        for (int i = 0; i < y.length; i++) {
+            y[i] = y[i] * 2;
+        }
+        return y;
+    }
+    public static void main(String[] args) {
+        int[] a = {1, 3, 5};
+        int[] b = boost(a);
+        System.out.println(a[1] + b[1]);
+    }
+}`),9,["How many arrays exist now?","Which one is written to?"],"`a[1]` stays 3 and `b[1]` is 6.",A(32)),
+  M("jc-p15","activation","medium","REP-SHIFT","`main` calls `load`, `load` calls `read`, and `read` is running. No method is recursive. Which statements about the stack are true now?",[
+    ["It holds three activation records","`main`, `load` and `read` are all unfinished."],
+    ["The control link of `read` leads to the record of `load`","The link leads to the caller."],
+    ["The record of `load` has been removed","`load` is paused, not finished.","Removing a paused call"],
+    ["It holds one record, because nothing is recursive","Every call has a record.","Linking the stack to recursion only"]],["Which calls are unfinished?","Which way does a control link point?"],"All three calls are unfinished, and each record links to its caller.",A(33))
  ],
  remember:{
   facts:["`do`-`while` tests after the body.","Arguments are copied; for arrays and objects the copy is a reference.","Each unfinished call has one activation record: parameters, locals, control link, return address, return-value link.","`==` on references compares identity.","Literals are interned; boxes from -128 to 127 are shared."],

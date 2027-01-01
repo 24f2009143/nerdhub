@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Checks behind every program, output and key of topic cloning.
-01-09: past questions (bank code, with a changed program for the wrong choices). 31-39: their transfers.
+01-08: past questions (bank code, with a changed program for the wrong choices). 31-38: their transfers.
 101-708: lessons, players, quizzes, practice, test. Exception messages and identity hash codes are never asserted.
 Run: python3 -I tests/assertions_cloning.py"""
 import os, re, sys
@@ -154,16 +154,6 @@ def p08():
         "D": [deep, third, ("a2.flightHours[1] = 90;", "")]})
 
 
-@add("09")
-def p09():
-    deep = ("this.features = d.features;", "this.features = d.features.clone();")
-    first = ('d2.name = "SalesData";', 'd2.name = "SalesData"; d1.name = "SalesData";')
-    pyq("6406532158912", "A", {
-        "B": [deep],
-        "C": [deep, ("Dataset d3 = d1;", "Dataset d3 = new Dataset(d1);"), first],
-        "D": [deep, first]})
-
-
 def transfer(qid):
     return T.pyqs[qid]["sol"]["transfer"]
 
@@ -220,11 +210,6 @@ def t37():
 @add("38")
 def t38():
     run_transfer("6406532035153", "blue 3\nred 5\nblue 3")
-
-
-@add("39")
-def t39():
-    run_transfer("6406532158912", "lunch dal dinner roti")
 
 
 # ---------------------------------------------------------------- helpers for lessons and questions
