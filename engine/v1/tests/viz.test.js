@@ -57,12 +57,50 @@ test("the heap simulator: insert, undo an insert, who came last, and what is a h
   assert.throws(() => answer("heap", { order: "max-heap", heap: [1, 2, 3], insert: [4] }, "list"), /not a max-heap/);
   assert.throws(() => answer("heap", { order: "max-heap", heap: [9, 7, 5, 3, 6], last: 5 }, "before"), /cannot have been the last/);
 });
+const road = ["A to B 1", "A to C 4", "B to C 2", "C to D 1", "B to D 6"], ring = ["p and q 1", "q and r 2", "p and r 2", "r and s 3"];
+const G = (graph, edges, walk, more) => Object.assign({ graph, edges, walk }, more);
+test("the graph simulator: walks, orders, trees and paths", () => {
+  const dag = ["A to B", "A to C", "B to D", "C to D"], loop = ["A to B", "B to C", "C to A", "C to D"];
+  assert.equal(answer("graph-walk", G("directed", dag, "BFS", { from: "A", pick: "smallest" }), "order"), "A, B, C, D");
+  assert.equal(answer("graph-walk", G("directed", dag, "DFS", { from: "A", pick: "largest" }), "order"), "A, C, D, B");
+  assert.equal(answer("graph-walk", G("directed", dag, "DFS", { from: "A" }), "cross edges"), "(C,D)");
+  assert.equal(answer("graph-walk", G("directed", loop, "DFS", { from: "A" }), "edge kinds"), "E_t=3, E_b=1, E_c=0");
+  assert.equal(answer("graph-walk", G("directed", dag, "BFS", { from: "A" }), "level 2"), "D");
+  assert.equal(answer("graph-walk", G("undirected", ["1-2", "1-3", "2-4", "3-4"], "DFS", { from: "1", orders: ["1, 2, 4, 3", "1, 2, 3, 4"] }), "possible orders"), "1, 2, 4, 3");
+  assert.equal(answer("graph-walk", G("undirected", ["1-2", "1-3", "2-3"], "BFS", { from: "1", orders: ["edges 1-2, 1-3", "edges 1-2, 2-3"] }), "possible trees"), "edges 1-2, 1-3");
+  assert.equal(answer("graph-walk", G("tree", ["R has children S and T", "S has U"], "BFS tree", { orders: ["(R, U)", "(T, U)"] }), "can be an edge"), "(T, U)");
+  assert.equal(answer("graph-walk", G("directed", dag, "topological"), "how many"), 2);
+  assert.equal(answer("graph-walk", G("directed", dag, "topological", { orders: ["ABCD", "ABDC"] }), "valid orders"), "ABCD");
+  assert.equal(answer("graph-walk", G("directed", loop, "acyclic", { orders: ["A \u2192 B", "C \u2192 D"] }), "leaves no cycle"), "A \u2192 B");
+  assert.equal(answer("graph-walk", G("directed", dag.concat("B to C"), "longest path", { orders: ["ABD", "ABCD"] }), "longest"), "ABCD");
+  assert.equal(answer("graph-walk", G("directed", dag, "root vertex"), "root"), "A");
+  assert.throws(() => answer("graph-walk", G("directed", loop, "topological"), "how many"), /cycle/);
+});
+test("the graph simulator: least weight, least distance, and a test in loops", () => {
+  assert.equal(answer("graph-walk", G("undirected", ring, "Kruskal"), "weight"), 6);
+  assert.equal(answer("graph-walk", G("undirected", ring, "spanning tree"), "how many"), 2);
+  assert.equal(answer("graph-walk", G("undirected", ring, "Prim", { from: "s" }), "order"), "(r,s), (q,r), (p,q)");
+  assert.equal(answer("graph-walk", G("undirected", ring, "Prim", { from: "s", orders: ["(s,r), (r,p), (p,q)", "(p,q), (q,r), (r,s)"] }), "possible orders"), "(s,r), (r,p), (p,q)");
+  assert.equal(answer("graph-walk", { graph: "undirected", matrix: [[0, 3, 1], [3, 0, 2], [1, 2, 0]], walk: "spanning tree" }, "weight"), 3);
+  assert.equal(answer("graph-walk", G("undirected", ["a and b", "b and c", "a and c"], "spanning trees"), "how many"), 3);
+  assert.equal(answer("graph-walk", G("directed", road, "Dijkstra", { from: "A" }), "distance to D"), 4);
+  assert.equal(answer("graph-walk", G("directed", road, "Dijkstra", { from: "A" }), "dist of D after B"), 7);
+  assert.equal(answer("graph-walk", G("directed", road, "Dijkstra", { from: "A" }), "distances"), "1, 3, 4");
+  assert.equal(answer("graph-walk", G("directed", ["A to B 4", "A to C 1", "C to B -2"], "Bellman-Ford", { from: "A", order: ["A", "B", "C"], passes: "one" }), "distances"), "-1, 1");
+  assert.equal(answer("graph-walk", G("directed", ["0 to 1", "1 to 2", "0 to 2"], "M[p][i] == 1 and M[i][q] == 1", { start: "M[p][q]", given: { B: { p: 0, q: 2 } } }), "count"), 2);
+  assert.equal(answer("graph-walk", G("directed", ["0 to 1", "1 to 2", "2 to 3"], "M[i][k] == 1 and M[k][j] == 1", { start: "M[i][j]", rounds: 2, given: { a: { i: 0, j: 3 }, b: { i: 3, j: 0 } } }), "mark"), "a = 1, b = 0");
+  assert.throws(() => answer("graph-walk", G("directed", ["A to B -1"], "Dijkstra", { from: "A" }), "order"));
+  assert.throws(() => answer("graph-walk", G("undirected", ["a and b 1", "c and d 1"], "spanning tree"), "weight"), /not connected/);
+});
 test("every state draws inside its frame, in colours the theme has, with a line of words, and escapes what it is given", () => {
   const known = new Set((fs.readFileSync(path.join(ENGINE, "../../assets/css/tokens.css"), "utf8") + fs.readFileSync(path.join(ENGINE, "theme/surfaces.css"), "utf8")).match(/--nh-[\w-]+(?=\s*:)/g));
   const list = [item("sequence", S.queue, "rear of Q"), item("sequence", { start: { S: ["<b>"] }, ops: ["S.push(2)"] }, "S"), item("probing", S.probe, "table"), item("probing", S.probe, "chance of slot 1"), item("probing", { hash: "k mod 17", keys: [16, 33, 5] }, "table"), item("probing", { hash: "k mod 5", table: { 0: 14, 3: 3, 4: 9 }, orders: ["9, 14, 3", "14, 9, 3"] }, "orders"),
     item("code-run", S.code, "output"), item("code-run", { code: "s = '<b>'\nprint(s)" }, "output"), item("scan", { list: [4, 1, 3, 2], rule: "inversion" }, "how many"), item("scan", { list: [4, 1, 3, 2], rule: "L[i] > 2 * L[j]" }, "pairs"), item("scan", { list: [2, 1, 3, 5, 4], pivot: "first round" }, "pivots"),
     item("scan", { list: [2, 4, 6, 8, 10], find: 8 }, "compared"), item("merging", S.merge, "comparisons"), item("merging", { weights: { p: 1, "<b>": 1, r: 2, s: 4 } }, "lengths"), item("heap", S.heap, "list"), item("heap", { order: "max-heap", heap: [9, 7, 5, 3, 6], last: 9 }, "before"),
-    item("heap", { order: "max-heap", heap: [9, 7, 5, 3, 6] }, "could be last"), item("heap", { order: "min-heap", lists: [[1, 2, 3], [2, 1, 3]] }, "is a heap")];
+    item("heap", { order: "max-heap", heap: [9, 7, 5, 3, 6] }, "could be last"), item("heap", { order: "min-heap", lists: [[1, 2, 3], [2, 1, 3]] }, "is a heap"),
+    item("graph-walk", G("directed", road, "Dijkstra", { from: "A" }), "distance to D"), item("graph-walk", G("undirected", ring, "Kruskal", { place: { p: [20, 20], q: [300, 20], r: [160, 90], s: [160, 200] } }), "weight"),
+    item("graph-walk", G("tree", ["R has children S and T", "S has U"], "BFS tree", { orders: ["(R, U)", "(T, U)"] }), "can be an edge"), item("graph-walk", G("directed", ["A to B", "A to C", "B to D", "C to D"], "topological"), "how many"),
+    item("graph-walk", G("directed", ["0 to 1", "1 to 2"], "M[i][k] == 1 and M[k][j] == 1", { given: { a: { i: 0, j: 2 } } }), "mark")];
   assert.deepEqual([...new Set(list.map(x => x.kind))].sort(), Object.keys(kernels).sort(), "every family is drawn here");
   for (const x of list) for (const f of V.model(x, pen).frames) {
     assert.ok(f.caption.length > 5);
@@ -75,7 +113,8 @@ test("every state draws inside its frame, in colours the theme has, with a line 
 test("long labels stay in the drawing and in their boxes", () => {
   const many = Object.fromEntries("abcdefg".split("").map((k, i) => [k, [0.052, 0.071, 0.083, 0.134, 0.187, 0.212, 0.261][i]]));
   const long = "stock = {'apples': 10, 'pears': 20, 'plums': 30, 'figs': 40}\nprint(len(stock))";
-  const list = [item("code-run", { code: long }, "output"), item("merging", { weights: many, messages: 100 }, "message bits")];
+  const loop = ["K1 and K2 1", "K2 and K3 1", "K3 and K4 1", "K4 and K5 1", "K5 and K6 2", "K6 and K7 2", "K5 and K7 2"];
+  const list = [item("code-run", { code: long }, "output"), item("merging", { weights: many, messages: 100 }, "message bits"), item("graph-walk", G("undirected", loop, "Kruskal"), "how many")];
   for (const x of list) for (const f of V.model(x, pen).frames) assert.deepEqual(misfits(f.canvas.svg), [], x.kind);
   assert.deepEqual(misfits('<text x="10" y="9" fill="a" font-size="13" text-anchor="start">' + "w".repeat(45) + "</text>").length, 1);
 });

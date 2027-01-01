@@ -7,7 +7,8 @@
 //   3 steps    every value a worked step states holds in the states it covers, and first holds at the state it ends on
 //   4 fp       a fingerprint of the question, key, steps, inputs and computed states: anything that changes asks for the checks again
 // A reader exports:
-//   source(input, hay, run, inOrder) -> [what is not in the question]        hay: the question as plain text (see plain())
+//   source(input, hay, run, inOrder, { all, tight, q }) -> [what is not in the question]        hay: the question as plain text (see plain())
+//   drawn: [input fields that source() compares with the question's own picture]        optional: they are not looked for in its text
 //   claims(run, step) -> void                                                step.claim(regex, match => is it true?, optional name)
 //   judge(option text, run, ask, q) -> boolean                                optional: is this choice right? (default: it equals the answer)
 const fs = require('node:fs');
@@ -45,11 +46,13 @@ const tight = (s) => plain(s).replace(/\bkey\b/g, 'k').replace(/\s+/g, '').toLow
 
 function sourceIssues(input, q, reader, run) {
   const hay = questionText(q), all = [hay, ...(q.options || []).map(plain)].join('\n'), squeezed = tight(all), bad = [];
-  for (const v of leaves(input)) {
+  /* a field read off the question's own picture is for its reader to compare */
+  const written = Object.fromEntries(Object.entries(input).filter(([k]) => !(reader.drawn || []).includes(k)));
+  for (const v of leaves(written)) {
     const there = typeof v === 'number' ? new RegExp(word(v)).test(all) : isText(v) && (tight(v).length < 3 ? new RegExp(word(v)).test(all) : squeezed.includes(tight(v)));
     if (!there) bad.push(`"${v}" is not in the question`);
   }
-  return bad.concat(reader.source(input, hay, run, inOrder, { all, tight }));
+  return bad.concat(reader.source(input, hay, run, inOrder, { all, tight, q }));
 }
 
 /* a choice says the answer: the same number to the places it prints, or the same words */

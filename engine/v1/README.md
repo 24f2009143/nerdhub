@@ -145,7 +145,9 @@ To add a family for any subject, write two files and change nothing else:
 1. `viz/kernels/<kind>.js` registers `{version, run(input, ask)}`. `run` returns `{title, height, states, draw(state, pen), answer}`, and each state has `say` (the state in words) and `tel` (the values read under it). Compute from the inputs, throw on anything it cannot read, and raise `version` when a state changes. The bundle finds the file by itself.
 2. `tools/banks/viz/<kind>.js` reads the question and the worked steps for the build's [four checks](../../tools/banks/README.md#solutions-sidecar).
 
-A reader with `lines(run)` lists the sentences each state makes true, and `claimLines` (`tools/banks/lib/lines.js`) ties a step to its states by them: write the steps in those words. The families so far: `sequence` (stacks and queues), `probing` (hash tables), `code-run` (a short Python program), `scan` (pairs, pivots and binary search in a list), `merging` (sorted lists and Huffman codes) and `heap`.
+A reader with `lines(run)` lists the sentences each state makes true, and `claimLines` (`tools/banks/lib/lines.js`) ties a step to its states by them: write the steps in those words. The families so far: `sequence` (stacks and queues), `probing` (hash tables), `code-run` (a short Python program), `scan` (pairs, pivots and binary search in a list), `merging` (sorted lists and Huffman codes), `heap` and `graph-walk` (searches, topological orders, spanning trees, shortest paths and a test inside loops over an adjacency matrix).
+
+A graph is drawn where the question's own picture has its vertices: the entry gives the places, and the reader compares them with that picture. A reader names such fields in `drawn`, because they are not in the text.
 
 ### The question beside its working
 

@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "engine": "1.62.0",
+  "engine": "1.63.0",
   "registry": {
     "entry": {"unit":"route","probe":"entry","owner":"platform","spec":"engine/v1/README.md#starting-a-page","depends":[],"policy":"required"},
     "resume": {"unit":"route","probe":"resume","owner":"platform","spec":"engine/v1/README.md#starting-a-page","depends":[],"policy":"required"},
@@ -4049,7 +4049,7 @@
         "slips": {"state":"live","reason":"Numeric slip records is supported by this entry.","owner":"assessment","review":"2027-03-31","surface":"enabled"},
         "step-uses": {"state":"planned","reason":"undefined covers only the available units.","owner":"assessment","review":"2027-03-31","surface":"limited","ticket":"review-step-uses","due":"2027-04-30"},
         "verify": {"state":"exempt","reason":"Solution check-it field is omitted for this course.","owner":"assessment","review":"2027-03-31","surface":"hidden","approval":"optional-content"},
-        "visual": {"state":"exempt","reason":"Original solution visual is omitted for this course.","owner":"assessment","review":"2027-03-31","surface":"hidden","approval":"optional-content"},
+        "visual": {"state":"live","reason":"Pseudocode over an adjacency matrix and searches on a graph play beside their working.","owner":"assessment","review":"2027-03-31","surface":"enabled"},
         "question-figure": {"state":"live","reason":"Question or option figures is supported by this entry.","owner":"assessment","review":"2027-03-31","surface":"enabled"},
         "ledger": {"state":"live","reason":"Key Ledger proof reconciliation is supported by this entry.","owner":"assessment","review":"2027-03-31","surface":"enabled"},
         "grading": {"state":"live","reason":"Dispute and hold grading is supported by this entry.","owner":"assessment","review":"2027-03-31","surface":"enabled"},

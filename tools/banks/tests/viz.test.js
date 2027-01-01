@@ -63,6 +63,8 @@ const FAMILIES = {
     { kind: 'merging', input: { sizes: [5, 10, 15] }, ask: 'comparisons' }],
   heap: [{ type: 'MCQ', key: 1, options: ['[2, 1, 5, 9, 4]', '[1, 2, 5, 9, 4]'], stem: 'What is the min-heap `[2, 4, 5, 9]` after `insert(1)`?', sol: { steps: ['1 goes to index 4.', '1 swaps with 4 and 2. 1 is the root.', 'The list is now [1, 2, 5, 9, 4].'] } },
     { kind: 'heap', input: { order: 'min-heap', heap: [2, 4, 5, 9], insert: [1] }, ask: 'list' }],
+  'graph-walk': [{ type: 'SA', key: ['4'], stem: "In the directed graph with edges A to B 1, A to C 4, B to C 2, C to D 1 and B to D 6, run Dijkstra's algorithm from A. What is the distance to D?", sol: { steps: ['Settle A at 0. B becomes 0 + 1 = 1, C becomes 0 + 4 = 4.', 'Settle B at 1. C becomes 1 + 2 = 3, D becomes 1 + 6 = 7.', 'Settle C at 3. D becomes 3 + 1 = 4.', 'The shortest path to D is A, B, C, D, of length 4.'] } },
+    { kind: 'graph-walk', input: { graph: 'directed', edges: ['A to B 1', 'A to C 4', 'B to C 2', 'C to D 1', 'B to D 6'], walk: 'Dijkstra', from: 'A' }, ask: 'distance to D' }],
 };
 const { suggestAt } = require('../lib/viz');
 for (const [kind, [q0, e0]] of Object.entries(FAMILIES)) test(`${kind}: an invented question passes, and every changed number is refused`, () => {
@@ -75,6 +77,15 @@ for (const [kind, [q0, e0]] of Object.entries(FAMILIES)) test(`${kind}: an inven
   const walk = (o, f) => Object.keys(o).forEach((i) => (typeof o[i] === 'object' ? walk(o[i], f) : f(o, i)));
   walk(e0.input, (_, i) => { const x = e(); let n = 0; walk(x.input, (o, j) => { if (j === i && !n++) o[j] = typeof o[j] === 'number' ? o[j] + 100 : o[j] + 'x'; }); assert.notDeepEqual(verifyViz(x, q()).issues, [], i); });
   assert.ok(tried > 5);
+});
+test('a vertex is drawn where the question\'s own picture has it, or not placed at all', () => {
+  const [q0, e0] = FAMILIES['graph-walk'], q = JSON.parse(JSON.stringify(q0)), e = JSON.parse(JSON.stringify(e0)), at = { A: [20, 20], B: [120, 20], C: [120, 90], D: [220, 90] };
+  q.figure = { svg: '<svg>' + Object.entries(at).map(([v, [x, y]]) => `<circle cx="${x}" cy="${y}" r="12"/><text x="${x}" y="${y + 4}">${v}</text>`).join('') + '</svg>' };
+  e.input.place = at;
+  e.at = suggestAt(e, q).at;
+  assert.deepEqual(verifyViz(e, q).issues, []);
+  e.input.place = { ...at, D: [220, 91] };
+  assert.match(verifyViz(e, q).issues.join(), /not where the question's picture has them/);
 });
 test('the last step plays the run out, and has to hold where the run ends', () => {
   const [q0, e0] = FAMILIES['code-run'], q = JSON.parse(JSON.stringify(q0)), e = JSON.parse(JSON.stringify(e0));

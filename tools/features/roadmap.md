@@ -15,7 +15,7 @@ Generated from the manifest. Each row counts explicit decisions across both targ
 | stats1-et | 189 | 7 | 126 |
 | math1-et | 187 | 9 | 126 |
 | stats2-et | 188 | 7 | 127 |
-| ct-et | 185 | 8 | 129 |
+| ct-et | 186 | 8 | 128 |
 | dbms-et | 189 | 7 | 126 |
 | python-et | 184 | 7 | 131 |
 | tds-et | 186 | 7 | 129 |
