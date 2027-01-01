@@ -40,6 +40,11 @@
 .dg thead th { border-top: 0; font-weight: 600; color: var(--nh-ink-2); }
 .dg tbody th { min-width: 130px; font-weight: 580; }
 .dg .dg-note { margin-top: 14px; padding-left: 14px; border-left: 3px solid var(--nh-line-2); font-size: .92rem; color: var(--nh-ink-2); }
+.dg-said { max-width: 72ch; margin-top: 18px; padding: 14px 18px 16px; border-radius: var(--nh-radius-sm); background: var(--nh-card); box-shadow: var(--nh-shadow); }
+.dg-said.dg-students { background: var(--nh-well); box-shadow: none; }
+.dg .dg-who { margin-bottom: 4px; font-size: .84rem; font-weight: 600; color: var(--nh-ink-2); }
+.dg-said ul { margin-top: 0; }
+.dg .dg-said + p { margin-top: 18px; }
 .dg blockquote { margin: 14px 0 0; padding: 14px 18px; border-radius: var(--nh-radius-sm); background: var(--nh-well); max-width: 68ch; }
 .dg main a.dg-go { display: inline-flex; align-items: center; min-height: 46px; margin-top: 16px; padding: 10px 18px; border-radius: var(--nh-radius-sm); background: var(--nh-cta); color: var(--nh-cta-ink); font-weight: 600; text-decoration: none; }
 .dg-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin-top: 18px; padding: clamp(16px, 4vw, 24px); border-radius: var(--nh-radius); background: var(--nh-card); box-shadow: var(--nh-shadow); }

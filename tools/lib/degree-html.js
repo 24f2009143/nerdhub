@@ -16,5 +16,8 @@ function src(key, text) {
 }
 const stats = list => `<dl class="dg-stats">${list.map(([v, l]) => `<div><dt>${l}</dt><dd>${v}</dd></div>`).join("")}</dl>`;
 const note = html => `<p class="dg-note">${html}</p>`;
+/** who is speaking. An office on the record, or students whose names and words we left out. The label is part of the text, so it survives without styles. */
+const said = (kind, usual) => (html, label = usual) => `<div class="dg-said dg-${kind}"><p class="dg-who">${label}</p>${html}</div>`;
+const official = said("official", "Official IITM statement"), students = said("students", "Student reports, names removed");
 const go = (href, label) => `<p><a class="dg-go" href="${href}">${label} →</a></p>`;
-module.exports = { esc, plain, table, src, stats, note, go };
+module.exports = { esc, plain, table, src, stats, note, official, students, go };

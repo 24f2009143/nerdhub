@@ -305,6 +305,12 @@ test("docs ownership passes and releaseErrors blocks skipped rows and unsigned t
   assert.match(errs.join("\n"), /missing or invalid signed release evidence/);
 });
 
+test("the engine, the feature manifest and its receipt name one version", () => {
+  const read = f => require("node:fs").readFileSync(require("node:path").resolve(__dirname, "../..", f), "utf8");
+  const version = read("engine/v1/boot.js").match(/const VERSION = "(\d+\.\d+\.\d+)"/)[1];
+  for (const name of ["manifest", "receipt"]) assert.equal(JSON.parse(read("tools/features/" + name + ".json")).engine, version, name);
+});
+
 test("the home page totals are the catalog's question counts", () => {
   const { all } = require("../lib/catalog"), page = require("node:fs").readFileSync(require("node:path").join(__dirname, "../../dashboard.js"), "utf8");
   const rows = [...page.matchAll(/\{ slug: "([^"]+)"[^}]*?total: (\d+) \}/g)];

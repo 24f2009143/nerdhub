@@ -1,6 +1,6 @@
 "use strict";
 /* Getting in, what the degree is worth on paper, how you leave, and how hard it is. */
-const { table, src, stats, note, go } = require("../lib/degree-html");
+const { table, src, stats, note, official, students, go } = require("../lib/degree-html");
 const { DONE, DERIVED: D, DATES, FEES, inr, pct } = require("./facts");
 const big = n => n.toLocaleString("en-IN");
 
@@ -11,13 +11,13 @@ module.exports = [
   h1: "IIT Madras BS admission 2027: with or without JEE",
   desc: "Apply for the January 2027 term by 29 January 2027. Eligibility, Qualifier cutoffs, the JEE Advanced route, direct diploma entry, fee and documents.",
   answer: `<p><strong>You do not need JEE. Anyone who has passed Class 12 can apply, in any stream and at any age, and qualify through four weeks of coursework and one exam. The last date for the January 2027 term is 29 January 2027</strong> ${src("admissions")}.</p>
-<p>If you are eligible to write JEE Advanced, you can skip the Qualifier and start the Foundation level directly.</p>`,
+<p>If you were eligible for the most recent JEE Advanced, you can skip the Qualifier and start the Foundation level directly.</p>`,
   body: `<h2>Who can apply?</h2>
 <ul><li>You have passed Class 12 or an accepted equivalent, such as a three-year AICTE diploma.</li><li>Or you have written your Class 11 final exam. You can qualify now and join after Class 12.</li><li>You studied Maths and English in Class 10.</li></ul>
 <p>Commerce, arts and PCB students can apply. There is no age limit and no minimum Class 12 percentage on the admissions page.</p>
 <h2>Three ways in</h2>
 ${table("Entry routes", ["Route", "You need", "Exam", "You start at"], [
-    ["Regular", "Class 12, or Class 11 finals", "Qualifier after four weeks", "Foundation"], ["JEE", "Eligible to appear for JEE Advanced", "None", "Foundation"], ["Direct to Diploma", "Two years of any UG degree", "Separate diploma entrance exam", "Diploma. You leave with one or both"]])}
+    ["Regular", "Class 12, or Class 11 finals", "Qualifier after four weeks", "Foundation"], ["JEE", "Eligible to appear for the most recent JEE Advanced", "None", "Foundation"], ["Direct to Diploma", "Two years of any UG degree", "Separate diploma entrance exam", "Diploma. You leave with one or both"]])}
 <h2>Qualifier or JEE: which is harder?</h2>
 <p>They test different things. JEE ranks you against others for a seat. The Qualifier has a fixed pass mark and no seat limit. IITM reports ${big(DONE.applied)} applications and ${big(DONE.qualified)} qualified students up to January 2026, or ${pct(DONE.qualified, DONE.applied)} ${src("report26")}. Many applicants never reach the exam, so this is not the pass rate of people who wrote it.</p>
 <p>Getting in is the easy part. <a href="/iitm-bs/difficulty/">Finishing is harder</a>.</p>
@@ -25,64 +25,77 @@ ${table("Entry routes", ["Route", "You need", "Exam", "You start at"], [
 ${table("What you need in the regular route", ["Category", "Assignment average, each course", "Exam, each course", "Exam average"], [["General", "40%", "40%", "50%"], ["OBC-NCL / EWS", "35%", "35%", "45%"], ["SC / ST / PwD", "30%", "30%", "40%"]])}
 <p>The four courses are English, Maths 1, Statistics 1 and Computational Thinking. The exam lasts four hours at a centre. For your first attempt, the assignment average uses the first two weeks ${src("handbook")}. Check your marks in the <a href="/qualifier/">Qualifier calculator</a> and read its note on which weeks count.</p>
 <h2>How the JEE route works</h2>
-<p>Apply in the same form, say yes to JEE Advanced eligibility and upload proof. You still pay the application fee. If the proof is not accepted, you move to the regular route. The handbook says the eligibility lasts three terms after the list is released. The admissions page mentions only the most recent JEE Advanced, so ask support if yours is older.</p>
+<p>Apply in the same form, say yes to JEE Advanced eligibility and upload proof. You still pay the application fee. If the proof is not accepted, you move to the regular route. Only the most recent JEE Advanced counts ${src("admissions")}. The handbook puts it as three terms after that year’s list is released. So an older year does not work, and you take the Qualifier instead.</p>
 <h2>What it costs to apply</h2>
 ${table("Application fee", ["Group", "First attempt", "Second attempt, same term"], [["General / OBC", "₹4,000", "₹2,000"], ["SC / ST or PwD", "₹2,000", "₹1,000"], ["SC / ST and PwD", "₹1,000", "₹500"]])}
 <p>The fee is not refunded if you miss or fail the exam. There is no limit on attempts, but a fresh term means a fresh fee.</p>
 <h2>Documents</h2>
 <ul><li>Photo, 50–150 KB, and signature, 4–150 KB, in JPG.</li><li>A government photo ID.</li><li>OBC-NCL, EWS, SC or ST certificate if you claim it, and a disability certificate for PwD.</li><li>JEE Advanced proof for the JEE route.</li><li>A medical certificate after you join. IITM sends the form to your student email. Without it you cannot get a bonafide certificate or placement support.</li></ul>
 <h2>After you qualify</h2>
-<p>Your result is valid for three terms. Class 12 students count three terms from passing Class 12. If you pass on the first attempt you can continue in the same term, and your Qualifier score becomes your Quiz 1 score. So a strong Qualifier saves work later.</p>`,
+<p>If you had passed or written Class 12 when you qualified, your result is valid for three terms, or one year. If you had yet to write your Class 12 boards, it is valid for six terms, or two years ${src("admissions")}. If you pass on the first attempt you can continue in the same term, and your Qualifier score becomes your Quiz 1 score. So a strong Qualifier saves work later.</p>`,
   faq: [
     ["Can I get into IIT Madras BS without JEE?", "Yes. The regular route uses the Qualifier and needs no JEE score."],
     ["What is the last date to apply for the IIT Madras BS in 2027?", "29 January 2027 for the January 2027 term. Applications open again for the May and September terms."],
     ["Is Maths compulsory in Class 12?", "No. IITM expects Maths and English in Class 10. You will study Maths 1 from week one, so revise functions and graphs first."],
-    ["Can a Class 11 or 12 student apply?", "Yes, once you have written your Class 11 finals. You join after you pass Class 12."],
+    ["Can a Class 11 or 12 student apply?", "Yes, once you have written your Class 11 finals. You join after you pass Class 12, and your Qualifier result stays valid for six terms."],
     ["Is there an age limit?", "No. IITM’s January 2026 report lists active students from the 15–19 group up to the 85–89 group."],
     ["What if I fail the Qualifier?", "You can take a second attempt in the same term if you were eligible for the first. After that you can apply again in a later term."],
-    ["Does a JEE Main score get me in?", "Only if it made you eligible to appear for JEE Advanced. The score alone is not a route."]
+    ["Does a JEE Main score get me in?", "Only if it made you eligible to appear for the most recent JEE Advanced. The score alone is not a route."]
   ],
   next: [["/qualifier/", "Check the Qualifier cutoffs", "Free calculator"], ["/math1/et/", "Start with Maths 1", "Real questions with solutions"], ["/stats1/formula-sheet/", "Learn Stats 1 formulas", "Free sheet"]],
   related: ["fees/", "scholarships/", "difficulty/", "which-degree/"]
 },
 {
   slug: "recognition/", name: "Is it valid?", hint: "UGC, UPSC, government jobs, online tag",
-  title: "Is IITM BS degree valid? UGC, UPSC & government jobs",
+  title: "Is IITM BS degree valid? UGC, UPSC, SSC, bank & govt jobs",
   h1: "Is the IIT Madras BS degree valid and UGC recognised?",
-  desc: "IIT degrees come from an Act of Parliament, not UGC approval. What that means for GATE, UPSC, government jobs, PSUs and master’s admissions.",
+  desc: "Valid by Act of Parliament. Exact wording from the 2026 UPSC, SSC, bank PO and CDS notices, what the certificate says, and which IITs refuse it.",
   answer: `<p><strong>Yes, it is a valid degree. IIT Madras can grant degrees under the Institutes of Technology Act, 1961. The UGC Act also recognises degrees from institutions empowered by Parliament, so an IIT does not need separate UGC approval to award one.</strong></p>
-<p>A valid degree does not meet every job notice. Some ask for a BE or BTech, a named subject or regular mode. Check the notice each time.</p>`,
+<p>It meets the wording of the UPSC Civil Services, SSC graduate and bank PO notices of 2026. It does not meet notices that ask for a BE or BTech, and a few IITs do not take it for an MTech.</p>`,
   body: `<h2>The law in two lines</h2>
 <ul><li>Section 6 of the ${src("iitact")} gives each IIT the power to hold exams and grant degrees.</li><li>Section 22 of the ${src("ugcact")} lets three kinds of institution grant degrees: universities made by law, deemed universities, and institutions specially empowered by an Act of Parliament. IITs are the third kind.</li></ul>
+${official(`<p>IIT Madras put this in writing on 10 June 2021. Its dean’s letter says the degree is official and recognised, through the powers the Government of India gave the institute by an Act of Parliament ${src("dean21")}.</p>`)}
 <p>So “Is it UGC approved?” is the wrong question for any IIT degree. Ask instead: “Does this exam or employer accept this degree, in this mode?”</p>
 <h2>Where is it accepted?</h2>
-${table("What official pages say", ["Use", "Position", "What to check"], [
-    ["GATE", "Yes. Any UG degree from the third year, or any completed government-approved degree", "The paper you choose"],
-    ["IIT Madras master’s", "Yes, with conditions", "GATE, CGPA and the department’s page"],
-    ["Other IITs", "Varies by institute and department", "Ask in writing before you pay"],
-    ["UPSC and state services", "The commission decides from its own notice", "The clause on educational qualification"],
-    ["Bank and SSC posts", "The recruiter decides", "“Any graduate” or a named subject"],
-    ["PSU engineer posts", "Often need a BE or BTech in a named branch", "The branch list"],
-    ["Private companies", "Each company decides", "Whether it asks for full-time education"],
-    ["Universities abroad", "Each university decides", "Whether it wants a four-year degree"]])}
-<p>GATE’s rule is on the ${src("gate", "GATE 2027 page")}. We could not open the official UPSC notice while checking this page, so we do not quote its rule. Coaching sites that say “valid for UPSC” rarely link to it either.</p>
+${table("What the 2026 and 2027 notices say", ["Exam or use", "The rule in the notice", "Does the BS fit?"], [
+    ["UPSC Civil Services 2026", "A degree from a university, or an institution set up by an Act of Parliament, or an equivalent", "Yes. Any subject, and final-year students can write"],
+    ["SSC CGL 2026", "A bachelor’s degree from a recognised university, or equivalent. Distance degrees need UGC approval", "Yes on the degree. See the distance clause below"],
+    ["SSC Statistical Investigator, Grade II", "A bachelor’s degree in a listed subject. Data Science is on the list", "Yes, by name"],
+    ["Bank PO (IBPS) 2026", "A degree in any discipline from a university recognised by the Government of India, or equivalent", "Yes"],
+    ["CDS I 2027, Army and OTA", "A degree of a recognised university, or equivalent", "Yes"],
+    ["CDS I 2027, Navy", "An engineering degree, or a BSc with Physics as a core or elective subject", "No. There is no Physics in Data Science"],
+    ["CDS I 2027, Air Force", "A recognised degree with Physics and Maths in Class 12, or a BE", "Yes, if you had both in Class 12"],
+    ["UPSC Engineering Services 2027", "An engineering degree", "No"],
+    ["PSU engineer posts through GATE", "A BE or BTech in a named branch", "No, where BE or BTech is the only degree named"],
+    ["GATE 2027", "Third year or later of any UG degree, or a completed government-approved degree", "Yes"]])}
+<p>Read for yourself: ${src("upsc26")}, ${src("ssc26")}, ${src("ibps26")}, ${src("cds27")}, ${src("ese27")} and ${src("gate")}.</p>
+<h2>Is it valid for UPSC?</h2>
+<p>Yes, on the words of the notice. The 2026 Civil Services notice accepts a graduate degree of “educational institutions established by an Act of Parliament” ${src("upsc26")}. IIT Madras is one. The clause has no condition about online study, subject or marks. Final-year students can write the Preliminary exam, and those who clear the Main must upload proof of the degree within 15 days of its result. A provisional certificate counts.</p>
+<h2>What about SSC and the distance clause?</h2>
+<p>SSC accepts a degree earned by open and distance learning from an institute of national importance, if the Distance Education Bureau of UGC approved it for your years ${src("ssc26")}. You would show that approval at document verification. IITM’s certificate does not call the degree distance or online, and its letters rest on the IIT Act, not on that bureau.</p>
+<p>So the risk is small but real: an officer may ask for an approval letter that IITM’s own letters do not mention. Carry the dean’s letter and the IIT Act, and get a bonafide letter before verification day.</p>
+${students(`<ul><li>In 2026, students reported that Cabinet Secretariat and NIC Scientist-B posts took the GATE Data Science paper but asked for a BE, BTech or MSc. A good GATE rank did not help, because the BS was not on the list.</li></ul>`)}
 <h2>Do IITs accept it for an MTech?</h2>
-<p>Some rules are written clearly. IIT Hyderabad lists a four-year BS with first class among its MTech qualifications ${src("iith")}. Its exemption from GATE names BTech graduates of IITs and BS graduates of IISc, so do not assume it covers you. IIT Kanpur lets a four-year BTech or BS from an IIT skip GATE at a high CPI ${src("iitk")}, but the page does not say whether an online BS counts, and departments can add conditions.</p>
-<p>Write to the department before you apply. Use this message:</p>
-<blockquote>I am completing the four-year BS in Data Science and Applications awarded by IIT Madras. Classes are online and exams are held in person. Does this meet the qualifying degree requirement for [programme] in [year]? Please confirm by email.</blockquote>
+<p>Some do, and some do not. IISc, IIT Bombay’s computer science department and IIT Hyderabad list a four-year BS. IIT Delhi’s 2026–27 prospectus asks for four years “in person”, so this degree does not fit ${src("iitd26")}. The full list, with dates, is in the <a href="/iitm-bs/masters/">master’s guide</a>.</p>
+${official(`<p>On 20 September 2024 the Ministry of Education wrote to the directors of all centrally funded technical institutes. It asked them to examine treating four-year BS degrees as eligible wherever a three-year BSc with a two-year MSc had been accepted ${src("moe24")}. It is a request. Each institute still decides.</p>`, "Official statement, Ministry of Education")}
 <h2>Does the certificate say “online”?</h2>
-<p>IITM publishes sample certificates on its ${src("academics", "academics page")}. Look at the newest one instead of trusting a screenshot. Whatever it shows, answer truthfully when a form asks how you studied. Hiding the mode can cost you the offer.</p>
+<p><strong>No.</strong> The ${src("certbs", "sample BS certificate")} reads: “Indian Institute of Technology Madras hereby confers the degree of Bachelor of Science (B.S.) in Data Science and Applications”. It carries a photo and a QR code, with lines for the Registrar, the Director and the Chairman of the Board of Governors. The ${src("certbsc", "BSc certificate")} has the same form, for Programming and Data Science. Neither has the word “online” or “distance”.</p>
+<p>The ${src("certfound", "Foundation certificate")} is different. It comes from the Centre for Outreach and Digital Education.</p>
+<p>When a form asks how you studied, answer truthfully. Hiding the mode can cost you the offer.</p>
+<h2>Regular, distance or online: what do I tick?</h2>
+<p>If the form has “online”, tick it. Many forms have only “regular” and “distance”, and no official ruling covers that case. IIT Roorkee called the degree distance learning in an email of May 2025. Students in Germany report that it was filed there as part-time distance study. The safe way is to tick the closest box and add one line: classes online, exams in person, degree awarded by IIT Madras under the IIT Act.</p>
 <h2>BSc or BS: does it matter?</h2>
 <p>Yes. The BSc is a three-year degree with 114 credits. The BS takes at least four years and 142 credits. Programmes that ask for a four-year bachelor’s degree will usually want the BS.</p>
 <h2>What to do if someone rejects it</h2>
 <ol><li>Ask for the exact clause they used.</li><li>Get a bonafide letter and transcript from the programme office.</li><li>Send both Acts above with your reply.</li><li>Tell the programme office so it can write to the institution.</li></ol>`,
   faq: [
-    ["Is the IITM BS degree UGC approved?", "IITs grant degrees under an Act of Parliament, which the UGC Act recognises. They do not need UGC to approve each degree."],
-    ["Is the IIT Madras online degree valid for UPSC?", "UPSC decides from the rule in its yearly notice. Read the educational qualification clause and ask UPSC in writing if your case is unclear. We could not open the official notice to quote it."],
-    ["Is it valid for government jobs?", "Posts open to any graduate are the best match. Posts that name BE, BTech or another subject may not accept it. The notice decides."],
-    ["Is it valid abroad?", "Graduates report joining universities in the US, UK, Germany, Canada, Singapore and Australia. Each university makes its own decision."],
+    ["Is the IITM BS degree UGC approved?", "It does not need to be. IITs grant degrees under an Act of Parliament, which section 22 of the UGC Act recognises."],
+    ["Is the IIT Madras online degree valid for UPSC?", "Yes. The Civil Services 2026 notice accepts a graduate degree from an institution established by an Act of Parliament, which IIT Madras is. It sets no condition on subject or study mode."],
+    ["Is it valid for government jobs?", "It fits posts open to any graduate, such as most SSC CGL posts and bank PO. SSC’s Statistical Investigator post lists Data Science by name. It does not fit posts that name only BE or BTech."],
+    ["Is it valid abroad?", "Graduates have joined universities in the US, UK, Germany, Canada, Singapore and Australia. Each university makes its own decision."],
+    ["Does the IITM BS certificate mention online?", "No. The sample BS and BSc certificates name the degree and IIT Madras, with no word about online or distance study."],
     ["Is it AICTE approved?", "AICTE approval applies to colleges it regulates. An IIT grants degrees under its own Act."],
-    ["Is it a distance degree?", "IITM describes online classes with in-person exams. Some forms have only “regular” and “distance”. Ask the institution which to choose and keep the reply."]
+    ["Is it a distance degree?", "IITM describes online classes with in-person exams, and the certificate does not say distance. IIT Roorkee called it distance learning in a 2025 email, so explain the mode in one line on any form that offers only “regular” and “distance”."]
   ],
   next: [["/iitm-bs/masters/", "Check master’s routes", "GATE, MS, MBA, abroad"], ["/tools/cgpa/", "Check your CGPA", "8.0 opens more routes"], ["/iitm-bs/exit-certificates/", "See certificate dates", "Before a deadline"]],
   related: ["masters/", "exit-certificates/", "vs-btech/", "standalone-or-dual/"]
@@ -97,12 +110,14 @@ ${table("What official pages say", ["Use", "Position", "What to check"], [
   body: `<h2>Every exit</h2>
 ${table("What you leave with", ["Exit", "Credits", "Least time", "Alumni of IIT Madras?"], [
     ["Foundation certificate", 32, "2 terms", "No"], ["One diploma", 59, "No fixed minimum", "No"], ["Both diplomas", 86, "No fixed minimum", "No"], ["BSc in Programming and Data Science", 114, "9 terms, 3 years", "Yes"], ["BS in Data Science and Applications", 142, "12 terms, 4 years", "Yes"], ["Online PG Diploma", 162, "After the BS", "Yes"], ["Online MTech", 182, "After the PG Diploma", "Yes"]])}
-<p>The Foundation certificate comes from CODE, IITM’s outreach centre. There is also an Advanced Certificate if you finish a diploma’s theory courses but not its projects.</p>
+<p>The Foundation certificate comes from CODE, IITM’s outreach centre. There is also an Advanced Certificate if you finish a diploma’s theory courses but not its projects. Diplomas and degrees carry the name of IIT Madras, and none of them says “online”. You can see the ${src("certbs", "BS")} and ${src("certbsc", "BSc")} samples.</p>
 <h2>Is a diploma worth stopping at?</h2>
 <p>A diploma is not a bachelor’s degree. It can support a career you already have. It will not meet a rule that asks for a graduate. If you do not hold another degree, aim for the BSc at least.</p>
 <h2>2027 certificate dates</h2>
 ${table("Original certificates, tentative", ["Exit form opens", "Exit form closes", "Senate meets", "Certificate by"], [["18 Nov 2026", "25 Jan 2027", "26 Feb 2027", "31 May 2027"], ["22 Mar 2027", "30 Apr 2027", "11 Jun 2027", "14 Sep 2027"], ["19 Jun 2027", "14 Jul 2027", "20 Aug 2027", "24 Nov 2027"]])}
 <p>Count backwards from any admission or visa date. Finishing your last exam in January 2027 does not put an original certificate in your hands before May.</p>
+<h2>What if I need proof sooner?</h2>
+<p>Since January 2026 IITM gives a credit completion letter when you finish a level. It is signed by the programme’s coordinators. After you file the exit form, you can also ask for a provisional certificate signed by IIT Madras’s academic section, by writing to academic.documents@study.iitm.ac.in ${src("handbook")}. Use that one for a master’s admission or a job, because it comes from the institute and not only the programme.</p>
 <h2>What happens when you exit?</h2>
 <ul><li>You fill in the exit form and choose the level.</li><li>BSc and BS students pay ${inr(FEES.alumni)} for alumni membership before the original certificate.</li><li>The alumni card supports campus entry, guest house booking and library membership.</li><li>Once you take the original BS certificate, you cannot use the online PG Diploma upgrade. Decide first.</li></ul>
 <h2>How long do I have?</h2>
@@ -110,14 +125,16 @@ ${table("Original certificates, tentative", ["Exit form opens", "Exit form close
 <h2>Who has finished so far?</h2>
 <p>${DONE.bs} students had completed the BS and ${big(DONE.bsc)} had reached the BSc by September 2025 ${src("report26")}.</p>
 <h2>Convocation</h2>
-<p>Certificates have been given at the Paradox festival on campus. In 2022, 101 students received provisional diploma certificates there. The group invited can change, so wait for your own email before you book tickets.</p>`,
+<p>Certificates have been given at the Paradox festival on campus. In 2022, 101 students received provisional diploma certificates there. The group invited can change, so wait for your own email before you book tickets.</p>
+<h2>Can I come back after I exit?</h2>
+<p>Yes, if you hold an original diploma or BSc and have time left. You write final exams in set subjects first: MAD 2 and PDSA after the programming diploma, MLT and MLP after the data science diploma, all four after both, and deep learning, AI, software engineering and software testing after the BSc ${src("handbook")}. The exams cost ₹5,000 together, or half for SC, ST and PwD. Score under 50% in one and that course is added to your load. You keep your roll number, and the years away do not count towards your limit. Students who were removed cannot return this way.</p>`,
   faq: [
     ["Can I complete the IITM BS in 3 years?", "No. The BS certificate needs at least 12 terms, which is four years. The BSc needs at least nine terms, or three years."],
     ["Can I finish the degree in 2 or 2.5 years?", "No. Extra courses do not shorten the nine-term minimum for the BSc."],
     ["What do I get after one year?", "A Foundation certificate if you have passed all eight courses. Fast students may be into their diploma by then."],
     ["Do diploma holders become IIT Madras alumni?", "No. Alumni status starts at the BSc."],
-    ["How long does the certificate take?", "About three months after the Senate meets, by IITM’s own tentative dates. Ask for a provisional certificate or bonafide letter if you need proof sooner."],
-    ["Can I return after I exit?", "The handbook has a re-entry section. Conditions depend on the level you left and the time that has passed, so write to support first."]
+    ["How long does the certificate take?", "About three months after the Senate meets, by IITM’s own tentative dates. You can get a credit completion letter or a provisional certificate sooner."],
+    ["Can I return after I exit?", "Yes, with an original diploma or BSc and time left in your limit. You sit final exams in two to four set subjects, for ₹5,000 in all."]
   ],
   next: [["/tools/cgpa/", "Check your diploma CGPA", "You need 6.0 to enter the degree"], ["/iitm-bs/dates/", "Put exam dates in your calendar", "2027 terms"], ["/mlp/et/", "Prepare for MLP", "Diploma past papers"]],
   related: ["difficulty/", "fees/", "masters/", "recognition/"]
@@ -144,13 +161,13 @@ ${note("Do not leave a project for a milestone term. If you fail it, no term is 
 <h2>What is the passing mark?</h2>
 <p>A total of 40 or more passes: E from 40, D from 50, C from 60, B from 70, A from 80 and S from 90. Some IITM web pages still say 50. The handbook and grading document say 40. Many courses also have their own conditions, such as a minimum in the OPPE. Look up yours in the <a href="/tools/passing-marks/">passing marks tool</a>.</p>
 <h2>What makes people stop?</h2>
-<p>IITM does not publish reasons. The rules show where the pressure is: eight theory courses before anything feels like a career, in-person exams that do not move, projects with vivas, and no one who notices when you go quiet.</p>
+<p>The rules show where the pressure is: eight theory courses before anything feels like a career, in-person exams that do not move, projects with vivas, and no one who notices when you go quiet. The numbers agree. Of students with enough time, only ${pct(DONE.foundation, D.couldFoundation)} had finished the Foundation level, so the first eight courses are where most people stop or stall.</p>
 <h2>How to be in the group that finishes</h2>
 <ol><li>Take two or three courses in your first term, not four, unless you study full time.</li><li>Pass Maths 1 and Statistics 1 first. Later courses lean on them.</li><li>Attend Quiz 1. A zero cannot be made up.</li><li>Solve past papers from week six, not week eleven.</li><li>After Quiz 2, work out the End Term mark you need and give your hours to the course that needs them most.</li></ol>
 ${go("/tools/end-term/", "Find the End Term mark you need")}`,
   faq: [
     ["Is the IITM BS degree tough?", "Each course is manageable. Finishing 30 or more of them over years is the hard part. About 6% of students with enough time had reached the BSc by September 2025."],
-    ["What is the pass percentage?", "IITM does not publish a pass rate for each course. Its programme report gives completions by level, which we use here."],
+    ["What is the pass percentage?", "By level, about 37% of students with enough time had finished the Foundation, 6% the BSc and under 5% the BS by September 2025. Pass rates for single courses are not published."],
     ["Can I be removed from the IITM BS degree?", "Yes. You can be removed if you miss a milestone, such as four Foundation courses within four terms."],
     ["Can I take a break?", "You may skip up to two terms in a row, for ₹1,000 a term. Those terms still count towards your milestones."],
     ["Can an average or commerce student do it?", "Yes, with time. Start with Class 10 and 11 algebra, functions and graphs before Maths 1."],
@@ -173,7 +190,7 @@ ${table("Programming quiz days", ["Term", "First set", "Second set"], [["January
 <p>Each course tells you which day is yours. Practise in the <a href="/oppe/">OPPE room</a> first.</p>
 <h2>Other dates that matter</h2>
 ${table("2027 deadlines", ["What", "Date"], [["January 2027 Qualifier applications close", "29 January 2027"], ["Qualifier week 1 starts", "5 February 2027"], ["Qualifier exam, first attempt", "14 March 2027"], ["Exit form for the February Senate closes", "25 January 2027"], ["GATE 2027", "6, 7, 13, 14, 20 and 21 February 2027"], ["GATE 2027 results", "19 March 2027"]])}
-<p>The Qualifier week and exam dates are printed on the Electronic Systems site and match the handbook’s term start and Quiz 1 for January 2027. Confirm yours in the application portal. GATE dates are from the ${src("gatedates", "official GATE 2027 page")} and can change. Registration for GATE 2027 has closed.</p>
+<p>The Qualifier week and exam dates are printed on the Electronic Systems site and match the handbook’s term start and Quiz 1 for January 2027. GATE dates are from the ${src("gatedates", "official GATE 2027 page")} and can change. Registration for GATE 2027 has closed.</p>
 <h2>If your college exam falls on the same day</h2>
 <p>IITM does not move an exam for one student. There is no make-up quiz. If you are eligible but miss the End Term, you can take a make-up in the next term for ₹1,000 or ₹2,000. Compare calendars before you register, and take fewer courses in a clash term.</p>
 <h2>Exam cities</h2>

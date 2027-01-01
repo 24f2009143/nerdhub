@@ -41,14 +41,14 @@ ${ld.map(json).join("\n")}
 <main id="main">
 <p class="dg-crumb">${p.slug ? `<a href="/iitm-bs/">IITM BS guides</a> / ${p.name}` : "IIT Madras BS degree"}</p>
 <h1>${p.h1}</h1>
-<p class="dg-date">Checked against IIT Madras documents on <time datetime="${F.REVIEWED}">${F.REVIEWED_TEXT}</time> · Independent, not run by IIT Madras</p>
+<p class="dg-date">Checked against official documents on <time datetime="${F.REVIEWED}">${F.REVIEWED_TEXT}</time> · Independent, not run by IIT Madras</p>
 <section class="dg-answer" aria-label="Short answer"><h2>${p.answerTitle || "Short answer"}</h2>${p.answer}</section>
 ${toc ? `<nav class="dg-toc" aria-label="On this page"><ul>${toc}</ul></nav>` : ""}
 <article>${body}</article>
 <section><h2 id="questions">${p.faqTitle || "Common questions"}</h2>${p.faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${a}</p></details>`).join("")}</section>
 <section class="dg-next"><h2 id="next">${p.nextTitle || "Do this next"}</h2><ul>${p.next.map(([href, t, hint]) => `<li><a href="${href}">${t}</a><span>${hint}</span></li>`).join("")}</ul></section>
 <section class="dg-related"><h2 id="related">${p.relatedTitle || "Related guides"}</h2><ul>${related}</ul></section>
-<section class="dg-sources"><h2 id="sources">${p.sourcesTitle || "Sources"}</h2><ol>${used.map(k => `<li><a href="${F.SOURCES[k][1]}" rel="noopener">${F.SOURCES[k][0]}</a></li>`).join("")}</ol><p>Rules and fees change between terms. The newest official notice wins over this page. Found a mistake? <a href="/contact.html">Tell us</a>.</p></section>
+<section class="dg-sources"><h2 id="sources">${p.sourcesTitle || "Sources"}</h2><ol>${used.map(k => `<li><a href="${F.SOURCES[k][1]}" rel="noopener">${F.SOURCES[k][0]}</a></li>`).join("")}</ol><p>Rules and fees change between terms. The newest official notice wins over this page. Found a mistake? <a href="/contact.html">Tell us</a>. Representatives of IIT Madras, IIC or any institute named here can ask for a correction or removal at <a href="mailto:support@nerdhub.tech?subject=${encodeURIComponent("IITM BS guide: " + url(p.slug))}">support@nerdhub.tech</a>.</p></section>
 </main>
 <footer class="dg-foot"><span>NerdHub · Independent of IIT Madras</span><a href="/iitm-bs/">IITM BS guides</a><a href="/guide/">How NerdHub works</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a></footer>
 <script>document.getElementById("theme").onclick=()=>{const r=document.documentElement,t=r.dataset.theme==="dark"?"light":"dark";r.dataset.theme=t;window.nhTheme?.choose(t)}</script>

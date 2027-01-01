@@ -4,7 +4,7 @@ The study engine behind every exam page made by the bank pipeline. The older Qui
 the look, the topic map and `shared/`.
 
 This page is the contract as it is now. History is in `git log`; how things look is in `DESIGN.md`; the format of lessons and solutions is in
-`tools/banks/README.md`; how to test is in `tests/README.md`. `VERSION` in `boot.js` is raised on every engine change.
+`tools/banks/README.md`; how to test is in `tests/README.md`. `VERSION` in `boot.js` is raised on every engine change. A release that changes only written pages, such as the `/iitm-bs/` guides, raises the last number too, so a visit or an error report names the site the student had open. `boot.js`, the feature manifest and its receipt always carry the same version.
 
 ## Local study receipts and First Run
 

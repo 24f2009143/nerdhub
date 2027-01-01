@@ -2,7 +2,7 @@
 /* Every number on the /iitm-bs/ pages lives here once, with the page it was read from. A page that needs a number takes it from here,
  * and tools/tests/degree.test.js checks the sums. To update a term: change the values, set REVIEWED, run node tools/build-degree.js write. */
 const DOC = id => "https://docs.google.com/document/d/e/" + id + "/pub";
-const REVIEWED = "2027-01-01", REVIEWED_TEXT = "1 January 2027";
+const REVIEWED = "2027-01-02", REVIEWED_TEXT = "2 January 2027";
 
 const SOURCES = {
   career26: ["IITM career choices report, January 2026", DOC("2PACX-1vTMkC7ncc_f6pmMEA19ffqqvYKVl6Ld5eSvMoKxr8ukQBIa5YOZ5ME0i-lFiuIHiuSdBfgToXG0pdnu")],
@@ -34,7 +34,37 @@ const SOURCES = {
   iitj: ["IIT Jodhpur BSc and BS page", "https://www.iitj.ac.in/Executive-Programs/en/B.Sc-B.S-in-Applied-AI-and-Data-Science"],
   iitjbook: ["brochure, December 2025", "https://iitj.ac.in/PageImages/Gallery/12-2025/IITJ%20BSc%20-%20Brochure_01dec2025.pdf"],
   bits: ["BITS Pilani BSc page on Coursera", "https://www.coursera.org/degrees/bachelor-of-science-computer-science-bits"],
-  dsai: ["IITM MTech in Data Science and AI", "https://wsai.iitm.ac.in/admissions/mtech-in-data-science-and-ai/"]
+  dsai: ["IITM MTech in Data Science and AI", "https://wsai.iitm.ac.in/admissions/mtech-in-data-science-and-ai/"],
+  /* placement cell. "Login" marks what only a signed-in student can open. */
+  tracker26: ["IIC reply on the student forum, 6 October 2026 (student login)", "https://discourse.onlinedegree.iitm.ac.in/t/216830"],
+  iicplans: ["IIC registration guide", DOC("2PACX-1vTM0BKiTQ-rUD-5xbfhjKP95TeRDzQCV98Gt5pMRWtnyHpnQi3FtJ3qOwcvRM5baPb5rpRVnlne9efM")],
+  iicpolicy: ["IIC placement policy, April 2025", DOC("2PACX-1vRGX3FY8zu6F1QxjwBQjdFrb9DvxXWedfv1PHHAhgyXqkZ9D-EbGB4VuNSSv_NHpA")],
+  iictraining: ["IIC training process", DOC("2PACX-1vTUBmNekrdNwvN6FcT4mlmbdQ_CC-7pxGrqFrBC-F7GeluypaEnZS3MLA9tEzy9Z0-DMDDuAUniDicA")],
+  certrules: ["IITM BS rules for certificates and letters", DOC("2PACX-1vQnn2cFan5BqTTAByCoqtue-0XSmFXQPT91bADDL_i33tHMh8C0ZJepvFBwze4E5zJbGiBMdQa59VeT")],
+  iicfaq: ["IIC questions and answers", DOC("2PACX-1vQ3V3x3mZXJnlC0G8vmPH2EoHgRinH6yMeL4HaVVmRYREmTSdNIYxpwOuq6xpye7TVk_AeKqr9z8RzA")],
+  /* validity and government exams */
+  upsc26: ["UPSC Civil Services 2026 notice (PDF)", "https://www.upsc.gov.in/uploads/2026/05/Civil-Services-Preliminary-Examination-2026-Notice-E.pdf"],
+  cds27: ["UPSC CDS I 2027 notice (PDF)", "https://www.upsc.gov.in/uploads/2026/09/Notif-CDSE-I-27-Engl-02122027.pdf"],
+  ese27: ["UPSC Engineering Services 2027 notice (PDF)", "https://www.upsc.gov.in/uploads/2026/09/Notif-ESEP-2027-Engl-160926.pdf"],
+  ssc26: ["SSC CGL 2026 notice (PDF)", "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_adv_cgl_2026.pdf"],
+  ibps26: ["IBPS bank PO 2026 notice (PDF)", "https://www.ibps.in/wp-content/uploads/Detailed-Notification_CRP-PO-XVI_Final_V1_30.06.2026.pdf"],
+  moe24: ["Ministry of Education letter to centrally funded institutes, 20 September 2024", "https://drive.google.com/file/d/1iImlvj-dIEAOcwT77sdZwNva5d5gg0lu/view"],
+  dean21: ["IIT Madras dean’s letter on the degree, 10 June 2021", "https://drive.google.com/file/d/1LnZ1ZCD_4TR1Hi4XL4T6O3C11OyhR4qa/view"],
+  certbs: ["IITM sample BS certificate", "https://study.iitm.ac.in/ds/assets/img/academics/cert_5.jpg"],
+  certbsc: ["IITM sample BSc certificate", "https://study.iitm.ac.in/ds/assets/img/academics/cert_1.jpg"],
+  certfound: ["IITM sample Foundation certificate", "https://study.iitm.ac.in/ds/assets/img/academics/cert_4.jpg"],
+  /* master's */
+  cat26: ["CAT 2026 official site", "https://iimcat.ac.in/"],
+  iitd26: ["IIT Delhi prospectus 2026–27 (PDF)", "https://home.iitd.ac.in/uploads/PROSPECTUS%202026-27.pdf"],
+  iitr26: ["IIT Roorkee MTech brochure 2026–27 (PDF)", "https://www.iitr.ac.in/Academics/static/Admission/PG/M.Tech/2026/Regular/Information_Brochure_2026.pdf"],
+  iitb26: ["IIT Bombay MTech brochure 2026–27 (PDF)", "https://acad.iitb.ac.in/sites/default/files/MTECH%20BROUCHURE2026-27.pdf"],
+  iisc26: ["IISc MTech in AI, 2026 questions page", "https://kiac.iisc.ac.in/mtechai/frequently-asked-questions/"],
+  /* comparison */
+  iitp: ["IIT Patna BS brochure, Spring 2027 (PDF)", "https://drive.google.com/file/d/1vk5Yk5ijofE-NIdpqCIOKgtJ9AOtJVn8/view"],
+  nirf25: ["NIRF 2025 engineering ranking, with each college’s data", "https://www.nirfindia.org/Rankings/2025/EngineeringRanking.html"],
+  /* campus */
+  stay26: ["Paradox 2026 accommodation guide", DOC("2PACX-1vRl_u_-fTlDI1y99VCWCLnJDrlXPPZ-TvkEFbc_oadQcvtQ2SFUkVBbeYNtuwVwdeN_8PhGIqAY6jiH")],
+  rules26: ["Paradox 2026 common guidelines", DOC("2PACX-1vR22q6CmYQYYzrI9z5wBdz7xu_lIbL54HevH8Eh0GOWiUPdpl0Hx-clRSnC6IkCXDZPldNJPSlYMIvR")]
 };
 
 /* fees in rupees for students who joined the Foundation level from January 2026 */
@@ -68,6 +98,10 @@ const BATCH25 = {
 };
 /* students who started, by term, January 2021 to January 2026 */
 const STARTED = [7114, 1609, 3236, 1980, 1742, 3308, 3108, 5757, 4513, 2834, 9181, 5347, 2821, 9447, 6412, 1411];
+/* IIC's own count for 2026, as posted on 6 October 2026. Offer records, not people. */
+const TRACKER26 = { companies: 212, newRecruiters: 178, openings: { internship: 193, job: 121, internshipPpo: 58, total: 372 }, offers: { internship: 218, internshipPpo: 86, job: 26, total: 330 } };
+/* NIRF 2025, engineering: median of the median salaries the colleges filed for four-year UG, 2023–24 graduates; 97 of the top 100 files carry it. [band, colleges' median, placed of graduating] */
+const NIRF25 = [["Ranks 1–25", "₹15.25 lakh", "80%"], ["Ranks 26–50", "₹9 lakh", "67%"], ["Ranks 51–100", "₹8.5 lakh", "66%"]];
 const DONE = { foundation: 25330, bsc: 1424, bs: 623, active: 45585, started: 69820, applied: 258294, qualified: 83801 };
 const DATES = [
   ["September 2026", "2 Oct 2026", "15 Nov 2026", "5 Dec 2026", "10 Jan 2027"],
@@ -95,6 +129,6 @@ const DERIVED = {
   btechThird: b.once + 8 * b.otherPerSemester + 4 * b.insurancePerYear + Math.round(8 * b.tuition / 3)
 };
 /* Rupees, each part as the institute lists it. Guwahati: admission, then four years. Jodhpur: four years, registration and enrolment, convocation. */
-const RIVALS = { guwahati: [50000, 88000, 86900, 77000, 77000], jodhpur: [127000, 127000, 127000, 127000, 10000, 4000] };
+const RIVALS = { guwahati: [50000, 88000, 86900, 77000, 77000], jodhpur: [127000, 127000, 127000, 127000, 10000, 4000], patna: [...Array(8).fill(56400)] };
 
-module.exports = { RIVALS, REVIEWED, REVIEWED_TEXT, SOURCES, FEES, IIC, BATCH25, STARTED, DONE, DATES, DERIVED, sum, inr, range, pct };
+module.exports = { TRACKER26, NIRF25, RIVALS, REVIEWED, REVIEWED_TEXT, SOURCES, FEES, IIC, BATCH25, STARTED, DONE, DATES, DERIVED, sum, inr, range, pct };

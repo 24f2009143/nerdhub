@@ -23,6 +23,28 @@ test("the figures add up to the totals IIT Madras prints", () => {
   assert.equal(F.inr(934608), "₹9,34,608");
 });
 
+test("the placement cell's figures add up, and a job is never counted as an internship", () => {
+  const T = F.TRACKER26, parts = o => F.sum(Object.entries(o).filter(([k]) => k !== "total").map(([, n]) => n));
+  assert.equal(parts(T.offers), T.offers.total);
+  assert.equal(parts(T.openings), T.openings.total);
+  assert.equal(F.sum(F.RIVALS.patna), 451200);
+});
+
+test("the pages say who is speaking, answer plainly, and carry nobody's details", () => {
+  for (const [f, text] of html) {
+    const shown = plain(text.replace(/<script[\s\S]*?<\/script>/g, ""));
+    assert.doesNotMatch(shown, /we could not open|did not open|did not check|we print no number|ask (?:yours|the others|them) in writing|instead of trusting a screenshot/i, f);
+    assert.doesNotMatch(shown, /\b2[1-9][a-z]{1,2}\d{7}\b/i, f + " shows a roll number");
+    const mail = (shown.match(/[\w.+-]+@[\w.-]+\w/g) || []).filter(a => !/^(?:(?:support|academic\.documents)@study\.iitm\.ac\.in|support@nerdhub\.tech)$/.test(a));
+    assert.deepEqual(mail, [], f);
+    assert.match(shown, /ask for a correction or removal at support@nerdhub\.tech/, f);
+    /* a forum thread may be linked only where an office of IIT Madras answered in it */
+    for (const [, to] of text.matchAll(/href="(https:\/\/discourse[^"]*)"/g)) assert.equal(to, F.SOURCES.tracker26[1], f);
+    assert.equal((text.match(/class="dg-said /g) || []).length, (text.match(/class="dg-who"/g) || []).length, f);
+  }
+  assert.ok(html.filter(([, t]) => t.includes("dg-students")).length >= 6);
+});
+
 test("each page has one heading, its own title and description, and a canonical address", () => {
   for (const key of ["title", "desc", "h1", "slug"]) assert.equal(new Set(pages.map(p => p[key])).size, pages.length, key);
   for (const p of pages) { assert.ok(p.title.length <= 62, p.slug + " title"); assert.ok(p.desc.length >= 110 && p.desc.length <= 160, p.slug + " description"); }
