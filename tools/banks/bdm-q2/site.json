@@ -1,0 +1,98 @@
+{
+  "out": "bdm/q2/js/data",
+  "manifest": {
+    "slug": "bdm",
+    "subject": "Business Data Management",
+    "short": "BDM",
+    "dataVersion": 1,
+    "defaultExam": "q2",
+    "hubUrl": "../../",
+    "fullCourse": false,
+    "officialKeys": true,
+    "coming": [
+      "proof",
+      "cheat"
+    ]
+  },
+  "exams": {
+    "q2": {
+      "label": "Quiz 2",
+      "status": "ready",
+      "weeks": []
+    }
+  },
+  "topics": [
+    {
+      "bankTitle": "Topic 1: Accounting entries and financial statements",
+      "id": "bq2-acct",
+      "name": "Accounting entries and financial statements",
+      "short": "Accounting",
+      "why": "Place each entry in the balance sheet, the income statement or the cash flow.",
+      "sections": []
+    },
+    {
+      "bankTitle": "Topic 2: Financial ratios and valuation",
+      "id": "bq2-ratio",
+      "name": "Financial ratios and valuation",
+      "short": "Ratios",
+      "why": "Work out liquidity, solvency, profit and valuation ratios, and say what they show.",
+      "sections": []
+    },
+    {
+      "bankTitle": "Topic 3: Inventory and operations",
+      "id": "bq2-stock",
+      "name": "Inventory and operations",
+      "short": "Inventory",
+      "why": "Find closing stock, stock days and output, and choose what to order.",
+      "sections": []
+    },
+    {
+      "bankTitle": "Topic 4: E-commerce, customers and strategy",
+      "id": "bq2-market",
+      "name": "E-commerce, customers and strategy",
+      "short": "Customers",
+      "why": "Compare customer groups, online sales and business strategy.",
+      "sections": []
+    },
+    {
+      "bankTitle": "Topic 5: Demand, utility and costs",
+      "id": "bq2-econ",
+      "name": "Demand, utility and costs",
+      "short": "Demand & costs",
+      "why": "Use demand, utility and cost curves to choose a quantity.",
+      "sections": []
+    },
+    {
+      "bankTitle": "Topic 6: Spreadsheets, charts and surveys",
+      "id": "bq2-data",
+      "name": "Spreadsheets, charts and surveys",
+      "short": "Sheets & surveys",
+      "why": "Trace spreadsheet results, read charts and spot weak survey data.",
+      "sections": []
+    }
+  ],
+  "syllabus": {
+    "source": "https://study.iitm.ac.in/ds/course_pages/BSMS2001.html",
+    "checked": "2026-12-27",
+    "weeks": [
+      "Introduction to Economics and basic concepts",
+      "Demand, supply, equilibrium and elasticity",
+      "Basics of business: B2C vs B2B, services and buying behaviour",
+      "Excel live sessions: formulas, lookups, PivotTables and charts",
+      "Finance and accounts: accounting equation, balance sheet and income statement",
+      "Overview of financial statements, inventory valuation, depreciation and cash flow",
+      "Financial statement analysis: liquidity, solvency, efficiency, profitability and valuation ratios",
+      "Case study on financial statement analysis",
+      "Management accounting: cost classification, cost sheets and profits",
+      "7 steps of B2B professional selling",
+      "Negotiation, dashboard/KPI ownership and conflict management",
+      "Service failure and recovery"
+    ]
+  },
+  "notation": {
+    "COGS": "Cost of goods sold",
+    "ROE": "Return on equity",
+    "SKU": "Stock keeping unit"
+  },
+  "outOfScope": []
+}

@@ -1,0 +1,91 @@
+{
+  "out": "ba/q1/js/data",
+  "manifest": {
+    "slug": "ba",
+    "subject": "Business Analytics",
+    "short": "BA",
+    "dataVersion": 1,
+    "defaultExam": "q1",
+    "hubUrl": "../../",
+    "fullCourse": false,
+    "officialKeys": true,
+    "coming": [
+      "proof",
+      "cheat"
+    ]
+  },
+  "exams": {
+    "q1": {
+      "label": "Quiz 1",
+      "status": "ready",
+      "weeks": []
+    }
+  },
+  "topics": [
+    {
+      "bankTitle": "Topic 1: Charts and data types",
+      "id": "aq1-chart",
+      "name": "Charts and data types",
+      "short": "Charts & data",
+      "why": "Name the type of a variable and choose the chart that fits it.",
+      "sections": []
+    },
+    {
+      "bankTitle": "Topic 2: Distributions, skewness and simulation",
+      "id": "aq1-dist",
+      "name": "Distributions, skewness and simulation",
+      "short": "Distributions",
+      "why": "Read shape and skewness, and compare a fitted distribution with the data.",
+      "sections": []
+    },
+    {
+      "bankTitle": "Topic 3: Probability, Bayes and expected value",
+      "id": "aq1-prob",
+      "name": "Probability, Bayes and expected value",
+      "short": "Probability",
+      "why": "Use tables, Bayes and expected value to find a chance.",
+      "sections": []
+    },
+    {
+      "bankTitle": "Topic 4: Chi-square tests",
+      "id": "aq1-chi",
+      "name": "Chi-square tests",
+      "short": "Chi-square",
+      "why": "Find expected counts and degrees of freedom, then decide on the null hypothesis.",
+      "sections": []
+    },
+    {
+      "bankTitle": "Topic 5: Linear demand and elasticity",
+      "id": "aq1-demand",
+      "name": "Linear demand and elasticity",
+      "short": "Linear demand",
+      "why": "Use a straight demand line to find elasticity and the best price.",
+      "sections": []
+    }
+  ],
+  "syllabus": {
+    "source": "https://study.iitm.ac.in/ds/course_pages/BSMS2002.html",
+    "checked": "2026-12-27",
+    "weeks": [
+      "Data dashboarding — Insights from data summary",
+      "Can summarizing the data provide insights?",
+      "Do people in different cities prefer different brands?",
+      "Predicting stock returns — Regression basics",
+      "How do you pay a professor? — Regression diagnostics & path variables",
+      "Can I cure cancer? — Logistic regression & classification",
+      "Impact of repeatedly watching the same ad — Repeated measures ANOVA",
+      "When the data has a time axis — Time series modeling",
+      "Exam extension — Data envelopment analysis and peer benchmarks",
+      "Exam extension — Linear programs and duality",
+      "Exam extension — Pricing and demand elasticity",
+      "Exam extension — Conjoint analysis and product design"
+    ],
+    "note": "IIT Madras lists eight weeks. The four additional review units cover topics in earlier exams."
+  },
+  "notation": {
+    "IQR": "Interquartile range, Q3 − Q1",
+    "CDF": "Cumulative distribution function",
+    "χ²": "Chi-square statistic"
+  },
+  "outOfScope": []
+}

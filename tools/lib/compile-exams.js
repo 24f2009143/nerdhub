@@ -14,6 +14,9 @@ function treeHasForeignPaths(manifest, exam) {
     (key !== exam && key !== exam + '/viz') || !Array.isArray(files) || files.some(f => !/^[a-z0-9-]+\.js$/.test(f))));
 }
 
+/* A tier A exam may open with its past questions before any lesson is written. All or nothing: an exam that has lessons may not lose one topic's. */
+const questionsOnly = (entry, topics) => entry.tier === 'A' && Object.values(topics).every(t => !t.sections?.length);
+
 function checkView(entry, data, live) {
   const { APP, packs, topics } = data, m = APP.manifest, e = entry.exam;
   const fail = reason => { throw Error(entry.id + ': ' + reason); };
@@ -26,9 +29,10 @@ function checkView(entry, data, live) {
   if (!ids.size || examTopics(m, e).length !== ids.size || Object.keys(packs).some(id => !ids.has(id))) fail('empty or mismatched topic list');
   const counts = APP.counts.exams[e], held = new Set(counts?.reservedPapers || [counts?.reservedPaper]);
   const expected = live && e === 'et' ? topicTests(packs, counts) : null;
+  const bare = questionsOnly(entry, topics);
   for (const meta of m.topics) {
     const t = topics[meta.id], qs = packs[meta.id] || [];
-    if (!t?.sections.length || !meta.weeks.length || !validRecap(t.recap, new Map(t.sections.map(s => [s.id, s])))) fail('incomplete topic ' + meta.id);
+    if (!t || !meta.weeks.length || (bare ? t.recap : !t.sections.length || !validRecap(t.recap, new Map(t.sections.map(s => [s.id, s]))))) fail('incomplete topic ' + meta.id);
     for (const s of t.sections) {
       if (s.goalCheck && (s.goal || s.flow?.at(-1)?.check !== s.goalCheck ||
           !s.quiz?.some(q => q.id === s.goalCheck && q.stem && q.key != null && !q.exam && !q.uid))) fail('invalid local goal');
@@ -60,7 +64,7 @@ function compileExam(entry, tree, live) {
   if (exam === 'et') require('../banks/lib/et-dates').applyDates(id, data, files);
   if (exam === 'et') require('../banks/lib/et-lessons').addLessons(id, data, files);
   const tests = live && exam === 'et' ? topicTests(data.packs, APP.counts.exams.et) : null;
-  for (const meta of selected) {
+  for (const meta of questionsOnly(entry, topics) ? [] : selected) {
     const t = topics[meta.id];
     t.sections = projectLessons({ id: meta.id, sections: t.sections }, exam);
     if (tests) {

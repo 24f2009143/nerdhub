@@ -14,7 +14,8 @@
     "coding-scope": "Starter problems and written exams have separate capabilities",
     "single-exam": "No alternative catalog destination",
     "legacy-scope": "Quiz 2 keeps its own tab set",
-    "optional-content": "Optional material is omitted unless authored for this course"
+    "optional-content": "Optional material is omitted unless authored for this course",
+    "questions-only": "A tier A exam may open before its lessons, Recap and PYQ Proof are written"
   },
   "tickets": {
     "review-week-map": {

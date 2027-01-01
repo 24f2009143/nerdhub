@@ -15,7 +15,7 @@
   else { root.NHEngine = root.NHEngine || {}; root.NHEngine.quiz = factory(); }
 })(typeof self !== "undefined" ? self : this, function () {
   "use strict";
-  const LETTERS = "ABCDEFGH";
+  const LETTERS = "ABCDEFGHIJ";
   const EPS = 1e-9;
   const SHOWN_WITHOUT_ATTEMPT = "Shown without an attempt";
   const SHOWN_AFTER_ONE_TRY = "Shown after one try";
@@ -63,7 +63,7 @@
       let i = -1;
       if (typeof x === "boolean") i = x ? 0 : 1;
       else if (typeof x === "number") i = x;
-      else { const s = String(x).trim(); if (/^[A-H]$/i.test(s)) i = LETTERS.indexOf(s.toUpperCase()); else if (/^true$/i.test(s)) i = 0; else if (/^false$/i.test(s)) i = 1; }
+      else { const s = String(x).trim(); if (/^[A-J]$/i.test(s)) i = LETTERS.indexOf(s.toUpperCase()); else if (/^true$/i.test(s)) i = 0; else if (/^false$/i.test(s)) i = 1; }
       if (Number.isInteger(i) && i >= 0 && i < n && out.indexOf(i) < 0) out.push(i);
     });
     return out.length ? out.sort((a, b) => a - b) : null;

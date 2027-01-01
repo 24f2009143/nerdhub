@@ -10,6 +10,8 @@ const read = file => fs.readFileSync(path.join(root, file), "utf8");
 const load = file => parse(read("tools/features/" + file + ".json"));
 const today = () => new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Kolkata", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
 const same = (a, b) => JSON.stringify(Object.keys(a).sort()) === JSON.stringify(Object.keys(b).sort());
+/* what an exam that opens with past questions alone may still be missing. The evidence check fails it as soon as one unit of any of them exists. */
+const QUESTIONS_ONLY = new Set(["teach-before-ask", "recap", "proof"]);
 function rules(m, roster = routes(), day = today(), review = load("review")) {
   const errors = validate(m, load("schema"));
   if (errors.length) return errors;
@@ -53,9 +55,10 @@ function rules(m, roster = routes(), day = today(), review = load("review")) {
         const applicable = ["entry", "resume", "hub", "signed-out"].includes(id) || (id === "samples" && !written) ||
           (written && id === "dashboard") || (v1 && (["teach-before-ask", "recap", "week-map"].includes(id) || (id === "problem-link" && cells.upsolve?.state === "live") ||
           (target === "hybrid" && ["bank", "pyq-injection", "protected", "grading", "proof", "history"].includes(id))));
-        if (applicable && (f.policy !== "required" || d.state !== "live")) fail("required capability");
+        if (applicable && d.approval !== "questions-only" && (f.policy !== "required" || d.state !== "live")) fail("required capability");
         if (target === "public" && written && privateOnly.has(id) && d.surface !== "hidden") fail("private surface");
         if (d.approval === "single-exam" && roster.some(x => x.subject === e.subject && x.id !== e.id)) fail("sibling exists");
+        if (d.approval === "questions-only" && !(e.tier === "A" && QUESTIONS_ONLY.has(id))) fail("invalid questions-only exemption");
         if (d.approval === "public-only" && target !== "public") fail("invalid public exemption");
         if (d.approval === "legacy-scope" && !e.legacy) fail("invalid legacy exemption");
         if (d.surface !== "hidden") for (const dep of f.depends) {

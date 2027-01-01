@@ -468,6 +468,168 @@
         "td-geo": "not in this term's published weeks on the course site, and earlier terms had no fixed week per module",
         "td-visual": "not in this term's published weeks on the course site, and earlier terms had no fixed week per module"
       }
+    },
+    "bdm-q1": {
+      "weekMap": {
+        "source": "https://study.iitm.ac.in/ds/course_pages/BSMS2001.html",
+        "checked": "2026-12-31",
+        "confidence": "partly-confirmed"
+      },
+      "topicWeeks": {
+        "bq1-econ": [1],
+        "bq1-market": [2],
+        "bq1-cost": [2],
+        "bq1-b2b": [3],
+        "bq1-data": [4],
+        "bq1-ratio": [4]
+      },
+      "unconfirmed": {
+        "bq1-cost": "the course page does not name it in these weeks",
+        "bq1-ratio": "the course page does not name it in these weeks"
+      }
+    },
+    "bdm-q2": {
+      "weekMap": {
+        "source": "https://study.iitm.ac.in/ds/course_pages/BSMS2001.html",
+        "checked": "2026-12-31",
+        "confidence": "partly-confirmed"
+      },
+      "topicWeeks": {
+        "bq2-acct": [5,6],
+        "bq2-ratio": [7],
+        "bq2-stock": [6],
+        "bq2-market": [3],
+        "bq2-econ": [1,2],
+        "bq2-data": [4]
+      },
+      "unconfirmed": {
+        "bq2-stock": "the course page does not name it in these weeks"
+      }
+    },
+    "ba-q1": {
+      "weekMap": {
+        "source": "https://study.iitm.ac.in/ds/course_pages/BSMS2002.html",
+        "checked": "2026-12-31",
+        "confidence": "partly-confirmed"
+      },
+      "topicWeeks": {
+        "aq1-chart": [1],
+        "aq1-dist": [2],
+        "aq1-prob": [2],
+        "aq1-chi": [3],
+        "aq1-demand": [4]
+      },
+      "unconfirmed": {
+        "aq1-demand": "the course page does not name it in these weeks"
+      }
+    },
+    "ba-q2": {
+      "weekMap": {
+        "source": "https://study.iitm.ac.in/ds/course_pages/BSMS2002.html",
+        "checked": "2026-12-31",
+        "confidence": "partly-confirmed"
+      },
+      "topicWeeks": {
+        "aq2-curve": [4],
+        "aq2-price": [4],
+        "aq2-reg": [4,5],
+        "aq2-logit": [6],
+        "aq2-lp": [8],
+        "aq2-prob": [2,3]
+      },
+      "unconfirmed": {
+        "aq2-curve": "the course page does not name it in these weeks",
+        "aq2-price": "the course page does not name it in these weeks",
+        "aq2-lp": "the course page does not name it in these weeks"
+      }
+    },
+    "english1-q1": {
+      "weekMap": {
+        "source": "https://study.iitm.ac.in/ds/course_pages/BSHS1001.html",
+        "checked": "2026-12-31",
+        "confidence": "partly-confirmed"
+      },
+      "topicWeeks": {
+        "eq1-sound": [1],
+        "eq1-class": [2],
+        "eq1-gram": [2,3],
+        "eq1-word": [3],
+        "eq1-phrase": [3],
+        "eq1-talk": [4],
+        "eq1-read": [4]
+      },
+      "unconfirmed": {
+        "eq1-read": "the course page does not name it in these weeks; the papers do ask it"
+      }
+    },
+    "english1-q2": {
+      "weekMap": {
+        "source": "https://study.iitm.ac.in/ds/course_pages/BSHS1001.html",
+        "checked": "2026-12-31",
+        "confidence": "partly-confirmed"
+      },
+      "topicWeeks": {
+        "eq2-verb": [5],
+        "eq2-agree": [5],
+        "eq2-syl": [8],
+        "eq2-stress": [8],
+        "eq2-plural": [1],
+        "eq2-asp": [8],
+        "eq2-word": [3],
+        "eq2-read": [6]
+      }
+    },
+    "english2-q1": {
+      "weekMap": {
+        "source": "https://study.iitm.ac.in/ds/course_pages/BSHS1002.html",
+        "checked": "2026-12-31",
+        "confidence": "unconfirmed"
+      },
+      "topicWeeks": {
+        "tq1-marker": [1,2,3],
+        "tq1-adv": [1,2,3],
+        "tq1-clause": [1,2,3],
+        "tq1-verb": [1,2,3],
+        "tq1-tone": [4],
+        "tq1-fig": [4],
+        "tq1-read": [4]
+      },
+      "unconfirmed": {
+        "tq1-marker": "course slides and course page give different weeks, and past quiz papers do not settle it",
+        "tq1-adv": "course slides and course page give different weeks, and past quiz papers do not settle it",
+        "tq1-clause": "course slides and course page give different weeks, and past quiz papers do not settle it",
+        "tq1-verb": "course slides and course page give different weeks, and past quiz papers do not settle it",
+        "tq1-tone": "course slides and course page give different weeks, and past quiz papers do not settle it",
+        "tq1-fig": "course slides and course page give different weeks, and past quiz papers do not settle it",
+        "tq1-read": "course slides and course page give different weeks, and past quiz papers do not settle it"
+      }
+    },
+    "english2-q2": {
+      "weekMap": {
+        "source": "https://study.iitm.ac.in/ds/course_pages/BSHS1002.html",
+        "checked": "2026-12-31",
+        "confidence": "unconfirmed"
+      },
+      "topicWeeks": {
+        "uq2-modal": [1,2,3],
+        "uq2-clause": [1,2,3],
+        "uq2-tag": [1,2,3],
+        "uq2-polite": [6,7],
+        "uq2-form": [1,2,3],
+        "uq2-number": [4,5],
+        "uq2-read": [8],
+        "uq2-gram": [1,2,3]
+      },
+      "unconfirmed": {
+        "uq2-modal": "course slides and course page give different weeks, and past quiz papers do not settle it",
+        "uq2-clause": "course slides and course page give different weeks, and past quiz papers do not settle it",
+        "uq2-tag": "course slides and course page give different weeks, and past quiz papers do not settle it",
+        "uq2-polite": "course slides and course page give different weeks, and past quiz papers do not settle it",
+        "uq2-form": "course slides and course page give different weeks, and past quiz papers do not settle it",
+        "uq2-number": "course slides and course page give different weeks, and past quiz papers do not settle it",
+        "uq2-read": "course slides and course page give different weeks, and past quiz papers do not settle it",
+        "uq2-gram": "course slides and course page give different weeks, and past quiz papers do not settle it"
+      }
     }
   }
 }

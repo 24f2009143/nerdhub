@@ -157,7 +157,11 @@
       "title": "Business Analytics",
       "level": "data-science",
       "accent": "jade",
-      "exams": { "et": { "tier": "C", "topicPages": true, "questions": 616, "progress": true, "reservedPaper": "13 Sep 2026 AN" } }
+      "exams": {
+        "et": { "tier": "C", "topicPages": true, "questions": 616, "progress": true, "reservedPaper": "13 Sep 2026 AN" },
+        "q1": { "tier": "A", "questions": 67, "progress": true },
+        "q2": { "tier": "A", "questions": 35, "progress": true }
+      }
     },
     {
       "id": "bdm",
@@ -165,7 +169,11 @@
       "title": "Business Data Management",
       "level": "data-science",
       "accent": "sapphire",
-      "exams": { "et": { "tier": "A", "topicPages": true, "questions": 516, "progress": true, "reservedPaper": "13 Sep 2026 AN" } }
+      "exams": {
+        "et": { "tier": "A", "topicPages": true, "questions": 516, "progress": true, "reservedPaper": "13 Sep 2026 AN" },
+        "q1": { "tier": "A", "questions": 68, "progress": true },
+        "q2": { "tier": "A", "questions": 101, "progress": true }
+      }
     },
     {
       "id": "english1",
@@ -173,7 +181,11 @@
       "title": "English I",
       "level": "foundation",
       "accent": "peridot",
-      "exams": { "et": { "tier": "A", "topicPages": true, "questions": 1406, "progress": true, "reservedPaper": "13 Sep 2026" } }
+      "exams": {
+        "et": { "tier": "A", "topicPages": true, "questions": 1406, "progress": true, "reservedPaper": "13 Sep 2026" },
+        "q1": { "tier": "A", "questions": 396, "progress": true },
+        "q2": { "tier": "A", "questions": 343, "progress": true }
+      }
     },
     {
       "id": "english2",
@@ -181,7 +193,11 @@
       "title": "English II",
       "level": "foundation",
       "accent": "aquamarine",
-      "exams": { "et": { "tier": "A", "topicPages": true, "questions": 1104, "progress": true, "reservedPaper": "13 Sep 2026" } }
+      "exams": {
+        "et": { "tier": "A", "topicPages": true, "questions": 1104, "progress": true, "reservedPaper": "13 Sep 2026" },
+        "q1": { "tier": "A", "questions": 400, "progress": true },
+        "q2": { "tier": "A", "questions": 375, "progress": true }
+      }
     },
     {
       "id": "mlp",

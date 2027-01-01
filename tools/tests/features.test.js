@@ -152,6 +152,14 @@ test("rules catch route drift, expired dates, placeholder reasons, cycles, and m
     due: "2027-04-30"
   };
   assert.match(rules(requiredDrop, roster, day).join("\n"), /teach-before-ask\/required capability/);
+
+  // only a tier A exam may say that its lessons are still to come, and only for the three parts a questions-only page lacks
+  const lessonless = clone(base), open = { state: "exempt", reason: "Lessons are still to come in this exam.", owner: "teaching", review: "2027-03-31", surface: "hidden", approval: "questions-only" };
+  lessonless.routes["mlt-et"].public["teach-before-ask"] = open;
+  assert.match(rules(lessonless, roster, day).join("\n"), /invalid questions-only exemption/);
+  assert.doesNotMatch(rules(lessonless, roster.map(e => e.id === "mlt-et" ? { ...e, tier: "A" } : e), day).join("\n"), /mlt-et/);
+  lessonless.routes["mlt-et"].public["week-map"] = { ...open, owner: "course" };
+  assert.match(rules(lessonless, roster.map(e => e.id === "mlt-et" ? { ...e, tier: "A" } : e), day).join("\n"), /week-map\/invalid questions-only exemption/);
 });
 
 test("assess blocks regressions, empty live denominators, duplicate units, and hidden coverage", () => {
@@ -230,6 +238,9 @@ test("reconcile and proofErrors catch unresolved disputes, publication mismatch,
   assert.match(mismatch.invalid.join(), /publication mismatch/);
 
   assert.match(proofErrors(bank, reserved, [{ latestId: "202", priorIds: ["999"] }]).join(), /invalid proof join/);
+  assert.match(proofErrors(bank, reserved, []).join(), /invalid proof join/);
+  assert.deepEqual(proofErrors(bank, reserved, [], true), []);
+  assert.match(proofErrors(bank, reserved, [{ latestId: "202", priorIds: ["999"] }], true).join(), /invalid proof join/);
   assert.match(proofErrors([disputedQ, { ...heldPaper, date: "2025-01-01" }], reserved, []).join(), /invalid newest sitting/);
 });
 
@@ -299,6 +310,7 @@ test("the home page totals are the catalog's question counts", () => {
   const rows = [...page.matchAll(/\{ slug: "([^"]+)"[^}]*?total: (\d+) \}/g)];
   assert.ok(rows.length > 5);
   for (const [, dir, total] of rows) assert.equal(Number(total), all.find(e => e.dir === dir)?.questions, dir);
+  for (const e of all) if (e.status === "ready" && e.progress) assert.ok(rows.some(r => r[1] === e.dir), e.dir + " keeps progress but has no row on the home page");
 });
 
 test("every quote a worked step marks stands in the question the student reads", { skip: !packs && "needs packs" }, () => {

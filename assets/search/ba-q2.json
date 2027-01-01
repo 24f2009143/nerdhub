@@ -1,0 +1,8 @@
+[
+["Topic","Constant elasticity demand curves","Use a demand curve with constant elasticity.","#topic/aq2-curve"],
+["Topic","Best price and latent demand","Find the price with the highest profit and the demand that is not met.","#topic/aq2-price"],
+["Topic","Multiple regression","Read a regression table: coefficients, R², F, t and VIF.","#topic/aq2-reg"],
+["Topic","Logistic regression and classification","Turn log odds into a probability, and score a classifier.","#topic/aq2-logit"],
+["Topic","Linear programming, duality and DEA","Count variables and constraints, write the dual, and read an efficiency score.","#topic/aq2-lp"],
+["Topic","Probability and chi-square tests","Find a probability from a table and test two variables for a link.","#topic/aq2-prob"]
+]

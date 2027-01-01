@@ -1,0 +1,99 @@
+{
+  "out": "ba/q2/js/data",
+  "manifest": {
+    "slug": "ba",
+    "subject": "Business Analytics",
+    "short": "BA",
+    "dataVersion": 1,
+    "defaultExam": "q2",
+    "hubUrl": "../../",
+    "fullCourse": false,
+    "officialKeys": true,
+    "coming": [
+      "proof",
+      "cheat"
+    ]
+  },
+  "exams": {
+    "q2": {
+      "label": "Quiz 2",
+      "status": "ready",
+      "weeks": []
+    }
+  },
+  "topics": [
+    {
+      "bankTitle": "Topic 1: Constant elasticity demand curves",
+      "id": "aq2-curve",
+      "name": "Constant elasticity demand curves",
+      "short": "Elastic demand",
+      "why": "Use a demand curve with constant elasticity.",
+      "sections": []
+    },
+    {
+      "bankTitle": "Topic 2: Best price and latent demand",
+      "id": "aq2-price",
+      "name": "Best price and latent demand",
+      "short": "Best price",
+      "why": "Find the price with the highest profit and the demand that is not met.",
+      "sections": []
+    },
+    {
+      "bankTitle": "Topic 3: Multiple regression",
+      "id": "aq2-reg",
+      "name": "Multiple regression",
+      "short": "Regression",
+      "why": "Read a regression table: coefficients, R², F, t and VIF.",
+      "sections": []
+    },
+    {
+      "bankTitle": "Topic 4: Logistic regression and classification",
+      "id": "aq2-logit",
+      "name": "Logistic regression and classification",
+      "short": "Logistic",
+      "why": "Turn log odds into a probability, and score a classifier.",
+      "sections": []
+    },
+    {
+      "bankTitle": "Topic 5: Linear programming, duality and DEA",
+      "id": "aq2-lp",
+      "name": "Linear programming, duality and DEA",
+      "short": "LP & DEA",
+      "why": "Count variables and constraints, write the dual, and read an efficiency score.",
+      "sections": []
+    },
+    {
+      "bankTitle": "Topic 6: Probability and chi-square tests",
+      "id": "aq2-prob",
+      "name": "Probability and chi-square tests",
+      "short": "Tests",
+      "why": "Find a probability from a table and test two variables for a link.",
+      "sections": []
+    }
+  ],
+  "syllabus": {
+    "source": "https://study.iitm.ac.in/ds/course_pages/BSMS2002.html",
+    "checked": "2026-12-27",
+    "weeks": [
+      "Data dashboarding — Insights from data summary",
+      "Can summarizing the data provide insights?",
+      "Do people in different cities prefer different brands?",
+      "Predicting stock returns — Regression basics",
+      "How do you pay a professor? — Regression diagnostics & path variables",
+      "Can I cure cancer? — Logistic regression & classification",
+      "Impact of repeatedly watching the same ad — Repeated measures ANOVA",
+      "When the data has a time axis — Time series modeling",
+      "Exam extension — Data envelopment analysis and peer benchmarks",
+      "Exam extension — Linear programs and duality",
+      "Exam extension — Pricing and demand elasticity",
+      "Exam extension — Conjoint analysis and product design"
+    ],
+    "note": "IIT Madras lists eight weeks. The four additional review units cover topics in earlier exams."
+  },
+  "notation": {
+    "VIF": "Variance inflation factor",
+    "DEA": "Data envelopment analysis",
+    "SSE, SST": "Error and total sum of squares"
+  },
+  "outOfScope": []
+}

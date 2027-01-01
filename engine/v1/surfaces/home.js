@@ -24,7 +24,7 @@
     for (const m of built) {
       const secs = app.data.sectionsOf(m.id), i = secs.findIndex(s => !read(m, s));
       if (i >= 0) return { href: app.href("topic.lesson", { id: m.id, section: secs[i].id }), started, what: no(m) + ", lesson " + (i + 1), more: R.plain(secs[i].title) + (secs[i].mins ? " · " + secs[i].mins + " min" : "") };
-      if (S.topicProgress(st, m.id, { toc: app.data.toc, counts: app.data.counts, exam }).pct < 80) return { href: app.href("topic.pyqs", { id: m.id }), started, what: no(m) + ": past questions", more: "The lessons are read. Now the real papers." };
+      if (S.topicProgress(st, m.id, { toc: app.data.toc, counts: app.data.counts, exam }).pct < 80) return { href: app.href("topic.pyqs", { id: m.id }), started, what: no(m) + ": past questions", more: secs.length ? "The lessons are read. Now the real papers." : "Real questions from past papers." };
     }
     return built.length ? { href: app.href("mock"), started, what: "Sit a timed paper", more: "Every topic is done. See how it holds together." } : null;
   }

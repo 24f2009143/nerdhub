@@ -1,0 +1,136 @@
+{
+  "out": "english2/q1/js/data",
+  "manifest": {
+    "slug": "english2",
+    "subject": "English II",
+    "short": "English II",
+    "dataVersion": 1,
+    "defaultExam": "q1",
+    "hubUrl": "../../",
+    "fullCourse": false,
+    "officialKeys": true,
+    "coming": [
+      "proof",
+      "cheat"
+    ]
+  },
+  "exams": {
+    "q1": {
+      "label": "Quiz 1",
+      "status": "ready",
+      "weeks": []
+    }
+  },
+  "topics": [
+    {
+      "bankTitle": "Topic 1: Discourse markers",
+      "id": "tq1-marker",
+      "name": "Discourse markers",
+      "short": "Markers",
+      "why": "Choose the linking word that shows how two ideas belong together.",
+      "sections": [],
+      "weeks": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "bankTitle": "Topic 2: Adverbs and adjectives",
+      "id": "tq1-adv",
+      "name": "Adverbs and adjectives",
+      "short": "Adverbs",
+      "why": "Tell adverbs from adjectives, and put them in the right place.",
+      "sections": [],
+      "weeks": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "bankTitle": "Topic 3: Clauses, subjects and adjuncts",
+      "id": "tq1-clause",
+      "name": "Clauses, subjects and adjuncts",
+      "short": "Clauses",
+      "why": "Find the clauses, the subject, the object and the extra parts of a sentence.",
+      "sections": [],
+      "weeks": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "bankTitle": "Topic 4: Tense, aspect and voice",
+      "id": "tq1-verb",
+      "name": "Tense, aspect and voice",
+      "short": "Verb forms",
+      "why": "Name tense, aspect and voice, and choose the form that fits.",
+      "sections": [],
+      "weeks": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "bankTitle": "Topic 5: Emphasis and intonation",
+      "id": "tq1-tone",
+      "name": "Emphasis and intonation",
+      "short": "Intonation",
+      "why": "Hear which word is stressed and whether the voice goes up or down.",
+      "sections": [],
+      "weeks": [
+        4
+      ]
+    },
+    {
+      "bankTitle": "Topic 6: Figures of speech",
+      "id": "tq1-fig",
+      "name": "Figures of speech",
+      "short": "Figures",
+      "why": "Name the figure of speech: simile, metaphor, irony and more.",
+      "sections": [],
+      "weeks": [
+        4
+      ]
+    },
+    {
+      "bankTitle": "Topic 7: Reading comprehension",
+      "id": "tq1-read",
+      "name": "Reading comprehension",
+      "short": "Reading",
+      "why": "Find the answer in the text, and say what a part of it does.",
+      "sections": [],
+      "weeks": [
+        4
+      ]
+    }
+  ],
+  "steps": "auto",
+  "syllabus": {
+    "source": "https://study.iitm.ac.in/ds/course_pages/BSHS1002.html",
+    "checked": "2026-12-27",
+    "weeks": [
+      "Patterns in Sentences",
+      "Patterns in Sentences (Continued)",
+      "Patterns in Sentences (Continued)",
+      "Listening Skills",
+      "Listening Skills (Continued)",
+      "Speaking Skills",
+      "Speaking Skills (Continued)",
+      "Reading Skills",
+      "Writing Skills",
+      "Writing Skills (Continued)",
+      "Social Skills",
+      "Social Skills (Continued)"
+    ]
+  },
+  "notation": {
+    "S": "Subject",
+    "V": "Verb",
+    "O": "Object"
+  },
+  "outOfScope": []
+}
