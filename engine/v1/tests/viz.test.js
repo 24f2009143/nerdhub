@@ -92,6 +92,46 @@ test("the graph simulator: least weight, least distance, and a test in loops", (
   assert.throws(() => answer("graph-walk", G("directed", ["A to B -1"], "Dijkstra", { from: "A" }), "order"));
   assert.throws(() => answer("graph-walk", G("undirected", ["a and b 1", "c and d 1"], "spanning tree"), "weight"), /not connected/);
 });
+const T = (input, ask) => answer("highlighted-table", input, ask), matrix = { table: { rows: ["Yes", "No"], cols: ["Yes", "No"], cells: [[8, 2], [4, 6]] }, down: "Actual" };
+const drinks = { table: { rows: ["Tea", "Coffee"], cols: ["Day", "Night"], cells: [[30, 10], [10, 30]] }, test: "independence" };
+test("the table simulator: right and wrong predictions", () => {
+  assert.equal(T(matrix, "true positives of Yes"), 8);
+  assert.equal(T(matrix, "false positives of Yes"), 4);
+  assert.equal(T(Object.assign({}, matrix, { down: "Predicted" }), "false positives of Yes"), 2);
+  assert.equal(T(matrix, "recall of Yes"), 0.8);
+  assert.equal(T(matrix, "specificity of Yes %"), 60);
+  assert.equal(T(matrix, "accuracy"), 0.7);
+  assert.equal(T(matrix, "highest recall"), "Yes");
+  assert.throws(() => T(matrix, "recall of Maybe"), /no class/);
+  const seen = { actual: ["1", "1", "0", "0", "1"], predicted: ["1", "0", "1", "0", "1"] };
+  assert.equal(T(seen, "F1 of 1"), 0.666666667);
+  assert.equal(T(Object.assign({ labels: ["0", "1"] }, seen), "matrix").replace(/\s/g, ""), "[[1,1],[1,2]]");
+  const score = { score: [0.9, 0.6, 0.2], threshold: 0.6, actual: ["Pass", "Fail", "Fail"], positive: "Pass" };
+  assert.equal(T(score, "false positives of Pass"), 1, "a score on the threshold counts");
+  assert.equal(T({ x: { Age: [2, 0] }, beta: [-1, 1], threshold: 0.5, actual: ["1", "0"] }, "accuracy"), 1);
+  assert.equal(T({ actual: [1, 2, 3], predicted: [1, 3, 5] }, "mean absolute error"), 1);
+  assert.equal(T({ actual: [1, 2, 3], predicted: [1, 2, 4] }, "R2"), 0.5);
+});
+test("the table simulator: counts, chances and regression", () => {
+  assert.equal(T(drinks, "expected of Tea, Day"), 20);
+  assert.equal(T(drinks, "chi-square"), 20);
+  assert.equal(T(drinks, "degrees of freedom"), 1);
+  assert.equal(T({ observed: { A: 4, B: 6, C: 8 }, fit: "uniform" }, "chi-square"), 1.333333333);
+  assert.equal(T({ anova: { "Regression SS": 60, "Total SS": 80 } }, "R Square"), 0.75);
+  assert.equal(T({ anova: { Observations: 12 }, predictors: ["Age"] }, "Residual df"), 10);
+  assert.throws(() => T({ anova: { "Regression SS": 60, "Total SS": 80, "Residual df": 4 } }, "R Square"), "a number that is not needed is refused");
+  assert.equal(T({ coefficients: { B: 1, Big: 3 }, levels: { Make: ["A", "B"], Size: ["Small", "Big"] } }, "weight of Size %"), 75);
+  assert.equal(T({ x: [1, 2, 3], p: ["a", "0.5", "b"], mean: 2.1 }, "b"), 0.3);
+  assert.equal(T({ x: [-1, 1], p: ["1/2", "1/2"], line: "3X + 1" }, "SD of Y"), 3);
+  assert.equal(T({ table: { rows: ["0", "1"], cols: ["0", "1"], cells: [["a", 0.2], [0.3, "a"]] }, pmf: "joint" }, "P(X + Y ≥ 1)"), 0.75);
+});
+test("the table simulator: units against the best of them", () => {
+  const units = { 1: [1, 10], 2: [5, 5], 3: [4, 4], 4: [10, 1] };
+  assert.equal(T({ units, called: "DMU", inputs: ["Cost", "Staff"] }, "frontier"), "1, 3, 4");
+  assert.equal(T({ units: { 1: [1, 10], 2: [5, 5], 3: [8, 8], 4: [10, 1] }, called: "DMU", outputs: ["Sales", "Leads"] }, "frontier"), "1, 3, 4");
+  assert.equal(T({ units: { 1: [10, 5], 2: [10, 2] }, called: "Unit", measures: ["Cost", "Profit"] }, "least efficient"), "2");
+  assert.equal(T({ peers: { "DMU 1": [10], "DMU 2": [20] }, measures: ["Sales"], duals: [0.5, 0.25], efficiency: 0.5 }, "Sales"), 20);
+});
 test("every state draws inside its frame, in colours the theme has, with a line of words, and escapes what it is given", () => {
   const known = new Set((fs.readFileSync(path.join(ENGINE, "../../assets/css/tokens.css"), "utf8") + fs.readFileSync(path.join(ENGINE, "theme/surfaces.css"), "utf8")).match(/--nh-[\w-]+(?=\s*:)/g));
   const list = [item("sequence", S.queue, "rear of Q"), item("sequence", { start: { S: ["<b>"] }, ops: ["S.push(2)"] }, "S"), item("probing", S.probe, "table"), item("probing", S.probe, "chance of slot 1"), item("probing", { hash: "k mod 17", keys: [16, 33, 5] }, "table"), item("probing", { hash: "k mod 5", table: { 0: 14, 3: 3, 4: 9 }, orders: ["9, 14, 3", "14, 9, 3"] }, "orders"),
@@ -100,7 +140,10 @@ test("every state draws inside its frame, in colours the theme has, with a line 
     item("heap", { order: "max-heap", heap: [9, 7, 5, 3, 6] }, "could be last"), item("heap", { order: "min-heap", lists: [[1, 2, 3], [2, 1, 3]] }, "is a heap"),
     item("graph-walk", G("directed", road, "Dijkstra", { from: "A" }), "distance to D"), item("graph-walk", G("undirected", ring, "Kruskal", { place: { p: [20, 20], q: [300, 20], r: [160, 90], s: [160, 200] } }), "weight"),
     item("graph-walk", G("tree", ["R has children S and T", "S has U"], "BFS tree", { orders: ["(R, U)", "(T, U)"] }), "can be an edge"), item("graph-walk", G("directed", ["A to B", "A to C", "B to D", "C to D"], "topological"), "how many"),
-    item("graph-walk", G("directed", ["0 to 1", "1 to 2"], "M[i][k] == 1 and M[k][j] == 1", { given: { a: { i: 0, j: 2 } } }), "mark")];
+    item("graph-walk", G("directed", ["0 to 1", "1 to 2"], "M[i][k] == 1 and M[k][j] == 1", { given: { a: { i: 0, j: 2 } } }), "mark"),
+    item("highlighted-table", matrix, "recall of Yes"), item("highlighted-table", drinks, "chi-square"), item("highlighted-table", { anova: { Observations: 12 }, predictors: ["Age"] }, "Residual df"),
+    item("highlighted-table", { actual: Array(20).fill("1"), predicted: Array(20).fill("1") }, "accuracy"), item("highlighted-table", { units: { 1: [1, 10], 2: [5, 5], 3: [8, 8], 4: [10, 1] }, called: "DMU", outputs: ["Sales", "Leads"] }, "reference of 2"),
+    item("highlighted-table", { prior: { 0.5: 0.5, 0.25: 0.5 }, sample: [1, 0, 1] }, "P(0.5 | S)"), item("highlighted-table", { pairs: { A: [1, 2, 3], B: [2, 4, 5] }, rows: ["x", "y", "z"] }, "correlation")];
   assert.deepEqual([...new Set(list.map(x => x.kind))].sort(), Object.keys(kernels).sort(), "every family is drawn here");
   for (const x of list) for (const f of V.model(x, pen).frames) {
     assert.ok(f.caption.length > 5);
@@ -114,7 +157,8 @@ test("long labels stay in the drawing and in their boxes", () => {
   const many = Object.fromEntries("abcdefg".split("").map((k, i) => [k, [0.052, 0.071, 0.083, 0.134, 0.187, 0.212, 0.261][i]]));
   const long = "stock = {'apples': 10, 'pears': 20, 'plums': 30, 'figs': 40}\nprint(len(stock))";
   const loop = ["K1 and K2 1", "K2 and K3 1", "K3 and K4 1", "K4 and K5 1", "K5 and K6 2", "K6 and K7 2", "K5 and K7 2"];
-  const list = [item("code-run", { code: long }, "output"), item("merging", { weights: many, messages: 100 }, "message bits"), item("graph-walk", G("undirected", loop, "Kruskal"), "how many")];
+  const list = [item("code-run", { code: long }, "output"), item("merging", { weights: many, messages: 100 }, "message bits"), item("graph-walk", G("undirected", loop, "Kruskal"), "how many"),
+    item("highlighted-table", { anova: { "R Square": 0.273914658, Observations: 27 }, predictors: ["Adverts"] }, "F")];
   for (const x of list) for (const f of V.model(x, pen).frames) assert.deepEqual(misfits(f.canvas.svg), [], x.kind);
   assert.deepEqual(misfits('<text x="10" y="9" fill="a" font-size="13" text-anchor="start">' + "w".repeat(45) + "</text>").length, 1);
 });

@@ -65,6 +65,8 @@ const FAMILIES = {
     { kind: 'heap', input: { order: 'min-heap', heap: [2, 4, 5, 9], insert: [1] }, ask: 'list' }],
   'graph-walk': [{ type: 'SA', key: ['4'], stem: "In the directed graph with edges A to B 1, A to C 4, B to C 2, C to D 1 and B to D 6, run Dijkstra's algorithm from A. What is the distance to D?", sol: { steps: ['Settle A at 0. B becomes 0 + 1 = 1, C becomes 0 + 4 = 4.', 'Settle B at 1. C becomes 1 + 2 = 3, D becomes 1 + 6 = 7.', 'Settle C at 3. D becomes 3 + 1 = 4.', 'The shortest path to D is A, B, C, D, of length 4.'] } },
     { kind: 'graph-walk', input: { graph: 'directed', edges: ['A to B 1', 'A to C 4', 'B to C 2', 'C to D 1', 'B to D 6'], walk: 'Dijkstra', from: 'A' }, ask: 'distance to D' }],
+  'highlighted-table': [{ type: 'SA', key: ['0.8'], stem: 'A classifier gives this confusion matrix.\n\n| Actual Predicted | Ripe | Raw |\n|---|---|---|\n| Ripe | 12 | 3 |\n| Raw | 5 | 20 |\n\nWhat is the recall of the class Ripe?', sol: { steps: ['Each row is an actual class and each column a predicted class.', 'Row Ripe holds what is actually Ripe: 12 + 3 = 15.', 'Of those, 12 are predicted Ripe.', 'Recall of Ripe = 12 / 15 = 0.8.'] } },
+    { kind: 'highlighted-table', input: { table: { rows: ['Ripe', 'Raw'], cols: ['Ripe', 'Raw'], cells: [[12, 3], [5, 20]] }, down: 'Actual' }, ask: 'recall of Ripe' }],
 };
 const { suggestAt } = require('../lib/viz');
 for (const [kind, [q0, e0]] of Object.entries(FAMILIES)) test(`${kind}: an invented question passes, and every changed number is refused`, () => {
@@ -86,6 +88,13 @@ test('a vertex is drawn where the question\'s own picture has it, or not placed 
   assert.deepEqual(verifyViz(e, q).issues, []);
   e.input.place = { ...at, D: [220, 91] };
   assert.match(verifyViz(e, q).issues.join(), /not where the question's picture has them/);
+});
+test('a table is the one in the question, read the way the question reads it', () => {
+  const [q0, e0] = FAMILIES['highlighted-table'], q = JSON.parse(JSON.stringify(q0)), bad = (f) => { const e = JSON.parse(JSON.stringify(e0)); e.at = suggestAt(e, q).at; f(e); return verifyViz(e, q).issues.join(); };
+  assert.equal(bad(() => {}), '');
+  assert.match(bad((e) => { e.input.down = 'Predicted'; }), /not the one in the question/);
+  assert.match(bad((e) => { e.ask = 'precision of Ripe'; }), /does not ask for/);
+  assert.match(bad((e) => { e.input.table.cells[1][0] = 6; }), /not the one in the question/, 'a cell the answer does not use counts too');
 });
 test('the last step plays the run out, and has to hold where the run ends', () => {
   const [q0, e0] = FAMILIES['code-run'], q = JSON.parse(JSON.stringify(q0)), e = JSON.parse(JSON.stringify(e0));

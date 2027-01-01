@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "engine": "1.63.0",
+  "engine": "1.64.0",
   "registry": {
     "entry": {"unit":"route","probe":"entry","owner":"platform","spec":"engine/v1/README.md#starting-a-page","depends":[],"policy":"required"},
     "resume": {"unit":"route","probe":"resume","owner":"platform","spec":"engine/v1/README.md#starting-a-page","depends":[],"policy":"required"},
