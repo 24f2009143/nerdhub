@@ -187,7 +187,7 @@ const STEP = `document.querySelector('.nh-fs:not([hidden])')`;
       await c.until("!T.text(document.querySelector('main')).length", 4000).catch(() => {});
       ok(entries.length && await c.run(`document.querySelectorAll('section[id="mlf-et"] article.q').length`) === entries.length, "it does not list the " + entries.length + " questions of this exam");
       ok(await c.run(`document.querySelectorAll('main .katex').length`) > 0, "no maths is drawn");
-      ok(await c.run(`[...document.querySelectorAll('section[id="mlf-et"] a.check')].some(a=>a.getAttribute('href')===${JSON.stringify(EXAM + "#pyq/et:" + disputed.id)})`), "no link to the question");
+      ok(await c.run(`[...document.querySelectorAll('section[id="mlf-et"] a.check')].some(a=>a.getAttribute('href')===${JSON.stringify("/key-ledger/mlf-et/" + disputed.id + "/")})`), "no link to the question");
       await clean("main");
       await shot("ledger-" + size);
 

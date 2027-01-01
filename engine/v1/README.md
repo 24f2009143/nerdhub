@@ -151,7 +151,7 @@ A graph is drawn where the question's own picture has its vertices: the entry gi
 
 ### The question beside its working
 
-A solution with no picture of its own shows the question again beside the steps, with the words of the step in hand lit (`stepUses`), and the lesson's example behind *See a smaller example*, named as another example. On a phone the lit words sit under the step instead. With no words to light the steps take the full width. `rollout.beside` in [_qcard.js](surfaces/_qcard.js) is the one switch: `true` for every subject, as it ships, or a list of topics. With it off the lesson's example stands beside the steps.
+A solution with no picture of its own shows the question again beside the steps, with the words of the step in hand lit (`stepUses`), and the lesson's example behind *See a smaller example*, named as another example. On a phone the lit words sit under the step instead. With no words to light the steps take the full width. Words in code are lit too, in backticks and in a fenced block: `markedCode` in [render.js](core/render.js) splits the coloured tokens at the edges of the words, so colours, line numbers and the copied text stay as they were. `rollout.beside` in [_qcard.js](surfaces/_qcard.js) is the one switch: `true` for every subject, as it ships, or a list of topics. With it off the lesson's example stands beside the steps. A formula inside a sentence wraps between its parts when it is wider than the line, so a long list of numbers never widens the page.
 
 `node tests/solution_picture_browser_test.js` checks both on a hybrid build, and sweeps every subject.
 

@@ -99,7 +99,7 @@ class CDP {
         window.beforeWS = stateWS();
       };
       window.cleanWS = () => !writes.length && beforeWS===stateWS();
-      window.fitsWS = () => document.documentElement.scrollWidth<=innerWidth && [...document.querySelectorAll('dialog[open], .ns-page')].every(e=>e.scrollWidth<=e.clientWidth+1);
+      window.fitsWS = () => document.documentElement.scrollWidth<=document.documentElement.clientWidth && [...document.querySelectorAll('dialog[open], .ns-page')].every(e=>e.scrollWidth<=e.clientWidth+1);
       true`);
   }
   async function stroke(selector, pointerType = "pen") {

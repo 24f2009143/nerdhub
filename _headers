@@ -15,3 +15,8 @@
 # The engine bundles carry a hash of their contents in the name (tools/bundle.mjs), so a copy never goes stale.
 /assets/app/*
   Cache-Control: public, max-age=31536000, immutable
+
+# These records are inputs to the Pages Functions. Index their HTML instead.
+/assets/seo/*
+  X-Robots-Tag: noindex
+  Cache-Control: public, max-age=0, must-revalidate

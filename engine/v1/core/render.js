@@ -75,6 +75,43 @@
   const usedIn = (ctx, s) => ((ctx && ctx.uses) || []).filter(u => s.indexOf(u.text) >= 0);
   const useAttr = list => ' data-use="' + esc(Array.from(new Set(list.reduce((a, u) => a.concat(u.steps), []))).join(" ")) + '"';
   /* plain words: the first place each is written, never inside a tag or a piece of text set aside */
+  // Split syntax tokens at use boundaries. Keep colours, text and line numbers intact.
+  function markedCode(src, lang, ctx) {
+    const ranges = [];
+    usedIn(ctx, src).forEach(u => {
+      for (let i = src.indexOf(u.text); u.text && i >= 0; i = src.indexOf(u.text, i + u.text.length)) {
+        const word = ch => /[\p{L}\p{N}_]/u.test(ch || "");
+        if (word(u.text[0]) && word(src[i - 1])) continue;
+        if (word(u.text.slice(-1)) && word(src[i + u.text.length])) continue;
+        ranges.push({start:i, end:i + u.text.length, u});
+        break;
+      }
+    });
+    if (!ranges.length) return null;
+    const lines = [""];
+    let pos = 0;
+    const toks = lang && !PLAIN_LANGS.test(lang) ? tokens(src, lang) : [{c:"", t:src}];
+    toks.forEach(k => k.t.split("\n").forEach((piece, n) => {
+      if (n) { lines.push(""); pos++; }
+      const end = pos + piece.length;
+      for (let i = pos; i < end;) {
+        const active = ranges.filter(r => r.start <= i && i < r.end).map(r => r.u);
+        let j = end;
+        ranges.forEach(r => {
+          if (r.start > i) j = Math.min(j, r.start);
+          if (r.end > i) j = Math.min(j, r.end);
+        });
+        let html = esc(piece.slice(i - pos, j - pos));
+        if (k.c) html = '<span class="nh-s-' + k.c + '">' + html + '</span>';
+        if (active.length) html = '<span class="nh-use"' + useAttr(active) + '>' + html + '</span>';
+        lines[lines.length - 1] += html;
+        i = j;
+      }
+      pos = end;
+    }));
+    while (lines.length > 1 && !lines[lines.length - 1]) lines.pop();
+    return lines;
+  }
   function markWords(html, ctx) {
     ((ctx && ctx.uses) || []).forEach(u => {
       const needle = esc(u.text), parts = html.split(new RegExp("(<[^>]+>|" + OPEN + "\\d+" + CLOSE + ")"));
@@ -109,7 +146,7 @@
     const parts = codeSpans(String(s == null ? "" : s).replace(/\\\$/g, DOLLAR));
     const dollar = new RegExp(DOLLAR, "g");
     const text = parts.map((part, i) => {
-      if (i % 2 === 1) return keep('<code class="nh-icode">' + esc(part).replace(dollar, "\\$") + "</code>");
+      if (i % 2 === 1) return keep('<code class="nh-icode">' + (markedCode(part, "", ctx) || [esc(part)]).join("\n").replace(dollar, "\\$") + "</code>");
       return part.replace(/\$\$[\s\S]+?\$\$|\$[^$\n]+?\$/g, m => {
         const hit = usedIn(ctx, m), tex = esc(m).replace(dollar, "\\$");
         return keep(hit.length ? '<span class="nh-use"' + useAttr(hit) + ">" + tex + "</span>" : tex);
@@ -268,7 +305,7 @@
     src = String(src == null ? "" : src).replace(/\r/g, "");
     let inner = null, lines = null;
     if (typeof opt.highlight === "function") { try { inner = opt.highlight(src, lang || ""); } catch { inner = null; } }
-    if (typeof inner !== "string") { inner = null; lines = codeLines(src, lang || ""); }
+    if (typeof inner !== "string") { inner = null; lines = markedCode(src, lang, opt) || codeLines(src, lang || ""); }
     /* bare: inside an answer choice. No toolbar, no line numbers and nothing to focus: the choice itself is the control */
     const many = lines && lines.length > 1, bar = !opt.bare && !(opt.compact && !many);
     const pre = '<pre class="nh-code' + (opt.compact ? " nh-code-compact" : "") + '"' + (opt.bare ? "" : ' tabindex="0"') + (many && !opt.bare ? ' data-ln="1"' : "") + (lang ? ' data-lang="' + esc(lang) + '"' : "") + "><code>"
@@ -292,7 +329,7 @@
       out.push(sep === 1 ? table(rows[0], rows.slice(1), "", ctx) : table(null, rows, "", ctx));
       tbl = null;
     }
-    const codeOut = (text, lang) => code(text, lang || ctx.lang || "", { compact: true, highlight: ctx.highlight, bare: ctx.bare });
+    const codeOut = (text, lang) => code(text, lang || ctx.lang || "", { compact: true, uses: ctx.uses, highlight: ctx.highlight, bare: ctx.bare });
     lines.forEach(ln => {
       let m;
       if (fence !== null) {

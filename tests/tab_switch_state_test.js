@@ -32,7 +32,7 @@ const FIREBASE = {
 
 const pack = {
   api: "APP", ready: "!!window.APP&&!!APP.load&&!!document.querySelector('#main h1,#main h2')",
-  topics: "APP.manifest.topics.filter(function(m){return APP.pyqsOf(m.id).length&&APP.topics[m.id]||((m.packs||{}).q2||[]).length}).map(function(m){return m.id})",
+  topics: "APP.manifest.topics.filter(function(m){return APP.pyqsOf(m.id).length&&APP.topics[m.id]||((m.packs||{}).q2||[]).length}).filter(function(m){return!(m.expected&&m.expected.q2&&m.expected.q2.pyqs===0)}).map(function(m){return m.id})",
   hash: (t, view) => "#topic/" + t + "/" + view, submit: /^Submit the test$/
 };
 const SITES = {

@@ -92,6 +92,23 @@ test("offline at once: the copy, or the offline page", async () => {
   assert.equal((await w.navigate(PAGE)).got.body, "saved");
   assert.equal((await worker({}).navigate(PAGE)).got.status, 503);
 });
+test("pages written at the edge and their data never pass through the worker", async () => {
+  for (const at of ["/pdsa/et/questions/123/", "/mlt/q2/questions/a-1/", "/mlt/endterm/questions/9", "/key-ledger/", "/key-ledger/mlf-et/123/", "/assets/seo/7.json"]) {
+    for (const mode of ["navigate", "no-cors"]) {
+      const w = worker({ [ORIGIN + at]: reply("edge") });
+      w.store.set(ORIGIN + at, reply("saved"));
+      assert.equal((await w.navigate(ORIGIN + at, mode)).got, undefined, at + " as " + mode + " is the browser's own request");
+      assert.deepEqual(w.fetched, []);
+    }
+    const w = worker({ [ORIGIN + at]: reply("edge") });
+    await w.saveQuietly([ORIGIN + at]);
+    assert.equal(w.store.size, 0, at + " is never saved");
+  }
+  /* the exam page beside them is still kept for offline use */
+  const w = worker({ [PAGE]: reply("fresh") });
+  assert.equal((await w.navigate(PAGE)).got.body, "fresh");
+  assert.ok(!vm.runInNewContext(SOURCE + ";PRECACHE", { self: { addEventListener() {}, location: { origin: ORIGIN } }, URL }).some(u => /seo|questions|key-ledger/.test(u)));
+});
 test("a redirect or an error page is never kept in place of the real page", async () => {
   const w = worker({ [PAGE]: reply("moved", { redirected: true }) });
   w.store.set(PAGE, reply("saved"));

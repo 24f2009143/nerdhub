@@ -16,7 +16,7 @@ module.exports = async function solveJourney(ev, ok, shot, name) {
   const result = await ev(`(() => {
     const d = document.querySelector("dialog.nh-solve[open]"), page = d.querySelector(".ns-page"), first = page.firstElementChild;
     const clickSolve = key => d.querySelector("[data-solve="+key+"]").click();
-    const fits = d.scrollWidth <= innerWidth && page.scrollWidth <= page.clientWidth + 1;
+    const fits = d.scrollWidth <= d.clientWidth && page.scrollWidth <= page.clientWidth + 1;
     const input = first.querySelector('input:not(:disabled):is([type=text],[type=number],[type=radio],[type=checkbox])');
     if (input) {
       if (input.type === "text" || input.type === "number") { input.value = "7"; input.dispatchEvent(new Event("input",{bubbles:true})); }

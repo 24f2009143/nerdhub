@@ -27,7 +27,8 @@ test("a change runs its own part, a core change the walk through the site", () =
   assert.deepEqual(chrome("mlt/js/pyq-viz-data.js"), ["mlt-pyq_viz_browser_test"]);
   assert.ok(chrome("java/js/core.js").includes("java-browser_test") && !chrome("java/js/core.js").includes("java-video_test"));
   assert.deepEqual(chrome("mlf/et/index.html"), ["design_browser_check", "mlf-et_smoke_browser_check"]);
-  assert.deepEqual(chrome("study.css"), ["hub-study_share_browser_test"]);
+  assert.deepEqual(chrome("study.css"), ["hub-edge_calculators_browser_test", "hub-study_share_browser_test"]);
+  assert.deepEqual(chrome("qualifier/index.html"), ["hub-edge_calculators_browser_test"]);
   assert.deepEqual(chrome("tests/hub_pwa_test.js"), ["hub-hub_pwa_test"]);
   assert.ok(chrome("engine/v1/core/render.js").includes("engine-mlt_endterm_browser_test"));
   assert.equal(plan.planFor(["engine/v1/surfaces/_recipes.js"]).suites.find(s => s.name === "engine-exact_browser_test").dist, true);

@@ -12,7 +12,7 @@ const maps = require("../tools/lib/catalog").exams.filter(e => !e.legacy && e.ex
   const check = async name => {
     await c.run("document.fonts.ready.then(()=>true)");
     assert.deepEqual(c.errors, [], name);
-    assert.ok(await c.run("document.documentElement.scrollWidth <= innerWidth && !document.querySelector('[data-retry], .katex-error')"), name);
+    assert.ok(await c.run("document.documentElement.scrollWidth <= document.documentElement.clientWidth && !document.querySelector('[data-retry], .katex-error')"), name);
     if (shots) {
       fs.mkdirSync(shots, { recursive: true });
       await c.shot(path.join(shots, name + ".png"));
@@ -20,6 +20,17 @@ const maps = require("../tools/lib/catalog").exams.filter(e => !e.legacy && e.ex
   };
   const click = selector => c.run('document.querySelector(' + JSON.stringify(selector) + ').click()');
   try {
+    /* formulas longer than the line: a list of numbers, relational algebra, a class name in a rule. Every step and hint is open. */
+    for (const width of [1280, 360]) for (const [course, topic] of [["pdsa", "pd-strings"], ["dbms", "db-algebra"], ["mlp", "mp-metrics"], ["python", "py-recursion"]]) {
+      const name = "long-formulas-" + course + "-" + width;
+      await c.size(width, width === 360 ? 740 : 860);
+      await c.goto("/" + course + "/et/?w=" + width + "#topic/" + topic + "/pyqs", "document.querySelector('.nh-q[data-uid]')");
+      const opened = await c.run(`(()=>{const list=[...document.querySelectorAll('.nh-q[data-uid]')];
+        for(const q of list){for(let n=0,b;n<9&&(b=q.querySelector('[data-act=hint]'));n++)b.click();q.querySelector('[data-act=show]')?.click()}return list.length})()`);
+      await c.until("document.querySelectorAll('.nh-q .nh-steps').length >= " + Math.ceil(opened / 2));
+      await c.run("document.querySelectorAll('.nh-q [data-act=allsteps]').forEach(b=>b.click())");
+      await check(name);
+    }
     for (const width of [1280, 360]) for (const dark of [false, true]) {
       const tag = width + (dark ? "-dark" : "-light");
       await c.size(width, width === 360 ? 740 : 860);

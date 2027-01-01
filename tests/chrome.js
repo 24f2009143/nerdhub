@@ -17,8 +17,11 @@ const COMMAND_LIMIT = () => Number(process.env.NH_CDP_TIMEOUT) || 900;
 const TYPES = { ".html": "text/html", ".js": "text/javascript", ".mjs": "text/javascript", ".css": "text/css", ".svg": "image/svg+xml", ".png": "image/png", ".webp": "image/webp", ".ico": "image/x-icon", ".woff2": "font/woff2", ".json": "application/json", ".webmanifest": "application/manifest+json", ".wasm": "application/wasm" };
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
-function serve(root) {
-  const srv = http.createServer((req, res) => {
+/* edge(request): a Response for an address that a Pages Function answers, or null for a file */
+function serve(root, edge) {
+  const srv = http.createServer(async (req, res) => {
+    const made = edge && await edge(new Request("http://" + req.headers.host + req.url, { method: req.method }));
+    if (made) { res.writeHead(made.status, Object.fromEntries(made.headers)); return res.end(Buffer.from(await made.arrayBuffer())); }
     let u = decodeURIComponent(req.url.split("?")[0]);
     if (u.endsWith("/")) u += "index.html";
     const f = path.join(root, u);
@@ -95,9 +98,9 @@ function launchChrome(prefix, flags = []) {
   });
 }
 
-async function open(root) {
+async function open(root, edge) {
   root = path.resolve(root);
-  const srv = await serve(root), origin = "http://127.0.0.1:" + srv.address().port;
+  const srv = await serve(root, edge), origin = "http://127.0.0.1:" + srv.address().port;
   const { proc, ws: url, dir } = await launchChrome("nerdhub-chrome-", ["--hide-scrollbars", "--mute-audio"]).catch(e => { srv.close(); throw e; });
   const stop = async () => {
     const gone = proc.exitCode !== null || proc.signalCode !== null ? Promise.resolve() : new Promise(r => proc.once("exit", r));

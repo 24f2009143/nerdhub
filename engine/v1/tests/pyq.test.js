@@ -135,6 +135,19 @@ test("linked steps: the words a step uses are wrapped in the question, a formula
   assert.equal((h.match(/<li class="nh-step"( hidden)?>/g) || []).length, 2);
   assert.ok(!card({ stem: "S", sol: { steps: ["one"] } }, done([0])).includes('data-act="uses"'), "no button on a step with no words named");
 });
+test("linked steps: words in code are lit in backticks and in a fenced block, and the code stays what it was", () => {
+  const src = "def total(xs):\n    s = 0  # start\n    return s + total_of(xs)";
+  const q = { stem: "Run `total([1, 2])` with\n\n```python\n" + src + "\n```\n", sol: { steps: ["one", "two", "three"], stepUses: [["[1, 2]"], ["s = 0", "return s"], ["total"]] } };
+  const was = card({ ...q, sol: { steps: q.sol.steps } }, done([0])), h = card(q, done([0]));
+  const fence = x => x.match(/<pre class="nh-code[\s\S]*?<\/pre>/)[0], words = x => x.replace(/<[^>]+>/g, "");
+  assert.ok(!card(q).includes("data-use"), "nothing is marked before an answer");
+  assert.match(h, /<code class="nh-icode">.*<span class="nh-use" data-use="0">\[1, 2\]<\/span>/);
+  assert.equal(words(fence(h)), words(fence(was)), "the same text");
+  assert.equal(fence(h).split('class="nh-l').length, fence(was).split('class="nh-l').length, "the same lines");
+  assert.ok(new Set(fence(was).match(/nh-s-[a-z]+/g)).size > 0 && [...new Set(fence(was).match(/nh-s-[a-z]+/g))].every(c => fence(h).includes(c)), "the same colours");
+  assert.ok((fence(h).match(/data-use="1"/g) || []).length > 2, "a phrase over several tokens is lit piece by piece");
+  assert.ok(!/<span class="nh-use" data-use="2">total<\/span>_of/.test(fence(h)), "never half of a longer name");
+});
 test("linked steps: words from the data are escaped and never break the page's own markup", () => {
   const evil = '<img src=x onerror=alert(1)>', q = { stem: "A " + evil + " and a span class", sol: { steps: ["one"], stepUses: [[evil, "span", "class", 7, null]] } };
   const h = card(q, done([0]));

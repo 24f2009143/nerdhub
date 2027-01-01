@@ -42,10 +42,10 @@ function examShare(e) {
 /** the home page: the End Term papers of every subject that has them */
 function homeShare(c) {
   const ends = c.ready.filter(e => e.exam === "et"), total = ends.reduce((sum, e) => sum + (e.questions || 0), 0);
-  const count = ends.every(e => e.questions) ? num(total) + " past " : "Past ";
+  const count = ends.every(e => e.questions) ? num(total) + " past" : "Past";
   return headTags({
-    title: "IITM BS End Term PYQs & Mock Tests, Taken Apart",
-    description: count + "End Term questions across " + ends.length + " IIT Madras BS subjects, taken apart by topic and answered, with timed papers. Free, no sign-up. Unofficial.",
+    title: "IITM BS PYQs & Mock Tests | End Term, Quiz 1 & Quiz 2",
+    description: count + " End Term questions across " + ends.length + " IIT Madras BS subjects. Practise by topic, try timed papers or review disputed keys. Free and unofficial.",
     path: ""
   });
 }

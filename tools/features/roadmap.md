@@ -22,8 +22,8 @@ Generated from the manifest. Each row counts explicit decisions across both targ
 | sc-et | 178 | 8 | 136 |
 | ba-et | 186 | 10 | 126 |
 | bdm-et | 185 | 10 | 127 |
-| english1-et | 177 | 7 | 138 |
-| english2-et | 177 | 7 | 138 |
+| english1-et | 177 | 8 | 137 |
+| english2-et | 177 | 8 | 137 |
 | mlp-et | 185 | 7 | 130 |
 | mad2-et | 189 | 8 | 125 |
 | pdsa-q2 | 151 | 0 | 171 |

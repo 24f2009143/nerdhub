@@ -36,6 +36,10 @@ const STYLES = ["assets/css/tokens.css", "assets/css/topic.css", ENGINE + "theme
 const APART = ["mlt/vendor/katex/katex.min.js", "pwa.js", "shared/theme-boot.js"];
 const REGISTER = "window.APP = NHEngine.data.shared;";
 
+/* A module's first lines also serve Node, for the tests. A page has window.NHEngine from the bundle's own first line and never has module. */
+const WRAPPER = /^\(function\(root,factory\)\{"use strict";\nif\(typeof module==="object"&&module\.exports\)module\.exports=factory\([^\n]*\);\nelse\{root\.NHEngine=root\.NHEngine\|\|\{\};([^\n]*)\}\}\)\(typeof self!=="undefined"\?self:this,/;
+export const forPage = src => src.replace(WRAPPER, (_, set) => "(function(root,factory){" + set + "})(self,");
+
 /** the files of each chunk, from the engine's own lists */
 export function plan(bootSource) {
   const box = vm.createContext({});
@@ -57,7 +61,7 @@ export function plan(bootSource) {
 /** @param {string} out a finished build @returns {{entries: string[], files: Object<string, number>}} */
 export function bundle(out) {
   const read = f => fs.readFileSync(path.join(out, f), "utf8"), files = {};
-  const small = f => (f.includes("/vendor/") ? read(f).replace(/\n\/\/# sourceMappingURL=.*/g, "") : stripJs(read(f), f));
+  const small = f => (f.includes("/vendor/") ? read(f).replace(/\n\/\/# sourceMappingURL=.*/g, "") : forPage(stripJs(read(f), f)));
   const join = list => list.map(small).join(";\n");
   const write = (name, ext, text) => {
     const file = name + "." + createHash("sha256").update(text).digest("hex").slice(0, 12) + "." + ext;
@@ -121,6 +125,9 @@ export function bundle(out) {
     fs.writeFileSync(path.join(out, page), next);
     entries.push(page);
   }
+  /* every browser that can show the engine's styles reads woff2, so the two older copies of each KaTeX font are not offered */
+  const katex = "mlt/vendor/katex/katex.min.css";
+  if (fs.existsSync(path.join(out, katex))) fs.writeFileSync(path.join(out, katex), read(katex).replace(/,url\([^)]*\.(?:woff|ttf)\) ?format\("(?:woff|truetype)"\)/g, ""));
   /* the shared scripts a page loads on its own (Share, analytics, drawings) lose their comments too */
   for (const f of ["pwa.js", ...["shared", "shared/art"].flatMap(d => (fs.existsSync(path.join(out, d)) ? fs.readdirSync(path.join(out, d)).filter(f => f.endsWith(".js")).map(f => d + "/" + f) : []))]) if (fs.existsSync(path.join(out, f)) && !/^\s*(?:import|export)\b/m.test(read(f))) fs.writeFileSync(path.join(out, f), stripJs(read(f), f));
   if (!entries.length) throw new Error("no page loads " + ENGINE + "boot.js");

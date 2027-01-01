@@ -2,6 +2,11 @@
 
 .hub [hidden] { display: none !important; }
 
+.hub .calc-entry { font: 550 var(--nh-text-sm)/1 var(--nh-font-sans); color: var(--nh-text-dim); }
+.hub .hub-sections { flex-wrap: wrap; row-gap: 0; }
+.hub .calc-links { margin-block: var(--nh-space-5); }
+.hub .calc-links a { text-decoration: underline; text-underline-offset: 4px; }
+
 /* one line, only once a past question has been answered */
 .db-resume { display: flex; align-items: center; justify-content: space-between; gap: var(--nh-space-3); margin-bottom: var(--nh-space-5); padding: var(--nh-space-3) var(--nh-space-3) var(--nh-space-3) 20px; border-radius: var(--nh-radius); background: var(--nh-card); box-shadow: var(--nh-shadow); }
 /* the inked edge: the first 44px of a top line say what a thing is. The way on is cobalt; a plate wears its subject's own colour */

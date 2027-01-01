@@ -620,10 +620,6 @@ html[data-focus="on"] .nh-focus-exit { display: inline-flex; align-items: center
 }
 
 /* ---------- the last-night sheet: a panel on screen, one A4 page on paper ---------- */
-.nh-sheet { max-width: 210mm; margin: 0 0 1.6em; padding: 16px; border: 1px solid var(--nh-rule-2); border-radius: var(--r); font: 400 var(--nh-t2)/1.35 var(--nh-font-ui); }
-.nh-sheet h3 { margin: 0 0 6px; font-size: var(--nh-t3); }
-.nh-sheet ul { margin: 0; padding-left: 1.1em; }
-.nh-sheet li { margin: 0; }
 
 @page { size: A4; margin: 12mm; }
 /* ---------- the NerdHub look: labels, hues, Home, teaching cards ---------- */
@@ -735,6 +731,9 @@ a.nh-mb-name:hover { text-decoration: underline; }
 .nh-card, .nh-q { border-radius: var(--r); background: var(--nh-card); box-shadow: var(--nh-shadow); }
 .nh-q .nh-q-parent { padding: 12px 16px; border-left: 0; border-radius: var(--r); background: var(--nh-tint); }
 .nh-q .katex-display, .nh-prose .katex-display { max-width: 100%; overflow-x: auto; overflow-y: hidden; padding: 2px 0; }
+/* a formula inside a sentence breaks between its parts when it is wider than the line, and only then */
+.nh-q :not(.katex-display) > .katex .katex-base { width: auto; white-space: normal; }
+.nh-q .katex-base > * { white-space: nowrap; }
 .nh-co { --pen: var(--nh-tint); padding: 12px 16px; border: 0; border-radius: var(--r); background: color-mix(in srgb, var(--pen) 42%, var(--nh-card)); }
 .nh-co-title { display: inline-block; margin-bottom: 6px; padding: 0 .55em; border-radius: .6em .2em .5em .25em; background: linear-gradient(var(--pen), var(--pen)) 0 55% / 100% 92% no-repeat; color: var(--nh-ink); font-size: var(--nh-t1); letter-spacing: .07em; text-transform: uppercase; }
 .nh-co-def, .nh-co-tip, .nh-co-remember, .nh-co-notice { --pen: var(--nh-pen-idea); }
@@ -768,8 +767,6 @@ details.nh-vids { border: 1px solid var(--nh-edge); border-radius: var(--r); bac
   .nh-card:not(.nh-q), .nh-table tr, .nh-opt, .nh-sol .nh-co, .nh-bc-note { break-inside: avoid; }
   .nh-q h5 { break-after: avoid; }
   .nh-uses { display: none !important; }
-  .nh-sheet { max-width: none; margin: 0; padding: 0; border: 0; font-size: var(--nh-t1); line-height: 1.3; }
-  .nh-sheet h3 { font-size: var(--nh-t2); }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
 
@@ -1839,21 +1836,6 @@ html[data-focus="on"] .nh-lwrap { grid-template-columns: minmax(0, 1fr); }
 .nh-guide-map dt { font-weight: 700; }
 .nh-guide-map dd { margin: 0; }
 
-/* ---------- One-Shot Revision Board ---------- */
-.nh-rb { display: grid; gap: 16px; font-family: var(--nh-font-ui); }
-.nh-rb-topic { padding: 16px; border: 1px solid var(--nh-edge); border-radius: var(--r-lg); background: var(--nh-card); box-shadow: var(--nh-shadow); container-type: inline-size; }
-.nh-rb-topic h2 { margin: 0 0 10px; font-size: var(--nh-t5); }
-.nh-rb-topic h2 a { color: var(--nh-ink); text-decoration: none; }
-.nh-rb-topic h3 { margin: 0 0 6px; color: var(--nh-muted); font-size: var(--nh-t1); }
-.nh-rb ul { margin: 0; padding: 0; list-style: none; font-size: var(--nh-t2); line-height: 1.5; }
-.nh-rb li { margin: 0; padding: 8px 0; border-top: 1px solid var(--nh-edge); overflow-wrap: anywhere; break-inside: avoid; }
-@media print {
-  .nh-rb { gap: 8px; }
-  .nh-rb-topic { padding: 8px 0; border-width: 1px 0 0; border-radius: 0; box-shadow: none; }
-  .nh-rb-topic h2, .nh-rb-topic h3 { break-after: avoid; }
-  .nh-rb ul { font-size: var(--nh-t1); line-height: 1.35; }
-  .nh-rb li { padding: 4px 0; }
-}
 @media (max-width: 400px) { .nh-tools .nh-guidebtn { min-width: 26px; padding: 0; } .nh-top > .nh-cta { padding: 0 5px; } .nh-top > .nh-cta [aria-hidden] { display: none; } }   /* the button's arrow gives way before a course's name does */
 
 /* ================= the degree level: one tint, in two places only =================
@@ -1958,7 +1940,7 @@ i:empty { font-style: normal; }   /* bars and swatches: an empty italic box woul
 :is(.nh-qprog-bar, .nh-pace-bar) i { background: var(--nh-example, var(--nh-ink)); }
 
 /* cards */
-:is(.nh-card, .nh-panel, .nh-score, .nh-receipt, .nh-ask, .nh-rb-topic, .nh-bc, .nh-stage, .nh-heatwrap, .nh-fstrip li, .nh-calib, .nh-datebox, .nh-pacing, details.nh-fold, details.nh-vids, .nh-sheet, .nh-guide-plans > section) { border-color: transparent; background: var(--nh-card); box-shadow: var(--nh-shadow); }
+:is(.nh-card, .nh-panel, .nh-score, .nh-receipt, .nh-ask, .nh-bc, .nh-stage, .nh-heatwrap, .nh-fstrip li, .nh-calib, .nh-datebox, .nh-pacing, details.nh-fold, details.nh-vids, .nh-guide-plans > section) { border-color: transparent; background: var(--nh-card); box-shadow: var(--nh-shadow); }
 .nh-act { transition: transform .18s var(--nh-ease), box-shadow .18s ease; }
 .nh-act:hover { transform: translateY(-2px); box-shadow: var(--nh-lift); }
 .nh-act:active { transform: none; }
@@ -1993,8 +1975,8 @@ details.nh-fold[open] > summary { border-bottom-color: var(--nh-line); }
 /* a box inside a card is one step lighter than the card, whatever draws it */
 :is(.nh-panel, .nh-card, .nh-over, .nh-fold) > * { --nh-card: var(--nh-panel); }
 /* a big container is a sheet: at night the page's own black inside a hairline, never a slab of grey. What lies on it is the grey */
-html :is(.nh-q, .nh-bc, .nh-bp, .nh-rb-topic, .nh-stage, .nh-live) { background: var(--nh-sheet); }
-:is(.nh-q, .nh-bc, .nh-bp, .nh-rb-topic, .nh-stage, .nh-block) > * { --nh-card: var(--nh-part); }
+html :is(.nh-q, .nh-bc, .nh-bp, .nh-stage, .nh-live) { background: var(--nh-sheet); }
+:is(.nh-q, .nh-bc, .nh-bp, .nh-stage, .nh-block) > * { --nh-card: var(--nh-part); }
 html .nh-co:is(.nh-co-analogy, .nh-co-extra) { --wash: var(--nh-sheet); box-shadow: var(--nh-shadow); }
 html .nh-parts li { background: var(--nh-part); }
 /* a question starts with a strip: its topic's colour where the page is about one topic, grey where it is not */
@@ -2501,7 +2483,6 @@ html .nh-revision .nh-idea, html .nh-cheat-slides .nh-idea { margin: 0; padding:
   .nh-prose > .nh-dm > .katex-display, .nh-co-formula .katex-display { padding: 8px 2px; }
   :is(.nh-bc-formula, .nh-dm) .katex-display > .katex { font-size: var(--nh-t1); white-space: normal; line-height: 1.5; max-width: 100%; }
   :is(.nh-bc-formula, .nh-dm) .katex-display > .katex > .katex-html { display: block; text-align: center; }
-  :is(.nh-bc-formula, .nh-dm) .katex-display > .katex .base { display: inline-block; max-width: 100%; margin-block: 2px; }
   :is(.nh-bc-formula, .nh-dm) .katex-display > .katex .mtable { max-width: 100%; }
 }
 .nh-idea > header > span { font: 600 var(--nh-t2)/1 var(--nh-font-mono); color: var(--nh-formula); }

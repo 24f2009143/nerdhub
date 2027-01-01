@@ -20,13 +20,13 @@ const shown = site => {
 for (const site of ["mlf", "mad1", "java", "pdsa", "mlt"]) {
   test(site + " public questions have complete passages and exact destinations", needs, () => {
     let count = 0, parents = 0;
-    for (const [page, html] of pyqPages(site)) {
-      const topic = page.slice(0,-4), ids = new Set();
+    for (const [, html] of pyqPages(site)) {
+      const ids = new Set();
       for (const [,id,body] of html.matchAll(/<article class="q" id="q-([^"]+)">([\s\S]*?)<\/article>/g)) {
         assert.ok(!ids.has(id), id);
         ids.add(id);
         count++;
-        const href = site === "pdsa" ? "#topic-"+topic+"/pyqs/"+id : site === "mlt" ? "?pyq="+id+"#t-"+topic : "#pyq/q2:"+id;
+        const href = "q2/questions/"+id+"/";
         assert.ok(body.includes('href="../../'+href+'"'), href);
         if (body.includes("data-parent=")) {
           parents++;

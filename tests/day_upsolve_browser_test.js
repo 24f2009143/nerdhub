@@ -22,7 +22,7 @@ const sample = `window.framesSeen = 0; window.darkFrame = false;
   const see = async (selector, name) => {
     await c.until(`document.querySelector("${selector}")?.getBoundingClientRect().height > 0`);
     await c.run(`document.fonts.ready.then(() => document.querySelector("${selector}").scrollIntoView({block:"center",behavior:"instant"}))`);
-    assert.ok(await c.run(`document.documentElement.scrollWidth <= innerWidth && [...document.querySelectorAll("${selector}")].every(a=>{
+    assert.ok(await c.run(`document.documentElement.scrollWidth <= document.documentElement.clientWidth && [...document.querySelectorAll("${selector}")].every(a=>{
       const b=a.getBoundingClientRect();return b.left>=0 && b.right<=innerWidth && b.top>=0 && b.bottom<=innerHeight
     })`), name);
     if (shots) {

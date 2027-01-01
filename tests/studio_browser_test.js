@@ -13,7 +13,7 @@ const shots = process.argv.includes("--shots") && process.argv[process.argv.inde
     // c.dark also sets the page theme after navigation. Capture the finished palette.
     await c.run("Promise.allSettled([...document.querySelectorAll('.hub-find,.studio-track i')].flatMap(el=>el.getAnimations().map(a=>a.finished))).then(()=>true)");
     assert.deepEqual(c.errors, [], name);
-    assert.ok(await c.run("document.documentElement.scrollWidth <= innerWidth && ![...document.querySelectorAll('.studio-sheet[open]')].some(d=>d.scrollWidth>d.clientWidth)"),name);
+    assert.ok(await c.run("document.documentElement.scrollWidth <= document.documentElement.clientWidth && ![...document.querySelectorAll('.studio-sheet[open]')].some(d=>d.scrollWidth>d.clientWidth)"),name);
     if (shots) {
       fs.mkdirSync(shots, {recursive:true});
       await c.shot(path.join(shots,name + ".png"));

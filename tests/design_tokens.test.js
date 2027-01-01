@@ -141,7 +141,7 @@ test("a big container is a sheet: half a step above the page inside a hairline a
   assert.equal((css.match(/--nh-sheet: color-mix\(in srgb, var\(--nh-card\) 50%, var\(--nh-canvas\)\); --nh-part: var\(--nh-card\)/g) || []).length, 2, "both copies of the dark set");
   assert.match(css, /:root \{ --nh-sheet: var\(--nh-card\); --nh-part: var\(--nh-panel\)/);
   const sheets = f => [...read(f).matchAll(/([^{}]+)\{ background: var\(--nh-sheet\)/g)].map(m => m[1]).join(" ");
-  for (const c of ["nh-q", "nh-bc", "nh-rb-topic", "nh-stage", "nh-bp"]) assert.match(sheets("engine/v1/theme/surfaces.css"), new RegExp("\\." + c + "\\b"), c);
+  for (const c of ["nh-q", "nh-bc", "nh-stage", "nh-bp"]) assert.match(sheets("engine/v1/theme/surfaces.css"), new RegExp("\\." + c + "\\b"), c);
   for (const c of ["qcard", "cs-card", "vids", "atlas"]) assert.match(sheets("assets/css/subjects.css"), new RegExp("\\." + c + "\\b"), c);
   assert.ok(!/\.vlist\b/.test(sheets("assets/css/subjects.css")), "KaTeX builds its matrices from .vlist");
 });

@@ -77,6 +77,7 @@ function checkHubAnchor(value, from, ids, errors) {
 }
 
 function checkLinks(files, dir, errors) {
+  const edge = files.has("sitemap-index.xml") ? require("./seo-build").verify(dir, files, errors) : new Set();
   let n = 0;
   const hub = files.has("index.html") ? markup(fs.readFileSync(path.join(dir, "index.html"), "utf8")) : "";
   const ids = new Set(Array.from(hub.matchAll(/\sid\s*=\s*["']([^"']+)["']/g), m => m[1]));
@@ -87,7 +88,7 @@ function checkLinks(files, dir, errors) {
       const t = target(r.value, f);
       if (t === null) continue;
       n++;
-      if (!served(files, t)) errors.push("links: " + f + " has <" + r.tag + " " + r.attr + '="' + r.value + '"> but ' + t + " is not in public/");
+      if (!edge.has(t) && !served(files, t)) errors.push("links: " + f + " has <" + r.tag + " " + r.attr + '="' + r.value + '"> but ' + t + " is not in public/");
     }
   }
   return n;

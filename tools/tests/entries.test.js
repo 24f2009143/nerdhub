@@ -109,7 +109,7 @@ for (const split of [false, true]) test("isolated exam, sibling term and program
     const tree = require(file("tools/lib/tree.js")).openTree(dir, split ? packs : null);
     const e = require(file("tools/lib/catalog.js")).exams.find(x => x.dir === route.slice(0, -1));
     const [[, full]] = require(file("tools/lib/exam-study.js")).studyPages([e], tree, false);
-    assert.ok(full.includes("#pyq/" + exam + ":1002"));
+    assert.ok(full.includes("../questions/1002/") && e.exam === exam);
     assert.doesNotMatch(full + study + JSON.stringify(hits), /:200[12]|13 Sep 2026/);
     const { rows } = require(file("tools/build-search.js")).load(route.slice(0, -1), tree, false);
     const q = rows.flatMap(r => r.qs).find(item => item.id === "1002");

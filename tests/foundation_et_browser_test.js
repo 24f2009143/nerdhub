@@ -336,15 +336,19 @@ const HELPERS = `window.T = {
         where = "/key-ledger/ " + s + " " + size;
         ok(mine.length > 0 && (await c.run(`document.querySelectorAll('section[id="${s}-et"] article.q').length`)) === mine.length, "it does not list the " + mine.length + " disputed questions of " + s);
         ok(mine.map(e => String(e.id)).sort().join() === k.disputed.map(x => String(x.id)).sort().join(), "the ledger and the key notes of " + s + " name different questions");
-        for (const e of mine) ok(await c.run(`!!document.querySelector('a[href="${k.url}#pyq/et:${e.id}"]')`), "no link to " + e.id);
+        for (const e of mine) ok(await c.run(`!!document.querySelector('a[href="/key-ledger/${s}-et/${e.id}/"]')`), "no link to " + e.id);
       }
       await shot("ledger-" + size);
       for (const s of DISPUTED) for (const x of data[s].disputed) {
         const k = data[s], href = k.url + "#pyq/et:" + x.id;
         where = href + " from the ledger " + size;
         await go("/key-ledger/", "document.querySelector('main article.q')");
-        await click(`a[href="${href}"]`);
-        await c.until("window.nhApp && document.querySelector('.nh-q [data-act=submit]')");
+        // This harness serves static files only. Follow the exact jump stored in the edge record.
+        const route = "/key-ledger/" + s + "-et/" + x.id + "/";
+        const seo = require("../tools/lib/seo-edge");
+        const record = JSON.parse(fs.readFileSync(path.join(ROOT, seo.shard(route)), "utf8"))[route];
+        ok(record.jump === href && seo.render(route, record).includes('href="' + href + '"'), "wrong ledger jump");
+        await go(record.jump, "window.nhApp && document.querySelector('.nh-q [data-act=submit]')");
         await c.run(HELPERS);
         ok(await c.run("!!document.querySelector('.nh-badge[data-key=disputed]')"), "no Key disputed badge before the answer");
         await answer(x);

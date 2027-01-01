@@ -36,7 +36,7 @@ const HOUR = 3600000, DEEP = { lessons: 9, pyqs: 90, minutes: 300 };
     for (const width of [360, 1280]) for (const dark of [false, true]) {
       const label = width + "-" + (dark ? "dark" : "light");
       const look = async name => {
-        const box = await c.run("(()=>{const r=document.querySelector('.nudge').getBoundingClientRect();return [r.left>=0,r.right<=innerWidth,r.top>=0,r.bottom<=innerHeight,document.documentElement.scrollWidth<=innerWidth,[...document.querySelectorAll('.nudge nav :is(a,button),.nudge-close')].every(e=>{const b=e.getBoundingClientRect();return b.height>=44&&e.scrollWidth<=e.clientWidth})]})()");
+        const box = await c.run("(()=>{const r=document.querySelector('.nudge').getBoundingClientRect();return [r.left>=0,r.right<=innerWidth,r.top>=0,r.bottom<=innerHeight,document.documentElement.scrollWidth<=document.documentElement.clientWidth,[...document.querySelectorAll('.nudge nav :is(a,button),.nudge-close')].every(e=>{const b=e.getBoundingClientRect();return b.height>=44&&e.scrollWidth<=e.clientWidth})]})()");
         assert.deepEqual(box, [true, true, true, true, true, true], name + " " + label);
         if (shots) { fs.mkdirSync(shots, { recursive: true }); await wait(400); await c.shot(path.join(shots, name + "-" + label + ".png")); }
       };

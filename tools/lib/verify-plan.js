@@ -39,6 +39,7 @@ const HUB = {
   // This suite builds both targets itself. Start in the original checkout so the
   // public copy is clean and the production build can resolve the pinned packs.
   analytics_test: { on: /^(functions\/|tools\/counter\/|(?:privacy|terms|refunds|contact)\.html$|shared\/analytics\.js)/, dist: true },
+  edge_calculators_browser_test: { on: /^(functions\/(?:\[subject\]|key-ledger)\/|qualifier\/|tools\/(?:end-term|grade|cgpa|passing-marks)\/|tools\/lib\/(?:seo-[a-z]+|study-html)\.js$|study\.css$|_headers$)/, dist: true },
   foundation_et_browser_test: { on: /^(ct|math1|math2|stats1|stats2)\//, dist: true },   /* reads the built site */
   hub_pwa_test: { on: /^(index\.html|dashboard\.|pwa\.js|sw\.js|search\.js|404\.html|manifest\.webmanifest|_headers|_redirects|favicon|icons\/|assets\/(css|js|fonts|[^/]+$))/ },
   pyq_filters_browser_test: { on: /^shared\/(pyq-filters|solve)\.js/, only: s => ["--only", s], core: true },

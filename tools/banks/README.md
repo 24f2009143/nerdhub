@@ -209,7 +209,7 @@ shows the official key and says that its solution is not written yet.
 
 - `steps` and `checkedBy` are required; `method` and `verify` are also accepted. Text may use `$maths$`, `` `code` `` and Markdown tables.
 - A step may be `{ "text": "...", "uses": ["..."] }`: tapping it on the page highlights those parts of the question. Copy each one exactly
-  from the question: either plain words, or a piece of a formula (the whole formula is then highlighted). The build refuses one that is not there.
+  from the question: plain words, a piece of code, or a piece of a formula (the whole formula is then highlighted). The build refuses one that is not there.
 - `whyWrong` letters follow the bank's order (A is the first choice listed), not the shuffled order a student sees. A keyed choice cannot be
   listed.
 - `slips` is for typed answers: `[{ "answer": "0.143", "why": "where that number comes from", "step": 1 }]`. `step` counts from 1 and is optional, there and in a `whyWrong` note.

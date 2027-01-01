@@ -309,6 +309,8 @@ function main() {
   const packed = bundle(OUT);
   console.log(`assemble-build [${mode}]: bundled the engine for ${packed.entries.length} entry pages into ${Object.keys(packed.files).length} files`);
 
+  require("./lib/seo-build").publish(built, mode === "hybrid");
+
   if (process.env.NERDHUB_SKIP_DEPLOY_GATE === "1") {
     console.warn("assemble-build: deploy gate skipped via NERDHUB_SKIP_DEPLOY_GATE=1");
     return;

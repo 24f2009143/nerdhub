@@ -51,7 +51,7 @@ const BUTTON = `(function(){var c=document.querySelector('#sync-chip,#btn-sync')
   return {x:x,y:y,hit:!!h&&(h===c||c.contains(h)),top:h?(h.closest('.mbar')?'the bottom bar':h.closest('.share-wrap')?'Share':h.tagName.toLowerCase()+(h.id?'#'+h.id:'')+'.'+h.getAttribute('class')):'nothing (off screen)',
     whole:r.width>0&&r.left>=0&&r.top>=0&&r.right<=innerWidth+.5&&r.bottom<=innerHeight+.5,
     inside:!o||(r.left>=o.left-.5&&r.right<=o.right+.5),textFits:c.scrollWidth<=c.clientWidth+1,
-    page:d.scrollWidth<=innerWidth,box:!box||box.scrollWidth<=box.clientWidth,text:c.textContent}})()`;
+    page:d.scrollWidth<=d.clientWidth,box:!box||box.scrollWidth<=box.clientWidth,text:c.textContent}})()`;
 const SHARE_VISIBLE = `(function(){scrollTo({top:document.documentElement.scrollHeight,behavior:'instant'});
   var e=document.querySelector('.page-share'),r=e.getBoundingClientRect(),h=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);
   var on=r.width>0&&getComputedStyle(e).visibility==='visible'&&+getComputedStyle(e.parentNode).opacity===1&&h===e;

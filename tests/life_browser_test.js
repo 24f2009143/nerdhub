@@ -52,7 +52,7 @@ function withEndpoint() {
     await c.run("document.fonts.ready.then(()=>true)");
     await sleep(350);
     assert.deepEqual(c.errors, [], name);
-    assert.ok(await c.run("document.documentElement.scrollWidth <= innerWidth && ![...document.querySelectorAll('dialog[open]')].some(d=>d.scrollWidth>d.clientWidth)"), "overflow: " + name);
+    assert.ok(await c.run("document.documentElement.scrollWidth <= document.documentElement.clientWidth && ![...document.querySelectorAll('dialog[open]')].some(d=>d.scrollWidth>d.clientWidth)"), "overflow: " + name);
     if (shots) { fs.mkdirSync(shots, { recursive: true }); await c.shot(path.join(shots, name + ".png")); }
   };
   try {

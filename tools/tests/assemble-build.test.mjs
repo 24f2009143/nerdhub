@@ -5,10 +5,12 @@ import os from "node:os";
 import path from "node:path";
 import { execFileSync, spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
+import { createRequire } from "node:module";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const REPO = path.resolve(__dirname, "../..");
 const SCRIPT = path.join(REPO, "tools/assemble-build.mjs");
+const { calculatorPaths } = createRequire(import.meta.url)("../lib/sitemap.js");
 
 function runBuild(env = {}, args = []) {
   const cleanEnv = { ...process.env };
@@ -142,7 +144,8 @@ test("auto mode with no packs env vars falls back cleanly to Standalone OSS buil
     assert.match(r.stdout, /deploy gate ok/);
     assert.ok(!fs.existsSync(path.join(out, "firestore.rules")));
     assert.ok(!fs.existsSync(path.join(out, "package.json")));
-    assert.ok(!fs.existsSync(path.join(out, "tools")));
+    const shipped = fs.readdirSync(path.join(out, "tools"), { recursive: true }).filter(f => fs.statSync(path.join(out, "tools", f)).isFile()).map(f => "tools/" + f);
+    assert.deepEqual(shipped.sort(), calculatorPaths.filter(p => p.startsWith("tools/")).map(p => p + "index.html").sort(), "only the calculators are published from tools/");
   } finally {
     fs.rmSync(out, { recursive: true, force: true });
   }

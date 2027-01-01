@@ -23,7 +23,7 @@ const ok = (c, m) => { checks++; if (!c) fail(m); };
 /* what differs between the sites, as code that runs in the page. link(t, id) is the address of one question. */
 const packSite = {
   ready: "!!window.APP&&!!APP.load&&!!document.querySelector('#main h1,#main h2')",
-  topics: "APP.manifest.topics.filter(function(m){return APP.pyqsOf(m.id).length||((m.packs||{}).q2||[]).length}).map(function(m){return m.id})",
+  topics: "APP.manifest.topics.filter(function(m){return APP.pyqsOf(m.id).length||((m.packs||{}).q2||[]).length}).filter(function(m){return!(m.expected&&m.expected.q2&&m.expected.q2.pyqs===0)}).map(function(m){return m.id})",
   list: t => "#topic/" + t + "/pyqs",
   items: t => `APP.pyqsOf(${JSON.stringify(t)}).map(function(q){return {id:String(q.id),ref:APP.uidOf(q),set:!!q.parent}})`,
   card: ".qcard", cardRef: "c.dataset.uid",

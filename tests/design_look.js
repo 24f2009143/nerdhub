@@ -64,7 +64,7 @@ const MORE = [
       await sleep(120);
       const file = path.join(out, name + ".png");
       await c.shot(file);
-      const wide = await c.run("document.documentElement.scrollWidth-innerWidth"), kb = Math.round(fs.statSync(file).size / 1024);
+      const wide = await c.run("document.documentElement.scrollWidth-document.documentElement.clientWidth"), kb = Math.round(fs.statSync(file).size / 1024);
       problems.push(...c.errors.map(e => name + ": " + e));
       if (wide > 0) problems.push(name + ": scrolls sideways by " + wide);
       if (kb < 12) problems.push(name + ": looks blank (" + kb + " KB)");

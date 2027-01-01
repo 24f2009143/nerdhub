@@ -1,5 +1,17 @@
 # nerdhub.tech — everything public may be crawled.
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
 User-agent: *
 Allow: /
 
-Sitemap: https://nerdhub.tech/sitemap.xml
+Sitemap: https://nerdhub.tech/sitemap-index.xml

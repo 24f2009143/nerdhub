@@ -113,3 +113,11 @@ test("the engine stylesheet keeps to the type budget: seven sizes from tokens, n
   assert.equal(["t1", "t2", "t3", "t4", "t5", "t6", "t7"].filter(t => new RegExp("--nh-" + t + ":").test(css)).length, 7);
   assert.ok(T.MAX_TYPE_SIZES >= 7 && T.MAX_TEXT_COLOURS === 8);
 });
+test("a formula in a sentence can wrap, and the rule names a class this KaTeX writes", () => {
+  const css = fs.readFileSync(path.resolve(__dirname, "../theme/surfaces.css"), "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
+  assert.match(css, /\.nh-q :not\(\.katex-display\) > \.katex \.katex-base \{ width: auto; white-space: normal; \}/);
+  const root = path.resolve(__dirname, "../../.."), copies = fs.readdirSync(root).map(d => path.join(root, d, "vendor/katex/katex.min.css")).filter(f => fs.existsSync(f));
+  assert.ok(copies.length);
+  for (const f of copies) assert.match(fs.readFileSync(f, "utf8"), /\.katex-base\{[^}]*white-space:nowrap/, f);
+  assert.doesNotMatch(css, /\.base\b/, "the class of an older KaTeX");
+});

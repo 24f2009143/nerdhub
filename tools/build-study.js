@@ -117,7 +117,7 @@ function siteLoaders(tree) {
     const out = M.topics.filter(m => topics[m.id]).map(m => ({
       id: m.id, name: topics[m.id].name || m.name, why: m.why || topics[m.id].tagline, app: "#topic/" + m.id,
       lessons: topics[m.id].sections.map(x => ({ title: x.title, short: x.plain || x.studying, html: (x.studying ? md(x.studying) : "") + (x.core || []).map(renderBlock).join("\n"), remember: x.remember })),
-      pyqs: (packs[m.id] || []).map(q => ({ id: q.id, link: "#pyq/" + (q.uid || "q2:" + q.id), parent: q.parent, note: q.figureNote, paper: q.date || q.paper, qno: q.qno, marks: q.marks, type: q.type, stem: md(q.stem), text: q.stem,
+      pyqs: (packs[m.id] || []).map(q => ({ id: q.id, parent: q.parent, note: q.figureNote, paper: q.date || q.paper, qno: q.qno, marks: q.marks, type: q.type, stem: md(q.stem), text: q.stem,
         options: (q.options || []).map(o => renderOption(typeof o === "string" ? o : o.text || o.md || "")), figure: !!(q.fig || q.svg) })),
     }));
     const weeks = (M.weeks || []).map(w => ({ num: w.num, title: w.title, goal: w.goal, lectures: w.lectures || [], note: w.flag || "", topics: (w.topicIds || []).filter(i => out.some(t => t.id === i)) })).filter(w => w.topics.length);
@@ -152,7 +152,7 @@ function siteLoaders(tree) {
     return { weeks: [], topics: PDSA.manifest.topics.filter(m => PDSA.topics[m.id]).map(m => { const t = PDSA.topics[m.id]; return {
       id: m.id, name: t.name || m.name, why: m.why, app: "#topic-" + m.id,
       lessons: t.sections.filter(x => !["map", "hub"].includes(x.id)).map(x => ({ title: x.title, short: x.plain, html: (x.studying ? md(x.studying) : "") + (x.blocks || []).map(block).join("\n"), remember: x.remember })),
-      pyqs: t.pyqs.map(q => ({ id: q.id, link: "#topic-" + m.id + "/pyqs/" + q.id, paper: q.exam, qno: q.qno, marks: q.marks, type: q.type, stem: md(q.stem) + (q.code ? pre(typeof q.code === "string" ? q.code : q.code.code || "") : ""), text: q.stem,
+      pyqs: t.pyqs.map(q => ({ id: q.id, paper: q.exam, qno: q.qno, marks: q.marks, type: q.type, stem: md(q.stem) + (q.code ? pre(typeof q.code === "string" ? q.code : q.code.code || "") : ""), text: q.stem,
         options: (q.options || []).map(option), drawing: picture(q), note: q.figNote })),
     }; }) };
   }
@@ -169,7 +169,7 @@ function siteLoaders(tree) {
     const topics = M.topics.filter(m => m.status === "ready").map(m => { s.run("mlt/" + m.file); const t = s.c.TOPICS[m.id]; raw.push({ m, t }); return {
       id: m.id, name: m.title, why: m.blurb, app: "#t-" + m.id,
       lessons: t.sections.filter(x => !["pyqs", "revision", "test", "checklist"].includes(x.id) && x.html).map(x => ({ title: x.title, html: clean(x.html), remember: points(m.id, x.id) })),
-      pyqs: (t.pyqs || []).map(q => ({ id: q.id, link: "?pyq=" + encodeURIComponent(q.id) + "#t-" + m.id, paper: q.exam + (q.year && !String(q.exam).includes(q.year) ? " " + q.year : ""), qno: q.qno, marks: q.marks, type: q.type, stem: (q.context ? clean(q.context) : "") + "<div>" + clean(q.wording) + "</div>", text: q.wording,
+      pyqs: (t.pyqs || []).map(q => ({ id: q.id, paper: q.exam + (q.year && !String(q.exam).includes(q.year) ? " " + q.year : ""), qno: q.qno, marks: q.marks, type: q.type, stem: (q.context ? clean(q.context) : "") + "<div>" + clean(q.wording) + "</div>", text: q.wording,
         options: (q.options || []).map(o => clean(typeof o === "string" ? o : o.t || "")), figure: false, week: weekOf(m.id, q.sub) })),
     }; });
     const W = [[5, "Linear regression and kernel regression", ["linear-regression", "kernel-regression"]], [6, "Probabilistic view, Ridge, Lasso and cross-validation", ["linear-regression", "ridge-lasso-map", "cross-validation"]], [7, "k-NN and decision trees", ["knn", "decision-trees"]], [8, "Generative models and Naive Bayes", ["naive-bayes"]]];
@@ -265,7 +265,7 @@ ${more("notes")}` });
 ${byPaper.map(([p, qs]) => "<h2>" + esc(p) + "</h2>" + qs.map(q => '<article class="q" id="q-' + esc(q.id) + '"><h3 class="qline">' + [esc(p), q.qno ? "Q" + esc(q.qno) : "", q.marks ? esc(q.marks) + (+q.marks === 1 ? " mark" : " marks") : ""].filter(Boolean).join(" · ") + "</h3>" +
         (q.parent ? '<section data-parent="' + esc(q.parent.id) + '"><strong>Shared passage</strong>' + md(q.parent.text) + '</section>' : "") + q.stem +
         (q.drawing || "") + (q.note ? '<p class="meta">' + inline(q.note) + "</p>" : "") +
-        (q.figure ? '<p class="meta">This question has a figure: open the interactive page.</p>' : "") + (q.options.length ? '<ol type="A">' + q.options.map(o => "<li>" + o + "</li>").join("") + "</ol>" : '<p class="meta">Type your answer on the interactive page.</p>') + appLink("../../", esc(q.link), "Check answer").replace('class="btn"', 'class="check"') + "</article>").join("")).join("\n")}
+        (q.figure ? '<p class="meta">This question has a figure: open the interactive page.</p>' : "") + (q.options.length ? '<ol type="A">' + q.options.map(o => "<li>" + o + "</li>").join("") + "</ol>" : '<p class="meta">Type your answer on the interactive page.</p>') + appLink("../../q2/questions/", esc(q.id) + "/", "Check answer").replace('class="btn"', 'class="check"') + "</article>").join("")).join("\n")}
 <p>${appLink("../../", t.app, "Check your answers")}</p>
 ${more("pyq")}` });
   }

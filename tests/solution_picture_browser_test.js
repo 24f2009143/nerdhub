@@ -34,7 +34,7 @@ const NOW = `(()=>{const s=[...document.querySelectorAll('.nh-sol .nh-step')];re
 const DRAWN = `(()=>{const svg=document.querySelector('.nh-solx-own .nh-plot svg, .nh-solx-own svg.nh-plot');if(!svg)return['no drawing'];const f=svg.getBoundingClientRect(),bad=[],t=[...svg.querySelectorAll('text')].map(x=>({s:x.textContent,r:x.getBoundingClientRect(),px:parseFloat(getComputedStyle(x).fontSize)*f.width/360}));
  t.forEach((a,i)=>{if(a.r.left<f.left-1||a.r.right>f.right+1||a.r.top<f.top-1||a.r.bottom>f.bottom+1)bad.push('outside: '+a.s);if(a.px<8.5)bad.push('small '+a.px.toFixed(1)+': '+a.s);t.slice(i+1).forEach(b=>{const w=Math.min(a.r.right,b.r.right)-Math.max(a.r.left,b.r.left),h=Math.min(a.r.bottom,b.r.bottom)-Math.max(a.r.top,b.r.top);if(w>2&&h>4)bad.push('overlap: '+a.s+' / '+b.s)})});
  [...svg.querySelectorAll('[fill^="var("],[stroke^="var("]')].forEach(e=>['fill','stroke'].forEach(k=>{const m=/var\\((--[\\w-]+)\\)/.exec(e.getAttribute(k)||'');if(m&&!getComputedStyle(e).getPropertyValue(m[1]).trim())bad.push('no such colour '+m[1])}));return [...new Set(bad)]})()`;
-const WIDE = "document.documentElement.scrollWidth-innerWidth";
+const WIDE = "document.documentElement.scrollWidth-document.documentElement.clientWidth";
 
 let shot = 0, checks = 0;
 const bad = [], ok = (v, m) => { checks++; if (!v) bad.push(m); };

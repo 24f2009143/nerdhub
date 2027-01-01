@@ -15,7 +15,7 @@ const clip = (s, n) => { s = plain(s); return s.length <= n ? s : s.slice(0, s.l
 function frame(o) {
   const url = HOST + "/" + o.rel, root = "../".repeat(o.rel.split("/").length - 1), { crumbs, katex } = o;
   const ld = { "@context": "https://schema.org", "@graph": [
-    { "@type": "LearningResource", name: o.h1, description: o.description, url, inLanguage: "en", isAccessibleForFree: true, learningResourceType: o.kind, about: o.about, educationalLevel: "Undergraduate" },
+    { "@type": "LearningResource", "@id": url + "#resource", isPartOf: { "@id": HOST + "/#website" }, mainEntityOfPage: url, name: o.h1, description: o.description, url, inLanguage: "en", isAccessibleForFree: true, learningResourceType: o.kind, ...(o.identifier ? { identifier: o.identifier } : {}), about: o.about, educationalLevel: "Undergraduate" },
     { "@type": "BreadcrumbList", itemListElement: crumbs.map((c, i) => ({ "@type": "ListItem", position: i + 1, name: c[0], item: HOST + c[1] })) }] };
   return `<!doctype html>
 <html lang="en" data-level="${o.site.level}" data-accent="${o.site.accent}">

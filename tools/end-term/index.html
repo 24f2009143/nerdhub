@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IITM BS End Term Marks Calculator</title>
+<meta name="description" content="Find the minimum final exam score for every grade, from Pass to S. Free, no login. Includes PYQs and mocks."><link rel="canonical" href="https://nerdhub.tech/tools/end-term/">
+<meta property="og:title" content="IITM BS End Term Marks Calculator"><meta property="og:url" content="https://nerdhub.tech/tools/end-term/"><meta property="og:type" content="website">
+<script src="../../shared/theme-boot.js"></script>
+<link rel="stylesheet" href="../../assets/css/tokens.css"><link rel="stylesheet" href="../../assets/css/base.css"><link rel="stylesheet" href="../../assets/css/nerdhub.css">
+<style>*{box-sizing:border-box}
+body{margin:0;background:var(--nh-canvas,#faf9f6);color:var(--nh-ink,#222);font:16px/1.55 var(--nh-font-ui,system-ui)}
+.calc{max-width:1100px;margin:auto;padding:0 clamp(16px,4vw,48px);overflow-wrap:anywhere}
+.calc header,.calc nav,.row,.actions,#practice,.calc footer{display:flex;align-items:center;gap:8px 18px;flex-wrap:wrap}
+.calc header,.row,.calc footer{justify-content:space-between}
+.calc header{padding:12px 0;border-bottom:1px solid var(--nh-line,#ddd)}
+.calc a,.calc button{color:var(--nh-accent,#1747c8);text-underline-offset:4px;font-weight:580}
+.calc nav a,.calc button,.calc footer a,#practice a,.calc summary{display:inline-flex;align-items:center;min-height:44px;font-size:.9rem;cursor:pointer}
+.calc button{font-family:inherit;background:none;padding:0;border:0}
+.calc nav a,.calc .hub-mark,.calc .go{color:inherit;text-decoration:none}
+.calc nav a[aria-current],.calc a:hover,.calc button:hover{color:var(--nh-accent,#1747c8);text-decoration:underline}
+.calc .hub-mark{font-size:1.1rem;font-weight:700;letter-spacing:-.04em}
+.calc .eyebrow,.calc .row,.calc .math{font:500 .83rem/1.6 var(--nh-font-mono,monospace)}
+.calc .eyebrow{letter-spacing:.08em;text-transform:uppercase;color:var(--nh-muted,#555);margin:32px 0 8px}
+.calc h1,.calc h2,.calc .value{font:580 clamp(2.1rem,5vw,3.8rem)/1.06 var(--nh-font-read,Georgia);letter-spacing:-.035em;text-wrap:balance;margin:0}
+.calc h2{font-size:1.65rem;margin:0 0 16px}
+.calc p{margin:10px 0 18px;max-width:74ch;color:var(--nh-ink-2,#444)}
+.calc .spread{display:grid;grid-template-columns:minmax(0,1.14fr) minmax(0,1fr);gap:18px;align-items:start;margin:26px 0}
+.calc section,.calc footer{border-top:1px solid var(--nh-line,#ddd);padding:26px 0}
+.calc form,.calc aside{position:relative;background:var(--nh-card,white);box-shadow:var(--nh-shadow,0 1px 6px #0001);border-radius:var(--nh-radius,16px);padding:clamp(16px,3vw,28px);min-width:0}
+.calc aside:before{content:"";position:absolute;top:0;left:26px;width:44px;height:2px;background:var(--nh-accent,#1747c8)}
+.calc .value{display:block;color:var(--nh-accent,#1747c8);font-variant-numeric:tabular-nums;font-size:clamp(2rem,4vw,3rem)}
+#fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:end;margin:14px 0}
+.calc label,.calc th,.calc summary{font-weight:610}
+.calc label,.calc td,.calc th,.calc aside p,.calc form p,.calc footer{font-size:.88rem}
+.calc input,.calc select{display:block;width:100%;min-width:0;margin-top:5px;padding:10px;border:1px solid var(--nh-line-2,#bbb);background:var(--nh-well,#faf9f6);color:inherit;border-radius:var(--nh-radius-sm,8px);font:400 16px/1.4 var(--nh-font-ui,system-ui);min-height:46px}
+.calc input:disabled{opacity:.45}
+.calc :focus-visible{outline:3px solid var(--nh-accent,#1747c8);outline-offset:2px}
+.wide{grid-column:1/-1}
+.calc .go,.calc button.go{border-radius:var(--nh-radius-sm,8px);background:var(--nh-cta,#222);color:var(--nh-cta-ink,white);padding:10px 15px;box-shadow:var(--nh-key)}
+.calc table{width:100%;border-collapse:collapse;table-layout:fixed;text-align:left}
+.calc td,.calc th,.row,.calc details{border-bottom:1px solid var(--nh-line,#ddd);padding:9px 4px;vertical-align:top}
+.calc .rules th:first-child{width:23%}
+.calc .math{background:var(--nh-well,#eee);padding:12px;margin-bottom:0}
+#practice{margin-top:16px}
+.calc summary{display:list-item;padding-top:10px}
+@media(max-width:740px){
+.calc .spread{grid-template-columns:minmax(0,1fr);gap:14px}
+.calc header nav{order:3;width:100%;gap:0 14px}
+.calc header{gap:0;padding:4px 0}
+.calc nav a{font-size:.81rem}
+.calc .eyebrow{margin-top:20px;font-size:.72rem}
+.calc .row{font-size:.78rem;gap:4px}
+.calc .rules th:first-child{width:27%}
+}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "IITM BS End Term Marks Calculator", "url": "https://nerdhub.tech/tools/end-term/", "description": "Find the minimum final exam score for every grade, from Pass to S. Free, no login. Includes PYQs and mocks.", "applicationCategory": "EducationalApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What does Pass mean in this calculator?", "acceptedAnswer": {"@type": "Answer", "text": "The minimum passing grade is E at 40 before bonus. Course eligibility and exam minimums still apply."}}, {"@type": "Question", "name": "Can I skip the final if the target is zero?", "acceptedAnswer": {"@type": "Answer", "text": "No. A zero target assumes attendance. Absence can result in an incomplete grade. OPPE failures may require a repeat even with a high total. Check the term document for repeat rules."}}, {"@type": "Question", "name": "How do I record a missed quiz?", "acceptedAnswer": {"@type": "Answer", "text": "Select the quiz you attended where the selector appears. A missed quiz counts as zero. An attended zero still counts for attendance."}}]}</script>
+</head><body><div class="calc">
+<a class="nh-skip" href="#main">Skip to content</a>
+<header class="hub-header"><a href="/" class="hub-mark">nerdhub</a><nav aria-label="Calculators"><a href="/tools/end-term/" aria-current="page">End Term</a><a href="/tools/grade/">Grade</a><a href="/tools/cgpa/">CGPA</a><a href="/tools/passing-marks/">Passing</a><a href="/qualifier/">Qualifier</a></nav><button id="theme">Light / dark</button></header>
+<main id="main"><div class="eyebrow">IITM BS · Sep 2026 term · Jan 2027 exam</div>
+<h1>IITM BS End Term Marks Calculator</h1><p>Find the minimum final exam score for every grade, from Pass to S.</p>
+<div class="spread"><form id="work" autocomplete="off"><h2>Your marks</h2><label>Course<select id="course"><option value="math1" selected>Maths 1 · MA1001</option><option value="english1">English I · HS1001</option><option value="ct">CT · CS1001</option><option value="stats1">Stats 1 · MA1002</option><option value="math2">Maths 2 · MA1003</option><option value="english2">English II · HS1002</option><option value="python">Python · CS1002</option><option value="stats2">Stats 2 · MA1004</option><option value="mlf">MLF · CS2004</option><option value="mlt">MLT · CS2007</option><option value="mlp">MLP · CS2008</option><option value="bdm">BDM · MS2001</option><option value="ba">BA · MS2002</option><option value="tds">TDS · SE2002</option><option value="pdsa">PDSA · CS2002</option><option value="dbms">DBMS · CS2001</option><option value="mad1">MAD 1 · CS2003</option><option value="java">Java · CS2005</option><option value="sc">SC · SE2001</option><option value="mad2">MAD 2 · CS2006</option></select></label><p>Enter percentages unless a different maximum is shown. Use 0 for missed components.</p>
+<div id="fields"></div><div class="actions"><button type="button" id="demo" class="go">Try example</button><button type="button" id="clear">Clear</button></div>
+<noscript>Enable JavaScript for live results. The formulas and examples below work offline.</noscript><p id="hint"></p><div class="math" id="equation"></div></form>
+<aside><h2>End Term targets</h2><div id="result" role="status"></div><div id="practice"><a href="/math1/et/#practice">Maths 1 End Term PYQs</a> <a href="/math1/et/#mock">Timed mock</a></div></aside></div>
+<p>Independent estimate · No login. Marks stay on this page. Use your term’s rules for repeats and official results.</p>
+<section><h2>Maths 1 worked example</h2><p>With eligibility met and all components at 60, including both quizzes where applicable, the winning calculation gives 33 + 0.45 × 60 = 60. That earns C without bonus. For B, aim for at least 83 whole marks in the final.</p>
+        <p>For each branch a + bF, solve F ≥ (target − a) / b. A maximum needs only one branch to reach the target, so take the smaller requirement. Enforce the pass threshold before adding bonus, then apply any exam floor. The table rounds upward only for the decimal and whole-mark columns.</p></section>
+        <section class="rules"><h2>September 2026 course formulas</h2><p>F is the End Term score. Q1 and Q2 are Quiz 1 and Quiz 2. H and L are the higher and lower quizzes. P1 and P2 denote OPPE scores. GAA is the graded assignment average used for marks, which may differ from the early eligibility average. Every grade requires End Term attendance.</p>
+        <table><thead><tr><th>Course</th><th>Base score T and conditions</th></tr></thead><tbody><tr><td><a href="/tools/grade/math1/">Maths 1</a><br>MA1001</td><td>max(0.60F + 0.30H, 0.45F + 0.25Q1 + 0.30Q2). Weekly assignments determine eligibility and carry zero weight in T.<br><strong>Eligibility</strong> · Best 5 of weeks 1–7 average ≥ 40 and at least one quiz attended.</td></tr>
+<tr><td><a href="/tools/grade/english1/">English I</a><br>HS1001</td><td>max(0.60F + 0.30H, 0.45F + 0.25Q1 + 0.30Q2). Weekly assignments determine eligibility and carry zero weight in T.<br><strong>Eligibility</strong> · Best 5 of weeks 1–7 average ≥ 40 and at least one quiz attended.</td></tr>
+<tr><td><a href="/tools/grade/ct/">CT</a><br>CS1001</td><td>max(0.60F + 0.30H, 0.45F + 0.25Q1 + 0.30Q2). Weekly assignments determine eligibility and carry zero weight in T.<br><strong>Eligibility</strong> · Best 5 of weeks 1–7 average ≥ 40 and at least one quiz attended.</td></tr>
+<tr><td><a href="/tools/grade/stats1/">Stats 1</a><br>MA1002</td><td>max(0.60F + 0.30H, 0.45F + 0.25Q1 + 0.30Q2). Extra activity contributes up to 3.75 for completion and 1.25 for quality.<br><strong>Eligibility</strong> · Best 5 of weeks 1–7 average ≥ 40 and at least one quiz attended.</td></tr>
+<tr><td><a href="/tools/grade/math2/">Maths 2</a><br>MA1003</td><td>max(0.60F + 0.30H, 0.45F + 0.25Q1 + 0.30Q2). Three extra assignments can earn 2 each.<br><strong>Eligibility</strong> · Best 5 of weeks 1–7 average ≥ 40 and at least one quiz attended.</td></tr>
+<tr><td><a href="/tools/grade/english2/">English II</a><br>HS1002</td><td>max(0.60F + 0.30H, 0.45F + 0.25Q1 + 0.30Q2). Weekly assignments determine eligibility and carry zero weight in T.<br><strong>Eligibility</strong> · Best 5 of weeks 1–7 average ≥ 40 and at least one quiz attended.</td></tr>
+<tr><td><a href="/tools/grade/python/">Python</a><br>CS1002</td><td>0.15Q1 + 0.40F + 0.25max(P1,P2) + 0.20min(P1,P2). SCT required for OPPE and bonus. Each weekly programming average must reach 40 in weeks 1–4 for P1 or 5–8 for P2. P2 also needs the weekly eligibility average.<br><strong>Eligibility</strong> · Best 5 of first 7 objective and programming assessments ≥ 40 and eligibility for at least one OPPE. One OPPE score must reach 40 for a grade.</td></tr>
+<tr><td><a href="/tools/grade/stats2/">Stats 2</a><br>MA1004</td><td>max(0.60F + 0.30H, 0.45F + 0.25Q1 + 0.30Q2). Extra activity contributes up to 3.75 for completion and 1.25 for quality.<br><strong>Eligibility</strong> · Best 5 of weeks 1–7 average ≥ 40 and at least one quiz attended.</td></tr>
+<tr><td><a href="/tools/grade/mlf/">MLF</a><br>CS2004</td><td>max(0.60F + 0.30H, 0.45F + 0.25Q1 + 0.30Q2). Instructor-selected hard questions can earn up to 5.<br><strong>Eligibility</strong> · Best 5 of weeks 1–7 average ≥ 40 and at least one quiz attended.</td></tr>
+<tr><td><a href="/tools/grade/mlt/">MLT</a><br>CS2007</td><td>0.05GAA + max(0.60F + 0.25H, 0.40F + 0.25Q1 + 0.30Q2). GAA uses First 10 objective assignments. Programming submission bonus of 3 requires an all-assignment average ≥ 40.<br><strong>Eligibility</strong> · Best 5 of weeks 1–7 average ≥ 40 and at least one quiz attended.</td></tr>
+<tr><td><a href="/tools/grade/mlp/">MLP</a><br>CS2008</td><td>0.05GAA + 0.40F + 0.20P1 + 0.20P2 + 0.15KA. GAA uses the first 10 weeks. KA averages three Kaggle assignments. Complete SCT for OPPE 1.<br><strong>Eligibility</strong> · Best 5 of 7 objective and programming assessments average ≥ 40. One OPPE must reach 40 for a grade.</td></tr>
+<tr><td><a href="/tools/grade/bdm/">BDM</a><br>MS2001</td><td>0.05GAA + max(0.60F + 0.25H, 0.40F + 0.25Q1 + 0.30Q2). GAA uses First 9 graded assignments.<br><strong>Eligibility</strong> · Best 5 of weeks 1–7 average ≥ 40 and at least one quiz attended.</td></tr>
+<tr><td><a href="/tools/grade/ba/">BA</a><br>MS2002</td><td>1.4H + 0.6L + best two assignment marks summed + min(F,40). Quizzes are out of 20 each and assignments out of 10 each. Enter raw F out of 45. Only 40 marks count.<br><strong>Eligibility</strong> · Submit at least one assignment and attend at least one quiz. Both F ≥ 10 and T ≥ 40 are mandatory.</td></tr>
+<tr><td><a href="/tools/grade/tds/">TDS</a><br>SE2002</td><td>0.20(GAA + ROE + Project 1 + Project 2 + F). GAA averages the best 7 of 9. ROE is the remote online exam. Use awarded project scores.<br><strong>Eligibility</strong> · Best 2 of first 4 assignments average ≥ 40. No quiz required.</td></tr>
+<tr><td><a href="/tools/grade/pdsa/">PDSA</a><br>CS2002</td><td>0.05GAA + 0.20OPPE + 0.45F + max(0.20H, 0.10Q1 + 0.20Q2). GAA averages the first 10 graded assignments. OPPE requires SCT and each programming average in weeks 2–8 ≥ 40. No separate OPPE pass mark.<br><strong>Eligibility</strong> · Best 5 of weeks 1–7 average ≥ 40 and at least one quiz attended.</td></tr>
+<tr><td><a href="/tools/grade/dbms/">DBMS</a><br>CS2001</td><td>0.03GAA2 + 0.02GAA3 + 0.20OPPE + 0.45F + max(0.20H, 0.10Q1 + 0.20Q2). GAA2 averages weeks 2 and 3 SQL. GAA3 uses week 7 programming. Use the official OPPE result.<br><strong>Eligibility</strong> · Best 5 of weeks 1–7 average ≥ 40 and at least one quiz attended. Grade also requires OPPE ≥ 35 and a correct Python–DB connectivity answer.</td></tr>
+<tr><td><a href="/tools/grade/mad1/">MAD 1</a><br>CS2003</td><td>0.05GLA + max(0.60F + 0.25H, 0.40F + 0.25Q1 + 0.30Q2). GLA combines 70% of the best-two lab average from weeks 2–6 and 30% of week 7. Eligibility uses objective work.<br><strong>Eligibility</strong> · Best 5 of weeks 1–7 average ≥ 40 and at least one quiz attended.</td></tr>
+<tr><td><a href="/tools/grade/java/">Java</a><br>CS2005</td><td>0.05GAA + 0.20max(P1,P2) + 0.45F + max(0.20H, 0.10Q1 + 0.20Q2). GAA uses the best 6 of 7 programming weeks. After passing, add 0.10min(P1,P2) automatically. SCT and programming averages ≥ 40 in each of weeks 2–4 or 5–8 govern P1 or P2. P2 also requires weekly eligibility.<br><strong>Eligibility</strong> · Best 5 of weeks 1–7 average ≥ 40 and at least one quiz attended. At least one OPPE ≥ 30 for a grade.</td></tr>
+<tr><td><a href="/tools/grade/sc/">SC</a><br>SE2001</td><td>0.05GAA + 0.25Q1 + 0.30OPPE + 0.30F + 0.10BPTA. GAA uses the best 9 of 10. BPTA averages all four BPTs. A reattempt requires ≥ 20 on the first OPPE.<br><strong>Eligibility</strong> · Best 5 of first 7 average ≥ 40 and OPPE eligibility including first three BPT average ≥ 40. Grade requires OPPE ≥ 40.</td></tr>
+<tr><td><a href="/tools/grade/mad2/">MAD 2</a><br>CS2006</td><td>0.05GAA + max(0.60F + 0.25H, 0.40F + 0.25Q1 + 0.30Q2). GAA uses Programming assignments from weeks 1 and 2.<br><strong>Eligibility</strong> · Best 5 of weeks 1–7 average ≥ 40 and at least one quiz attended.</td></tr>
+</tbody></table>
+        <p>Enter only confirmed bonus marks, once. Use zero when uncertain. The input ceiling allows for course-specific awards alongside general bonuses and does not imply they stack. Where offered, timely mocks averaging at least 40 earn 2 and extra activities can earn up to 3 unless the course specifies a different award. Bonuses cannot rescue a failing base score. Displayed totals stop at 100.</p>
+        <table><thead><tr><th>Grade</th><th>Minimum T</th><th>Points</th></tr></thead><tbody><tr><td>S</td><td>90</td><td>10</td></tr>
+<tr><td>A</td><td>80</td><td>9</td></tr>
+<tr><td>B</td><td>70</td><td>8</td></tr>
+<tr><td>C</td><td>60</td><td>7</td></tr>
+<tr><td>D</td><td>50</td><td>6</td></tr>
+<tr><td>E</td><td>40</td><td>4</td></tr>
+<tr><td>U</td><td>Below 40</td><td>0</td></tr>
+</tbody></table></section>
+<section><h2>Common questions</h2><details><summary>What does Pass mean in this calculator?</summary><p>The minimum passing grade is E at 40 before bonus. Course eligibility and exam minimums still apply.</p></details><details><summary>Can I skip the final if the target is zero?</summary><p>No. A zero target assumes attendance. Absence can result in an incomplete grade. OPPE failures may require a repeat even with a high total. Check the term document for repeat rules.</p></details><details><summary>How do I record a missed quiz?</summary><p>Select the quiz you attended where the selector appears. A missed quiz counts as zero. An attended zero still counts for attendance.</p></details>
+<p>Sources · <a href="https://docs.google.com/document/d/e/2PACX-1vT_FeqnTq0Br4sUaN7OYAmj1B9MwjchyTEed1Bh5FkZvi5NyIMeAvvkuttostVsJBPjZcs3SjjEfiho/pub">IITM grading document</a> · <a href="https://docs.google.com/document/d/e/2PACX-1vRxGnnDCVAO3KX2CGtMIcJQuDrAasVk2JHbDxkjsGrTP5ShhZK8N6ZSPX89lexKx86QPAUswSzGLsOA/pub">Student handbook §15</a> · <a href="https://study.iitm.ac.in/ds/admissions.html">Qualifier rules</a></p></section>
+<section><h2>Practise by subject</h2><p>These are course End Term banks. Choose a subject to check its formula or start a timed paper.</p><table><thead><tr><th>Subject</th><th>End Term</th><th>Timed test</th></tr></thead><tbody><tr><td><a href="/tools/grade/math1/">Maths 1 grade</a></td><td><a href="/math1/et/#practice">Maths 1 PYQs</a></td><td><a href="/math1/et/#mock">Mock ↗</a></td></tr>
+<tr><td><a href="/tools/grade/english1/">English I grade</a></td><td><a href="/english1/et/#practice">English I PYQs</a></td><td><a href="/english1/et/#mock">Mock ↗</a></td></tr>
+<tr><td><a href="/tools/grade/ct/">CT grade</a></td><td><a href="/ct/et/#practice">CT PYQs</a></td><td><a href="/ct/et/#mock">Mock ↗</a></td></tr>
+<tr><td><a href="/tools/grade/stats1/">Stats 1 grade</a></td><td><a href="/stats1/et/#practice">Stats 1 PYQs</a></td><td><a href="/stats1/et/#mock">Mock ↗</a></td></tr>
+<tr><td><a href="/tools/grade/math2/">Maths 2 grade</a></td><td><a href="/math2/et/#practice">Maths 2 PYQs</a></td><td><a href="/math2/et/#mock">Mock ↗</a></td></tr>
+<tr><td><a href="/tools/grade/english2/">English II grade</a></td><td><a href="/english2/et/#practice">English II PYQs</a></td><td><a href="/english2/et/#mock">Mock ↗</a></td></tr>
+<tr><td><a href="/tools/grade/python/">Python grade</a></td><td><a href="/python/et/#practice">Python PYQs</a></td><td><a href="/python/et/#mock">Mock ↗</a></td></tr>
+<tr><td><a href="/tools/grade/stats2/">Stats 2 grade</a></td><td><a href="/stats2/et/#practice">Stats 2 PYQs</a></td><td><a href="/stats2/et/#mock">Mock ↗</a></td></tr>
+<tr><td><a href="/tools/grade/mlf/">MLF grade</a></td><td><a href="/mlf/et/#practice">MLF PYQs</a></td><td><a href="/mlf/et/#mock">Mock ↗</a></td></tr>
+<tr><td><a href="/tools/grade/mlt/">MLT grade</a></td><td><a href="/mlt/endterm/#practice">MLT PYQs</a></td><td><a href="/mlt/endterm/#mock">Mock ↗</a></td></tr>
+<tr><td><a href="/tools/grade/mlp/">MLP grade</a></td><td><a href="/mlp/et/#practice">MLP PYQs</a></td><td><a href="/mlp/et/#mock">Mock ↗</a></td></tr>
+<tr><td><a href="/tools/grade/bdm/">BDM grade</a></td><td><a href="/bdm/et/#practice">BDM PYQs</a></td><td><a href="/bdm/et/#mock">Mock ↗</a></td></tr>
+<tr><td><a href="/tools/grade/ba/">BA grade</a></td><td><a href="/ba/et/#practice">BA PYQs</a></td><td><a href="/ba/et/#mock">Mock ↗</a></td></tr>
+<tr><td><a href="/tools/grade/tds/">TDS grade</a></td><td><a href="/tds/et/#practice">TDS PYQs</a></td><td><a href="/tds/et/#mock">Mock ↗</a></td></tr>
+<tr><td><a href="/tools/grade/pdsa/">PDSA grade</a></td><td><a href="/pdsa/et/#practice">PDSA PYQs</a></td><td><a href="/pdsa/et/#mock">Mock ↗</a></td></tr>
+<tr><td><a href="/tools/grade/dbms/">DBMS grade</a></td><td><a href="/dbms/et/#practice">DBMS PYQs</a></td><td><a href="/dbms/et/#mock">Mock ↗</a></td></tr>
+<tr><td><a href="/tools/grade/mad1/">MAD 1 grade</a></td><td><a href="/mad1/et/#practice">MAD 1 PYQs</a></td><td><a href="/mad1/et/#mock">Mock ↗</a></td></tr>
+<tr><td><a href="/tools/grade/java/">Java grade</a></td><td><a href="/java/et/#practice">Java PYQs</a></td><td><a href="/java/et/#mock">Mock ↗</a></td></tr>
+<tr><td><a href="/tools/grade/sc/">SC grade</a></td><td><a href="/sc/et/#practice">SC PYQs</a></td><td><a href="/sc/et/#mock">Mock ↗</a></td></tr>
+<tr><td><a href="/tools/grade/mad2/">MAD 2 grade</a></td><td><a href="/mad2/et/#practice">MAD 2 PYQs</a></td><td><a href="/mad2/et/#mock">Mock ↗</a></td></tr>
+</tbody></table></section>
+</main><footer><span>NerdHub · Independent of IIT Madras</span><a href="/guide/">Guide</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a></footer></div>
+<script>
+'use strict'
+const mode="end-term"; const labels={"e": "Best 5 of first 7 · average", "q": "Quiz 1", "r": "Quiz 2", "p": "OPPE 1", "s": "OPPE 2", "o": "OPPE", "g": "GAA", "k": "Kaggle · 3 average", "x": "Project 1", "y": "Project 2", "z": "ROE", "a": "Assignment 1", "b": "Assignment 2", "c": "Assignment 3", "u": "GAA2 · SQL", "v": "GAA3 · Python", "t": "BPTA · all 4", "w": "First 3 BPT · average", "l": "GLA · labs", "h": "Bonus awarded", "f": "End Term"}; const rules={"math1": {"fields": "eqr", "formula": "max(0.60F + 0.30H, 0.45F + 0.25Q1 + 0.30Q2)", "note": "Weekly assignments determine eligibility and carry zero weight in T.", "gate": "Best 5 of weeks 1–7 average ≥ 40 and at least one quiz attended.", "check": "", "extra": 5}, "english1": {"fields": "eqr", "formula": "max(0.60F + 0.30H, 0.45F + 0.25Q1 + 0.30Q2)", "note": "Weekly assignments determine eligibility and carry zero weight in T.", "gate": "Best 5 of weeks 1–7 average ≥ 40 and at least one quiz attended.", "check": "", "extra": 5}, "ct": {"fields": "eqr", "formula": "max(0.60F + 0.30H, 0.45F + 0.25Q1 + 0.30Q2)", "note": "Weekly assignments determine eligibility and carry zero weight in T.", "gate": "Best 5 of weeks 1–7 average ≥ 40 and at least one quiz attended.", "check": "", "extra": 5}, "stats1": {"fields": "eqr", "formula": "max(0.60F + 0.30H, 0.45F + 0.25Q1 + 0.30Q2)", "note": "Extra activity contributes up to 3.75 for completion and 1.25 for quality.", "gate": "Best 5 of weeks 1–7 average ≥ 40 and at least one quiz attended.", "check": "", "extra": 10}, "math2": {"fields": "eqr", "formula": "max(0.60F + 0.30H, 0.45F + 0.25Q1 + 0.30Q2)", "note": "Three extra assignments can earn 2 each.", "gate": "Best 5 of weeks 1–7 average ≥ 40 and at least one quiz attended.", "check": "", "extra": 11}, "english2": {"fields": "eqr", "formula": "max(0.60F + 0.30H, 0.45F + 0.25Q1 + 0.30Q2)", "note": "Weekly assignments determine eligibility and carry zero weight in T.", "gate": "Best 5 of weeks 1–7 average ≥ 40 and at least one quiz attended.", "check": "", "extra": 5}, "stats2": {"fields": "eqr", "formula": "max(0.60F + 0.30H, 0.45F + 0.25Q1 + 0.30Q2)", "note": "Extra activity contributes up to 3.75 for completion and 1.25 for quality.", "gate": "Best 5 of weeks 1–7 average ≥ 40 and at least one quiz attended.", "check": "", "extra": 10}, "mlf": {"fields": "eqr", "formula": "max(0.60F + 0.30H, 0.45F + 0.25Q1 + 0.30Q2)", "note": "Instructor-selected hard questions can earn up to 5.", "gate": "Best 5 of weeks 1–7 average ≥ 40 and at least one quiz attended.", "check": "", "extra": 10}, "python": {"fields": "eqps", "formula": "0.15Q1 + 0.40F + 0.25max(P1,P2) + 0.20min(P1,P2)", "note": "SCT required for OPPE and bonus. Each weekly programming average must reach 40 in weeks 1–4 for P1 or 5–8 for P2. P2 also needs the weekly eligibility average.", "gate": "Best 5 of first 7 objective and programming assessments ≥ 40 and eligibility for at least one OPPE. One OPPE score must reach 40 for a grade.", "check": "Eligible for at least one OPPE", "extra": 5}, "mlt": {"fields": "eqrg", "formula": "0.05GAA + max(0.60F + 0.25H, 0.40F + 0.25Q1 + 0.30Q2)", "note": "GAA uses First 10 objective assignments. Programming submission bonus of 3 requires an all-assignment average ≥ 40.", "gate": "Best 5 of weeks 1–7 average ≥ 40 and at least one quiz attended.", "check": "", "extra": 5}, "bdm": {"fields": "eqrg", "formula": "0.05GAA + max(0.60F + 0.25H, 0.40F + 0.25Q1 + 0.30Q2)", "note": "GAA uses First 9 graded assignments.", "gate": "Best 5 of weeks 1–7 average ≥ 40 and at least one quiz attended.", "check": "", "extra": 5}, "mad2": {"fields": "eqrg", "formula": "0.05GAA + max(0.60F + 0.25H, 0.40F + 0.25Q1 + 0.30Q2)", "note": "GAA uses Programming assignments from weeks 1 and 2.", "gate": "Best 5 of weeks 1–7 average ≥ 40 and at least one quiz attended.", "check": "", "extra": 5}, "mad1": {"fields": "eqrl", "formula": "0.05GLA + max(0.60F + 0.25H, 0.40F + 0.25Q1 + 0.30Q2)", "note": "GLA combines 70% of the best-two lab average from weeks 2–6 and 30% of week 7. Eligibility uses objective work.", "gate": "Best 5 of weeks 1–7 average ≥ 40 and at least one quiz attended.", "check": "", "extra": 5}, "mlp": {"fields": "egpsk", "formula": "0.05GAA + 0.40F + 0.20P1 + 0.20P2 + 0.15KA", "note": "GAA uses the first 10 weeks. KA averages three Kaggle assignments. Complete SCT for OPPE 1.", "gate": "Best 5 of 7 objective and programming assessments average ≥ 40. One OPPE must reach 40 for a grade.", "check": "", "extra": 5}, "ba": {"fields": "qrabc", "formula": "1.4H + 0.6L + best two assignment marks summed + min(F,40)", "note": "Quizzes are out of 20 each and assignments out of 10 each. Enter raw F out of 45. Only 40 marks count.", "gate": "Submit at least one assignment and attend at least one quiz. Both F ≥ 10 and T ≥ 40 are mandatory.", "check": "Submitted at least one assignment", "extra": 5}, "tds": {"fields": "egzxy", "formula": "0.20(GAA + ROE + Project 1 + Project 2 + F)", "note": "GAA averages the best 7 of 9. ROE is the remote online exam. Use awarded project scores.", "gate": "Best 2 of first 4 assignments average ≥ 40. No quiz required.", "check": "", "extra": 5}, "pdsa": {"fields": "eqrgo", "formula": "0.05GAA + 0.20OPPE + 0.45F + max(0.20H, 0.10Q1 + 0.20Q2)", "note": "GAA averages the first 10 graded assignments. OPPE requires SCT and each programming average in weeks 2–8 ≥ 40. No separate OPPE pass mark.", "gate": "Best 5 of weeks 1–7 average ≥ 40 and at least one quiz attended.", "check": "", "extra": 5}, "dbms": {"fields": "eqruvo", "formula": "0.03GAA2 + 0.02GAA3 + 0.20OPPE + 0.45F + max(0.20H, 0.10Q1 + 0.20Q2)", "note": "GAA2 averages weeks 2 and 3 SQL. GAA3 uses week 7 programming. Use the official OPPE result.", "gate": "Best 5 of weeks 1–7 average ≥ 40 and at least one quiz attended. Grade also requires OPPE ≥ 35 and a correct Python–DB connectivity answer.", "check": "Connectivity question correct", "extra": 5}, "java": {"fields": "eqrgps", "formula": "0.05GAA + 0.20max(P1,P2) + 0.45F + max(0.20H, 0.10Q1 + 0.20Q2)", "note": "GAA uses the best 6 of 7 programming weeks. After passing, add 0.10min(P1,P2) automatically. SCT and programming averages ≥ 40 in each of weeks 2–4 or 5–8 govern P1 or P2. P2 also requires weekly eligibility.", "gate": "Best 5 of weeks 1–7 average ≥ 40 and at least one quiz attended. At least one OPPE ≥ 30 for a grade.", "check": "", "extra": 5}, "sc": {"fields": "ewgqot", "formula": "0.05GAA + 0.25Q1 + 0.30OPPE + 0.30F + 0.10BPTA", "note": "GAA uses the best 9 of 10. BPTA averages all four BPTs. A reattempt requires ≥ 20 on the first OPPE.", "gate": "Best 5 of first 7 average ≥ 40 and OPPE eligibility including first three BPT average ≥ 40. Grade requires OPPE ≥ 40.", "check": "OPPE eligibility confirmed", "extra": 5}}; const names={"math1": "Maths 1", "english1": "English I", "ct": "CT", "stats1": "Stats 1", "math2": "Maths 2", "english2": "English II", "python": "Python", "stats2": "Stats 2", "mlf": "MLF", "mlt": "MLT", "mlp": "MLP", "bdm": "BDM", "ba": "BA", "tds": "TDS", "pdsa": "PDSA", "dbms": "DBMS", "mad1": "MAD 1", "java": "Java", "sc": "SC", "mad2": "MAD 2"}; const banks={"math1": "/math1/et/", "english1": "/english1/et/", "ct": "/ct/et/", "stats1": "/stats1/et/", "math2": "/math2/et/", "english2": "/english2/et/", "python": "/python/et/", "stats2": "/stats2/et/", "mlf": "/mlf/et/", "mlt": "/mlt/endterm/", "mlp": "/mlp/et/", "bdm": "/bdm/et/", "ba": "/ba/et/", "tds": "/tds/et/", "pdsa": "/pdsa/et/", "dbms": "/dbms/et/", "mad1": "/mad1/et/", "java": "/java/et/", "sc": "/sc/et/", "mad2": "/mad2/et/"}; const subjects=["English I", "Maths I", "Stats I", "CT"];
+// Marks in hundredths, weighted totals in ten-thousandths. Each pair is [intercept, slope].
+function lines(i,{q=0,r=0,p=0,s=0,o,g,k,a,b,c,x,y,z,u,v,t,l}){
+  const H=Math.max(q,r), high=Math.max(p,s),low=Math.min(p,s),quiz=Math.max(20*H,10*q+20*r)
+  switch(i){
+    case 'python':return [[15*q+25*high+20*low,40]]
+    case 'mlp':return [[5*g+20*(p+s)+15*k,40]]
+    case 'tds':return [[20*(g+x+y+z),20]]
+    case 'sc':return [[5*g+25*q+30*o+10*t,30]]
+    case 'ba':return [[140*H+60*Math.min(q,r)+100*(a+b+c-Math.min(a,b,c)),100]]
+    case 'dbms':return [[3*u+2*v+20*o+quiz,45]]
+    case 'java':return [[5*g+20*high+quiz,45]]
+    case 'pdsa':return [[5*g+20*o+quiz,45]]
+    case 'mad1':case 'mad2':case 'bdm':case 'mlt':
+      return [[5*(l??g)+25*H,60],[5*(l??g)+25*q+30*r,40]]
+    default:return [[30*H,60],[25*q+30*r,45]]
+  }
+}
+function solve(i,m){
+  const branches=lines(i,m),ba=i==='ba',bonus=m.h*100+(i==='java'?10*Math.min(m.p,m.s):0)
+  const floor=ba?10:0,cap=ba?40:100
+  const raw=f=>Math.max(...branches.map(([a,b])=>a+b*Math.min(f,cap*100)))
+  const total=f=>Math.min(1000000,raw(f)+(raw(f)>=400000&&f>=floor*100?bonus:0))
+  function need(t){
+    const target=Math.max(400000,t*10000-bonus)
+    let n=cap+1,d=1
+    for(const [a,b] of branches){
+      const top=Math.max(target-a,floor*b*100)
+      if(top*d<n*b*100){n=top;d=b*100}
+    }
+    if(n>cap*d)return null
+    const gcd=(a,b)=>b?gcd(b,a%b):a,k=gcd(n,d)
+    return {exact:n%d===0?String(n/d):n/k+'/'+d/k,whole:Math.ceil(n/d),decimal:Math.ceil(n*100/d)/100}
+  }
+  return {need,total,raw,floor,cap}
+}
+function gates(i,m){
+  const errors=[]
+  if(m.e<4000)errors.push('Weekly eligibility average must reach 40.')
+  if(m.w<4000)errors.push('First three BPTs must average at least 40.')
+  if(m.att==='none')errors.push('Attend at least one quiz.')
+  if(m.check===false)errors.push(rules[i].check+' is required.')
+  if(['python','mlp','java'].includes(i)){
+    const min=i==='java'?30:40
+    if(Math.max(m.p,m.s)<min*100)errors.push('One OPPE needs at least '+min+'.')
+  }
+  if(i==='sc'&&m.o<4000)errors.push('OPPE needs 40.')
+  if(i==='dbms'&&m.o<3500)errors.push('OPPE needs 35.')
+  return errors
+}
+const $=id=>document.getElementById(id), form=$('work'),out=$('result')
+const field=(key,label,max=100,value='')=>`<label>${label}<input type="number" min="0" max="${max}" step="0.01" inputmode="decimal" id="${key}" placeholder="/ ${max}" value="${value}"></label>`
+const select=(key,label,opts)=>`<label class="wide">${label}<select id="${key}">${opts.map(([v,l])=>`<option value="${v}">${l}</option>`).join('')}</select></label>`
+function read(key){
+  const el=$(key)
+  if(el.disabled)return 0
+  if(el.value===''||!el.validity.valid)throw Error('Enter '+el.parentElement.firstChild.textContent+' from 0 to '+el.max+' (up to two decimals).')
+  return Math.round(+el.value*100)
+}
+const hero=(n,t)=>'<strong class="value">'+n+'</strong><p>'+t+'</p>'
+const row=(x,y)=>'<div class="row"><b>'+x+'</b><span>'+y+'</span></div>'
+const points=['S','A','B','C','D','E','Pass'],limits=[90,80,70,60,50,40,40]
+let i,keys,count=0
+function course(){
+  i=$('course').value
+  const d=rules[i], ba=i==='ba',max=ba?{q:20,r:20,a:10,b:10,c:10,f:45}:{}
+  keys=d.fields+(mode==='grade'?'f':'')+'h'
+  $('fields').innerHTML=[...keys].map(k=>field(k,k==='e'&&i==='tds'?'Best 2 of first 4 · average':labels[k],k==='h'?d.extra:max[k],k==='h'?0:'')).join('')+
+    (keys.includes('r')?select('att','Quiz attendance',[['both','Both quizzes'],['q','Quiz 1 only'],['r','Quiz 2 only'],['none','Neither']]):'')+
+    (d.check?select('check',d.check,[['','Choose'],['yes','Yes'],['no','No']]):'')
+  $('hint').textContent=d.gate+' '+d.note
+  $('equation').textContent='T = '+d.formula
+  $('practice').innerHTML=`<a class="go" href="${banks[i]}#practice">${names[i]} End Term PYQs →</a><a href="${banks[i]}#mock">Timed mock ↗</a>`
+  update()
+}
+function marks(){
+  const m={att:$('att')?.value}
+  if(m.att)for(const k of 'qr')$(k).disabled=m.att!=='both'&&m.att!==k
+  for(const key of keys)m[key]=read(key)
+  if($('check')){
+    if(!$('check').value)throw Error('Confirm whether this applies — '+rules[i].check+'.')
+    m.check=$('check').value==='yes'
+  }
+  const errors=gates(i,m)
+  if(errors.length)return hero('Blocked',errors.join(' '))
+  const {need,total,raw,floor,cap}=solve(i,m)
+  const pass=need(40),fmt=n=>n/10000
+  let top=hero(pass?pass.whole+' / '+cap:'Out of reach',pass?'Whole marks to pass. Attendance is required even at zero.':'Maximum total is '+fmt(total(cap*100))+'.')
+  if(mode==='grade'){
+    let t=total(m.f)
+    top=hero(m.f<floor*100?'Below floor':points[limits.findIndex(x=>t>=x*10000)]||'U','Base '+fmt(raw(m.f))+' · Total '+fmt(t)+' / 100'+(m.f<floor*100?' · BA needs 10/40.':''))
+  }
+  const order=mode==='passing-marks'?[6,5,4,3,2,1,0]:[0,1,2,3,4,5,6]
+  return top+row('Grade','Exact · ↑ 0.01 · whole')+order.map(j=>{
+    const n=need(limits[j])
+    return row(points[j],n?n.exact+' · '+n.decimal+' · <b>'+n.whole+'</b>':'Unreachable')
+  }).join('')+'<p>Eligibility checks met. Assumes End Term attendance.</p>'
+}
+function addCourse(){
+  count++
+  $('fields').insertAdjacentHTML('beforeend',field('c'+count,'Credits '+count,4)+select('g'+count,'Grade '+count,[['','Choose'],...[10,9,8,7,6,4,0].map((v,j)=>[v,'SABCDEU'[j]+' · '+v])]).replace('wide','half'))
+}
+function cgpa(){
+  let sum=0,credits=0
+  for(let j=1;j<=count;j++){
+    const g=$('g'+j).value,c=$('c'+j)
+    if(g===''&&!c.value&&!c.validity.badInput)continue
+    if(!read('c'+j)||!Number.isInteger(+c.value)||g==='')throw Error('Course '+j+' needs 1–4 whole credits and a grade.')
+    credits+=+c.value;sum+=+c.value*g
+  }
+  return credits?hero((sum/credits).toFixed(2),sum+' weighted points ÷ '+credits+' credits'):'Enter a completed course.'
+}
+function qualifier(){
+  const min=+$('category').value,averages=[],exam=[]
+  for(let j=0;j<4;j++){
+    let v=[0,1,2].map(k=>read('a'+j+k))
+    averages.push((v[0]+v[1]+v[2]-Math.min(...v))/200)
+    if($('f'+j).value||$('f'+j).validity.badInput)exam.push(read('f'+j))
+  }
+  const eligible=Math.min(...averages)>=min,avg=exam.reduce((a,b)=>a+b,0)/400
+  const ok=eligible&&exam.length===4&&Math.min(...exam)>=min*100&&avg>=min+10
+  return hero(!eligible?'Ineligible':exam.length<4?'Eligible':ok?'Qualified':'Below cutoff',exam.length===4?'Exam average '+avg+'% · need '+(min+10)+'%':'Enter all four exam scores to check passing.')+
+  subjects.map((s,j)=>row(s,averages[j]+'% GA'+(averages[j]<min?' ↓':' ✓')+(exam.length===4?' · '+exam[j]/100+'% exam'+(exam[j]<min?' ↓':' ✓'):''))).join('')
+}
+function update(){
+  try{out.innerHTML=mode==='cgpa'?cgpa():mode==='qualifier'?qualifier():marks()}
+  catch(e){out.textContent=e.message}
+}
+if(mode==='cgpa'){
+  addCourse();addCourse()
+  $('add').onclick=()=>{addCourse();$('c'+count).focus()}
+}else if(mode==='qualifier'){
+  $('fields').innerHTML=subjects.map((s,j)=>'<strong class="wide">'+s+'</strong>'+[0,1,2].map(k=>field('a'+j+k,'Week '+(k+1))).join('')+field('f'+j,'Exam')).join('')
+}else{
+  $('course').onchange=course
+  course()
+}
+form.oninput=update
+form.onsubmit=e=>e.preventDefault()
+$('clear').onclick=()=>{for(const el of form.querySelectorAll('input,select'))if(el.id!=='course')el.value=el.id==='h'?0:el.tagName==='SELECT'?el.options[0].value:'';update()}
+$('demo').onclick=()=>{
+  for(const el of form.querySelectorAll('input[type=number]'))el.value=el.id==='h'?0:mode==='cgpa'?(el.id==='c1'?4:el.id==='c2'?2:''):Math.min(+el.max,i==='ba'&&el.id==='f'?40:100)*.6
+  if(mode==='cgpa')for(let j=1;j<=count;j++)$('g'+j).value=j===1?'8':j===2?'10':''
+  if($('att'))$('att').value='both'
+  if($('check'))$('check').value='yes'
+  update()
+}
+$('theme').onclick=()=>{
+ const r=document.documentElement,t=r.dataset.theme==='dark'?'light':'dark'
+ r.dataset.theme=t;window.nhTheme?.choose(t)
+}
+update()
+</script></body></html>

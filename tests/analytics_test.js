@@ -6,6 +6,7 @@
 "use strict";
 const fs = require("fs"), path = require("path"), vm = require("vm"), { execFileSync } = require("child_process");
 const HUB = path.resolve(__dirname, ".."), ROOT = HUB;
+const { calculatorPaths } = require("../tools/lib/sitemap");
 let SERVED = HUB;   /* the browser gets the built site: with the packs beside this repository it holds the past questions the older mocks draw from */
 const { launchChrome, CHROME } = require("./chrome.js");
 const SITE = "https://nerdhub.tech", KEY = "phc_testkey123";
@@ -117,7 +118,9 @@ function statics() {
   where = "build";
   const out = tmpDir("nerdhub-an-build-");
   execFileSync("node", [path.join(ROOT, "tools/build-public.js")], { cwd: ROOT, env: { ...process.env, BUILD_PUBLIC_OUT: out } });
-  for (const d of ["functions", "docs", "tools", "tests"]) ok(!fs.existsSync(path.join(out, d)), "the build holds " + d);
+  for (const d of ["functions", "docs", "tests"]) ok(!fs.existsSync(path.join(out, d)), "the build holds " + d);
+  const shipped = fs.readdirSync(path.join(out, "tools"), { recursive: true }).filter(f => fs.statSync(path.join(out, "tools", f)).isFile()).map(f => "tools/" + f.slice(0, -"index.html".length));
+  ok(shipped.length && shipped.every(f => calculatorPaths.includes(f)), "the build holds more of tools/ than the calculators: " + shipped);
   SERVED = tmpDir("nerdhub-an-site-");
   execFileSync("node", [path.join(ROOT, "tools/assemble-build.mjs")], { cwd: ROOT, stdio: "pipe", env: { ...process.env, NERDHUB_BUILD_OUT: SERVED, NERDHUB_SKIP_DEPLOY_GATE: "1" } });
   const wrapper = read("shared/analytics.js");
