@@ -91,8 +91,9 @@ function labelDate(label) {
   m = /^(\d{4}) ([A-Za-z]{3})[a-z]*(?: (\d{1,2}))?\b/.exec(label);
   return m ? iso(m[1], m[2], m[3]) : null;
 }
-/* Days on which 15 courses have an official Quiz 2 paper, of which only one is on the site so far */
-const SAT = new Set(["q2 2023-08-06", "q2 2023-12-03", "q2 2024-03-24"]);
+/* Days that are right although only one course on the site has them: 15 courses have an official Quiz 2 paper for each of the three,
+ * and the Quiz 1 paper is the qualifier exam, whose own title names the day */
+const SAT = new Set(["q1 2023-08-06", "q2 2023-08-06", "q2 2023-12-03", "q2 2024-03-24"]);
 /**
  * One exam is sat by every course on the same few days, so the courses check each other: a day only one course has is the day a paper was
  * printed, or an exam filed under the wrong name.
