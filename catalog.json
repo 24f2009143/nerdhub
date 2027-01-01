@@ -85,7 +85,7 @@
       "title": "Mathematics for Data Science II",
       "level": "foundation",
       "accent": "sapphire",
-      "exams": { "et": { "tier": "B", "topicPages": true, "questions": 279, "progress": true } }
+      "exams": { "et": { "tier": "B", "topicPages": true, "questions": 562, "progress": true } }
     },
     {
       "id": "stats1",

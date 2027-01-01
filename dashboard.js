@@ -29,7 +29,7 @@
     { slug: "mlf/et", store: "mlf-et", exam: "et", label: "End term", name: "MLF End term", total: 307 },
     { slug: "java", name: "Java", total: 120 },
     { slug: "java/et", store: "java-et", exam: "et", label: "End term", name: "Java End term", total: 595 },
-    { slug: "math2/et", store: "math2-et", exam: "et", label: "End term", name: "Maths 2 End term", total: 279 },
+    { slug: "math2/et", store: "math2-et", exam: "et", label: "End term", name: "Maths 2 End term", total: 562 },
     { slug: "stats1/et", store: "stats1-et", exam: "et", label: "End term", name: "Stats 1 End term", total: 326 },
     { slug: "math1/et", store: "math1-et", exam: "et", label: "End term", name: "Maths 1 End term", total: 324 },
     { slug: "stats2/et", store: "stats2-et", exam: "et", label: "End term", name: "Stats 2 End term", total: 341 },
