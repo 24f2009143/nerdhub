@@ -270,7 +270,7 @@ const WANT = { pdsa: [40, 30], mlt: [20, 5], mad1: [16, 16], mlf: [70, 35], java
   for (const e of catalog.exams) {
     const key = "nerdhub:" + (e.pilot ? e.subject : e.id) + ":v1", hash = "#topic/example/lesson/unit";
     const record = { ans: { [e.exam + ":1"]: { ok: true, pyq: true }, [e.exam + ":2"]: { ok: true, unscored: true },
-      [e.exam + ":check"]: { ok: true, pyq: false }, "q2:other": { ok: true } }, prefs: { last: { hash } }, savedAt: Date.now() + 60000 };
+      [e.exam + ":check"]: { ok: true, pyq: false }, [(e.exam === "q2" ? "et" : "q2") + ":other"]: { ok: true } }, prefs: { last: { hash } }, savedAt: Date.now() + 60000 };
     await ev(`localStorage.setItem("${key}",${JSON.stringify(JSON.stringify(record))});dispatchEvent(new Event("storage"));true`);
     ok((await resume())[0] === "/" + e.dir + "/" + hash, e.id + " resumes the lesson");
     ok(await ev(`document.querySelector('[data-progress="${e.dir}"] [role=progressbar]').getAttribute('aria-valuetext') === "1 solved, 2 attempted of ${e.questions}"`), e.id + " keeps exam totals separate");

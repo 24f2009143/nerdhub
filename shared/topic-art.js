@@ -93,7 +93,7 @@
       return O(160, 66, 96, "f h", 27, a * 180 / PI) + P(p.map(q => { const t = (q[0] - 160) * Math.cos(a) + (q[1] - 66) * Math.sin(a), f = line(t); return "M" + n(q[0]) + " " + n(q[1]) + "L" + n(f[0]) + " " + n(f[1]); }).join(""), "h") + G(A(...line(-108), ...line(112), "k", 9), "m") + A(160, 66, 160 + 28 * Math.sin(a), 66 - 28 * Math.cos(a), "l", 6) + p.map((q, i) => ball(q[0], q[1], 3.800, i % 5 ? "f i" : "s i", 1.800)).join("");
     }
   };
-  /* which figure a topic has. An exam's own prefix (et-, q1-) is taken off first */
+  /* which figure a topic has, where it is not named after the topic. An exam's own prefix (et-, q1-) is taken off first */
   const OF = {
     "mp-text": "mpText",
     "mp-cluster": "mpCluster",
@@ -112,17 +112,6 @@
     "py-values": "pyValues", "py-flow": "pyFlow", "py-strings": "pyStrings", "py-lists": "pyLists", "py-dicts": "pyDicts", "py-functions": "pyFunctions", "py-recursion": "pyRecursion", "py-errors": "pyErrors", "py-files": "pyFiles", "py-oop": "pyOop",
     "md-web": "web", "md-perf": "speed", "md-frontend": "page", "md-python": "wrap", "md-flask": "flask", "md-template": "template", "md-rest": "rest", "md-db": "store", "md-security": "guard", "md-testing": "checks",
     "jv-objects": "memory", "jv-dispatch": "dispatch", "jv-abstract": "owed", "jv-nested": "walls", "jv-generics": "typed", "jv-collections": "shelves", "jv-streams": "stream", "jv-exceptions": "caught", "jv-cloning": "copies", "jv-io": "stored", "jv-threads": "strands", "jv-sync": "turns", "jv-events": "signal",
-    "eq1-sound": "eq1-sound", "eq1-class": "eq1-class", "eq1-gram": "eq1-gram", "eq1-word": "eq1-word", "eq1-phrase": "eq1-phrase", "eq1-talk": "eq1-talk", "eq1-read": "eq1-read", "eq2-verb": "eq2-verb", "eq2-agree": "eq2-agree", "eq2-syl": "eq2-syl", "eq2-stress": "eq2-stress", "eq2-plural": "eq2-plural", "eq2-asp": "eq2-asp", "eq2-word": "eq2-word", "eq2-read": "eq2-read",
-    "tq1-marker": "tq1-marker", "tq1-adv": "tq1-adv", "tq1-clause": "tq1-clause", "tq1-verb": "tq1-verb", "tq1-tone": "tq1-tone", "tq1-fig": "tq1-fig", "tq1-read": "tq1-read", "uq2-modal": "uq2-modal", "uq2-clause": "uq2-clause", "uq2-tag": "uq2-tag", "uq2-polite": "uq2-polite", "uq2-form": "uq2-form", "uq2-number": "uq2-number", "uq2-read": "uq2-read", "uq2-gram": "uq2-gram",
-    "aq1-chart": "aq1-chart", "aq1-dist": "aq1-dist", "aq1-prob": "aq1-prob", "aq1-chi": "aq1-chi", "aq1-demand": "aq1-demand",
-    "aq2-curve": "aq2-curve", "aq2-price": "aq2-price", "aq2-reg": "aq2-reg", "aq2-logit": "aq2-logit", "aq2-lp": "aq2-lp", "aq2-prob": "aq2-prob",
-    "bq1-econ": "bq1-econ", "bq1-market": "bq1-market", "bq1-cost": "bq1-cost", "bq1-b2b": "bq1-b2b", "bq1-data": "bq1-data", "bq1-ratio": "bq1-ratio",
-    "bq2-acct": "bq2-acct", "bq2-ratio": "bq2-ratio", "bq2-stock": "bq2-stock", "bq2-market": "bq2-market", "bq2-econ": "bq2-econ", "bq2-data": "bq2-data",
-    "sc-files": "sc-files", "sc-env": "sc-env", "sc-pipes": "sc-pipes", "sc-find": "sc-find", "sc-procs": "sc-procs", "sc-regex": "sc-regex", "sc-sed": "sc-sed", "sc-awk": "sc-awk", "sc-scripting": "sc-scripting", "sc-tools": "sc-tools",
-    "ba-dashboards": "ba-dashboards", "ba-eda": "ba-eda", "ba-assoc": "ba-assoc", "ba-hypothesis": "ba-hypothesis", "ba-reg-basics": "ba-reg-basics", "ba-reg-diag": "ba-reg-diag", "ba-logreg": "ba-logreg", "ba-timeseries": "ba-timeseries", "ba-dea": "ba-dea", "ba-lp": "ba-lp", "ba-conjoint": "ba-conjoint",
-    "md2-js-basics": "md2-js-basics", "md2-js-adv": "md2-js-adv", "md2-async": "md2-async", "md2-dom-web": "md2-dom-web", "md2-vue-core": "md2-vue-core", "md2-vue-api": "md2-vue-api", "md2-vue-adv": "md2-vue-adv", "md2-vuex": "md2-vuex", "md2-auth-api": "md2-auth-api", "md2-jobs-perf": "md2-jobs-perf",
-    "bd-econ": "bd-econ", "bd-data": "bd-data", "bd-excel": "bd-excel", "bd-acct": "bd-acct", "bd-credit": "bd-credit", "bd-ops": "bd-ops", "bd-inv": "bd-inv", "bd-sales": "bd-sales", "bd-exp": "bd-exp", "bd-hr": "bd-hr",
-    "e1-phonetics": "e1-phonetics", "e1-stress": "e1-stress", "e1-pos": "e1-pos", "e1-grammar": "e1-grammar", "e1-syntax": "e1-syntax", "e1-vocab": "e1-vocab", "e1-idioms": "e1-idioms", "e1-speaking": "e1-speaking", "e1-reading": "e1-reading", "e1-writing": "e1-writing", "e2-sentences": "e2-sentences", "e2-grammar": "e2-grammar", "e2-punctuation": "e2-punctuation", "e2-vocab": "e2-vocab", "e2-idioms": "e2-idioms", "e2-speaking": "e2-speaking", "e2-reading": "e2-reading", "e2-writing": "e2-writing", "e2-social": "e2-social",
     "db-model": "dbModel", "db-algebra": "dbAlgebra", "db-sql-lang": "dbSql", "db-er": "dbEr", "db-fd": "dbFd", "db-normal": "dbNormal", "db-storage": "dbStorage", "db-index": "dbIndex", "db-txn": "dbTxn", "db-locks": "dbLocks", "db-recovery": "dbRecovery", "db-query": "dbQuery",
     "pd-analysis": "growth", "pd-sorting": "bars", "pd-linear": "links", "pd-graphs": "graph", "pd-paths": "routes", "pd-mst": "spanning", "pd-heaps": "heap", "pd-trees": "tree", "pd-greedy": "greedy", "pd-divide": "split", "pd-dp": "table", "pd-strings": "slide", "pd-flows": "pipes",
     "divide-conquer": "split", trees: "tree", heaps: "heap", greedy: "greedy", graphs: "graph",
@@ -142,7 +131,7 @@
   const kept = {};
   function topic(id) {
     const key = String(id || "").replace(/^(et|q1|q2)-/, "");
-    const f = own(OF, key) && OF[key];
+    const f = own(OF, key) ? OF[key] : key;
     if (!f || !own(F, f)) return "";
     if (!kept[f]) { seed = 7; kept[f] = '<svg class="nh-art" viewBox="0 0 320 132" aria-hidden="true" focusable="false">' + F[f]() + "</svg>"; }
     return kept[f];

@@ -24,7 +24,7 @@ const ok = (c, m) => { checks++; if (!c) fail(m); };
 /* what differs between the sites, as code that runs in the page */
 const packSite = {
   ready: "!!window.APP&&!!APP.load&&!!document.querySelector('#main h1,#main h2')",
-  topics: "APP.manifest.topics.filter(function(m){return APP.pyqsOf(m.id).length||((m.packs||{}).q2||[]).length}).map(function(m){return m.id})",
+  topics: "APP.manifest.topics.filter(function(m){var n=(((APP.counts||{}).exams||{}).q2||{topics:{}}).topics[m.id];return n?n.pyqs>0:APP.pyqsOf(m.id).length||((m.packs||{}).q2||[]).length}).map(function(m){return m.id})",
   hash: (t, q) => "#topic/" + t + "/pyqs" + (q ? "/" + q : ""),
   items: t => `APP.pyqsOf(${JSON.stringify(t)}).map(function(q){return {id:String(q.id),parent:q.parent?q.parent.id:null,sub:q.sub}})`,
   solve: (t, id) => `(function(){var q=APP.pyqsOf(${JSON.stringify(t)}).find(function(q){return String(q.id)===${JSON.stringify(id)}});APP.load().ans[q.uid]={ok:true,n:1,t:Date.now()};APP.save();return true})()`,
