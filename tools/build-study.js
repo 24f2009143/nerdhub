@@ -17,6 +17,7 @@ const { studyPages } = require("./lib/exam-study");
 const { ledgerPages } = require("./lib/key-ledger");
 const { esc, plain, clip, frame } = require("./lib/study-html");
 const { legacy, exams } = require("./lib/catalog");
+const { questionsOf } = require("./lib/seo-edge");
 const num = x => Math.round(x * 10) / 10;
 
 /* ---------- a small, safe markdown: maths is left for KaTeX ---------- */
@@ -265,7 +266,7 @@ ${more("notes")}` });
 ${byPaper.map(([p, qs]) => "<h2>" + esc(p) + "</h2>" + qs.map(q => '<article class="q" id="q-' + esc(q.id) + '"><h3 class="qline">' + [esc(p), q.qno ? "Q" + esc(q.qno) : "", q.marks ? esc(q.marks) + (+q.marks === 1 ? " mark" : " marks") : ""].filter(Boolean).join(" · ") + "</h3>" +
         (q.parent ? '<section data-parent="' + esc(q.parent.id) + '"><strong>Shared passage</strong>' + md(q.parent.text) + '</section>' : "") + q.stem +
         (q.drawing || "") + (q.note ? '<p class="meta">' + inline(q.note) + "</p>" : "") +
-        (q.figure ? '<p class="meta">This question has a figure: open the interactive page.</p>' : "") + (q.options.length ? '<ol type="A">' + q.options.map(o => "<li>" + o + "</li>").join("") + "</ol>" : '<p class="meta">Type your answer on the interactive page.</p>') + appLink("../../q2/questions/", esc(q.id) + "/", "Check answer").replace('class="btn"', 'class="check"') + "</article>").join("")).join("\n")}
+        (q.figure ? '<p class="meta">This question has a figure: open the interactive page.</p>' : "") + (q.options.length ? '<ol type="A">' + q.options.map(o => "<li>" + o + "</li>").join("") + "</ol>" : '<p class="meta">Type your answer on the interactive page.</p>') + appLink(questionsOf({ dir: site.dir, legacy: true }), esc(q.id) + "/", "Check answer").replace('class="btn"', 'class="check"') + "</article>").join("")).join("\n")}
 <p>${appLink("../../", t.app, "Check your answers")}</p>
 ${more("pyq")}` });
   }

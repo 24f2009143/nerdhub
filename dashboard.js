@@ -39,13 +39,13 @@
     { slug: "ct/et", store: "ct-et", exam: "et", label: "End term", name: "CT End term", total: 384 },
     { slug: "dbms/et", store: "dbms-et", exam: "et", label: "End term", name: "DBMS End term", total: 483 },
     { slug: "python/et", store: "python-et", exam: "et", label: "End term", name: "Python End term", total: 423 },
-    { slug: "tds/et", store: "tds-et", exam: "et", label: "End term", name: "TDS End term", total: 569 },
+    { slug: "tds/et", store: "tds-et", exam: "et", label: "End term", name: "TDS End term", total: 672 },
     { slug: "sc/et", store: "sc-et", exam: "et", label: "End term", name: "SC End term", total: 421 },
-    { slug: "ba/q1", store: "ba-q1", exam: "q1", label: "Quiz 1", name: "BA Quiz 1", total: 67 },
-    { slug: "ba/q2", store: "ba-q2", exam: "q2", label: "Quiz 2", name: "BA Quiz 2", total: 35 },
+    { slug: "ba/q1", store: "ba-q1", exam: "q1", label: "Quiz 1", name: "BA Quiz 1", total: 165 },
+    { slug: "ba/q2", store: "ba-q2", exam: "q2", label: "Quiz 2", name: "BA Quiz 2", total: 143 },
     { slug: "ba/et", store: "ba-et", exam: "et", label: "End term", name: "BA End term", total: 616 },
-    { slug: "bdm/q1", store: "bdm-q1", exam: "q1", label: "Quiz 1", name: "BDM Quiz 1", total: 68 },
-    { slug: "bdm/q2", store: "bdm-q2", exam: "q2", label: "Quiz 2", name: "BDM Quiz 2", total: 101 },
+    { slug: "bdm/q1", store: "bdm-q1", exam: "q1", label: "Quiz 1", name: "BDM Quiz 1", total: 79 },
+    { slug: "bdm/q2", store: "bdm-q2", exam: "q2", label: "Quiz 2", name: "BDM Quiz 2", total: 115 },
     { slug: "bdm/et", store: "bdm-et", exam: "et", label: "End term", name: "BDM End term", total: 516 },
     { slug: "english1/q1", store: "english1-q1", exam: "q1", label: "Quiz 1", name: "English I Quiz 1", total: 396 },
     { slug: "english1/q2", store: "english1-q2", exam: "q2", label: "Quiz 2", name: "English I Quiz 2", total: 343 },
@@ -54,7 +54,7 @@
     { slug: "english2/q2", store: "english2-q2", exam: "q2", label: "Quiz 2", name: "English II Quiz 2", total: 375 },
     { slug: "english2/et", store: "english2-et", exam: "et", label: "End term", name: "English II End term", total: 1104 },
     { slug: "mlp/et", store: "mlp-et", exam: "et", label: "End term", name: "MLP End term", total: 792 },
-    { slug: "mad2/et", store: "mad2-et", exam: "et", label: "End term", name: "MAD 2 End term", total: 575 }
+    { slug: "mad2/et", store: "mad2-et", exam: "et", label: "End term", name: "MAD 2 End term", total: 619 }
   /* end catalog:subjects */];
 
   function obj(v) { return v && typeof v === "object" ? v : {}; }

@@ -1,6 +1,6 @@
 "use strict";
 const { isHeld } = require("../../engine/v1/core/quiz");
-const { esc } = require("./study-html");
+const { esc } = require("./study-html"), { questionsOf } = require("./seo-edge");
 const { render } = require("./weightage-html");
 const { hasSheet } = require("./sitemap");
 const HUB = "important-topics/";
@@ -41,7 +41,7 @@ function analyse(e, { rows, reserved }, ledger, edge) {
       const disputed = ledger.has(key);
       const jump = e.dir === "mlt" ? "?pyq=" + id + "#t-" + m.id :
         e.dir === "pdsa" ? "#topic-" + m.id + "/pyqs/" + id : "#pyq/" + (q.uid || e.exam + ":" + id);
-      const url = base + (edge ? (e.legacy ? "q2/" : "") + "questions/" + id + "/" : jump);
+      const url = edge ? questionsOf(e) + id + "/" : base + jump;
       const item = { label, number: q.qno, units, disputed, url };
       if (disputed) disputes.push({ ...item, url: "/key-ledger/" + (edge ? key + "/" : "") });
       const name = (q.pattern || (e.legacy && (q.idea || q.concept)) || "").trim();

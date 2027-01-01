@@ -1,0 +1,291 @@
+{
+  "name": "IIT Madras BS degree: fees, completion, placement and salary figures",
+  "reviewed": "2027-01-01",
+  "publisher": "NerdHub, independent of IIT Madras",
+  "url": "https://nerdhub.tech/iitm-bs/data/",
+  "facts": [
+    {
+      "what": "Full BS fee, Data Science",
+      "value": "₹3,86,000–4,50,000",
+      "period": "Joined from Jan 2026",
+      "caveat": "Before fee support",
+      "source": "IITM BS academics and fees page",
+      "sourceUrl": "https://study.iitm.ac.in/ds/academics.html"
+    },
+    {
+      "what": "Foundation level fee",
+      "value": "₹48,000",
+      "period": "Joined from Jan 2026",
+      "caveat": "32 credits at ₹1,500",
+      "source": "IITM BS academics and fees page",
+      "sourceUrl": "https://study.iitm.ac.in/ds/academics.html"
+    },
+    {
+      "what": "Students who started",
+      "value": "69,820",
+      "period": "Jan 2021–Jan 2026",
+      "caveat": "Data Science programme",
+      "source": "IITM programme report, January 2026",
+      "sourceUrl": "https://docs.google.com/document/d/e/2PACX-1vSaYpKZTqz9KCLjzfUB6wBFZd5ZyoeKNbbHT2Ht-cXL0fIpDh0ER5e49o6iWY-sZBBdtTRkHzE6zd0d/pub"
+    },
+    {
+      "what": "Active students",
+      "value": "45,585",
+      "period": "Jan 2026",
+      "caveat": "The report’s “83%” does not match its own counts",
+      "source": "IITM programme report, January 2026",
+      "sourceUrl": "https://docs.google.com/document/d/e/2PACX-1vSaYpKZTqz9KCLjzfUB6wBFZd5ZyoeKNbbHT2Ht-cXL0fIpDh0ER5e49o6iWY-sZBBdtTRkHzE6zd0d/pub"
+    },
+    {
+      "what": "Qualified, out of applications",
+      "value": "32.4%",
+      "period": "Jan 2021–Jan 2026",
+      "caveat": "Applications, not exam takers",
+      "source": "IITM programme report, January 2026",
+      "sourceUrl": "https://docs.google.com/document/d/e/2PACX-1vSaYpKZTqz9KCLjzfUB6wBFZd5ZyoeKNbbHT2Ht-cXL0fIpDh0ER5e49o6iWY-sZBBdtTRkHzE6zd0d/pub"
+    },
+    {
+      "what": "Reached the BSc",
+      "value": "1,424",
+      "period": "To Sep 2025",
+      "caveat": "Sum of completions by term",
+      "source": "IITM programme report, January 2026",
+      "sourceUrl": "https://docs.google.com/document/d/e/2PACX-1vSaYpKZTqz9KCLjzfUB6wBFZd5ZyoeKNbbHT2Ht-cXL0fIpDh0ER5e49o6iWY-sZBBdtTRkHzE6zd0d/pub"
+    },
+    {
+      "what": "Completed the BS",
+      "value": "623",
+      "period": "To Sep 2025",
+      "caveat": null,
+      "source": "IITM programme report, January 2026",
+      "sourceUrl": "https://docs.google.com/document/d/e/2PACX-1vSaYpKZTqz9KCLjzfUB6wBFZd5ZyoeKNbbHT2Ht-cXL0fIpDh0ER5e49o6iWY-sZBBdtTRkHzE6zd0d/pub"
+    },
+    {
+      "what": "BSc share of those with enough time",
+      "value": "6.4%",
+      "period": "To Sep 2025",
+      "caveat": "NerdHub arithmetic: 1,424 of 22,097",
+      "source": "IITM programme report, January 2026",
+      "sourceUrl": "https://docs.google.com/document/d/e/2PACX-1vSaYpKZTqz9KCLjzfUB6wBFZd5ZyoeKNbbHT2Ht-cXL0fIpDh0ER5e49o6iWY-sZBBdtTRkHzE6zd0d/pub"
+    },
+    {
+      "what": "Jobs through IIC",
+      "value": "83",
+      "period": "May 2024–Sep 2025",
+      "caveat": "125 applications, 616 openings",
+      "source": "IITM career choices report, January 2026",
+      "sourceUrl": "https://docs.google.com/document/d/e/2PACX-1vTMkC7ncc_f6pmMEA19ffqqvYKVl6Ld5eSvMoKxr8ukQBIa5YOZ5ME0i-lFiuIHiuSdBfgToXG0pdnu/pub"
+    },
+    {
+      "what": "Median IIC salary",
+      "value": "₹6 lakh a year",
+      "period": "Jan 2026 report",
+      "caveat": "Average ₹7.5 lakh, maximum ₹20 lakh",
+      "source": "IITM career choices report, January 2026",
+      "sourceUrl": "https://docs.google.com/document/d/e/2PACX-1vTMkC7ncc_f6pmMEA19ffqqvYKVl6Ld5eSvMoKxr8ukQBIa5YOZ5ME0i-lFiuIHiuSdBfgToXG0pdnu/pub"
+    },
+    {
+      "what": "Internships through IIC",
+      "value": "198",
+      "period": "May 2024–Sep 2025",
+      "caveat": "312 applications, 622 openings",
+      "source": "IITM career choices report, January 2026",
+      "sourceUrl": "https://docs.google.com/document/d/e/2PACX-1vTMkC7ncc_f6pmMEA19ffqqvYKVl6Ld5eSvMoKxr8ukQBIa5YOZ5ME0i-lFiuIHiuSdBfgToXG0pdnu/pub"
+    },
+    {
+      "what": "Median IIC stipend",
+      "value": "₹20,000 a month",
+      "period": "Jan 2026 report",
+      "caveat": "Average ₹22,000, maximum ₹83,333",
+      "source": "IITM career choices report, January 2026",
+      "sourceUrl": "https://docs.google.com/document/d/e/2PACX-1vTMkC7ncc_f6pmMEA19ffqqvYKVl6Ld5eSvMoKxr8ukQBIa5YOZ5ME0i-lFiuIHiuSdBfgToXG0pdnu/pub"
+    },
+    {
+      "what": "Graduates earning ₹10 lakh or less",
+      "value": "50%",
+      "period": "Dec 2025",
+      "caveat": "288 of 343 working graduates answered",
+      "source": "IITM batch summary 2025",
+      "sourceUrl": "https://docs.google.com/document/d/e/2PACX-1vROIfzptsIwKUVSl_gKAzPyMHkN_IaDUwyLmJjBcOcpufxKmjcYhNeSsKjKwkpkUW-eDxUPvWcQSfoG/pub"
+    },
+    {
+      "what": "Graduates in postgraduate study",
+      "value": "75 of 545",
+      "period": "Dec 2025",
+      "caveat": "48 in India, 27 abroad",
+      "source": "IITM batch summary 2025",
+      "sourceUrl": "https://docs.google.com/document/d/e/2PACX-1vROIfzptsIwKUVSl_gKAzPyMHkN_IaDUwyLmJjBcOcpufxKmjcYhNeSsKjKwkpkUW-eDxUPvWcQSfoG/pub"
+    },
+    {
+      "what": "Standalone graduates",
+      "value": "110 of 545",
+      "period": "Dec 2025",
+      "caveat": "Salary is not split by this",
+      "source": "IITM batch summary 2025",
+      "sourceUrl": "https://docs.google.com/document/d/e/2PACX-1vROIfzptsIwKUVSl_gKAzPyMHkN_IaDUwyLmJjBcOcpufxKmjcYhNeSsKjKwkpkUW-eDxUPvWcQSfoG/pub"
+    },
+    {
+      "what": "IIT Madras campus BTech, institute fees",
+      "value": "₹9,34,608",
+      "period": "2026 batch",
+      "caveat": "NerdHub arithmetic, before mess",
+      "source": "IITM campus fee circular, 2026 batch (PDF)",
+      "sourceUrl": "https://fees.iitm.ac.in/assets/circular/fees_structure_2026_admission_ug_pg.pdf"
+    },
+    {
+      "what": "IIT Madras campus median salary",
+      "value": "₹19.6 lakh",
+      "period": "2023–24",
+      "caveat": "All campus programmes, not this degree",
+      "source": "IITM campus placement release, 2023–24",
+      "sourceUrl": "https://www.iitm.ac.in/happenings/press-releases-and-coverages/iit-madras-more-80-btechdual-degree-students-75-masters"
+    }
+  ],
+  "iicByTerm": [
+    {
+      "term": "May 2024",
+      "internships": {
+        "companies": 48,
+        "openings": 66,
+        "applied": 85,
+        "secured": 40,
+        "registered": 182,
+        "eligible": 97
+      },
+      "jobs": {
+        "companies": 12,
+        "openings": 29,
+        "applied": 16,
+        "secured": 5,
+        "registered": 102,
+        "eligible": 56
+      }
+    },
+    {
+      "term": "Sep 2024",
+      "internships": {
+        "companies": 60,
+        "openings": 196,
+        "applied": 88,
+        "secured": 49,
+        "registered": 203,
+        "eligible": 86
+      },
+      "jobs": {
+        "companies": 14,
+        "openings": 44,
+        "applied": 12,
+        "secured": 3,
+        "registered": 66,
+        "eligible": 21
+      }
+    },
+    {
+      "term": "Jan 2025",
+      "internships": {
+        "companies": 49,
+        "openings": 180,
+        "applied": 63,
+        "secured": 29,
+        "registered": 73,
+        "eligible": 51
+      },
+      "jobs": {
+        "companies": 21,
+        "openings": 53,
+        "applied": 11,
+        "secured": 8,
+        "registered": 49,
+        "eligible": 13
+      }
+    },
+    {
+      "term": "May 2025",
+      "internships": {
+        "companies": 37,
+        "openings": 104,
+        "applied": 24,
+        "secured": 37,
+        "registered": 113,
+        "eligible": 34
+      },
+      "jobs": {
+        "companies": 50,
+        "openings": 233,
+        "applied": 28,
+        "secured": 18,
+        "registered": 71,
+        "eligible": 17
+      }
+    },
+    {
+      "term": "Sep 2025",
+      "internships": {
+        "companies": 30,
+        "openings": 76,
+        "applied": 52,
+        "secured": 43,
+        "registered": 172,
+        "eligible": 37
+      },
+      "jobs": {
+        "companies": 62,
+        "openings": 257,
+        "applied": 58,
+        "secured": 49,
+        "registered": 61,
+        "eligible": 19
+      }
+    }
+  ],
+  "feesByExit": [
+    {
+      "exit": "Foundation certificate",
+      "credits": 32,
+      "lowInr": 48000,
+      "highInr": 48000
+    },
+    {
+      "exit": "Foundation + one diploma",
+      "credits": 59,
+      "lowInr": 129000,
+      "highInr": 129000
+    },
+    {
+      "exit": "Foundation + both diplomas",
+      "credits": 86,
+      "lowInr": 210000,
+      "highInr": 210000
+    },
+    {
+      "exit": "BSc degree",
+      "credits": 114,
+      "lowInr": 286000,
+      "highInr": 310000
+    },
+    {
+      "exit": "BS degree",
+      "credits": 142,
+      "lowInr": 386000,
+      "highInr": 450000
+    }
+  ],
+  "startedByTerm": [
+    7114,
+    1609,
+    3236,
+    1980,
+    1742,
+    3308,
+    3108,
+    5757,
+    4513,
+    2834,
+    9181,
+    5347,
+    2821,
+    9447,
+    6412,
+    1411
+  ]
+}

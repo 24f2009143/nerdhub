@@ -4,10 +4,10 @@
 // Anything doubtful throws, naming the question: a solution that explains the wrong option is worse than none.
 const { validate: checkInteractive } = require('../../../engine/v1/surfaces/_interactive.js');
 const { unescapeMinus } = require('./text');
-const LETTERS = 'ABCDEFGHIJ';
+const LETTERS = 'ABCDEFGHIJKLMN';
 const TEXT = ['idea', 'method', 'verify', 'trap', 'rule'];
 /* the page shuffles the choices, so a letter written in a text would point at the wrong one */
-const NAMES_A_LETTER = /\b[Oo]ptions?\s+\*{0,2}\(?[A-J]\b(?!['’])|\([A-J] (?:is )?(?:true|false)\)/;
+const NAMES_A_LETTER = /\b[Oo]ptions?\s+\*{0,2}\(?[A-N]\b(?!['’])|\([A-N] (?:is )?(?:true|false)\)/;
 /* a trap is also printed in the topic's public revision notes, far from its question: a decimal, a number of two digits or a point there is the question's own */
 const QUOTES_THE_QUESTION = /\d\.\d|\d{2}|\(\s*[−-]?\d+\s*,\s*[−-]?\d+\s*\)/;
 const KNOWN = new Set(['hint', 'steps', 'whyWrong', 'choiceAnalysis', 'figure', 'visual', 'keyNote', 'slips', 'checkedBy', 'stemFigure', 'optionFigures', 'viz', ...TEXT]);

@@ -1,7 +1,11 @@
 "use strict";
 /* Shared by the Pages handlers and the offline link checker. No Node dependencies. */
 const { frame, esc, clip, HOST } = require("./study-html");
-const route = /^\/(?:[a-z0-9-]+\/[a-z0-9-]+\/questions|key-ledger\/[a-z0-9-]+)\/[A-Za-z0-9_-]{1,80}\/$/;
+/* One folder for the solved questions of every exam, so that a new exam needs no new rule in _routes.json. Their first address,
+ * /<exam folder>/questions/<id>/, is sent here by one pattern in _redirects. */
+const QUESTIONS = "/q/";
+const questionsOf = e => QUESTIONS + e.dir + (e.legacy ? "/q2/" : "/");
+const route = /^\/(?:q\/[a-z0-9-]+|key-ledger)\/[a-z0-9-]+\/[A-Za-z0-9_-]{1,80}\/$/;
 function shard(url) {
   let n = 0;
   for (const c of url) n = (n * 31 + c.charCodeAt(0)) & 511;
@@ -66,4 +70,4 @@ async function onRequest({ request, env, waitUntil }) {
   if (cache) waitUntil(cache.put(key, response.clone()).catch(() => {}));
   return reply(response);
 }
-module.exports = { route, shard, render, onRequest };
+module.exports = { QUESTIONS, questionsOf, route, shard, render, onRequest };

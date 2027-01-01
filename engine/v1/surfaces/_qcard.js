@@ -743,11 +743,11 @@
         if (card) { card.setAttribute("tabindex", "-1"); card.focus({ preventScroll: true }); card.scrollIntoView({ block: "start" }); }
       }
     });
-    /* keyboard: A to E or 1 to 5 pick that option; Enter submits one question, never a whole mock (the mock has no submit here) */
+    /* keyboard: A to N or 1 to 8 pick that option; Enter submits one question, never a whole mock (the mock has no submit here) */
     host.addEventListener("keydown", e => {
       if (e.ctrlKey || e.metaKey || e.altKey || inner(e.target) || (e.target && (/^textarea$/i.test(e.target.tagName) || (/^input$/i.test(e.target.tagName) && e.target.type === "text")))) return;   /* typing a word into a note is not picking option A */
       const k = String(e.key || "").toLowerCase(), p = present();
-      const pos = /^[a-h]$/.test(k) ? k.charCodeAt(0) - 97 : /^[1-8]$/.test(k) ? +k - 1 : -1;
+      const pos = /^[a-n]$/.test(k) ? k.charCodeAt(0) - 97 : /^[1-8]$/.test(k) ? +k - 1 : -1;
       if (pos >= 0 && pos < p.options.length && !p.isText && st.phase !== "done" && !o.readonly && !isCovered(q, st, o)) {
         const input = host.querySelector('.nh-opt[data-pos="' + pos + '"] input');
         if (input) { input.click(); e.preventDefault(); }

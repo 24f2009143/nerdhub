@@ -1,0 +1,64 @@
+/* The /iitm-bs/ guides. Colours, fonts and depth come from assets/css/tokens.css. */
+.dg { background: var(--nh-canvas); color: var(--nh-ink); font: 17px/1.65 var(--nh-font-ui); }
+.dg-top, .dg main, .dg-foot { width: 100%; max-width: 860px; margin: 0 auto; padding-inline: clamp(16px, 4vw, 32px); }
+.dg-top { display: flex; flex-wrap: wrap; align-items: center; gap: 0 18px; padding-block: 6px; border-bottom: 1px solid var(--nh-line); }
+.dg-top nav { display: flex; flex-wrap: wrap; gap: 0 16px; }
+.dg-top a, .dg-top button, .dg-foot a { display: inline-flex; align-items: center; min-height: 44px; font: 580 .88rem/1.3 var(--nh-font-ui); color: var(--nh-ink-2); text-decoration: none; }
+.dg-top button { margin-left: auto; padding: 0; border: 0; background: none; cursor: pointer; }
+.dg-top a:hover, .dg-top button:hover, .dg-foot a:hover { color: var(--nh-accent); text-decoration: underline; }
+.dg-top a[aria-current] { color: var(--nh-accent); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
+.dg .dg-mark { font-size: 1.1rem; font-weight: 700; letter-spacing: -.04em; color: var(--nh-ink); }
+.dg main { overflow-wrap: break-word; }
+.dg-crumb, .dg-date { font-size: .86rem; color: var(--nh-muted); }
+.dg-crumb { margin-top: 24px; }
+.dg-crumb a { display: inline-block; padding-block: 10px; }
+.dg-date { margin-top: 12px; }
+.dg h1, .dg h2 { font-family: var(--nh-font-read); font-weight: 580; letter-spacing: -.02em; text-wrap: balance; }
+.dg h1 { margin-top: 4px; font-size: clamp(2rem, 6vw, 3.1rem); line-height: 1.1; }
+.dg h2 { margin: 44px 0 10px; font-size: clamp(1.35rem, 3.6vw, 1.65rem); line-height: 1.25; scroll-margin-top: 16px; }
+.dg p, .dg li { max-width: 68ch; }
+.dg main p + p, .dg .dg-table + p, .dg ul + p, .dg ol + p { margin-top: 14px; }
+.dg article ul, .dg article ol { margin: 10px 0 0; padding-left: 1.3em; }
+.dg article li { margin-top: 8px; }
+.dg article li::marker { color: var(--nh-muted); }
+.dg main a { font-weight: 560; }
+.dg main a.dg-src { font-size: .84em; font-weight: 480; color: var(--nh-muted); }
+.dg main a.dg-src:hover { color: var(--nh-accent); }
+.dg-answer { margin-top: 22px; padding: clamp(18px, 4vw, 28px); border-radius: var(--nh-radius); background: var(--nh-card); box-shadow: var(--nh-shadow); }
+.dg .dg-answer h2 { margin: 0 0 8px; font: 600 .86rem/1.4 var(--nh-font-ui); letter-spacing: 0; color: var(--nh-muted); }
+.dg-answer p { font-size: 1.06rem; }
+.dg-toc ul { display: flex; flex-wrap: wrap; gap: 0 20px; margin: 18px 0 0; padding: 0; list-style: none; }
+.dg-toc a { display: inline-block; padding-block: 10px; font-size: .9rem; }
+.dg-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 16px 24px; margin: 28px 0 0; padding: 18px 0; border-block: 1px solid var(--nh-line); }
+.dg-stats div { display: flex; flex-direction: column-reverse; justify-content: flex-end; }
+.dg-stats dt { font-size: .86rem; line-height: 1.4; color: var(--nh-muted); }
+.dg-stats dd { margin: 0; font: 580 1.35rem/1.25 var(--nh-font-read); font-variant-numeric: tabular-nums; }
+.dg-table { margin: 18px 0 0; overflow-x: auto; border-radius: var(--nh-radius-sm); background: var(--nh-card); box-shadow: var(--nh-shadow); }
+.dg table { width: 100%; border-collapse: collapse; font-size: .92rem; line-height: 1.45; text-align: left; font-variant-numeric: tabular-nums; }
+.dg caption { padding: 12px 14px 4px; font-size: .84rem; text-align: left; color: var(--nh-muted); }
+.dg th, .dg td { min-width: 92px; padding: 10px 14px; border-top: 1px solid var(--nh-line); vertical-align: top; overflow-wrap: normal; }
+.dg thead th { border-top: 0; font-weight: 600; color: var(--nh-ink-2); }
+.dg tbody th { min-width: 130px; font-weight: 580; }
+.dg .dg-note { margin-top: 14px; padding-left: 14px; border-left: 3px solid var(--nh-line-2); font-size: .92rem; color: var(--nh-ink-2); }
+.dg blockquote { margin: 14px 0 0; padding: 14px 18px; border-radius: var(--nh-radius-sm); background: var(--nh-well); max-width: 68ch; }
+.dg main a.dg-go { display: inline-flex; align-items: center; min-height: 46px; margin-top: 16px; padding: 10px 18px; border-radius: var(--nh-radius-sm); background: var(--nh-cta); color: var(--nh-cta-ink); font-weight: 600; text-decoration: none; }
+.dg-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin-top: 18px; padding: clamp(16px, 4vw, 24px); border-radius: var(--nh-radius); background: var(--nh-card); box-shadow: var(--nh-shadow); }
+.dg-form[hidden] { display: none; }
+.dg-form label { font-size: .9rem; font-weight: 580; }
+.dg-form input, .dg-form select { display: block; width: 100%; min-height: 46px; margin-top: 6px; padding: 9px 10px; border: 1px solid var(--nh-line-2); border-radius: var(--nh-radius-sm); background: var(--nh-well); color: inherit; font: 400 16px/1.4 var(--nh-font-ui); }
+.dg-out { grid-column: 1 / -1; display: grid; gap: 4px; }
+.dg-out strong { font: 580 1.6rem/1.2 var(--nh-font-read); font-variant-numeric: tabular-nums; }
+.dg-out span { font-size: .9rem; color: var(--nh-ink-2); }
+.dg details { border-bottom: 1px solid var(--nh-line); }
+.dg summary { padding: 12px 0; font-weight: 580; cursor: pointer; }
+.dg details p { padding-bottom: 16px; }
+.dg-next ul, .dg-related ul, .dg main ul.dg-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 0 28px; margin: 6px 0 0; padding: 0; list-style: none; }
+.dg-next li, .dg-related li, .dg main .dg-list li { margin: 0; padding: 0 0 10px; border-bottom: 1px solid var(--nh-line); }
+.dg-next li a, .dg-related li a, .dg-list li a { display: block; padding: 14px 0 3px; }
+.dg-next span, .dg-related span, .dg-list span { display: block; font-size: .86rem; color: var(--nh-muted); }
+.dg-sources ol { margin: 8px 0 14px; padding-left: 1.3em; font-size: .92rem; }
+.dg-sources li { padding-block: 4px; }
+.dg-sources p { font-size: .92rem; color: var(--nh-ink-2); }
+.dg-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 0 20px; margin-top: 56px; padding-block: 14px 32px; border-top: 1px solid var(--nh-line); font-size: .86rem; color: var(--nh-muted); }
+@media (max-width: 560px) { .dg { font-size: 16px; } .dg-top button { order: 2; } .dg-top nav { order: 3; width: 100%; } }
+@media print { .dg-top, .dg-toc, .dg-next, .dg-related, .dg-form, .dg-foot { display: none; } }

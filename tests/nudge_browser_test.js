@@ -51,8 +51,8 @@ const HOUR = 3600000, DEEP = { lessons: 9, pyqs: 90, minutes: 300 };
       await quiet("nothing is earned yet");
       await c.run("nhTrack('lesson_completed',{already_read:false})");
       await c.until(card);
-      assert.deepEqual(await c.run("[...document.querySelectorAll('.nudge nav a')].map(a=>new URL(a.href).hostname)"), ["www.reddit.com", "x.com", "github.com"]);
-      assert.equal(await c.run("document.querySelectorAll('.nudge').length+'/'+!!document.querySelector('.nudge [data-studio]')+'/'+document.querySelectorAll('.nudge-mark svg').length"), "1/false/3");
+      assert.deepEqual(await c.run("[...document.querySelectorAll('.nudge nav a')].map(a=>new URL(a.href).hostname)"), ["www.reddit.com", "x.com", "github.com", "www.linkedin.com"]);
+      assert.equal(await c.run("document.querySelectorAll('.nudge').length+'/'+!!document.querySelector('.nudge [data-studio]')+'/'+document.querySelectorAll('.nudge-mark svg').length"), "1/false/4");
       await look("community");
       await tap(".nudge-close");
       await c.until("!document.querySelector('.nudge')");
@@ -102,8 +102,15 @@ const HOUR = 3600000, DEEP = { lessons: 9, pyqs: 90, minutes: 300 };
         assert.ok(minutes >= 2 && minutes < 2.4, "it came at " + minutes);
       }
 
+      /* another day: watch and follow, still not a word about money. A backer gets it too */
+      await at("#home", { "nh:nudge:work": DEEP, "nh:nudge:community": { n: 1, at: Date.now() - 50*HOUR }, ...(dark && { "nh:studio:backer": "1" }) });
+      await c.until(card);
+      assert.deepEqual(await c.run("[...document.querySelectorAll('.nudge nav a')].map(a=>new URL(a.href).hostname)"), ["www.youtube.com", "www.instagram.com", "www.twitch.tv"]);
+      assert.equal(await c.run("document.querySelector('.nudge').dataset.nudge+'/'+!!document.querySelector('.nudge [data-studio]')+'/'+document.querySelectorAll('.nudge-mark svg').length+'/'+nhNudge.WATCH.lessons.includes(" + card + ")"), "watch/false/3/true");
+      await look("watch");
+
       /* much later: the Backer Club, alone, with one button that opens the sliders */
-      await at("#home", { "nh:nudge:work": DEEP, "nh:nudge:community": { n: 1, at: Date.now() - 30*HOUR } });
+      await at("#home", { "nh:nudge:work": DEEP, "nh:nudge:community": { n: 1, at: Date.now() - 100*HOUR }, "nh:nudge:watch": { n: 1, at: Date.now() - 50*HOUR } });
       await c.until(card);
       assert.equal(await c.run("document.querySelectorAll('.nudge nav > *').length+'/'+document.querySelectorAll('.nudge a').length+'/'+!!document.querySelector('.nudge nav [data-studio]')"), "1/0/true");
       await look("backer");
@@ -156,7 +163,15 @@ const HOUR = 3600000, DEEP = { lessons: 9, pyqs: 90, minutes: 300 };
     await c.until(card);
     await c.run("location.hash='#practice'"); await c.until("!document.querySelector('.nudge')");
 
-    await at("#home", { ...due, "nh:studio:backer": "1", "nh:studio:community": "1" });
+    /* a backer between cards: the Backer Club is the last one shown, yet the cat holds the watch card */
+    await at("#home", { ...due, "nh:studio:backer": "1", "nh:nudge:community": { n: 1, at: Date.now() - 90*HOUR }, "nh:nudge:watch": { n: 1, at: Date.now() - 50*HOUR }, "nh:nudge:backer": { n: 1, at: Date.now() - 48*HOUR } });
+    await quiet("never the Backer Club again");
+    await c.until(perched);
+    await tap(".nudge-perch button");
+    await c.until(card);
+    assert.equal(await c.run("document.querySelector('.nudge').dataset.nudge"), "watch");
+
+    await at("#home", { ...due, "nh:studio:backer": "1", "nh:studio:community": "1", "nh:nudge:watch": { done: 1 } });
     await quiet("nothing left to ask");
     assert.equal(await c.run("!!document.querySelector('.nudge-perch')"), false);
     assert.deepEqual(c.errors, []);

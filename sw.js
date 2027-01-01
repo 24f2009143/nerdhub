@@ -8,7 +8,7 @@
  *
  * Only same-origin GET requests under / and /assets/ are touched. Sign-in, sync, reports, YouTube,
  * visit counting, analytics (/nb/, /e/, /here) and every other host go straight to the network. So do the pages written at the edge
- * (questions/ID/ and everything under /key-ledger/) and their data: a withdrawn question or a corrected proof never comes from a saved copy.
+ * (everything under /q/ and /key-ledger/) and their data: a withdrawn question or a corrected proof never comes from a saved copy.
  *
  * Bump VERSION when a vendor file, font or icon changes, or when PRECACHE changes. */
 "use strict";
@@ -54,8 +54,8 @@ var PRECACHE = [
 
 /* the URL a request is handled under, or null when this worker must not touch it */
 var NH_ROOT_FILES = /^\/(?:$|index\.html$|dashboard\.(?:css|js)$|search\.js$|search-index\.json$|study\.css$|pwa\.js$|manifest\.webmanifest$|(?:privacy|terms|refunds|contact)(?:\.html)?$|favicon\.ico$)/;
-var NH_ROOT_DIRS = /* catalog:folders */ /^\/(?:assets|engine|shared|guide|icons|oppe|key-ledger|qualifier|pdsa|mlt|mad1|mlf|java|math2|stats1|math1|stats2|ct|dbms|python|tds|sc|ba|bdm|english1|english2|mlp|mad2)\// /* end catalog:folders */;
-var EDGE = /^\/(?:[^/]+\/[^/]+\/questions|key-ledger|assets\/seo)(?:\/|$)/;
+var NH_ROOT_DIRS = /* catalog:folders */ /^\/(?:assets|engine|shared|guide|icons|oppe|key-ledger|qualifier|iitm-bs|pdsa|mlt|mad1|mlf|java|math2|stats1|math1|stats2|ct|dbms|python|tds|sc|ba|bdm|english1|english2|mlp|mad2)\// /* end catalog:folders */;
+var EDGE = /^\/(?:q|[^/]+\/[^/]+\/questions|key-ledger|assets\/seo)(?:\/|$)/;
 function ours(href) {
   var url = new URL(href, self.location.origin);
   if (url.origin !== self.location.origin) return null;

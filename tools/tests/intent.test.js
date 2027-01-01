@@ -2,7 +2,7 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const { paths, verify } = require("../lib/intent");
-const { maps, routes } = require("../lib/seo-build");
+const { maps, routes, dynamic } = require("../lib/seo-build");
 const { ready } = require("../lib/catalog");
 const { HOST } = require("../lib/study-html");
 
@@ -18,7 +18,7 @@ test("hybrid-only study pages have one canonical sitemap entry outside function 
   }
   for (const p of pages) {
     assert.equal(live.get("sitemap-intent.xml").split("<loc>" + HOST + "/" + p + "</loc>").length, 2);
-    assert.ok(!JSON.parse(routes()).include.some(x => ("/" + p).startsWith(x.slice(0, -1))));
+    assert.ok(!dynamic("/" + p));
   }
 });
 

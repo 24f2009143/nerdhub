@@ -24,7 +24,8 @@ APP.manifest = {
     "4 Aug 2024",
     "1 Dec 2024",
     "16 Mar 2025",
-    "3 Aug 2025"
+    "3 Aug 2025",
+    "6 Apr 2026"
    ]
   }
  },
@@ -72,8 +73,28 @@ APP.manifest = {
    "weeks": [],
    "subs": [
     {
+     "id": "sums-of-squares",
+     "name": "Sums of squares"
+    },
+    {
+     "id": "f-test-of-the-model",
+     "name": "F-test of the model"
+    },
+    {
+     "id": "testing-one-coefficient",
+     "name": "Testing one coefficient"
+    },
+    {
+     "id": "degrees-of-freedom",
+     "name": "Degrees of freedom"
+    },
+    {
      "id": "multicollinearity",
      "name": "Multicollinearity"
+    },
+    {
+     "id": "building-a-model",
+     "name": "Building a model"
     },
     {
      "id": "adjusted-r-square",
@@ -95,8 +116,20 @@ APP.manifest = {
    "weeks": [],
    "subs": [
     {
+     "id": "measures-at-a-threshold",
+     "name": "Measures at a threshold"
+    },
+    {
      "id": "logistic-regression",
      "name": "Logistic regression"
+    },
+    {
+     "id": "counts-at-a-threshold",
+     "name": "Counts at a threshold"
+    },
+    {
+     "id": "multiclass-confusion-matrix",
+     "name": "Multiclass confusion matrix"
     },
     {
      "id": "confusion-matrix",
@@ -114,8 +147,20 @@ APP.manifest = {
    "weeks": [],
    "subs": [
     {
+     "id": "lp-formulation",
+     "name": "LP formulation"
+    },
+    {
      "id": "duality",
      "name": "Duality"
+    },
+    {
+     "id": "complementary-slackness",
+     "name": "Complementary slackness"
+    },
+    {
+     "id": "checking-a-plan",
+     "name": "Checking a plan"
     },
     {
      "id": "dea",

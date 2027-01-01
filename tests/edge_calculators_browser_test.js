@@ -82,7 +82,7 @@ let checks = 0;
     await c.goto("/key-ledger/");
     const [alias] = [...records].find(([, r]) => r.to), moved = await edge(new Request("http://x.test" + alias));
     ok(moved.status === 301 && moved.headers.get("location") === "https://nerdhub.tech" + records.get(alias).to, "an alias goes to the first sitting");
-    for (const p of ["/mlf/et/questions/no-such/", "/key-ledger/mlf-et/no-such/"]) ok((await ask(p)).s === 404, p + " is not found");
+    for (const p of ["/q/mlf/et/no-such/", "/key-ledger/mlf-et/no-such/"]) ok((await ask(p)).s === 404, p + " is not found");
     ok((await ask("/nb/n")).s === 204 && !toFunction("/assets/seo/1.json") && !toFunction("/here") && !toFunction("/key-ledger/"), "analytics goes to its function; files and the visit counter do not");
     c.errors.length = 0;
 
@@ -111,7 +111,7 @@ let checks = 0;
     await c.until("navigator.serviceWorker.controller");
     await c.goto(pages[0][0]); await c.goto("/key-ledger/"); await c.goto("/");
     const kept = await c.run("caches.keys().then(ks=>Promise.all(ks.map(k=>caches.open(k).then(x=>x.keys())))).then(l=>l.flat().map(r=>new URL(r.url).pathname))");
-    ok(kept.length > 20 && !kept.some(p => /\/questions\/|^\/key-ledger\/|^\/assets\/seo\//.test(p)), "the saved files hold an edge page");
+    ok(kept.length > 20 && !kept.some(p => /^\/q\/|\/questions\/|^\/key-ledger\/|^\/assets\/seo\//.test(p)), "the saved files hold an edge page");
     ok(!c.errors.length, "service worker: " + c.errors.slice(0, 3).join(" | "));
   } finally { await c.close(); }
   console.log(`${pages.length} edge pages and ${calculatorPaths.length} calculators in 4 looks, ${checks} checks`);

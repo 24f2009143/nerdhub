@@ -45,6 +45,10 @@ APP.manifest = {
      "name": "Choosing a chart"
     },
     {
+     "id": "misleading-charts",
+     "name": "Misleading charts"
+    },
+    {
      "id": "types-of-data",
      "name": "Types of data"
     }
@@ -126,12 +130,16 @@ APP.manifest = {
    "weeks": [],
    "subs": [
     {
-     "id": "goodness-of-fit",
-     "name": "Goodness of fit"
+     "id": "test-of-independence",
+     "name": "Test of independence"
     },
     {
      "id": "reading-a-test",
      "name": "Reading a test"
+    },
+    {
+     "id": "goodness-of-fit",
+     "name": "Goodness of fit"
     }
    ],
    "packs": {}
@@ -145,10 +153,6 @@ APP.manifest = {
    "weeks": [],
    "subs": [
     {
-     "id": "regression-output",
-     "name": "Regression output"
-    },
-    {
      "id": "linear-demand-curve",
      "name": "Linear demand curve"
     },
@@ -159,6 +163,10 @@ APP.manifest = {
     {
      "id": "latent-demand",
      "name": "Latent demand"
+    },
+    {
+     "id": "regression-output",
+     "name": "Regression output"
     }
    ],
    "packs": {}

@@ -106,6 +106,10 @@ APP.manifest = {
     {
      "id": "market-ratios",
      "name": "Market ratios"
+    },
+    {
+     "id": "equipment-effectiveness",
+     "name": "Equipment effectiveness"
     }
    ],
    "packs": {}
@@ -232,16 +236,20 @@ APP.manifest = {
    "weeks": [],
    "subs": [
     {
-     "id": "market-research",
-     "name": "Market research"
-    },
-    {
      "id": "spreadsheet-tools",
      "name": "Spreadsheet tools"
     },
     {
+     "id": "market-research",
+     "name": "Market research"
+    },
+    {
      "id": "choosing-a-chart",
      "name": "Choosing a chart"
+    },
+    {
+     "id": "share-of-revenue",
+     "name": "Share of revenue"
     },
     {
      "id": "surveys-and-samples",

@@ -26,8 +26,8 @@ for (const site of ["mlf", "mad1", "java", "pdsa", "mlt"]) {
         assert.ok(!ids.has(id), id);
         ids.add(id);
         count++;
-        const href = "q2/questions/"+id+"/";
-        assert.ok(body.includes('href="../../'+href+'"'), href);
+        const href = "/q/"+site+"/q2/"+id+"/";
+        assert.ok(body.includes('href="'+href+'"'), href);
         if (body.includes("data-parent=")) {
           parents++;
           assert.match(body, /Shared passage<\/strong>[\s\S]{20,}<\/section>/);

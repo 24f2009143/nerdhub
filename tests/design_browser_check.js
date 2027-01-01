@@ -9,7 +9,7 @@
 const path = require("node:path"), { open } = require("./chrome.js"), catalog = require("../tools/lib/catalog.js");
 const ROOT = path.resolve(process.argv[2] || path.join(__dirname, "../dist"));
 const PAGES = ["/", "/mlf/et/", "/pdsa/", "/java/", "/mlf/et/study/"], QUESTIONS = "/mlf/et/#topic/et-eigen/pyqs",
-  STATIC = ["/tools/", "/cheatsheets/", "/mlf/formula-sheet/", "/important-topics/", "/mlf/important-topics/", "/oppe/python/", "/oppe/java/"];
+  STATIC = ["/tools/", "/cheatsheets/", "/mlf/formula-sheet/", "/important-topics/", "/mlf/important-topics/", "/oppe/python/", "/oppe/java/", "/iitm-bs/", "/iitm-bs/fees/"];
 const LIMITS = { "/mlf/et/": [20, 1000], [QUESTIONS]: [40, 1300] };   /* requests, KB decoded */
 const problems = [];
 let checks = 0;

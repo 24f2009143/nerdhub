@@ -476,7 +476,7 @@
         minutes: ["Real studying. I timed it. Some of us are over here.",
           "Still here, still studying. Suspicious. Others like you gather here.",
           "You’ve been good for minutes on end. Blink. Then pick a door.",
-          "Look at you, concentrating. I’ll be quick. Three doors.",
+          "Look at you, concentrating. I’ll be quick. Four doors.",
           "I’ve been watching you study. That sounded better in my head."],
         yes: ["Good. I’m the one with the crown.", "See you there. I’ll act like we haven’t met.", "Excellent door. My second favourite.", "Go on. I’ll guard your question.", "That’s a tap. He felt that. Somewhere, he sat up."],
         no: ["Fine. I’ll keep your seat warm. By sleeping on it.", "Back to work, then. One of us should.", "Understood. I was never here. I left a hair.", "Good. Focused. Slightly rude. You’ll go far.", "Closed. The × was always my best feature.", "Right. Shoulder officially untapped."] },

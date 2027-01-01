@@ -74,28 +74,28 @@ APP.manifest = {
    "weeks": [],
    "subs": [
     {
-     "id": "elasticity",
-     "name": "Elasticity"
-    },
-    {
-     "id": "equilibrium-shifts",
-     "name": "Equilibrium shifts"
+     "id": "demand-and-supply",
+     "name": "Demand and supply"
     },
     {
      "id": "price-controls",
      "name": "Price controls"
     },
     {
-     "id": "income-and-demand",
-     "name": "Income and demand"
-    },
-    {
-     "id": "demand-and-supply",
-     "name": "Demand and supply"
+     "id": "elasticity",
+     "name": "Elasticity"
     },
     {
      "id": "utility-and-indifference",
      "name": "Utility and indifference"
+    },
+    {
+     "id": "equilibrium-shifts",
+     "name": "Equilibrium shifts"
+    },
+    {
+     "id": "income-and-demand",
+     "name": "Income and demand"
     },
     {
      "id": "related-goods",

@@ -7,7 +7,7 @@
  * The public half has no past question. The newest paper is reserved for the timed paper and is on no page. */
 const { paperTime } = require("../../engine/v1/core/select.js");
 const vm = require("node:vm");
-const { esc, plain, clip, frame } = require("./study-html");
+const { esc, plain, clip, frame } = require("./study-html"), { questionsOf } = require("./seo-edge");
 const L = require("./static-lesson");
 const { isHeld } = require("../../engine/v1/core/quiz");
 const { forecastPage } = require("./forecast");
@@ -37,7 +37,7 @@ const marksOf = qs => Math.round(qs.reduce((n, q) => n + (+q.marks || 0), 0) * 1
 
 function examPages(e, tree, noPyqs) {
   const { rows, reserved, manifest } = require("../build-search").load(e.dir, tree, noPyqs);
-  const name = e.short + " " + e.label, base = "/" + e.dir + "/study/", pages = [], problems = problemsOf(e, manifest, tree);
+  const name = e.short + " " + e.label, base = "/" + e.dir + "/study/", asks = questionsOf(e), pages = [], problems = problemsOf(e, manifest, tree);
   const topics = rows.map(({ m, t, qs }) => ({ m, t, sections: t.sections || [], slug: topicSlug(m.id), at: "#topic/" + m.id, qs: qs.filter(q => !reserved.has(String(q.id)) && !isHeld(q)) }));
   const pageFor = x => e.topicPages && x.sections.length > 0;
   const readable = topics.filter(pageFor), slugs = new Set(readable.map(x => x.slug));
@@ -61,7 +61,7 @@ function examPages(e, tree, noPyqs) {
 <p>${btn("../", "Open practice")}${e.exam === "et" && topics.some(x => x.qs.length) ? btn("../#mock", "Try a timed set") : ""}${problems.length ? btn("upsolve/", count(problems.length, "unseen problem")) : ""}${forecast ? btn("forecast/", "Sealed forecast") : ""}</p>
 ` + topics.map(x => {
       const items = x.sections.map(s => `<li><a href="../${x.at}/lesson/${esc(s.id)}">${L.inline(s.title)}</a> <span>${L.inline(s.plain || "")}</span></li>`);
-      const asked = x.qs.map(q => `<li><span><b>${esc(q.paper)} · Q${esc(q.qno)}</b>${q.marks ? " · " + count(+q.marks, "mark") : ""} · ${L.inline(q.pattern)}</span> <a class="check" href="../questions/${esc(q.id)}/">Check answer</a></li>`);
+      const asked = x.qs.map(q => `<li><span><b>${esc(q.paper)} · Q${esc(q.qno)}</b>${q.marks ? " · " + count(+q.marks, "mark") : ""} · ${L.inline(q.pattern)}</span> <a class="check" href="${asks}${esc(q.id)}/">Check answer</a></li>`);
       const ul = (cls, list) => (list.length ? `<ul class="${cls}">${list.join("\n")}</ul>` : "");
       return `<section class="topic"><h2><a href="${pageFor(x) ? x.slug + "/" : "../" + x.at}">${esc(x.m.name)}</a></h2><p>${L.inline(x.m.why || "")}</p>${pageFor(x) ? `<p><a class="check" href="${x.slug}/">Read the whole topic on one page</a></p>` : ""}${ul("lessons", items)}${ul("asked", asked)}</section>`;
     }).join("\n") });
@@ -77,7 +77,7 @@ function examPages(e, tree, noPyqs) {
       part("formulas", "Formulas to keep", formulas.length ? L.table(["Formula", "What it means"], formulas) : ""),
       part("mistakes", "The usual mistakes", L.list("ul", traps)),
       part("papers", "Papers that asked it", papers.length ? "<p>" + count(qs.length, "question") + " worth " + count(marksOf(qs), "mark") + " in " + count(papers.length, "older paper") + ". The newest paper stays out of these examples, so it is not counted here.</p>"
-        + '<ul class="asked">' + papers.map(([p, list]) => "<li><span><b>" + esc(p) + "</b> · " + count(marksOf(list), "mark") + "</span> <span>" + list.map(q => '<a class="check" href="../../questions/' + esc(q.id) + '/" aria-label="' + esc(p + ", question " + q.qno) + '">Q' + esc(q.qno) + "</a>").join(" ") + "</span></li>").join("") + "</ul>" : ""),
+        + '<ul class="asked">' + papers.map(([p, list]) => "<li><span><b>" + esc(p) + "</b> · " + count(marksOf(list), "mark") + "</span> <span>" + list.map(q => '<a class="check" href="' + asks + esc(q.id) + '/" aria-label="' + esc(p + ", question " + q.qno) + '">Q' + esc(q.qno) + "</a>").join(" ") + "</span></li>").join("") + "</ul>" : ""),
       part("unseen", "Unseen problems on this topic", L.list("ul", mine.map(p => '<a href="../upsolve/' + problemSlug(p.id) + '/">' + L.inline(p.title) + "</a>")))
     ].filter(Boolean);
     const kept = [formulas.length && "formulas", traps.length && "common mistakes"].filter(Boolean).join(" and ");

@@ -39,7 +39,7 @@ const HUB = {
   // This suite builds both targets itself. Start in the original checkout so the
   // public copy is clean and the production build can resolve the pinned packs.
   analytics_test: { on: /^(functions\/|tools\/counter\/|(?:privacy|terms|refunds|contact)\.html$|shared\/analytics\.js)/, dist: true },
-  edge_calculators_browser_test: { on: /^(functions\/(?:\[subject\]|key-ledger)\/|qualifier\/|tools\/(?:end-term|grade|cgpa|passing-marks)\/|tools\/lib\/(?:seo-[a-z]+|study-html)\.js$|study\.css$|_headers$)/, dist: true },
+  edge_calculators_browser_test: { on: /^(functions\/(?:q|key-ledger)\/|_redirects$|qualifier\/|tools\/(?:end-term|grade|cgpa|passing-marks)\/|tools\/lib\/(?:seo-[a-z]+|study-html)\.js$|study\.css$|_headers$)/, dist: true },
   foundation_et_browser_test: { on: /^(ct|math1|math2|stats1|stats2)\//, dist: true },   /* reads the built site */
   hub_pwa_test: { on: /^(index\.html|dashboard\.|pwa\.js|sw\.js|search\.js|404\.html|manifest\.webmanifest|_headers|_redirects|favicon|icons\/|assets\/(css|js|fonts|[^/]+$))/ },
   pyq_filters_browser_test: { on: /^shared\/(pyq-filters|solve)\.js/, only: s => ["--only", s], core: true },
@@ -94,7 +94,7 @@ function suitesFor(file) {
   for (const [n, h] of Object.entries(HUB)) if (h.on.test(file)) { known = true; const s = file.split("/")[0]; found.push(hubSuite(n, h.only && SUBJECTS.includes(s) ? s : "")); }
   if (/^tools\/(bundle|assemble-build|build-public|lib\/strip)\./.test(file)) found.push(design(), ...EXAMS.flatMap(smokes));
   /* static pages of their own: the design suite opens one of each kind */
-  if (/^(cheatsheets|[a-z0-9]+\/formula-sheet)\/|^tools\/index\.html$|^assets\/sheets\.|^tools\/lib\/weightage|^oppe\/(arena\.|[a-z]+\/index\.html$)/.test(file)) { known = true; found.push(design()); }
+  if (/^(cheatsheets|iitm-bs|[a-z0-9]+\/formula-sheet)\/|^tools\/index\.html$|^assets\/sheets\.|^tools\/lib\/weightage|^oppe\/(arena\.|[a-z]+\/index\.html$)/.test(file)) { known = true; found.push(design()); }
   if (ENGINE.test(file)) { known = true; found.push(...engineSuites()); }
   const s = SUBJECTS.find(x => file.startsWith(x + "/"));
   if (s && !/\/study\//.test(file) && !known) {

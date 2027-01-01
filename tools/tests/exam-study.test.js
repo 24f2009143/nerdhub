@@ -118,7 +118,7 @@ test("the public pages have no past question; the full ones list the older paper
       for (const id of reserved) assert.ok(!html.includes(id), file + " shows " + id);
     }
     if (!e.topicPages) continue;
-    const listed = mine.filter(([f]) => f.split("/").length === e.dir.split("/").length + 3).flatMap(([, html]) => [...html.matchAll(/questions\/([^/"]+)\/"/g)].map(m => m[1]));
+    const listed = mine.filter(([f]) => f.split("/").length === e.dir.split("/").length + 3).flatMap(([, html]) => [...html.matchAll(/href="\/q\/[^"]*?\/([^/"]+)\/"/g)].map(m => m[1]));
     assert.equal(listed.sort().join("\n"), all.filter(q => !reserved.has(String(q.id)) && !q.sol?.keyNote?.hold).map(q => String(q.id)).sort().join("\n"), e.dir);
   }
 });

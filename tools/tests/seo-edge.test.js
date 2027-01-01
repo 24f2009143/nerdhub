@@ -3,7 +3,7 @@ const { test } = require("node:test");
 const assert = require("node:assert/strict");
 const { collect } = require("../lib/seo-data");
 const { onRequest, shard } = require("../lib/seo-edge");
-const { maps, routes } = require("../lib/seo-build");
+const { maps, routes, dynamic } = require("../lib/seo-build");
 
 test("edge serves only eligible records, one explanation per exercise, and genuine dispute pages", async () => {
   const e = { id: "demo-et", dir: "demo/et", exam: "et", title: "Demo", short: "Demo", label: "End term", level: "degree", accent: "sapphire" };
@@ -14,7 +14,7 @@ test("edge serves only eligible records, one explanation per exercise, and genui
   const data = { rows: [{ m: { name: "Counting" }, t: {}, qs }], reserved: new Set(["3"]) };
   const ledger = new Map([["demo-et/1", { paper: q.paper, qno: 1, official: "A", correct: "B", proof: "Independent proof" }]]);
   const { pages } = collect(e, data, ledger);
-  const base = "/demo/et/questions/", origin = "https://nerdhub.tech";
+  const base = "/q/demo/et/", origin = "https://nerdhub.tech";
   const fetch = async (path, method = "GET", agent = "Googlebot") => onRequest({
     request: new Request(origin + path, { method, headers: { "User-Agent": agent } }),
     env: { ASSETS: { fetch: async url => Response.json(Object.fromEntries([...pages].filter(([p]) => url === origin + "/" + shard(p)))) } }
@@ -42,4 +42,15 @@ test("edge serves only eligible records, one explanation per exercise, and genui
   const rules = JSON.parse(routes());
   assert.ok(rules.include.includes("/nb/*") && rules.include.includes("/e/*"));
   assert.ok(!rules.exclude.includes("/*.js"));
+});
+
+test("the function rules are a handful, are the same for any number of exams, and leave every plain page alone", () => {
+  const rules = JSON.parse(routes()), { ready } = require("../lib/catalog");
+  const all = [...rules.include, ...rules.exclude], text = JSON.stringify(rules);
+  assert.ok(all.length <= 10, all.length + " of Cloudflare's 100 rules: add a folder, not a rule for each exam");
+  for (const e of ready) assert.ok(!text.includes("/" + e.dir) && !dynamic("/" + e.dir + "/") && !dynamic("/" + e.dir + "/study/"), e.id);
+  /* only the two documented forms: a whole folder, or one exact address */
+  for (const r of all) assert.match(r, /^\/[a-z0-9-]+\/(?:\*|[a-z0-9-]+\.json)?$/);
+  for (const p of ["/", "/key-ledger/", "/key-ledger", "/key-ledger/entries.json", "/assets/seo/1.json", "/engine/v1/boot.js", "/here", "/qualifier/", "/english1/et/"]) assert.ok(!dynamic(p), p);
+  for (const p of ["/nb/a.js", "/e/", "/q/new-subject/q3/1/", "/key-ledger/new-subject-q3/1/"]) assert.ok(dynamic(p), p);
 });

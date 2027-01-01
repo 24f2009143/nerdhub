@@ -58,7 +58,7 @@ function blocks(c) {
       : { slug: e.dir, store: e.pilot ? e.subject : e.id, exam: e.exam, label: e.label, name: e.short + " " + e.label, total: e.questions })))],
     ["pwa.js", "subjects", "/^\\/(" + alt + ")\\//"],
     ["pwa.js", "own-pages", js(c.exams.filter(e => e.pilot).map(e => e.dir))],
-    ["shared/analytics.js", "subjects", "/^\\/(" + alt + ")\\//"],
+    ["shared/analytics.js", "subjects", "/^\\/(?:q\\/)?(" + alt + ")\\//"],
     ["shared/analytics.js", "routes", "var ROUTES = " + js(c.ready.map(e => [e.dir + "/", e.subject, e.exam, e.legacy ? "legacy" : "v1"])) + ";"],
     ["shared/subject-guide.js", "subjects", lines(c.subjects.filter(s => s.guide).map(s => s.id + ": " + object({ name: s.short, ...s.guide })))],
     ["sw.js", "folders", "/^\\/(?:" + c.rootDirs.join("|") + ")\\//"],

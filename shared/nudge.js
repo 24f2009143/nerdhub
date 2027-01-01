@@ -2,8 +2,12 @@
  * pwa.js fetches this file after the first tap or key on a page, so it is never part of a page's first load. The cat is fetched only when
  * a card is about to show.
  *
- *   community   r/NerdHubTech, X and GitHub. The first milestone: one lesson, five past questions or two minutes of study.
- *   backer      the Backer Club, alone. Much deeper: three lessons, 25 questions or 30 minutes, on another day than the last card.
+ *   community   r/NerdHubTech, X, GitHub and LinkedIn. The first milestone: one lesson, five past questions or two minutes of study.
+ *   watch       YouTube, Instagram and Twitch. Two lessons, 12 questions or ten minutes.
+ *   backer      the Backer Club, alone. Much deeper: three lessons, 25 questions or 30 minutes, and only after the other two have spoken.
+ *
+ * They take turns: the card not seen for longest goes next, never two within two days. Someone who backed the studio is never shown the
+ * Backer Club again and keeps the other two. A door that was taken closes its own card only.
  *
  * It waits for a pause (a lesson just finished, a change of screen, or an answered question left alone) and never speaks during a timed
  * paper, a sprint, 24h Panic or on the day before and of the exam. The counts stay in this browser.
@@ -25,22 +29,62 @@
   };
   // End studio config
 
-  const DAY = 86400000, APART = 20*3600000;
-  const EARNED = { community: { lessons: 1, pyqs: 5, minutes: 2 }, backer: { lessons: 3, pyqs: 25, minutes: 30 } };
-  const REST = { community: 10, backer: 30 }, TRIES = 3;   /* days of silence after a card, doubled each time, and then for good */
+  /* The handles, icons and lines the generated block and cat.js do not carry. tools/tests/nudge.test.js holds the links to studio.js. */
+  const LINKS = {
+    ...config.social,
+    LinkedIn: "https://www.linkedin.com/in/krishnbhagat01/",
+    YouTube: "https://www.youtube.com/@krishnbhagat01",
+    Instagram: "https://www.instagram.com/krishnbhagat/",
+    Twitch: "https://www.twitch.tv/krishnbhagat"
+  };
+  const icon = path => '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="' + path + '"/></svg>';
+  const ICONS = {
+    linkedin: icon("M5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56zM20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.26 2.37 4.26 5.46z"),
+    youtube: icon("M23.5 6.2a3 3 0 0 0-2.12-2.13C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.52A3 3 0 0 0 .5 6.2C0 8.07 0 12 0 12s0 3.93.5 5.8a3 3 0 0 0 2.12 2.13c1.88.52 9.38.52 9.38.52s7.5 0 9.38-.52a3 3 0 0 0 2.12-2.13C24 15.93 24 12 24 12s0-3.93-.5-5.8zM9.55 15.57V8.43L15.82 12z"),
+    twitch: icon("M11.57 4.71h1.72v5.15h-1.72zm4.72 0H18v5.15h-1.71zM6 0 1.71 4.29v15.42h5.15V24l4.28-4.29h3.43L22.29 12V0zm14.57 11.14-3.43 3.43h-3.43l-3 3v-3H6.86V1.71h13.71z")
+  };
+  const WATCH = {
+    lessons: ["Lessons, plural. You may now look at something that moves.",
+      "You’ve read enough for one sitting. He also comes in video.",
+      "Another lesson down. Your eyes have earned a different rectangle.",
+      "You finish things. He’d like an audience like that."],
+    pyqs: ["All those questions. Here’s something with no marks attached.",
+      "You’ve been marked enough for now. None of these three will grade you.",
+      "You’ve picked from four options all day. This time it’s three, and they’re all correct.",
+      "No negative marking on this card. I checked."],
+    minutes: ["Honest work. The next ten minutes can have a play button.",
+      "Your break is approaching. I’ve taken the liberty of arranging it.",
+      "Proper studying. Save one of these for when you stop.",
+      "Still going? Good. This is for afterwards. I’m strict about afterwards."],
+    yes: ["Good choice. Come back, though. I’m counting.", "Enjoy. I’ll keep your page warm.", "Off you go. I get no royalties. I’ve asked.", "He’ll see the number go up by one and pretend he didn’t."],
+    no: ["Later, then. It’s not going anywhere. Neither am I.", "Fair. The book was here first.", "Strong. I’d have clicked.", "Back to it. The internet will keep."]
+  };
+
+  const DAY = 86400000, APART = 44*3600000;   /* between any two cards: every other day at the very most */
+  const CARDS = ["community", "watch", "backer"];
+  const EARNED = { community: { lessons: 1, pyqs: 5, minutes: 2 }, watch: { lessons: 2, pyqs: 12, minutes: 10 }, backer: { lessons: 3, pyqs: 25, minutes: 30 } };
+  const REST = { community: 10, watch: 14, backer: 30 }, TRIES = 3;   /* days of silence after a card, doubled each time, and then for good */
 
   /* which milestone was passed, most telling first */
   const reached = (work, need) => ["lessons", "pyqs", "minutes"].find(k => (work[k] || 0) >= need[k]) || "";
   const rested = (name, s, now) => !s.at || (s.n < TRIES && now - s.at >= REST[name]*DAY*2**(s.n - 1));
-  /** the one card that may show now, or null. Community speaks first; the Backer Club waits until it has been heard or is not needed. */
+  /** the one card that may show now, or null. They take turns, and the Backer Club waits until both others have been heard or are not needed. */
   function due(work, state, now) {
-    const { community = {}, backer = {} } = state;
-    if (now - Math.max(community.at || 0, backer.at || 0) < APART) return null;
-    const ready = (name, s) => { const why = !s.done && rested(name, s, now) && reached(work, EARNED[name]); return why ? { name, why } : null; };
-    return (community.done || community.at ? ready("backer", backer) : null) || ready("community", community);
+    const of = name => state[name] || {}, heard = name => of(name).done || of(name).at;
+    if (now - Math.max(...CARDS.map(name => of(name).at || 0)) < APART) return null;
+    const ready = CARDS.filter(name => !of(name).done && rested(name, of(name), now) && reached(work, EARNED[name]) &&
+      (name !== "backer" || (heard("community") && heard("watch"))));
+    const name = ready.sort((a, b) => (of(a).at || 0) - (of(b).at || 0))[0];
+    return name ? { name, why: reached(work, EARNED[name]) } : null;
   }
+  /** what each card knows: its own history, and what the studio's dialogs have settled. Backing settles the Backer Club and nothing else. */
+  const settled = (stored, kept) => ({
+    community: { ...stored("community"), ...((kept("answered") || kept("community")) && { done: 1 }) },
+    watch: { ...stored("watch") },
+    backer: { ...stored("backer"), ...(kept("backer") && { done: 1 }) }
+  });
   /** the card the cat on the edge is holding: the last one shown whose door was not taken */
-  const held = state => ["community", "backer"].filter(name => state[name]?.at && !state[name].done).sort((a, b) => state[b].at - state[a].at)[0] || "";
+  const held = state => CARDS.filter(name => state[name]?.at && !state[name].done).sort((a, b) => state[b].at - state[a].at)[0] || "";
   /** what may appear on a course address: "timed" never, "question" only once it is answered, "open" at any pause */
   function place(hash) {
     const [first, , view] = String(hash).replace(/^#/, "").split("?")[0].split("/");
@@ -48,7 +92,7 @@
     if (/^(?:practice|mistakes|tonight|pyqs?|today|cards|upsolve|refresh)(?:$|-)/.test(first) || (first === "topic" && view)) return "question";
     return "open";
   }
-  window.nhNudge = { due, held, place, reached, EARNED, REST, TRIES };
+  window.nhNudge = { due, held, settled, place, reached, CARDS, EARNED, REST, TRIES, LINKS, WATCH };
   if (typeof document === "undefined" || !document.body) return;
 
   /* ---------- the page ---------- */
@@ -56,7 +100,7 @@
   const load = name => { try { return JSON.parse(localStorage.getItem(KEY + name)) || {}; } catch { return {}; } };
   const save = (name, value) => { try { localStorage.setItem(KEY + name, JSON.stringify(value)); } catch { /* private browsing: it may ask again */ } };
   const kept = name => { try { return !!localStorage.getItem("nh:studio:" + name); } catch { return false; } };
-  const state = () => ({ community: { ...load("community"), ...((kept("answered") || kept("community")) && { done: 1 }) }, backer: { ...load("backer"), ...(kept("backer") && { done: 1 }) } });
+  const state = () => settled(load, kept);
   /* added to what is stored now, because another tab counts too */
   const add = (what, n) => { const work = load("work"); work[what] = Math.round(((work[what] || 0) + n)*100)/100; save("work", work); };
 
@@ -143,20 +187,21 @@
     if (!nhCat || card || !(again || pause())) return;
     const before = load(name);
     if (!again) save(name, { ...before, at: Date.now(), n: (before.n || 0) + 1 });
-    const mark = (site, title, small) => '<span class="nudge-mark nudge-' + site + '">' + nhCat.MARKS[site] + '</span><span><b>' + title + '</b><small>' + small + '</small></span>';
-    const out = (url, inside) => '<a href="' + url + '" target="_blank" rel="noopener noreferrer">' + inside + '</a>';
+    const mark = (site, title, small) => '<span class="nudge-mark nudge-' + site + '">' + (ICONS[site] || nhCat.MARKS[site]) + '</span><span><b>' + title + '</b>' + (small ? '<small>' + small + '</small>' : '') + '</span>';
+    const out = (site, title, small) => '<a href="' + LINKS[site] + '" target="_blank" rel="noopener noreferrer">' + mark(site.toLowerCase(), title, small) + '</a>';
     card = document.createElement("aside");
     card.className = "nudge";
     card.dataset.nudge = name;
-    card.setAttribute("aria-label", name === "backer" ? "Backer Club" : "Community and handles");
-    card.innerHTML = '<div class="nudge-cat"></div><nav>' + (name === "backer"
-      ? '<button type="button" data-studio>' + mark("backer", "Back the studio", "UPI or card, from ₹50") + '</button>'
-      : out(config.social.Reddit, mark("reddit", "r/NerdHubTech", "Ask, argue, report a wrong key")) +
-        '<span class="nudge-pair">' + out(config.social.X, mark("x", "X", "New drops")) + out(config.social.GitHub, mark("github", "GitHub", "The code")) + '</span>') +
+    card.setAttribute("aria-label", { community: "Community and handles", watch: "Watch and follow", backer: "Backer Club" }[name]);
+    card.innerHTML = '<div class="nudge-cat"></div><nav>' + {
+      community: () => out("Reddit", "r/NerdHubTech", "Ask, argue, report a wrong key") + '<span class="nudge-three">' + out("X", "X") + out("GitHub", "GitHub") + out("LinkedIn", "LinkedIn") + '</span>',
+      watch: () => out("YouTube", "YouTube", "@krishnbhagat01") + '<span class="nudge-pair">' + out("Instagram", "Instagram", "@krishnbhagat") + out("Twitch", "Twitch", "krishnbhagat") + '</span>',
+      backer: () => '<button type="button" data-studio>' + mark("backer", "Back the studio", "UPI or card, from ₹50") + '</button>'
+    }[name]() +
       '</nav><button type="button" class="nudge-close" aria-label="Not now">×</button>';
     document.body.append(card);
-    const face = nhCat.mount(card.querySelector(".nudge-cat"), { mood: name === "backer" ? "side" : "happy", crop: "bust", poke: false });
-    const pool = nhCat.TALK.nudge[name];
+    const face = nhCat.mount(card.querySelector(".nudge-cat"), { mood: { community: "happy", watch: "curious", backer: "side" }[name], crop: "bust", poke: false });
+    const pool = name === "watch" ? WATCH : nhCat.TALK.nudge[name];
     face.say(again ? nhCat.next("nudge-back", nhCat.TALK.nudge.back) : nhCat.next("nudge-" + name + "-" + why, pool[why])).react(name === "backer" ? "nod" : "hop");
     if (again) card.querySelector("nav :is(a,button)").focus({ preventScroll: true });
     card.addEventListener("click", event => {

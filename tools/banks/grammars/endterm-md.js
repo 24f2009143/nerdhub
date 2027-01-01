@@ -7,7 +7,7 @@ const HEADER = /^### (?:\\\[)?(Question|Parent Question|Child Question) (\d+) \(
 // Deliberately looser than HEADER: it counts header-looking lines independently of the strict grammar.
 const LOOSE_HEADER = /^###.*\(ID:/;
 const KINDS = { Question: 'question', 'Parent Question': 'parent', 'Child Question': 'child' };
-const OPTION = /^\* ([A-J])\. (.*)$/;
+const OPTION = /^\* ([A-N])\. (.*)$/;
 const OPTIONS_MARK = '**OPTIONS:**';
 const nonBlank = (lines) => lines.filter((l) => l !== '');
 

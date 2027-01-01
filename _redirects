@@ -34,3 +34,6 @@
 /mad2 /mad2/et/ 301
 /mad2/ /mad2/et/ 301
 # end catalog:redirects
+# The solved questions first stood in each exam's own folder. They now share /q/, which is one rule in _routes.json however many exams there are.
+/:subject/:exam/questions/:id /q/:subject/:exam/:id/ 301
+/:subject/:exam/questions/:id/ /q/:subject/:exam/:id/ 301

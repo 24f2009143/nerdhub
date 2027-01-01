@@ -5,8 +5,10 @@
 .nudge .kbcat-says { font-size:.95rem; line-height:1.35; }
 .nudge nav { display:grid; gap:6px; margin-top:8px; }
 .nudge-pair { display:grid; grid-template-columns:1fr 1fr; gap:6px; }
+.nudge-three { display:grid; grid-template-columns:repeat(3,1fr); gap:6px; }
 .nudge nav :is(a,button) { display:flex; align-items:center; gap:10px; box-sizing:border-box; width:100%; min-height:48px; padding:6px 10px; border:1px solid var(--nh-line-2,GrayText); border-radius:2px; background:none; color:inherit; font:400 .9rem/1.25 var(--nh-font-sans,system-ui); text-align:left; text-decoration:none; cursor:pointer; }
 .nudge nav :is(a,button):hover { background:var(--nh-well,transparent); }
+.nudge nav .nudge-three a { flex-direction:column; justify-content:center; gap:4px; padding:8px 4px; text-align:center; }
 .nudge b { display:block; font-weight:650; }
 .nudge small { display:block; color:var(--nh-muted,GrayText); font-size:.78rem; }
 .nudge-mark { display:grid; flex:none; place-items:center; width:32px; height:32px; border-radius:50%; }
@@ -15,6 +17,12 @@
 .nudge-reddit svg { width:24px; height:24px; }
 .nudge-x, .nudge-github { background:var(--nh-ink,CanvasText); color:var(--nh-card,Canvas); }
 .nudge-x svg { width:15px; height:15px; }
+.nudge-linkedin { background:#0a66c2; color:#fff; }
+.nudge-linkedin svg { width:16px; height:16px; }
+.nudge-youtube { background:#e60000; color:#fff; }
+.nudge-instagram { background:#c1287f; color:#fff; }
+.nudge-twitch { background:#8038f0; color:#fff; }
+.nudge-twitch svg { width:17px; height:17px; }
 .nudge-backer { background:#f2b535; color:#191919; }
 .nudge-backer svg { width:22px; height:22px; }
 .nudge .nudge-close { position:absolute; top:0; right:0; width:44px; height:44px; padding:0; border:0; background:none; color:var(--nh-muted,GrayText); font:400 22px/1 system-ui; cursor:pointer; }

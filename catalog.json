@@ -152,7 +152,7 @@
       "title": "Tools in Data Science",
       "level": "data-science",
       "accent": "jade",
-      "exams": { "et": { "tier": "A", "topicPages": true, "questions": 569, "progress": true } }
+      "exams": { "et": { "tier": "A", "topicPages": true, "questions": 672, "progress": true } }
     },
     {
       "id": "sc",
@@ -170,8 +170,8 @@
       "accent": "jade",
       "exams": {
         "et": { "tier": "C", "topicPages": true, "questions": 616, "progress": true, "reservedPaper": "13 Sep 2026 AN" },
-        "q1": { "tier": "A", "questions": 67, "progress": true },
-        "q2": { "tier": "A", "questions": 35, "progress": true }
+        "q1": { "tier": "A", "questions": 165, "progress": true },
+        "q2": { "tier": "A", "questions": 143, "progress": true }
       }
     },
     {
@@ -182,8 +182,8 @@
       "accent": "sapphire",
       "exams": {
         "et": { "tier": "A", "topicPages": true, "questions": 516, "progress": true, "reservedPaper": "13 Sep 2026 AN" },
-        "q1": { "tier": "A", "questions": 68, "progress": true },
-        "q2": { "tier": "A", "questions": 101, "progress": true }
+        "q1": { "tier": "A", "questions": 79, "progress": true },
+        "q2": { "tier": "A", "questions": 115, "progress": true }
       }
     },
     {
@@ -224,7 +224,7 @@
       "title": "Modern Application Development II",
       "level": "programming",
       "accent": "aquamarine",
-      "exams": { "et": { "tier": "A", "topicPages": true, "questions": 575, "progress": true, "reservedPaper": "13 Sep 2026 AN" } }
+      "exams": { "et": { "tier": "A", "topicPages": true, "questions": 619, "progress": true, "reservedPaper": "13 Sep 2026 AN" } }
     }
   ]
 }

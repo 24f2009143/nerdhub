@@ -242,7 +242,7 @@ function enrich(tree, all, taxonomy, write) {
 }
 const ANALYTICS = '<script defer src="/shared/analytics.js"></script>';
 function verify(files, read) {
-  const blocked = JSON.parse(read("_routes.json")).include.map(x => x.slice(0, -1));
+  const { dynamic } = require("./seo-build");
   for (const p of paths()) {
     const html = read(p + "index.html");
     if (!html.includes('rel="canonical" href="' + HOST + "/" + p + '"') || !html.includes('href="/study-plan/"')) throw Error("Bad study page " + p);
@@ -251,7 +251,7 @@ function verify(files, read) {
       const target = new URL(url, HOST + "/" + p);
       if (target.origin !== HOST) continue;
       const name = target.pathname;
-      if (blocked.some(prefix => name.startsWith(prefix)) || !files.has(name.endsWith("/") ? file(name) : name.slice(1))) throw Error("Missing or dynamic " + url + " in " + p);
+      if (dynamic(name) || !files.has(name.endsWith("/") ? file(name) : name.slice(1))) throw Error("Missing or dynamic " + url + " in " + p);
     }
   }
 }

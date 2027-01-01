@@ -8,16 +8,18 @@ const landing = require("./seo-landing");
 const edge = require("./seo-edge");
 const { sitemap, sheetPaths } = require("./sitemap");
 const { HOST } = require("./study-html");
+const { degreePaths } = require("./degree"), { REVIEWED } = require("../degree/facts");
 
-function routes() {
-  const include = ["/e/*", "/nb/*", ...ready.map(e => "/" + e.dir + (e.legacy ? "/q2" : "") + "/questions/*"),
-    ...exams.map(e => "/key-ledger/" + e.id + "/*")];
-  // Scope by prefix. A global /*.js exclusion would break the dynamic /nb/a.js proxy.
-  const exclude = ["/assets/*", "/icons/*", "/engine/*", "/shared/*", ...[
-    "mjs", "css", "png", "jpg", "jpeg", "webp", "svg", "avif", "gif", "ico", "xml", "woff", "woff2", "wasm", "pdf"
-  ].map(ext => "/*." + ext)];
-  if (include.length + exclude.length > 100) throw Error("Pages route limit exceeded");
-  return JSON.stringify({ version: 1, include, exclude }, null, 2) + "\n";
+/* Which addresses run a Pages Function. Cloudflare allows 100 rules, so nothing here is counted per subject or exam: each kind of page
+ * written at the edge has one folder of its own, and no file of the site stands in it (verify() below checks). Every other address is a
+ * plain file and never costs an invocation. The ledger's list page and its data file, the only files inside a folder, are left out by name.
+ * Only a wildcard at the end of a folder is used: it is the form Cloudflare documents, and it cannot be tried out before a deploy. */
+const ROUTES = { version: 1, include: ["/nb/*", "/e/*", edge.QUESTIONS + "*", "/key-ledger/*"], exclude: ["/key-ledger/", "/key-ledger/entries.json"] };
+const routes = () => JSON.stringify(ROUTES, null, 2) + "\n";
+/** does this address run a function? the same answer Cloudflare gives for the rules above */
+function dynamic(at) {
+  const hit = rule => (rule.endsWith("/*") ? (at + "/").startsWith(rule.slice(0, -1)) : at === rule || at + "/" === rule);
+  return ROUTES.include.some(hit) && !ROUTES.exclude.some(hit);
 }
 function maps(urls, taxonomy = []) {
   const files = new Map(), children = ["sitemap.xml"];
@@ -28,6 +30,9 @@ function maps(urls, taxonomy = []) {
   }
   children.push("sitemap-cheatsheets.xml");
   files.set("sitemap-cheatsheets.xml", sitemap("", sheetPaths({ ready })));
+  const guides = degreePaths();
+  children.push("sitemap-iitm-bs.xml");
+  files.set("sitemap-iitm-bs.xml", sitemap("", guides, new Set(guides), REVIEWED));
   for (const name of ["questions", "disputes"]) {
     const group = urls.filter(u => u.startsWith("/key-ledger/") === (name === "disputes")).sort();
     for (let i = 0; i < group.length; i += 2000) {
@@ -91,9 +96,8 @@ function verify(dir, files, errors) {
   try {
     if (read("_routes.json") !== routes()) bad("route rules differ from the catalog");
     if (files.has("sitemap-intent.xml")) require("./intent").verify(files, read);
-    const prefixes = JSON.parse(routes()).include.map(x => x.slice(1, -1));
     for (const f of files) {
-      if (prefixes.some(prefix => f.startsWith(prefix))) bad("static file inside function namespace " + f);
+      if (dynamic("/" + f.replace(/(^|\/)index\.html$/, "$1"))) bad("static file inside function namespace " + f);
       if (!/^assets\/seo\/\d+\.json$/.test(f)) continue;
       for (const [url, r] of Object.entries(JSON.parse(read(f)))) {
         if (!edge.route.test(url) || edge.shard(url) !== f || all.has(url)) bad("invalid record " + url);
@@ -114,4 +118,4 @@ function verify(dir, files, errors) {
   } catch (err) { bad(err.message); }
   return all;
 }
-module.exports = { publish, verify, maps, routes };
+module.exports = { publish, verify, maps, routes, dynamic };

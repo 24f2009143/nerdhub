@@ -210,7 +210,7 @@ shows the official key and says that its solution is not written yet.
 - `steps` and `checkedBy` are required; `method` and `verify` are also accepted. Text may use `$maths$`, `` `code` `` and Markdown tables.
 - A step may be `{ "text": "...", "uses": ["..."] }`: tapping it on the page highlights those parts of the question. Copy each one exactly
   from the question: plain words, a piece of code, or a piece of a formula (the whole formula is then highlighted). The build refuses one that is not there.
-- `whyWrong` letters follow the bank's order (A is the first choice listed), not the shuffled order a student sees. A keyed choice cannot be
+- `whyWrong` letters follow the bank's order (A is the first choice listed), not the shuffled order a student sees, and run from A to N. A keyed choice cannot be
   listed. `choiceAnalysis` (`{ "B": "..." }`, the same letters) is a neutral note on any choice, keyed ones too. Only the question's own page prints it; a letter stands in one of the two.
 - `slips` is for typed answers: `[{ "answer": "0.143", "why": "where that number comes from", "step": 1 }]`. `step` counts from 1 and is optional, there and in a `whyWrong` note.
   A lesson in steps uses both to say which step was missed. List a wrong number only when one clear mistake leads to it, and recompute it in a test. The questions added in January 2027 keep their workings in `private-tests/tools/banks/tests/et-depth-recompute/<bank>.json`, one Python expression for each question, and `et-depth.test.js` compares every result with the key. An answer that is not listed gets the `trap` and the `idea`, and the page does not guess.

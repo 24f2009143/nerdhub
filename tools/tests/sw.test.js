@@ -93,7 +93,7 @@ test("offline at once: the copy, or the offline page", async () => {
   assert.equal((await worker({}).navigate(PAGE)).got.status, 503);
 });
 test("pages written at the edge and their data never pass through the worker", async () => {
-  for (const at of ["/pdsa/et/questions/123/", "/mlt/q2/questions/a-1/", "/mlt/endterm/questions/9", "/key-ledger/", "/key-ledger/mlf-et/123/", "/assets/seo/7.json"]) {
+  for (const at of ["/q/pdsa/et/123/", "/q/mlt/q2/a-1/", "/pdsa/et/questions/123/", "/mlt/q2/questions/a-1/", "/mlt/endterm/questions/9", "/key-ledger/", "/key-ledger/mlf-et/123/", "/assets/seo/7.json"]) {
     for (const mode of ["navigate", "no-cors"]) {
       const w = worker({ [ORIGIN + at]: reply("edge") });
       w.store.set(ORIGIN + at, reply("saved"));

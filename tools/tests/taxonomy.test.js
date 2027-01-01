@@ -6,7 +6,7 @@ const { tmpdir } = require("node:os");
 const { join } = require("node:path");
 const { collect } = require("../lib/seo-data");
 const { publish, period, ranking } = require("../lib/taxonomy");
-const { maps, routes } = require("../lib/seo-build");
+const { maps, dynamic } = require("../lib/seo-build");
 
 test("group estimates preserve the sitting year and account for delayed end terms", () => {
   assert.equal(period("03 Sep 2023 FN", "et").term, "May");
@@ -37,7 +37,7 @@ test("archive uses public IDs only, keeps repeated sittings, links the proof and
       assert.match(xml.get("sitemap-index.xml"), /sitemap-taxonomy/);
       assert.equal(maps([]).has("sitemap-taxonomy.xml"), false);
       for (const p of paths) {
-        assert.ok(!JSON.parse(routes()).include.some(r => ("/" + p).startsWith(r.slice(0, -1))));
+        assert.ok(!dynamic("/" + p));
         assert.ok(xml.get("sitemap-taxonomy.xml").includes("/" + p + "</loc>"));
         const html = files.get(p + "index.html");
         assert.match(html, /Count the elements/);

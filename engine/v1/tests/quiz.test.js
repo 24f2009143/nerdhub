@@ -30,6 +30,14 @@ test("present: the order is a permutation, letters follow display position, and 
     assert.deepEqual(p.keyLetters(), ["ABCD"[p.order.indexOf(2)]], "the letter of option c, wherever it is shown");
   }
 });
+test("present: fourteen choices keep their letters, A to N, and a letter key reaches the last one", () => {
+  const q = mcq({ options: Array.from({ length: 14 }, (_, i) => "choice " + i), key: ["N"] });
+  for (let seed = 0; seed < 20; seed++) {
+    const p = present(q, seed);
+    assert.equal(p.options.map(o => o.letter).join(""), "ABCDEFGHIJKLMN");
+    assert.deepEqual(p.keyLetters(), ["ABCDEFGHIJKLMN"[p.displayOf(13)]]);
+  }
+});
 test("present: toOriginal turns what was ticked on screen into bank option indices, sorted, ignoring junk and repeats", () => {
   const p = present(msq(), 3);
   const shown = [p.displayOf(2), p.displayOf(0), p.displayOf(2), 99, -1, 1.5];

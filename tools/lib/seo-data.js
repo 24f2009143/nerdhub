@@ -2,7 +2,7 @@
 const { esc } = require("./study-html");
 const L = require("./static-lesson");
 const { isHeld } = require("../../engine/v1/core/quiz");
-const { route } = require("./seo-edge");
+const { route, questionsOf } = require("./seo-edge");
 const letter = i => String.fromCharCode(65 + i);
 const code = x => x ? "<pre><code>" + esc(x.code || x) + "</code></pre>" : "";
 const table = x => x?.rows ? L.table(x.head || [], x.rows.map(row => row.cells || row)) : "";
@@ -61,7 +61,7 @@ function sitting(e, q) {
   return e.legacy ? q.date || q.paper || q.exam : q.paper;
 }
 function collect(e, data, ledger, drawings) {
-  const home = "/" + e.dir + "/", base = home + (e.legacy ? "q2/" : "") + "questions/";
+  const home = "/" + e.dir + "/", base = questionsOf(e);
   const ids = new Map(), groups = new Map(), pages = new Map();
   const topics = data.rows.map(({ m, t, qs }) => {
     const title = m.name || m.title || t.name || m.id;
