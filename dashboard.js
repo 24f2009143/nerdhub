@@ -44,7 +44,11 @@
     { slug: "bdm/q1", store: "bdm-q1", exam: "q1", label: "Quiz 1", name: "BDM Quiz 1", total: 68 },
     { slug: "bdm/q2", store: "bdm-q2", exam: "q2", label: "Quiz 2", name: "BDM Quiz 2", total: 101 },
     { slug: "bdm/et", store: "bdm-et", exam: "et", label: "End term", name: "BDM End term", total: 516 },
+    { slug: "english1/q1", store: "english1-q1", exam: "q1", label: "Quiz 1", name: "English I Quiz 1", total: 356 },
+    { slug: "english1/q2", store: "english1-q2", exam: "q2", label: "Quiz 2", name: "English I Quiz 2", total: 310 },
     { slug: "english1/et", store: "english1-et", exam: "et", label: "End term", name: "English I End term", total: 1406 },
+    { slug: "english2/q1", store: "english2-q1", exam: "q1", label: "Quiz 1", name: "English II Quiz 1", total: 379 },
+    { slug: "english2/q2", store: "english2-q2", exam: "q2", label: "Quiz 2", name: "English II Quiz 2", total: 321 },
     { slug: "english2/et", store: "english2-et", exam: "et", label: "End term", name: "English II End term", total: 1104 },
     { slug: "mlp/et", store: "mlp-et", exam: "et", label: "End term", name: "MLP End term", total: 792 },
     { slug: "mad2/et", store: "mad2-et", exam: "et", label: "End term", name: "MAD 2 End term", total: 575 }

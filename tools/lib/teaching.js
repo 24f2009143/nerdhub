@@ -91,6 +91,8 @@ function labelDate(label) {
   m = /^(\d{4}) ([A-Za-z]{3})[a-z]*(?: (\d{1,2}))?\b/.exec(label);
   return m ? iso(m[1], m[2], m[3]) : null;
 }
+/* Days on which 15 courses have an official Quiz 2 paper, of which only one is on the site so far */
+const SAT = new Set(["q2 2023-08-06", "q2 2023-12-03", "q2 2024-03-24"]);
 /**
  * One exam is sat by every course on the same few days, so the courses check each other: a day only one course has is the day a paper was
  * printed, or an exam filed under the wrong name.
@@ -114,7 +116,7 @@ function archive(papers) {
     // The combined QPF4 cover explicitly dates this sitting. Its English section spans pages 25–46.
     const confirmed = p.course === "english1" && p.exam === "et" && p.paper === "16 Jul 2023" && p.date === "2023-07-16"
       && (!p.source || p.source === "undated__combined-et__set-b98d818be22253c3.pdf");
-    if (!confirmed && p.date.length === 10 && exams.get(p.exam).size > 3 && held.get(p.exam + " " + p.date).size < 2) no("no other course sat this exam on " + p.date);
+    if (!confirmed && !SAT.has(p.exam + " " + p.date) && p.date.length === 10 && exams.get(p.exam).size > 3 && held.get(p.exam + " " + p.date).size < 2) no("no other course sat this exam on " + p.date);
   }
   return out;
 }

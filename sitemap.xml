@@ -28,8 +28,12 @@
   <url><loc>https://nerdhub.tech/bdm/q1/</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://nerdhub.tech/bdm/q2/</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://nerdhub.tech/bdm/et/</loc><lastmod>2027-01-01</lastmod></url>
-  <url><loc>https://nerdhub.tech/english1/et/</loc><lastmod>2026-12-31</lastmod></url>
-  <url><loc>https://nerdhub.tech/english2/et/</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://nerdhub.tech/english1/q1/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://nerdhub.tech/english1/q2/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://nerdhub.tech/english1/et/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://nerdhub.tech/english2/q1/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://nerdhub.tech/english2/q2/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://nerdhub.tech/english2/et/</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://nerdhub.tech/mlp/et/</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://nerdhub.tech/mad2/et/</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://nerdhub.tech/guide/</loc><lastmod>2027-01-01</lastmod></url>
@@ -95,6 +99,8 @@
   <url><loc>https://nerdhub.tech/english1/et/study/e1-syntax/</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://nerdhub.tech/english1/et/study/e1-vocab/</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://nerdhub.tech/english1/et/study/e1-writing/</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://nerdhub.tech/english1/q1/study/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://nerdhub.tech/english1/q2/study/</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://nerdhub.tech/english2/et/study/</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://nerdhub.tech/english2/et/study/e2-grammar/</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://nerdhub.tech/english2/et/study/e2-idioms/</loc><lastmod>2026-12-31</lastmod></url>
@@ -105,6 +111,8 @@
   <url><loc>https://nerdhub.tech/english2/et/study/e2-speaking/</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://nerdhub.tech/english2/et/study/e2-vocab/</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://nerdhub.tech/english2/et/study/e2-writing/</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://nerdhub.tech/english2/q1/study/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://nerdhub.tech/english2/q2/study/</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://nerdhub.tech/java/et/study/</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://nerdhub.tech/java/et/study/jv-abstract/</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://nerdhub.tech/java/et/study/jv-cloning/</loc><lastmod>2026-12-31</lastmod></url>

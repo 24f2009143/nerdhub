@@ -1,0 +1,151 @@
+{
+  "out": "english2/q2/js/data",
+  "manifest": {
+    "slug": "english2",
+    "subject": "English II",
+    "short": "English II",
+    "dataVersion": 1,
+    "defaultExam": "q2",
+    "hubUrl": "../../",
+    "fullCourse": false,
+    "officialKeys": true,
+    "coming": [
+      "proof",
+      "cheat"
+    ]
+  },
+  "exams": {
+    "q2": {
+      "label": "Quiz 2",
+      "status": "ready",
+      "weeks": []
+    }
+  },
+  "topics": [
+    {
+      "bankTitle": "Topic 1: Modal verbs",
+      "id": "uq2-modal",
+      "name": "Modal verbs",
+      "short": "Modals",
+      "why": "Choose the modal that shows the right ability, duty, chance or request.",
+      "sections": [],
+      "weeks": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "bankTitle": "Topic 2: Clauses and complements",
+      "id": "uq2-clause",
+      "name": "Clauses and complements",
+      "short": "Clauses",
+      "why": "Find the clause inside a sentence and say what work it does.",
+      "sections": [],
+      "weeks": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "bankTitle": "Topic 3: Questions and question tags",
+      "id": "uq2-tag",
+      "name": "Questions and question tags",
+      "short": "Questions",
+      "why": "Make a question, an embedded question or a tag in the right word order.",
+      "sections": [],
+      "weeks": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "bankTitle": "Topic 4: Polite and suitable language",
+      "id": "uq2-polite",
+      "name": "Polite and suitable language",
+      "short": "Politeness",
+      "why": "Choose the line that fits the person and the place.",
+      "sections": [],
+      "weeks": [
+        6,
+        7
+      ]
+    },
+    {
+      "bankTitle": "Topic 5: Word forms and comparison",
+      "id": "uq2-form",
+      "name": "Word forms and comparison",
+      "short": "Word forms",
+      "why": "Choose the noun, verb or adjective form, and the right degree.",
+      "sections": [],
+      "weeks": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "bankTitle": "Topic 6: Numbers and quantities",
+      "id": "uq2-number",
+      "name": "Numbers and quantities",
+      "short": "Quantities",
+      "why": "Use the right word for an amount, a change or an estimate.",
+      "sections": [],
+      "weeks": [
+        4,
+        5
+      ]
+    },
+    {
+      "bankTitle": "Topic 7: Interviews, talks and dialogues",
+      "id": "uq2-read",
+      "name": "Interviews, talks and dialogues",
+      "short": "Dialogues",
+      "why": "Find facts and reasons in an interview or a talk.",
+      "sections": [],
+      "weeks": [
+        8
+      ]
+    },
+    {
+      "bankTitle": "Topic 8: Voice, mood, adjectives and punctuation",
+      "id": "uq2-gram",
+      "name": "Voice, mood, adjectives and punctuation",
+      "short": "Voice & mood",
+      "why": "Change voice, name the mood, and check adjectives and commas.",
+      "sections": [],
+      "weeks": [
+        1,
+        2,
+        3
+      ]
+    }
+  ],
+  "steps": "auto",
+  "syllabus": {
+    "source": "https://study.iitm.ac.in/ds/course_pages/BSHS1002.html",
+    "checked": "2026-12-27",
+    "weeks": [
+      "Patterns in Sentences",
+      "Patterns in Sentences (Continued)",
+      "Patterns in Sentences (Continued)",
+      "Listening Skills",
+      "Listening Skills (Continued)",
+      "Speaking Skills",
+      "Speaking Skills (Continued)",
+      "Reading Skills",
+      "Writing Skills",
+      "Writing Skills (Continued)",
+      "Social Skills",
+      "Social Skills (Continued)"
+    ]
+  },
+  "notation": {
+    "wh-word": "who, what, when, where, why, how",
+    "that-clause": "A clause that begins with that",
+    "if / whether": "Words that begin a yes-or-no clause"
+  },
+  "outOfScope": []
+}

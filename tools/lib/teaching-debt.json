@@ -18,7 +18,11 @@
     "bdm-q1": {"uncovered":34},
     "bdm-q2": {"uncovered":51},
     "ba-q1": {"uncovered":27},
-    "ba-q2": {"uncovered":18}
+    "ba-q2": {"uncovered":18},
+    "english1-q1": {"uncovered":92},
+    "english1-q2": {"uncovered":75},
+    "english2-q1": {"uncovered":111},
+    "english2-q2": {"uncovered":94}
   },
-  "archive": ["mlf: 16 Jul 2023", "mlf: 16 Jul 2026"]
+  "archive": ["mlf: 16 Jul 2026"]
 }

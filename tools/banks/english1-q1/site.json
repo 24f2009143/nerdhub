@@ -1,0 +1,129 @@
+{
+  "out": "english1/q1/js/data",
+  "manifest": {
+    "slug": "english1",
+    "subject": "English I",
+    "short": "English I",
+    "dataVersion": 1,
+    "defaultExam": "q1",
+    "hubUrl": "../../",
+    "fullCourse": false,
+    "officialKeys": true,
+    "coming": [
+      "proof",
+      "cheat"
+    ]
+  },
+  "exams": {
+    "q1": {
+      "label": "Quiz 1",
+      "status": "ready",
+      "weeks": []
+    }
+  },
+  "topics": [
+    {
+      "bankTitle": "Topic 1: Sounds, spelling and clusters",
+      "id": "eq1-sound",
+      "name": "Sounds, spelling and clusters",
+      "short": "Sounds",
+      "why": "Hear the difference between letters and sounds, and count consonant clusters.",
+      "sections": [],
+      "weeks": [
+        1
+      ]
+    },
+    {
+      "bankTitle": "Topic 2: Parts of speech and pronouns",
+      "id": "eq1-class",
+      "name": "Parts of speech and pronouns",
+      "short": "Parts of speech",
+      "why": "Name the work that a word does in its sentence.",
+      "sections": [],
+      "weeks": [
+        2
+      ]
+    },
+    {
+      "bankTitle": "Topic 3: Verbs, modals, prepositions and conjunctions",
+      "id": "eq1-gram",
+      "name": "Verbs, modals, prepositions and conjunctions",
+      "short": "Grammar words",
+      "why": "Choose the verb, modal, preposition or conjunction that fits.",
+      "sections": [],
+      "weeks": [
+        2,
+        3
+      ]
+    },
+    {
+      "bankTitle": "Topic 4: Vocabulary and word formation",
+      "id": "eq1-word",
+      "name": "Vocabulary and word formation",
+      "short": "Vocabulary",
+      "why": "Work out a meaning, an opposite, or a new word from its parts.",
+      "sections": [],
+      "weeks": [
+        3
+      ]
+    },
+    {
+      "bankTitle": "Topic 5: Phrasal verbs and idioms",
+      "id": "eq1-phrase",
+      "name": "Phrasal verbs and idioms",
+      "short": "Phrases",
+      "why": "Use phrasal verbs and idioms with the right meaning.",
+      "sections": [],
+      "weeks": [
+        3
+      ]
+    },
+    {
+      "bankTitle": "Topic 6: Dialogues and polite language",
+      "id": "eq1-talk",
+      "name": "Dialogues and polite language",
+      "short": "Dialogues",
+      "why": "Choose the polite and suitable line in a conversation.",
+      "sections": [],
+      "weeks": [
+        4
+      ]
+    },
+    {
+      "bankTitle": "Topic 7: Reading comprehension",
+      "id": "eq1-read",
+      "name": "Reading comprehension",
+      "short": "Reading",
+      "why": "Find the answer in the passage, and keep what it says apart from what you think.",
+      "sections": [],
+      "weeks": [
+        4
+      ]
+    }
+  ],
+  "steps": "auto",
+  "syllabus": {
+    "source": "https://study.iitm.ac.in/ds/course_pages/BSHS1001.html",
+    "checked": "2026-12-27",
+    "weeks": [
+      "Sounds and Words (vowel and consonant sounds)",
+      "Parts of Speech and Articles",
+      "Words and Phrases (vocabulary, phrasal & modal verbs, idioms)",
+      "Speaking Skill 1 (spoken English preliminaries, telephone English)",
+      "Functional Grammar (tenses and agreement in English sentences)",
+      "Reading Skills (skimming, scanning and comprehension)",
+      "Listening Skill (active, passive and effective listening)",
+      "Nuances of Words (aspiration, word stress and syllabification)",
+      "Speaking Skill 2 (presentation and group discussion)",
+      "Grammar (common errors) and Writing Skill 1 (basics of writing)",
+      "Writing Skill 2 (notes, business writing and essays)",
+      "Writing Skill 3 (professional writing)"
+    ]
+  },
+  "notation": {
+    "/b/": "A sound, written between slashes",
+    "[CC]": "Two consonant sounds together",
+    "___": "A blank to fill"
+  },
+  "outOfScope": []
+}

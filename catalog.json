@@ -181,7 +181,11 @@
       "title": "English I",
       "level": "foundation",
       "accent": "peridot",
-      "exams": { "et": { "tier": "A", "topicPages": true, "questions": 1406, "progress": true, "reservedPaper": "13 Sep 2026" } }
+      "exams": {
+        "et": { "tier": "A", "topicPages": true, "questions": 1406, "progress": true, "reservedPaper": "13 Sep 2026" },
+        "q1": { "tier": "A", "questions": 356, "progress": true },
+        "q2": { "tier": "A", "questions": 310, "progress": true }
+      }
     },
     {
       "id": "english2",
@@ -189,7 +193,11 @@
       "title": "English II",
       "level": "foundation",
       "accent": "aquamarine",
-      "exams": { "et": { "tier": "A", "topicPages": true, "questions": 1104, "progress": true, "reservedPaper": "13 Sep 2026" } }
+      "exams": {
+        "et": { "tier": "A", "topicPages": true, "questions": 1104, "progress": true, "reservedPaper": "13 Sep 2026" },
+        "q1": { "tier": "A", "questions": 379, "progress": true },
+        "q2": { "tier": "A", "questions": 321, "progress": true }
+      }
     },
     {
       "id": "mlp",

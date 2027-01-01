@@ -1,0 +1,139 @@
+{
+  "out": "english1/q2/js/data",
+  "manifest": {
+    "slug": "english1",
+    "subject": "English I",
+    "short": "English I",
+    "dataVersion": 1,
+    "defaultExam": "q2",
+    "hubUrl": "../../",
+    "fullCourse": false,
+    "officialKeys": true,
+    "coming": [
+      "proof",
+      "cheat"
+    ]
+  },
+  "exams": {
+    "q2": {
+      "label": "Quiz 2",
+      "status": "ready",
+      "weeks": []
+    }
+  },
+  "topics": [
+    {
+      "bankTitle": "Topic 1: Tenses and verb forms",
+      "id": "eq2-verb",
+      "name": "Tenses and verb forms",
+      "short": "Tenses",
+      "why": "Choose the verb form that fits the time in the sentence.",
+      "sections": [],
+      "weeks": [
+        5
+      ]
+    },
+    {
+      "bankTitle": "Topic 2: Subject and verb agreement",
+      "id": "eq2-agree",
+      "name": "Subject and verb agreement",
+      "short": "Agreement",
+      "why": "Find the real subject, then make the verb match it.",
+      "sections": [],
+      "weeks": [
+        5
+      ]
+    },
+    {
+      "bankTitle": "Topic 3: Syllables",
+      "id": "eq2-syl",
+      "name": "Syllables",
+      "short": "Syllables",
+      "why": "Count the vowel sounds and split a word.",
+      "sections": [],
+      "weeks": [
+        8
+      ]
+    },
+    {
+      "bankTitle": "Topic 4: Word stress",
+      "id": "eq2-stress",
+      "name": "Word stress",
+      "short": "Word stress",
+      "why": "Place the main stress, and hear how it changes a word.",
+      "sections": [],
+      "weeks": [
+        8
+      ]
+    },
+    {
+      "bankTitle": "Topic 5: Sounds of plural endings",
+      "id": "eq2-plural",
+      "name": "Sounds of plural endings",
+      "short": "Plural sounds",
+      "why": "Say the plural ending as /s/, /z/ or /ɪz/.",
+      "sections": [],
+      "weeks": [
+        1
+      ]
+    },
+    {
+      "bankTitle": "Topic 6: Aspiration and clusters",
+      "id": "eq2-asp",
+      "name": "Aspiration and clusters",
+      "short": "Aspiration",
+      "why": "Tell when p, t and k get a puff of air, and count clusters.",
+      "sections": [],
+      "weeks": [
+        8
+      ]
+    },
+    {
+      "bankTitle": "Topic 7: Words in context",
+      "id": "eq2-word",
+      "name": "Words in context",
+      "short": "Words in use",
+      "why": "Choose the word that fits the sentence.",
+      "sections": [],
+      "weeks": [
+        3
+      ]
+    },
+    {
+      "bankTitle": "Topic 8: Reading comprehension",
+      "id": "eq2-read",
+      "name": "Reading comprehension",
+      "short": "Reading",
+      "why": "Find the answer in the passage and check every choice against it.",
+      "sections": [],
+      "weeks": [
+        6
+      ]
+    }
+  ],
+  "steps": "auto",
+  "syllabus": {
+    "source": "https://study.iitm.ac.in/ds/course_pages/BSHS1001.html",
+    "checked": "2026-12-27",
+    "weeks": [
+      "Sounds and Words (vowel and consonant sounds)",
+      "Parts of Speech and Articles",
+      "Words and Phrases (vocabulary, phrasal & modal verbs, idioms)",
+      "Speaking Skill 1 (spoken English preliminaries, telephone English)",
+      "Functional Grammar (tenses and agreement in English sentences)",
+      "Reading Skills (skimming, scanning and comprehension)",
+      "Listening Skill (active, passive and effective listening)",
+      "Nuances of Words (aspiration, word stress and syllabification)",
+      "Speaking Skill 2 (presentation and group discussion)",
+      "Grammar (common errors) and Writing Skill 1 (basics of writing)",
+      "Writing Skill 2 (notes, business writing and essays)",
+      "Writing Skill 3 (professional writing)"
+    ]
+  },
+  "notation": {
+    "[pʰ]": "An aspirated sound, said with a puff of air",
+    "/s/, /z/, /ɪz/": "The three sounds of a plural ending",
+    "CAPS": "The stressed syllable, as in reCORD"
+  },
+  "outOfScope": []
+}
