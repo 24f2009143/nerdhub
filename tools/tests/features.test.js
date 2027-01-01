@@ -11,6 +11,7 @@ const { docs, roadmap } = require("../features/inventory");
 
 const clone = v => JSON.parse(JSON.stringify(v));
 const schema = load("schema");
+const packs = require("../lib/packs").packsDir();
 
 test("study receipts pass only a session kind and positive integer to the renderer", () => {
   const { receiptButton } = require("../../engine/v1/surfaces/_ui");
@@ -284,4 +285,23 @@ test("the home page totals are the catalog's question counts", () => {
   const rows = [...page.matchAll(/\{ slug: "([^"]+)"[^}]*?total: (\d+) \}/g)];
   assert.ok(rows.length > 5);
   for (const [, dir, total] of rows) assert.equal(Number(total), all.find(e => e.dir === dir)?.questions, dir);
+});
+
+test("every quote a worked step marks stands in the question the student reads", { skip: !packs && "needs packs" }, () => {
+  const fs = require("node:fs"), path = require("node:path"), { all } = require("../lib/catalog");
+  const plain = s => s.replace(/\\-/g, "-"), lost = [];
+  let quotes = 0;
+  for (const e of all) {
+    const dir = path.join(packs, "packs", e.dir, "js/data/pyqs/et");
+    if (!fs.existsSync(dir)) continue;
+    const registerPack = (_, topic, { pyqs }) => {
+      for (const q of pyqs || []) for (const words of (q.sol?.stepUses || []).flat()) {
+        quotes++;
+        if (!plain(q.stem).includes(plain(words))) lost.push(e.id + " " + q.id + ": " + words);
+      }
+    };
+    for (const f of fs.readdirSync(dir).filter(f => f.endsWith(".js"))) new Function("APP", fs.readFileSync(path.join(dir, f), "utf8"))({ registerPack });
+  }
+  assert.ok(quotes > 1000);
+  assert.deepEqual(lost, []);
 });

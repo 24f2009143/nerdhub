@@ -171,7 +171,9 @@ function emitSite({ bank, built, sidecarRows, site, solutions, typed, recordOf }
   const head = banner(bank.id);
   const sidecar = new Map(sidecarRows.map((r) => [r.id, r]));
   const blockOf = new Map(graded.map((b) => [b.id, b]));
-  const worked = readSolutions(solutions || null, bank.id, blockOf, sidecar);
+  /* a step may quote words that the bank holds as a typed picture: check them against the stem the page shows */
+  const shown = new Map(graded.map((b) => [b.id, /!\[/.test(b.stem) ? { ...b, stem: typePictures(b.stem, typed, `question ${b.id}`) } : b]));
+  const worked = readSolutions(solutions || null, bank.id, shown, sidecar);
   const tolerances = site.tolerances || {};
   for (const id of Object.keys(tolerances)) {
     const b = blockOf.get(id);

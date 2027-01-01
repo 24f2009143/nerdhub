@@ -133,7 +133,7 @@
       "title": "Programming in Python",
       "level": "foundation",
       "accent": "aquamarine",
-      "exams": { "et": { "tier": "A", "topicPages": true, "questions": 258, "progress": true } }
+      "exams": { "et": { "tier": "A", "topicPages": true, "questions": 423, "progress": true } }
     },
     {
       "id": "tds",

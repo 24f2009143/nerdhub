@@ -35,7 +35,7 @@
     { slug: "stats2/et", store: "stats2-et", exam: "et", label: "End term", name: "Stats 2 End term", total: 341 },
     { slug: "ct/et", store: "ct-et", exam: "et", label: "End term", name: "CT End term", total: 258 },
     { slug: "dbms/et", store: "dbms-et", exam: "et", label: "End term", name: "DBMS End term", total: 483 },
-    { slug: "python/et", store: "python-et", exam: "et", label: "End term", name: "Python End term", total: 258 },
+    { slug: "python/et", store: "python-et", exam: "et", label: "End term", name: "Python End term", total: 423 },
     { slug: "tds/et", store: "tds-et", exam: "et", label: "End term", name: "TDS End term", total: 478 },
     { slug: "sc/et", store: "sc-et", exam: "et", label: "End term", name: "SC End term", total: 398 },
     { slug: "ba/et", store: "ba-et", exam: "et", label: "End term", name: "BA End term", total: 616 },
