@@ -579,16 +579,16 @@
         const v = s.vars[n], c = tone(n), wy = yOf[n];
         if (!v) return "";
         const head = label(8, wy, clip(n, 40), c || "muted", 12, "start");
-        if (!v.row) return head + box(8, wy + 9, 344, 24, c ? c + "-wash" : "card", c || "line-2", 5) + label(16, wy + 21, clip(v.one, 46), c || "ink", 13, "start");
+        if (!v.row) return head + box(8, wy + 9, 344, 24, c ? c + "-wash" : "card", c || "line-2", 5) + label(16, wy + 21, clip(v.one, 42), c || "ink", 13, "start");
         if (!v.row.length) return head + box(8, wy + 9, 60, 24, "none", "line-2", 5) + label(38, wy + 21, "empty", "muted", 12);
         const w = 284 / per[n], room = 4 * per[n], cells = v.row.length > room ? v.row.slice(0, room - 1).concat("+" + (v.row.length - room + 1)) : v.row;
         const before = states[Math.max(0, s.i - 1)].vars[n], old = before && before.row || [];
         return head + row(cells, (t, i) => {
           const cx = 8 + (i % per[n]) * (w + 60 / per[n]), cw = w + 60 / per[n] - 2, cy = wy + 9 + Math.floor(i / per[n]) * 28, hot = c && (old[i] !== t || c === "example");
-          return box(cx, cy, cw, 24, hot ? c + "-wash" : "card", hot ? c : "line-2", 4) + label(cx + cw / 2, cy + 12, clip(t, Math.floor(cw / CH)), hot ? c : "ink", 13);
+          return box(cx, cy, cw, 24, hot ? c + "-wash" : "card", hot ? c : "line-2", 4) + label(cx + cw / 2, cy + 12, clip(t, Math.floor(cw / 7.8)), hot ? c : "ink", 13);
         });
       });
-      if (prints) h += label(8, outY, "Printed so far", "muted", 12, "start") + box(8, outY + 9, 344, 26, s.new || s.done && ask === "output" ? "example-wash" : "card", s.new || s.done && ask === "output" ? "example" : "line-2", 5) + label(16, outY + 22, clip(s.out.trim().split("\n").join("  /  ") || "–", 46), "ink", 13, "start");
+      if (prints) h += label(8, outY, "Printed so far", "muted", 12, "start") + box(8, outY + 9, 344, 26, s.new || s.done && ask === "output" ? "example-wash" : "card", s.new || s.done && ask === "output" ? "example" : "line-2", 5) + label(16, outY + 22, clip(s.out.trim().split("\n").join("  /  ") || "–", 42), "ink", 13, "start");
       return h;
     }
     /** the same run again, with every value on the way: for the reader of worked steps */

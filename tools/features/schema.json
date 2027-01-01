@@ -29,7 +29,7 @@
       "type":"object","additionalProperties":false,
       "required":["adapter","public","hybrid"],
       "properties":{
-        "adapter":{"enum":["v1","v1-own","legacy","oppe"]},
+        "adapter":{"enum":["v1","v1-own","legacy","oppe","arena"]},
         "public":{"$ref":"#/$defs/map"},
         "hybrid":{"$ref":"#/$defs/map"}
       }

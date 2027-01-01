@@ -86,7 +86,7 @@ const shots = process.argv.includes("--shots") && process.argv[process.argv.inde
       await c.until("nhCat.TALK.lefttill.includes(document.querySelector('.kbcat-visit .kbcat-says')?.textContent)");
       await snap("parting-" + label);
       await c.goto("/pdsa/et/", "document.querySelector('.nh-act-panic')");
-      assert.ok(!c.network().urls.some(url=>url.startsWith("/shared/studio.")));
+      await c.idle(250); assert.ok(!c.network().urls.some(url=>url.startsWith("/shared/studio.")));
       await snap("course-" + label);
       await c.goto("/pdsa/et/#panic", "window.nhApp");
       assert.equal(await c.run("!!document.querySelector('.studio-offer,dialog[open]')"),false);
@@ -240,9 +240,8 @@ const shots = process.argv.includes("--shots") && process.argv[process.argv.inde
       assert.equal(await c.run("document.querySelector('[data-goal]').textContent"),title);
     }
     assert.match(await c.run("document.querySelector('[data-stage]').textContent"),/All four funded/);
-    await c.run("dispatchEvent(new Event('pagehide'))");
-    assert.equal(await c.run("socket.closed"),true);
-    await c.run("window.WebSocket=undefined;window.fetch=async()=>Response.json({version:6,currency:'INR',paise:170000});dispatchEvent(new Event('pageshow'))");
+    /* in one go: the tab coming back into view between two commands would rightly open the next socket */
+    assert.equal(await c.run("(()=>{const open=socket;dispatchEvent(new Event('pagehide'));window.WebSocket=undefined;window.fetch=async()=>Response.json({version:6,currency:'INR',paise:170000});dispatchEvent(new Event('pageshow'));return open.closed})()"),true);
     await c.until("document.querySelector('[data-goal]').textContent==='Exam servers'");
     assert.equal(await c.run("document.querySelector('[data-total]').textContent"),"₹1,700 / ₹3,500");
     await c.run("dispatchEvent(new Event('pagehide'))");

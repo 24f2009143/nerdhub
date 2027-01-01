@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<script src="/shared/theme-boot.js"></script>
+<title>IITM BS System Commands OPPE Practice | 6 coding problems · nerdhub</title>
+<link rel="canonical" href="https://nerdhub.tech/oppe/sc/">
+<meta name="description" content="Practise Bash loops, awk, sed and grep pipelines with six original IITM BS System Commands OPPE problems, worked examples, test cases and reference solutions. Free, no login.">
+<meta property="og:title" content="IITM BS System Commands OPPE Practice">
+<meta property="og:description" content="Practise Bash loops, awk, sed and grep pipelines with six original IITM BS System Commands OPPE problems, worked examples, test cases and reference solutions. Free, no login.">
+<meta property="og:url" content="https://nerdhub.tech/oppe/sc/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://nerdhub.tech/assets/og/nerdhub-v2.png">
+<link rel="icon" href="/assets/favicon.svg">
+<link rel="stylesheet" href="/oppe/style.css">
+<link rel="stylesheet" href="/oppe/arena.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"IITM BS System Commands OPPE Practice","description":"Practise Bash loops, awk, sed and grep pipelines with six original IITM BS System Commands OPPE problems, worked examples, test cases and reference solutions. Free, no login.","url":"https://nerdhub.tech/oppe/sc/","inLanguage":"en","learningResourceType":"Practice problems","isAccessibleForFree":true,"teaches":"Bash loops, awk, sed and grep pipelines"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Are these official System Commands OPPE questions?","acceptedAnswer":{"@type":"Answer","text":"These are original, unofficial practice problems. The System Commands End Term bank linked above contains past questions for separate revision."}},{"@type":"Question","name":"How do I check my solution without signing in?","acceptedAnswer":{"@type":"Answer","text":"Write code here and download a five-case judge containing your draft. Review it first. It executes your code on your computer without a sandbox. Run only code you trust. You need Python 3.9+ and Bash and standard Unix tools. You can also predict output in the browser without installing anything."}},{"@type":"Question","name":"What counts as a correct output?","acceptedAnswer":{"@type":"Answer","text":"Print only the requested values. The checker accepts one final newline. Extra prompts, blank lines and trailing spaces can change the result. Review your approach separately for any required algorithm or class design."}}]}]}</script>
+<script type="module" src="/oppe/arena.js"></script>
+</head>
+<body data-track="sc">
+<header><div class="wrap row"><a class="brand" href="/">nerdhub</a><a href="/oppe/">OPPE</a>
+<button id="theme" aria-label="Change colour theme">◐</button></div></header>
+<main class="wrap">
+<nav class="tracks" aria-label="OPPE subjects"><a href="/oppe/python/">Python</a><a href="/oppe/pdsa/">PDSA</a><a href="/oppe/java/">Java</a><a href="/oppe/sc/" aria-current="page">System Commands</a></nav>
+<p class="kicker">6 original problems · 30 checks</p>
+<h1>IITM BS System Commands OPPE Practice</h1>
+<p>Bash loops, awk, sed and grep pipelines. Free practice without signing in. Drafts stay in this browser when storage is available.</p>
+<ol><li><a href="#errors">Find failing services</a></li><li><a href="#quotas">Flag quota overruns</a></li><li><a href="#config">Clean a configuration file</a></li><li><a href="#paths">Count test scripts</a></li><li><a href="#retries">Longest retry streak</a></li><li><a href="#top">Pick the busiest queue</a></li></ol>
+<p><a href="/sc/et/">System Commands End Term PYQs</a> · <a href="/sc/et/study/">Worked paper guide</a></p>
+<h2>How to practise</h2>
+<p>Trace the input through one command at a time. Mark where a line becomes a field, where a key becomes unique and where the output order changes. Test a misleading line that contains the right word in the wrong column. For aggregate reports, decide whether filtering happens before or after grouping.</p>
+<p>Use Bash with LC_ALL=C, awk, grep, sed, sort and cut. Read up to 10,000 newline-terminated ASCII lines of at most 256 bytes each. Numeric inputs are at most 99. Use standard input and output. Each input ends with a newline. Unless specified, fields are separated by single spaces, IDs are short alphanumeric tokens and integers have no leading zeros.</p>
+<p>Write code here and download a five-case judge containing your draft. Review it first. It executes your code on your computer without a sandbox. Run only code you trust. You need Python 3.9+ and Bash and standard Unix tools. You can also predict output in the browser without installing anything.</p>
+<noscript>Enable JavaScript for the editor. All problems, examples and solutions are available below.</noscript>
+<article id="errors">
+<span class="kicker">01 / 06</span>
+<h2>Find failing services</h2>
+<p>Each log line contains a severity, lowercase service name and message separated by single spaces. Select only lines starting with the severity ERROR. Print distinct matching service names in ascending order, one per line. Print NONE if the filter finds nothing.</p>
+<div class="samples"><div><b>Input 1</b><pre>ERROR web down
+INFO db ERROR
+ERROR api late
+ERROR web late</pre><b>Expected output</b><pre>api
+web</pre></div><div><b>Input 2</b><pre>INFO web OK</pre><b>Expected output</b><pre>NONE</pre></div></div>
+<p><b>Trace the first sample.</b> The INFO message mentions ERROR but its severity is different. Two failures belong to web. Sorting and removing duplicates leaves api followed by web.</p>
+<div class="practice" hidden>
+<label>Your solution<textarea rows="9" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea></label>
+<pre role="status"></pre>
+<button class="primary">Download local judge</button>
+<details><summary>Predict outputs (reveals hidden inputs)</summary>
+<pre class="challenge"></pre><label>Your predicted output<textarea class="prediction" rows="3" spellcheck="false"></textarea></label>
+<button class="check">Check prediction</button> <output></output></details>
+</div>
+<details><summary>Common OPPE trap</summary><p>Anchor grep at the start and include the following space so ERRORS cannot slip through.</p></details>
+<details><summary>Reference solution and complexity</summary>
+<pre><code>grep &#x27;^ERROR &#x27; | cut -d &#x27; &#x27; -f2 | sort -u | awk &#x27;{print} END {if (!NR) print &quot;NONE&quot;}&#x27;</code></pre><p>O(B + m log m) time and O(m) sort storage for B bytes and m matches with bounded keys.</p></details>
+</article>
+<article id="quotas">
+<span class="kicker">02 / 06</span>
+<h2>Flag quota overruns</h2>
+<p>Read a header user,used,limit followed by simple comma-separated rows without quoting. Names are lowercase letters. Sum used minus limit across all rows per user. Print users whose net excess is positive as user excess in ascending name order. Print NONE for no excess.</p>
+<div class="samples"><div><b>Input 1</b><pre>user,used,limit
+sam,6,3
+ana,1,1
+sam,1,2</pre><b>Expected output</b><pre>sam 2</pre></div><div><b>Input 2</b><pre>user,used,limit</pre><b>Expected output</b><pre>NONE</pre></div></div>
+<p><b>Trace the first sample.</b> The first two rows for sam give excesses of three and minus one. Their sum is two. Ana exactly meets the limit and disappears.</p>
+<div class="practice" hidden>
+<label>Your solution<textarea rows="9" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea></label>
+<pre role="status"></pre>
+<button class="primary">Download local judge</button>
+<details><summary>Predict outputs (reveals hidden inputs)</summary>
+<pre class="challenge"></pre><label>Your predicted output<textarea class="prediction" rows="3" spellcheck="false"></textarea></label>
+<button class="check">Check prediction</button> <output></output></details>
+</div>
+<details><summary>Common OPPE trap</summary><p>Discarding negative rows before aggregation overstates net usage.</p></details>
+<details><summary>Reference solution and complexity</summary>
+<pre><code>awk -F, &#x27;NR&gt;1 {d[$1]+=$2-$3}
+END {for (k in d) if (d[k]&gt;0) {print k,d[k]; found=1}
+if (!found) print &quot;NONE&quot;}&#x27; | sort</code></pre><p>O(n + u log u) expected time and O(u) space for u users.</p></details>
+</article>
+<article id="config">
+<span class="kicker">03 / 06</span>
+<h2>Clean a configuration file</h2>
+<p>Read lines containing key = value assignments with optional spaces, blank lines and comments beginning at the first hash. Keys and values contain letters, digits and underscores. Use sed to drop comments and blanks. Print each assignment as key=value in original order, preserving repeats. Print EMPTY if nothing remains.</p>
+<div class="samples"><div><b>Input 1</b><pre># demo
+ mode = fast # first
+x=1</pre><b>Expected output</b><pre>mode=fast
+x=1</pre></div><div><b>Input 2</b><pre>  # off</pre><b>Expected output</b><pre>EMPTY</pre></div></div>
+<p><b>Trace the first sample.</b> The opening comment vanishes. Removing the trailing comment and surrounding spaces produces mode=fast. The second setting already has the requested shape.</p>
+<div class="practice" hidden>
+<label>Your solution<textarea rows="9" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea></label>
+<pre role="status"></pre>
+<button class="primary">Download local judge</button>
+<details><summary>Predict outputs (reveals hidden inputs)</summary>
+<pre class="challenge"></pre><label>Your predicted output<textarea class="prediction" rows="3" spellcheck="false"></textarea></label>
+<button class="check">Check prediction</button> <output></output></details>
+</div>
+<details><summary>Common OPPE trap</summary><p>Strip trailing comments before trimming the line or the output may retain a space.</p></details>
+<details><summary>Reference solution and complexity</summary>
+<pre><code>sed -E &#x27;s/#.*$//; s/^[[:space:]]*//; s/[[:space:]]*$//; /^$/d; s/[[:space:]]*=[[:space:]]*/=/&#x27; |
+awk &#x27;{print} END {if (!NR) print &quot;EMPTY&quot;}&#x27;</code></pre><p>O(B) time and O(L) working space for B bytes and longest line L.</p></details>
+</article>
+<article id="paths">
+<span class="kicker">04 / 06</span>
+<h2>Count test scripts</h2>
+<p>Each line is a relative path with no spaces. Count distinct paths whose final component starts with test_, has at least one more letter, digit or underscore, and ends with the literal suffix .sh. Print the count without padding. Matching is case sensitive.</p>
+<div class="samples"><div><b>Input 1</b><pre>bin/test_x.sh
+bin/test_x.sh
+test_y.sh
+test_a.sh.bak</pre><b>Expected output</b><pre>2</pre></div><div><b>Input 2</b><pre>test_.sh</pre><b>Expected output</b><pre>0</pre></div></div>
+<p><b>Trace the first sample.</b> The first path occurs twice and counts once. The backup ends in .bak, so only the nested script and the root script qualify.</p>
+<div class="practice" hidden>
+<label>Your solution<textarea rows="9" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea></label>
+<pre role="status"></pre>
+<button class="primary">Download local judge</button>
+<details><summary>Predict outputs (reveals hidden inputs)</summary>
+<pre class="challenge"></pre><label>Your predicted output<textarea class="prediction" rows="3" spellcheck="false"></textarea></label>
+<button class="check">Check prediction</button> <output></output></details>
+</div>
+<details><summary>Common OPPE trap</summary><p>An unescaped dot in an extended regular expression also matches letters.</p></details>
+<details><summary>Reference solution and complexity</summary>
+<pre><code>grep -E &#x27;(^|/)test_[a-zA-Z0-9_]+[.]sh$&#x27; | sort -u | awk &#x27;END {print NR}&#x27;</code></pre><p>O(B + m log m) time with bounded path lengths and O(m) sort storage for m matches.</p></details>
+</article>
+<article id="retries">
+<span class="kicker">05 / 06</span>
+<h2>Longest retry streak</h2>
+<p>Read one status per line, either OK or FAIL. Use a Bash read loop to find the longest consecutive run of failures. Print its length followed by the one-based line where it began. Prefer the earliest tie. Print 0 0 if every request succeeds.</p>
+<div class="samples"><div><b>Input 1</b><pre>OK
+FAIL
+FAIL
+OK
+FAIL</pre><b>Expected output</b><pre>2 2</pre></div><div><b>Input 2</b><pre>OK</pre><b>Expected output</b><pre>0 0</pre></div></div>
+<p><b>Trace the first sample.</b> The second and third requests fail together. A later failure stands alone, so the winning run has length two starting at line two.</p>
+<div class="practice" hidden>
+<label>Your solution<textarea rows="9" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea></label>
+<pre role="status"></pre>
+<button class="primary">Download local judge</button>
+<details><summary>Predict outputs (reveals hidden inputs)</summary>
+<pre class="challenge"></pre><label>Your predicted output<textarea class="prediction" rows="3" spellcheck="false"></textarea></label>
+<button class="check">Check prediction</button> <output></output></details>
+</div>
+<details><summary>Common OPPE trap</summary><p>Piping into a Bash loop can isolate updated variables in a subshell. Feed the loop standard input directly.</p></details>
+<details><summary>Reference solution and complexity</summary>
+<pre><code>i=0
+run=0
+best=0
+start=0
+while IFS= read -r status; do
+    ((i+=1))
+    if [[ $status == FAIL ]]; then
+        ((run+=1))
+        if ((run &gt; best)); then
+            best=$run
+            start=$((i-run+1))
+        fi
+    else
+        run=0
+    fi
+done
+echo &quot;$best $start&quot;</code></pre><p>O(n) time and O(1) working storage.</p></details>
+</article>
+<article id="top">
+<span class="kicker">06 / 06</span>
+<h2>Pick the busiest queue</h2>
+<p>Each line gives a lowercase queue name and a nonnegative job count separated by one space. Sum counts per name, then print the largest total and its queue name on one line. Resolve ties by choosing the alphabetically first queue. At least one line is present.</p>
+<div class="samples"><div><b>Input 1</b><pre>red 12
+blue 9
+blue 3</pre><b>Expected output</b><pre>12 blue</pre></div><div><b>Input 2</b><pre>x 0</pre><b>Expected output</b><pre>0 x</pre></div></div>
+<p><b>Trace the first sample.</b> Two blue entries sum to twelve. Red also has twelve. Sorting totals numerically and names alphabetically makes blue the first row.</p>
+<div class="practice" hidden>
+<label>Your solution<textarea rows="9" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea></label>
+<pre role="status"></pre>
+<button class="primary">Download local judge</button>
+<details><summary>Predict outputs (reveals hidden inputs)</summary>
+<pre class="challenge"></pre><label>Your predicted output<textarea class="prediction" rows="3" spellcheck="false"></textarea></label>
+<button class="check">Check prediction</button> <output></output></details>
+</div>
+<details><summary>Common OPPE trap</summary><p>A text sort puts nine ahead of twelve in descending order. Apply numeric reverse order only to the first field.</p></details>
+<details><summary>Reference solution and complexity</summary>
+<pre><code>awk &#x27;{s[$1]+=$2} END {for (k in s) print s[k],k}&#x27; | sort -k1,1nr -k2,2 | sed -n &#x27;1p&#x27;</code></pre><p>O(n + u log u) expected time and O(u) storage for u distinct queues.</p></details>
+</article>
+
+<h2>Frequently asked questions</h2>
+<h3>Are these official System Commands OPPE questions?</h3><p>These are original, unofficial practice problems. The System Commands End Term bank linked above contains past questions for separate revision.</p><h3>How do I check my solution without signing in?</h3><p>Write code here and download a five-case judge containing your draft. Review it first. It executes your code on your computer without a sandbox. Run only code you trust. You need Python 3.9+ and Bash and standard Unix tools. You can also predict output in the browser without installing anything.</p><h3>What counts as a correct output?</h3><p>Print only the requested values. The checker accepts one final newline. Extra prompts, blank lines and trailing spaces can change the result. Review your approach separately for any required algorithm or class design.</p>
+</main>
+<script type="application/json" id="cases">{"errors":[{"input":"ERROR web down\nINFO db ERROR\nERROR api late\nERROR web late","output":"api\nweb"},{"input":"INFO web OK","output":"NONE"},{"input":"ERRORS api late","output":"NONE"},{"input":"ERROR z a\nERROR a b","output":"a\nz"},{"input":"WARN a ERROR\nERROR a ok","output":"a"}],"quotas":[{"input":"user,used,limit\nsam,6,3\nana,1,1\nsam,1,2","output":"sam 2"},{"input":"user,used,limit","output":"NONE"},{"input":"user,used,limit\nz,9,7\na,2,1","output":"a 1\nz 2"},{"input":"user,used,limit\nx,0,4\nx,4,0","output":"NONE"},{"input":"user,used,limit\nb,10,2","output":"b 8"}],"config":[{"input":"# demo\n mode = fast # first\nx=1","output":"mode=fast\nx=1"},{"input":"  # off","output":"EMPTY"},{"input":"a=1\na = 2","output":"a=1\na=2"},{"input":"  \n _k  = a_b  ","output":"_k=a_b"},{"input":"a=x#ok","output":"a=x"}],"paths":[{"input":"bin/test_x.sh\nbin/test_x.sh\ntest_y.sh\ntest_a.sh.bak","output":"2"},{"input":"test_.sh","output":"0"},{"input":"test_axsh\nmytest_a.sh","output":"0"},{"input":"a/test_1.sh\nb/test_1.sh","output":"2"},{"input":"test_abc.sh/file\ntest_A_4.sh","output":"1"}],"retries":[{"input":"OK\nFAIL\nFAIL\nOK\nFAIL","output":"2 2"},{"input":"OK","output":"0 0"},{"input":"FAIL","output":"1 1"},{"input":"FAIL\nOK\nFAIL","output":"1 1"},{"input":"FAIL\nOK\nFAIL\nFAIL","output":"2 3"}],"top":[{"input":"red 12\nblue 9\nblue 3","output":"12 blue"},{"input":"x 0","output":"0 x"},{"input":"z 9\na 10","output":"10 a"},{"input":"zz 1\nz 1","output":"1 z"},{"input":"b 8\na 2\na 7","output":"9 a"}]}</script>
+</body>
+</html>

@@ -38,10 +38,10 @@ ${coverage}<h2>Syllabus and key concepts</h2>${rows.join("")}
   ]);
 }
 function oppe(html, bank) {
-  const body = `<p>Practise reading input, choosing a data structure and printing exactly the output a Python judge expects. This collection contains ${bank.length} original exercises. They are separate from the dated papers in the <a href="/pdsa/et/study/">PDSA End Term guide</a>.</p>
+  const body = `<p>Practise reading input, choosing a data structure and printing exactly the output a Python judge expects. Choose a subject above for six coding problems with worked examples and tests. The PDSA starter workspace below contains ${bank.length} additional original exercises. They are separate from the dated papers in the <a href="/pdsa/et/study/">PDSA End Term guide</a>.</p>
 <h2>Topics and sample tasks</h2>${bank.slice(0, 6).map(q => `<h3>${esc(q.topic)} · ${esc(q.title)}</h3><p>${esc(q.statement)}</p><p>Input — ${esc(q.input_format)}</p><p>Output — ${esc(q.output_format)}</p>`).join("")}
 <h2>Before running your code</h2><p>Trace one small example by hand. For a bracket stack, write the stack after each character and stop on the first mismatched closing bracket. For a search, track which candidates remain after each comparison. For a graph traversal, mark each vertex when you first discover it and check whether the starting vertex counts toward the result.</p>`;
-  return inject(html, /(<main [^>]*id="app"[^>]*>)[\s\S]*?(<\/main>)/, "/oppe/", "IITM BS PDSA OPPE practice in Python", body, [
+  return inject(html, /(<main [^>]*id="app"[^>]*>)[\s\S]*?(<\/main>)/, "/oppe/", "IITM BS OPPE practice", body, [
     ["Are these previous exam papers?", "These are original coding drills. Use them to practise the input and output format, test edge cases and compare algorithms before attempting a timed exercise."],
     ["What should I check when a sample fails?", "Compare the expected output line by line. Remove prompts and debugging messages, check whether indices start at zero or one, and try the smallest valid input."]
   ]);

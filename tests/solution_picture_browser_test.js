@@ -43,21 +43,32 @@ const keep = async (c, name) => { if (SHOTS) { fs.mkdirSync(SHOTS, { recursive: 
 const motion = (c, dark, less) => c.send("Emulation.setEmulatedMedia", { features: [{ name: "prefers-color-scheme", value: dark ? "dark" : "light" }, { name: "prefers-reduced-motion", value: less ? "reduce" : "no-preference" }] });
 const view = async (c, w, dark, less = true) => { await c.size(w, w < 700 ? 740 : 860); await c.dark(dark); await motion(c, dark, less); };
 const card = async (c, dir, uid) => {
-  const page = "/" + dir + "/", hash = "#pyq/" + uid;
-  if (await c.run(`location.pathname===${JSON.stringify(page)}`)) await c.run(`location.hash=${JSON.stringify(hash)}`); else await c.goto(page + hash);
+  const page = "/" + dir + "/", hash = "#pyq/" + uid, here = await c.run("[location.pathname,decodeURIComponent(location.hash)]");
+  if (here[0] !== page) await c.goto(page + hash);
+  else {
+    if (here[1] === hash) { await c.hash("#home"); await c.until("!document.querySelector('.nh-q')"); }   /* the same question again starts closed */
+    await c.hash(hash);
+  }
   await c.until(`document.querySelector('.nh-q')?.dataset.uid===${JSON.stringify(uid)}&&!document.querySelector('#nh-main[aria-busy]')`);
 };
 const LOOKS = [[1280, false], [360, true], [360, false], [1280, true]], TWO = n => [LOOKS[n % 2], LOOKS[2 + n % 2]];   /* TWO: both sizes, both themes, over two questions in every combination */
 
 async function own(c) {
   for (const { dir, items, qs } of topics) {
-    const list = qs.filter(q => items[q.id]);
-    ok(list.length === Object.keys(items).length, dir + ": every picture has its question");
-    for (const [n, q] of list.entries()) if (mine()) for (const [w, dark] of TWO(n)) {
-      const { at, n: states } = items[q.id], tag = `${dir} question ${n + 1} (${items[q.id].kind}) at ${w}${dark ? " dark" : ""}`;
-      await c.goto("/" + dir + "/#pyq/" + q.uid, "document.querySelector('.nh-q')");
-      await view(c, w, dark);
-      same(c.network().urls.filter(u => /viz/.test(u)), [], tag + ": nothing is fetched before the solution opens");
+    const all = qs.filter(q => items[q.id]), list = [...all.entries()].filter(mine);
+    ok(all.length === Object.keys(items).length, dir + ": every picture has its question");
+    if (!list.length) continue;
+    /* one load for a topic. Every question is looked at first with its solution closed: none of them may fetch a picture */
+    await c.goto("/" + dir + "/", "document.querySelector('#nh-main:not([aria-busy])')");
+    for (const [n, q] of list) {
+      await card(c, dir, q.uid);
+      same(c.network().urls.filter(u => /viz/.test(u)), [], `${dir} question ${n + 1}: nothing is fetched before the solution opens`);
+    }
+    await c.idle(250);
+    same(c.network().urls.filter(u => /viz/.test(u)), [], dir + ": nothing is fetched before a solution opens");
+    for (const look of LOOKS) for (const [n, q] of list) if (TWO(n).includes(look)) {
+      const [w, dark] = look, { at, n: states } = items[q.id], tag = `${dir} question ${n + 1} (${items[q.id].kind}) at ${w}${dark ? " dark" : ""}`;
+      await card(c, dir, q.uid); await view(c, w, dark);
       ok(await c.run(OPEN), tag + ": the solution opens");
       if (!await c.until("document.querySelector('.nh-solx-own [data-i]')", 6000).catch(() => false)) { ok(false, tag + ": no picture"); continue; }
       await c.until("document.querySelector('.nh-step.nh-at')");
@@ -65,6 +76,7 @@ async function own(c) {
         if (k) ok(await c.run(click(".nh-q [data-act=step]")), tag + ": a button for step " + (k + 1));
         same(await c.run(NOW), { i: at[k], at: k, many: 1, open: k + 1 }, tag + " after step " + (k + 1));
         same(await c.run(DRAWN), [], tag + " state " + at[k]);
+        ok(await c.run(WIDE) <= 0, tag + " state " + at[k] + ": sideways scroll");
       }
       ok(at[at.length - 1] === states - 1 && !await c.run("!!document.querySelector('.nh-q [data-act=step]')"), tag + ": the working ends where the picture ends");
       /* every state, moved from the picture: the working follows, back and forward */
@@ -83,7 +95,7 @@ async function own(c) {
   if (SHARE > 1) return;
   /* the same card where most students meet it: in the topic's list, which fetches no video code */
   for (const t of topics) {
-    await c.goto(`/${t.dir}/#topic/${t.topic}/pyqs`, "document.querySelector('.nh-q .nh-opt, .nh-q input')");
+    await c.goto(`/${t.dir}/#topic/${t.topic}/pyqs`, "document.querySelector('.nh-q .nh-opt, .nh-q input')"); await c.idle(250);
     ok(!c.network().urls.some(u => /\/videos\./.test(u) || /viz/.test(u)), t.topic + ": the list loads neither videos nor pictures");
     same(c.errors.splice(0), [], t.topic + ": list console");
   }
@@ -148,26 +160,33 @@ const inProse = q => {
 };
 /* every solution without a picture, in the topics where others have one */
 async function besideAll(c) {
-  const list = topics.flatMap(t => t.qs.filter(q => q.sol && !q.viz && q.uid && (q.sol.steps || []).length).map(q => ({ dir: t.dir, uid: q.uid, lit: (q.sol.stepUses || []).some(u => u && u.length) && !q.sol.visual && !q.sol.figure, prose: inProse(q) })));
-  for (const [n, x] of list.entries()) if (mine()) for (const [w, dark] of FAST ? TWO(n) : LOOKS) {
-    const tag = `beside ${n + 1} at ${w}${dark ? " dark" : ""}`;
-    await c.goto(`/${x.dir}/#pyq/${x.uid}`, "document.querySelector('.nh-q')"); await view(c, w, dark);
+  const list = topics.flatMap(t => t.qs.filter(q => q.sol && !q.viz && q.uid && (q.sol.steps || []).length).map(q => ({ dir: t.dir, topic: t.topic, uid: q.uid, lit: (q.sol.stepUses || []).some(u => u && u.length) && !q.sol.visual && !q.sol.figure, prose: inProse(q) })));
+  const ours = [...list.entries()].filter(mine);
+  for (const dir of new Set(ours.map(([, x]) => x.dir))) for (const look of LOOKS) for (const [n, x] of ours) if (x.dir === dir && (!FAST || TWO(n).includes(look))) {
+    const [w, dark] = look, tag = `beside ${n + 1} at ${w}${dark ? " dark" : ""}`;
+    await card(c, dir, x.uid); await view(c, w, dark);
     await c.run(OPEN);
-    await c.run(click(".nh-q [data-act=step]"));
+    await c.run(click(".nh-q [data-act=step]")); await c.calm();
     if (await c.run("!!document.querySelector('.nh-solx')")) await c.run("document.querySelector('.nh-solx').scrollIntoView({block:'start',behavior:'instant'})");
     if (x.lit) {
       const s = await c.run(SIDE), one = s.exact || !s.marks;   /* a picture computed from the question has that side, and so has nothing when no word can be lit */
       ok((one ? !s.ask : s.ask && s.step === 1) && s.wide <= 0, tag + ": " + JSON.stringify(s));
       ok(s.marks > 0 || !x.prose, tag + ": words in plain text are not marked");
     }
-    await sleep(150); await keep(c, `beside-${n + 1}-${w}${dark ? "-dark" : "-light"}`);
+    if (SHOTS) await sleep(150);
+    /* a picture computed from the question: no state of it may push the page sideways */
+    const pushed = await c.run(`(()=>{const r=document.querySelector('.nh-solx input[type=range]'),out=[];if(!r)return ${WIDE}>0?[["still",${WIDE}]]:[];const was=r.value;for(let v=+r.min;v<=+r.max;v++){r.value=v;r.dispatchEvent(new Event('input',{bubbles:true}));if(${WIDE}>0)out.push([v,${WIDE}])}r.value=was;r.dispatchEvent(new Event('input',{bubbles:true}));return out})()`);
+    same(pushed, [], tag + " " + x.dir + "/" + x.topic + ": sideways scroll in state");
+    await keep(c, `beside-${n + 1}-${w}${dark ? "-dark" : "-light"}`);
     if (await c.run(click("[data-act=smaller]"))) {
       await c.until("document.querySelector('.nh-smaller [data-visual=lent] > *')");
       ok(await c.run("document.querySelector('.nh-smaller').innerText.includes('a different example')&&document.querySelector('[data-act=smaller]').getAttribute('aria-expanded')==='true'"), tag + ": the smaller example says what it is");
-      await sleep(200); await c.run("document.querySelector('.nh-smaller').scrollIntoView({block:'start',behavior:'instant'})"); await keep(c, `smaller-${n + 1}-${w}${dark ? "-dark" : "-light"}`);
+      if (SHOTS) await sleep(200);
+      await c.run("document.querySelector('.nh-smaller').scrollIntoView({block:'start',behavior:'instant'})"); await keep(c, `smaller-${n + 1}-${w}${dark ? "-dark" : "-light"}`);
     }
     same(c.errors.splice(0), [], tag + ": console");
   }
+  await c.idle(250); same(c.errors.splice(0), [], "beside: console after the last question");
 }
 /* every subject, as it ships: one question with words to light and one without, of every topic */
 async function sweep(c) {

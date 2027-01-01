@@ -1,14 +1,15 @@
 /* What a student meets first, on the finished build, in headless Chrome (about 20 seconds):
- *  - dark mode: no console error and no failed file on the hub, an exam page, two older subjects and a study page
+ *  - dark mode: no console error and no failed file on the hub, an exam page, two older subjects, a study page and one of each kind of static page
  *  - 360x740: the first question of a topic shows its stem and its first option without scrolling, fixed bars take 64px at most,
  *    and nothing scrolls sideways
  *  - 700 to 1440 wide: an exam's top bar stays inside the window, with a scrollbar and the longest labels, at the default and largest text
- *  - an exam page and a question page stay within their number of requests and decoded size
+ *  - an exam page and a question page stay within their number of requests and decoded size, and every other exam home within that size
  * Usage: npm run gate (leaves dist/), then node tests/design_browser_check.js [folder] */
 "use strict";
-const path = require("node:path"), { open, sleep } = require("./chrome.js"), catalog = require("../tools/lib/catalog.js");
+const path = require("node:path"), { open } = require("./chrome.js"), catalog = require("../tools/lib/catalog.js");
 const ROOT = path.resolve(process.argv[2] || path.join(__dirname, "../dist"));
-const PAGES = ["/", "/mlf/et/", "/pdsa/", "/java/", "/mlf/et/study/"], QUESTIONS = "/mlf/et/#topic/et-eigen/pyqs";
+const PAGES = ["/", "/mlf/et/", "/pdsa/", "/java/", "/mlf/et/study/"], QUESTIONS = "/mlf/et/#topic/et-eigen/pyqs",
+  STATIC = ["/tools/", "/cheatsheets/", "/mlf/formula-sheet/", "/important-topics/", "/mlf/important-topics/", "/oppe/python/", "/oppe/java/"];
 const LIMITS = { "/mlf/et/": [20, 1000], [QUESTIONS]: [40, 1300] };   /* requests, KB decoded */
 const problems = [];
 let checks = 0;
@@ -33,11 +34,11 @@ const PAST = `(()=>{const t=document.querySelector('.nh-top');return Math.round(
     await c.dark(true);
     for (const [width, height] of [[1280, 800], [360, 740]]) {
       await c.size(width, height);
-      for (const page of PAGES.concat(QUESTIONS)) {
+      for (const page of PAGES.concat(STATIC, QUESTIONS)) {
         const at = page + " at " + width;
         c.errors.length = 0;
         await c.goto(page, page.startsWith(QUESTIONS) ? "document.querySelector('.nh-opt')" : undefined);
-        await sleep(300);
+        await c.idle(300);
         const net = c.network(), kb = net.decoded / 1024, look = await c.run(`({ wide: document.documentElement.scrollWidth - document.documentElement.clientWidth, paper: (() => { const x = document.createElement('canvas').getContext('2d'); x.fillStyle = getComputedStyle(document.body).backgroundColor; x.fillRect(0, 0, 1, 1); return [...x.getImageData(0, 0, 1, 1).data]; })() })`);
         ok(!c.errors.length, at + ": " + c.errors.slice(0, 3).join(" | "));
         ok(look.wide <= 0, at + ": scrolls sideways by " + look.wide);
@@ -55,6 +56,18 @@ const PAST = `(()=>{const t=document.querySelector('.nh-top');return Math.round(
         console.log(at + ": " + line);
       }
     }
+    let heaviest = [0, ""];
+    for (const width of [360, 1280]) {   /* a wide screen shows more, and may need one font more */
+      await c.size(width, 800);
+      for (const e of catalog.exams.filter(e => e.engine === "v1" && e.status === "ready")) {
+        await c.goto("/" + e.dir + "/");
+        await c.idle(300);
+        const kb = c.network().decoded / 1024;
+        ok(kb < LIMITS["/mlf/et/"][1], "/" + e.dir + "/ at " + width + ": " + kb.toFixed(1) + " KB");
+        if (kb > heaviest[0]) heaviest = [kb, e.dir];
+      }
+    }
+    console.log("heaviest exam home: /" + heaviest[1] + "/ " + heaviest[0].toFixed(1) + " KB");
     await c.size(1280, 800);
     await c.goto("/" + NAMED.dir + "/", "document.querySelector('.nh-top [data-r=cta]')");
     await c.run(CROWD);

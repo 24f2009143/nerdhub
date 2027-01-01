@@ -39,7 +39,7 @@ function rules(m, roster = routes(), day = today(), review = load("review")) {
   for (const e of roster) {
     const route = map[e.id];
     if (!route || route.adapter !== e.adapter) { errors.push(e.id + ": adapter missing or wrong"); continue; }
-    const v1 = e.adapter.startsWith("v1"), written = e.adapter !== "oppe";
+    const v1 = e.adapter.startsWith("v1"), written = !["oppe", "arena"].includes(e.adapter);
     for (const target of ["public", "hybrid"]) {
       const cells = route[target];
       if (!same(cells, registry)) { errors.push(e.id + "/" + target + ": decision keys differ"); continue; }

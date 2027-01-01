@@ -26,7 +26,7 @@
 .nh-art .f3 { fill: color-mix(in srgb, var(--nh-hue-6) 30%, var(--g)); }
 .nh-art .f4 { fill: color-mix(in srgb, var(--nh-hue-7) 30%, var(--g)); }
 .nh-art .s { fill: var(--a); }
-.nh-art .t { fill: var(--nh-ink-2); stroke: none; font-family: var(--nh-font-mono); font-weight: 600; }
+.nh-art .t { fill: var(--nh-ink-2); stroke: none; font-family: var(--nh-font-label); font-weight: 600; }
 .nh-art .t.k { fill: var(--a); }
 .nh-art .t.g { fill: var(--g); }
 .nh-art .m { transition: transform .3s var(--nh-ease); }
@@ -40,7 +40,7 @@ html:root .nh-tc:hover { box-shadow: var(--nh-lift); transform: translateY(-3px)
 html:root .nh-tc[data-soon] { opacity: .7; }
 .nh-tc-top { --g: color-mix(in srgb, var(--tc) 6%, var(--nh-card)); position: relative; display: grid; place-items: center; min-height: 64px; padding: 14px 12px 12px; border-top: 2px solid var(--tc); border-bottom: 1px solid color-mix(in srgb, var(--tc) 20%, var(--nh-line)); background-color: var(--g); background-image: var(--nh-dots); background-size: 14px 14px; background-position: 7px 6px; }
 .nh-tc-top .nh-art { --g: inherit; width: 100%; max-width: 380px; }
-.nh-tc-n { position: absolute; top: 10px; left: 10px; z-index: 1; display: grid; place-items: center; min-width: 28px; height: 28px; padding: 0 7px; border-radius: 7px; background: var(--tc); color: var(--nh-canvas); font: 700 var(--nh-t2)/1 var(--nh-font-mono); }
+.nh-tc-n { position: absolute; top: 10px; left: 10px; z-index: 1; display: grid; place-items: center; min-width: 28px; height: 28px; padding: 0 7px; border-radius: 7px; background: var(--tc); color: var(--nh-canvas); font: 700 var(--nh-t2)/1 var(--nh-font-label); }
 .nh-tc-s { position: absolute; top: 10px; right: 8px; z-index: 1; display: flex; align-items: center; gap: 5px; min-height: 24px; padding: 0 6px; border-radius: 6px; background: var(--g); color: var(--nh-ink-2); font: 550 var(--nh-t1)/1 var(--nh-font-ui); }
 .nh-tc-ok { width: 13px; height: 13px; color: var(--tc); }
 html:root .nh-tc:hover .nh-art .m { transform: translateY(-2.5px); }
@@ -111,7 +111,7 @@ html:root .nh-ll-k { max-width: none; margin: 10px 0 24px; color: var(--nh-muted
 
 /* the front page of a subject or an exam: what it is and the one next step on the left, its scene on the right */
 .nh-cover { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); gap: 12px 40px; align-items: center; margin: 8px 0 26px; }
-html:root .nh-cover-t > p.nh-kick { display: flex; align-items: center; gap: 12px; max-width: none; margin: 0 0 14px; color: var(--nh-ink-2); font: 500 .8rem/1.5 var(--nh-font-mono); letter-spacing: 0; }
+html:root .nh-cover-t > p.nh-kick { display: flex; align-items: center; gap: 12px; max-width: none; margin: 0 0 14px; color: var(--nh-ink-2); font: 500 .8rem/1.5 var(--nh-font-label); letter-spacing: 0; }
 .nh-slash { flex: none; width: 30px; height: 12px; fill: none; stroke: var(--nh-accent); stroke-width: 2.4; }
 html:root .nh-cover .nh-cover-t h1 { max-width: 14ch; margin: 0; padding: 0; color: var(--nh-ink); font: 500 clamp(2rem, 1.2rem + 2.3vw, 3rem)/1.08 var(--nh-font-ui) !important; letter-spacing: -.042em !important; text-wrap: balance; }
 .nh-stroke { display: block; width: min(260px, 70%); height: 9px; margin: 8px 0 14px; fill: none; stroke: var(--nh-accent); stroke-width: 1.7; stroke-linecap: round; }
@@ -128,7 +128,7 @@ html:root .nh-go a:active { transform: translateY(1px); }
 html:root .nh-scene { min-width: 0; margin: 0; padding: 0; border: 0; background: none; box-shadow: none; }
 html:root .nh-scene .nh-art { --g: var(--nh-canvas); --a: var(--nh-accent); max-height: 340px; border: 0; border-radius: 0; background: none; }
 html:root .nh-scene figcaption { max-width: 48ch; margin: 6px 0 0 auto; padding: 0; color: var(--nh-muted); font: 400 .8rem/1.45 var(--nh-font-ui); text-align: right; text-wrap: balance; }
-.nh-scene figcaption i { color: var(--nh-ink-2); font-family: var(--nh-font-mono); font-style: normal; }   /* no italic here: it would fetch a whole typeface for one word */
+.nh-scene figcaption i { color: var(--nh-ink-2); font-family: var(--nh-font-label); font-style: normal; }   /* no italic here: it would fetch a whole typeface for one word */
 /* the button on the page is the one to press, so its twin in the bar goes quiet here */
 html:root body:has(.nh-go a) :is(.topbar .tb-cont, .mtop .cont, #top .hcont, .nh-top > .nh-cta) { background: none; color: var(--nh-ink); box-shadow: inset 0 0 0 1px var(--nh-line-2); --nh-shadow: inset 0 0 0 1px var(--nh-line-2); }
 @media (max-width: 860px) {
@@ -189,7 +189,7 @@ html:root .nh-exams a[aria-current] { background: var(--nh-on); color: var(--nh-
 html:root .nh-scale { display: flex; margin: 22px 0 8px; padding: 0; border-right: 1px solid var(--nh-line-2); }
 html:root .nh-scale > span { position: relative; display: block; flex: 1 1 0; min-width: 2px; height: 34px; margin: 0; padding: 0; border: 0; border-bottom: 1px solid var(--nh-line-2); border-left: 1px solid var(--nh-line-2); font-family: var(--nh-font-ui); }   /* else an empty cell alone fetches the reading font */
 .nh-scale > span::before { content: ""; position: absolute; bottom: 0; left: 0; width: var(--lit, 0%); height: 5px; background: var(--tc); }
-html:root .nh-scale b { position: absolute; top: -3px; left: 7px; color: var(--nh-ink-2); font: 600 .75rem/1.2 var(--nh-font-mono); }
+html:root .nh-scale b { position: absolute; top: -3px; left: 7px; color: var(--nh-ink-2); font: 600 .75rem/1.2 var(--nh-font-label); }
 html:root .nh-scale > [data-top] b { color: var(--tc); }
 html:root .page p.nh-scale-cap, html:root p.nh-scale-cap { max-width: none; margin: 0 0 18px; color: var(--nh-muted); font: 400 .75rem/1.55 var(--nh-font-ui); }
 

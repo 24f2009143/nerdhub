@@ -145,7 +145,7 @@ test("auto mode with no packs env vars falls back cleanly to Standalone OSS buil
     assert.ok(!fs.existsSync(path.join(out, "firestore.rules")));
     assert.ok(!fs.existsSync(path.join(out, "package.json")));
     const shipped = fs.readdirSync(path.join(out, "tools"), { recursive: true }).filter(f => fs.statSync(path.join(out, "tools", f)).isFile()).map(f => "tools/" + f);
-    assert.deepEqual(shipped.sort(), calculatorPaths.filter(p => p.startsWith("tools/")).map(p => p + "index.html").sort(), "only the calculators are published from tools/");
+    assert.deepEqual(shipped.sort(), ["tools/", ...calculatorPaths.filter(p => p.startsWith("tools/"))].map(p => p + "index.html").sort(), "only the calculators and their list are published from tools/");
   } finally {
     fs.rmSync(out, { recursive: true, force: true });
   }

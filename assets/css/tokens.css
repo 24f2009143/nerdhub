@@ -109,6 +109,8 @@
   --nh-font-read: "Source Serif 4", Charter, "Iowan Old Style", Georgia, serif;
   --nh-font-ui: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
   --nh-font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  /* numbers and short labels on a cover: the device's own, so a course opens without a 40 KB typeface for a few digits */
+  --nh-font-label: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   --nh-size: 18px; --nh-leading: 1.65; --nh-measure: 66ch; --nh-math: 1.08em; --nh-wash: 12%;
   --nh-radius: 12px; --nh-radius-sm: 8px;
   --nh-ease: cubic-bezier(.2, .7, .2, 1);

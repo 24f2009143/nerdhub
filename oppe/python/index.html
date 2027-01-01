@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<script src="/shared/theme-boot.js"></script>
+<title>IITM BS Python OPPE Practice | 6 coding problems · nerdhub</title>
+<link rel="canonical" href="https://nerdhub.tech/oppe/python/">
+<meta name="description" content="Practise CSV files, dictionaries, strings and matrices with six original IITM BS Python OPPE problems, worked examples, test cases and reference solutions. Free, no login.">
+<meta property="og:title" content="IITM BS Python OPPE Practice">
+<meta property="og:description" content="Practise CSV files, dictionaries, strings and matrices with six original IITM BS Python OPPE problems, worked examples, test cases and reference solutions. Free, no login.">
+<meta property="og:url" content="https://nerdhub.tech/oppe/python/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://nerdhub.tech/assets/og/nerdhub-v2.png">
+<link rel="icon" href="/assets/favicon.svg">
+<link rel="stylesheet" href="/oppe/style.css">
+<link rel="stylesheet" href="/oppe/arena.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"IITM BS Python OPPE Practice","description":"Practise CSV files, dictionaries, strings and matrices with six original IITM BS Python OPPE problems, worked examples, test cases and reference solutions. Free, no login.","url":"https://nerdhub.tech/oppe/python/","inLanguage":"en","learningResourceType":"Practice problems","isAccessibleForFree":true,"teaches":"CSV files, dictionaries, strings and matrices"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Are these official Python OPPE questions?","acceptedAnswer":{"@type":"Answer","text":"These are original, unofficial practice problems. The Python End Term bank linked above contains past questions for separate revision."}},{"@type":"Question","name":"How do I check my solution without signing in?","acceptedAnswer":{"@type":"Answer","text":"Run the public examples first, then submit against all five cases. Python runs locally in an isolated worker. The first run downloads about 14 MB. Use Stop to interrupt a loop."}},{"@type":"Question","name":"What counts as a correct output?","acceptedAnswer":{"@type":"Answer","text":"Print only the requested values. The checker accepts one final newline. Extra prompts, blank lines and trailing spaces can change the result. Review your approach separately for any required algorithm or class design."}}]}]}</script>
+<script type="module" src="/oppe/arena.js"></script>
+</head>
+<body data-track="python">
+<header><div class="wrap row"><a class="brand" href="/">nerdhub</a><a href="/oppe/">OPPE</a>
+<button id="theme" aria-label="Change colour theme">◐</button></div></header>
+<main class="wrap">
+<nav class="tracks" aria-label="OPPE subjects"><a href="/oppe/python/" aria-current="page">Python</a><a href="/oppe/pdsa/">PDSA</a><a href="/oppe/java/">Java</a><a href="/oppe/sc/">System Commands</a></nav>
+<p class="kicker">6 original problems · 30 checks</p>
+<h1>IITM BS Python OPPE Practice</h1>
+<p>CSV files, dictionaries, strings and matrices. Free practice without signing in. Drafts stay in this browser when storage is available.</p>
+<ol><li><a href="#refunds">Reconcile a CSV file</a></li><li><a href="#blocks">Close the last paragraph</a></li><li><a href="#windows">Earliest clean scan</a></li><li><a href="#rank">Rank the best attempts</a></li><li><a href="#spiral">Read the border once</a></li><li><a href="#pairs">Count matching receipts</a></li></ol>
+<p><a href="/python/et/">Python End Term PYQs</a> · <a href="/python/et/study/">Worked paper guide</a></p>
+<h2>How to practise</h2>
+<p>Start by identifying what ends the input. A CSV reader understands quoted fields, while a text file may use a blank line as a separator. Decide whether to keep every row or just a running total. For a sequence, mark which positions have already contributed before processing the next element.</p>
+<p>Use Python 3 and the standard library. Read file contents from standard input. Files contain at most 10,000 lines and sequences at most 10,000 elements. Use positive matrix dimensions with at most 10,000 entries. Desk names occupy one line. Use standard input and output. Each input ends with a newline. Unless specified, fields are separated by single spaces, IDs are short alphanumeric tokens and integers have no leading zeros.</p>
+<p>Run the public examples first, then submit against all five cases. Python runs locally in an isolated worker. The first run downloads about 14 MB. Use Stop to interrupt a loop.</p>
+<noscript>Enable JavaScript for the editor. All problems, examples and solutions are available below.</noscript>
+<article id="refunds">
+<span class="kicker">01 / 06</span>
+<h2>Reconcile a CSV file</h2>
+<p>Read a CSV file from standard input. Skip the header desk,delta. A desk name can contain spaces and quoted commas. Sum signed changes per desk and print only negative balances as name:balance in order of first appearance. Print CLEAR if none remain.</p>
+<div class="samples"><div><b>Input 1</b><pre>desk,delta
+&quot;North, A&quot;,4
+East,3
+&quot;North, A&quot;,-7</pre><b>Expected output</b><pre>North, A:-3</pre></div><div><b>Input 2</b><pre>desk,delta
+x,-1
+x,1</pre><b>Expected output</b><pre>CLEAR</pre></div></div>
+<p><b>Trace the first sample.</b> North, A is one field. Its two changes give 4 − 7 = −3. East has a positive balance, so only the first desk appears.</p>
+<div class="practice" hidden>
+<label>Your solution<textarea rows="9" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea></label>
+<pre role="status"></pre>
+<button data-count="2">Run samples</button>
+<button class="primary" data-count="5">Submit all 5</button>
+<button class="stop" hidden>Stop</button>
+</div>
+<details><summary>Common OPPE trap</summary><p>Splitting on commas shifts the amount column when a name contains a comma.</p></details>
+<details><summary>Reference solution and complexity</summary>
+<pre><code>import sys, csv
+rows = csv.reader(sys.stdin)
+next(rows)
+balances = {}
+for name, delta in rows:
+    balances[name] = balances.get(name, 0) + int(delta)
+print(&quot;\n&quot;.join(f&quot;{k}:{v}&quot; for k,v in balances.items() if v &lt; 0) or &quot;CLEAR&quot;)</code></pre><p>Linear in file size, storing one balance per desk.</p></details>
+</article>
+<article id="blocks">
+<span class="kicker">02 / 06</span>
+<h2>Close the last paragraph</h2>
+<p>Read a text file until EOF. One or more blank lines separate paragraphs. Treat whitespace-only lines as blank. Print the one-based paragraph number and word count of the longest paragraph. Count whitespace-separated words and prefer the earlier tie. Print 0 0 for no words.</p>
+<div class="samples"><div><b>Input 1</b><pre>one two
+three
+
+four five</pre><b>Expected output</b><pre>1 3</pre></div><div><b>Input 2</b><pre>a
+
+b c</pre><b>Expected output</b><pre>2 2</pre></div></div>
+<p><b>Trace the first sample.</b> The first two lines belong together and contribute three words. The second paragraph contributes two. No trailing separator is required.</p>
+<div class="practice" hidden>
+<label>Your solution<textarea rows="9" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea></label>
+<pre role="status"></pre>
+<button data-count="2">Run samples</button>
+<button class="primary" data-count="5">Submit all 5</button>
+<button class="stop" hidden>Stop</button>
+</div>
+<details><summary>Common OPPE trap</summary><p>A final paragraph can end directly at EOF.</p></details>
+<details><summary>Reference solution and complexity</summary>
+<pre><code>import sys
+from itertools import chain
+best = index = count = winner = 0
+for line in chain(sys.stdin, [&quot;&quot;]):
+    words = line.split()
+    if words:
+        count += len(words)
+    elif count:
+        index += 1
+        if count &gt; best:
+            best, winner = count, index
+        count = 0
+print(winner, best)</code></pre><p>Linear time in characters and space for one line.</p></details>
+</article>
+<article id="windows">
+<span class="kicker">03 / 06</span>
+<h2>Earliest clean scan</h2>
+<p>Line one gives a positive width k. Line two contains a nonempty lowercase string. Find the first window of k consecutive characters with no repetition. Print its zero-based start or -1 if there is no such window.</p>
+<div class="samples"><div><b>Input 1</b><pre>3
+abbca</pre><b>Expected output</b><pre>2</pre></div><div><b>Input 2</b><pre>2
+aa</pre><b>Expected output</b><pre>-1</pre></div></div>
+<p><b>Trace the first sample.</b> The prefix abb repeats b. So does bbc. The next window bca contains three different letters and begins at index two.</p>
+<div class="practice" hidden>
+<label>Your solution<textarea rows="9" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea></label>
+<pre role="status"></pre>
+<button data-count="2">Run samples</button>
+<button class="primary" data-count="5">Submit all 5</button>
+<button class="stop" hidden>Stop</button>
+</div>
+<details><summary>Common OPPE trap</summary><p>An old repeat outside the current suffix must never move the left boundary backwards.</p></details>
+<details><summary>Reference solution and complexity</summary>
+<pre><code>k = int(input())
+last = {}
+left = 0
+for i,c in enumerate(input()):
+    left = max(left, last.get(c,-1)+1)
+    last[c] = i
+    if i-left+1 == k:
+        print(left)
+        break
+else:
+    print(-1)</code></pre><p>O(n) time, O(26) index storage plus the input string.</p></details>
+</article>
+<article id="rank">
+<span class="kicker">04 / 06</span>
+<h2>Rank the best attempts</h2>
+<p>Each line until EOF gives a student ID and an integer mark. Retain each student’s best mark. Print ID and dense rank in decreasing order of best mark, breaking ties by ascending ID. Equal marks share a rank and the next distinct mark advances by one.</p>
+<div class="samples"><div><b>Input 1</b><pre>Raj 9
+Anu 3
+Dev 6
+Anu 9</pre><b>Expected output</b><pre>Anu 1
+Raj 1
+Dev 2</pre></div><div><b>Input 2</b><pre>x -2</pre><b>Expected output</b><pre>x 1</pre></div></div>
+<p><b>Trace the first sample.</b> Anu improves to nine and joins Raj at rank one. The third student receives rank two because only one distinct score is higher.</p>
+<div class="practice" hidden>
+<label>Your solution<textarea rows="9" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea></label>
+<pre role="status"></pre>
+<button data-count="2">Run samples</button>
+<button class="primary" data-count="5">Submit all 5</button>
+<button class="stop" hidden>Stop</button>
+</div>
+<details><summary>Common OPPE trap</summary><p>Sorting all attempts lets one ID occupy multiple ranks.</p></details>
+<details><summary>Reference solution and complexity</summary>
+<pre><code>import sys
+best = {}
+for line in sys.stdin:
+    key, value = line.split()
+    best[key] = max(int(value), best.get(key,int(value)))
+rank, prev = 0, None
+for key in sorted(best,key=lambda x:(-best[x],x)):
+    if best[key] != prev:
+        rank += 1
+        prev = best[key]
+    print(key,rank)</code></pre><p>O(n + u log u) expected time and O(u) space for u students.</p></details>
+</article>
+<article id="spiral">
+<span class="kicker">05 / 06</span>
+<h2>Read the border once</h2>
+<p>Read rows and columns on the first line, followed by that many rows of space-separated integers. Print the outer border clockwise starting at the top left and moving right. Visit each border position exactly once, even for a single column.</p>
+<div class="samples"><div><b>Input 1</b><pre>3 3
+1 2 3
+4 5 6
+7 8 9</pre><b>Expected output</b><pre>1 2 3 6 9 8 7 4</pre></div><div><b>Input 2</b><pre>1 2
+9 8</pre><b>Expected output</b><pre>9 8</pre></div></div>
+<p><b>Trace the first sample.</b> Read the top row, descend past six to nine, take eight and seven along the bottom, then climb to four. The centre five is skipped.</p>
+<div class="practice" hidden>
+<label>Your solution<textarea rows="9" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea></label>
+<pre role="status"></pre>
+<button data-count="2">Run samples</button>
+<button class="primary" data-count="5">Submit all 5</button>
+<button class="stop" hidden>Stop</button>
+</div>
+<details><summary>Common OPPE trap</summary><p>Corners belong to two sides but appear just once in the result.</p></details>
+<details><summary>Reference solution and complexity</summary>
+<pre><code>r,c = map(int,input().split())
+a = [input().split() for _ in range(r)]
+out = a[0][:]
+out.extend(row[-1] for row in a[1:])
+if r &gt; 1:
+    out.extend(a[-1][-2::-1] if c &gt; 1 else [])
+if c &gt; 1:
+    out.extend(row[0] for row in a[-2:0:-1])
+print(*out)</code></pre><p>O(rows × columns) time and storage for the matrix.</p></details>
+</article>
+<article id="pairs">
+<span class="kicker">06 / 06</span>
+<h2>Count matching receipts</h2>
+<p>Read a target integer, then one line of receipt amounts. Count unordered pairs of different positions whose values add to the target. Repeated values represent separate receipts. Print a single integer.</p>
+<div class="samples"><div><b>Input 1</b><pre>10
+3 7 7 3 5</pre><b>Expected output</b><pre>4</pre></div><div><b>Input 2</b><pre>6
+3 3 3</pre><b>Expected output</b><pre>3</pre></div></div>
+<p><b>Trace the first sample.</b> Each of the two threes pairs with either seven. The final five has no partner, giving four pairs in total.</p>
+<div class="practice" hidden>
+<label>Your solution<textarea rows="9" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea></label>
+<pre role="status"></pre>
+<button data-count="2">Run samples</button>
+<button class="primary" data-count="5">Submit all 5</button>
+<button class="stop" hidden>Stop</button>
+</div>
+<details><summary>Common OPPE trap</summary><p>Count earlier complements before inserting the current value or a receipt can pair with itself.</p></details>
+<details><summary>Reference solution and complexity</summary>
+<pre><code>target = int(input())
+seen = {}
+answer = 0
+for x in map(int,input().split()):
+    answer += seen.get(target-x,0)
+    seen[x] = seen.get(x,0)+1
+print(answer)</code></pre><p>O(n) expected time, O(u) counters and O(n) input storage.</p></details>
+</article>
+
+<h2>Frequently asked questions</h2>
+<h3>Are these official Python OPPE questions?</h3><p>These are original, unofficial practice problems. The Python End Term bank linked above contains past questions for separate revision.</p><h3>How do I check my solution without signing in?</h3><p>Run the public examples first, then submit against all five cases. Python runs locally in an isolated worker. The first run downloads about 14 MB. Use Stop to interrupt a loop.</p><h3>What counts as a correct output?</h3><p>Print only the requested values. The checker accepts one final newline. Extra prompts, blank lines and trailing spaces can change the result. Review your approach separately for any required algorithm or class design.</p>
+</main>
+<script type="application/json" id="cases">{"refunds":[{"input":"desk,delta\n\"North, A\",4\nEast,3\n\"North, A\",-7","output":"North, A:-3"},{"input":"desk,delta\nx,-1\nx,1","output":"CLEAR"},{"input":"desk,delta","output":"CLEAR"},{"input":"desk,delta\nz,1\na,-2\nz,-3","output":"z:-2\na:-2"},{"input":"desk,delta\n\"A \"\"B\"\"\",-5","output":"A \"B\":-5"}],"blocks":[{"input":"one two\nthree\n\nfour five","output":"1 3"},{"input":"a\n\nb c","output":"2 2"},{"input":"   ","output":"0 0"},{"input":"\na\n \n\nb","output":"1 1"},{"input":"a\tb\n c d","output":"1 4"}],"windows":[{"input":"3\nabbca","output":"2"},{"input":"2\naa","output":"-1"},{"input":"1\nz","output":"0"},{"input":"4\nabbaec","output":"2"},{"input":"5\nabc","output":"-1"}],"rank":[{"input":"Raj 9\nAnu 3\nDev 6\nAnu 9","output":"Anu 1\nRaj 1\nDev 2"},{"input":"x -2","output":"x 1"},{"input":"b 0\na 0","output":"a 1\nb 1"},{"input":"z 8\nz 2\na 7","output":"z 1\na 2"},{"input":"a -3\nb -2\nc -1","output":"c 1\nb 2\na 3"}],"spiral":[{"input":"3 3\n1 2 3\n4 5 6\n7 8 9","output":"1 2 3 6 9 8 7 4"},{"input":"1 2\n9 8","output":"9 8"},{"input":"3 1\n2\n3\n4","output":"2 3 4"},{"input":"1 1\n5","output":"5"},{"input":"2 3\n1 1 2\n3 4 5","output":"1 1 2 5 4 3"}],"pairs":[{"input":"10\n3 7 7 3 5","output":"4"},{"input":"6\n3 3 3","output":"3"},{"input":"0\n0","output":"0"},{"input":"-2\n-1 1 -3 -1","output":"2"},{"input":"4\n1 2 4","output":"0"}]}</script>
+</body>
+</html>

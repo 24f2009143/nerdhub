@@ -79,10 +79,10 @@ function readOppes(folder) {
   const list = (fs.existsSync(folder) ? fs.readdirSync(folder).sort() : []).filter(f => f.endsWith(".json")).map(file => {
     const id = file.slice(0, -5);
     const { short, title, detail } = JSON.parse(fs.readFileSync(path.join(folder, file), "utf8"));
-    if (!slug(id) || id === "pdsa" || ![short, title, detail].every(text)) throw Error(file + ": expected unique OPPE slug, short, title and detail");
+    if (!slug(id) || ![short, title, detail].every(text)) throw Error(file + ": expected unique OPPE slug, short, title and detail");
     return { id, short, title, detail, dir: "oppe/" + id };
   });
-  const codes = ["pdsa", ...list.map(e => e.short.trim().toLowerCase())];   /* the PDSA one is the page at /oppe/ */
+  const codes = list.map(e => e.short.trim().toLowerCase());
   if (new Set(codes).size !== codes.length) throw Error("Duplicate OPPE display name");
   return list;
 }

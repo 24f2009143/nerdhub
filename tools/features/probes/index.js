@@ -22,7 +22,8 @@ const surfaces = {
 const fileFor = name => name.startsWith("/") ? name.slice(1) : "engine/v1/" + (name === "boot" || name.startsWith("core/") ? "" : "surfaces/") + name + ".js";
 function routes(c = catalog) {
   return [...c.ready.map(e => ({ ...e, adapter: e.legacy ? "legacy" : e.pilot ? "v1-own" : "v1" })),
-    ...[{ id: "pdsa", dir: "oppe" }, ...c.oppes].map(e => ({ ...e, id: e.id + "-oppe", adapter: "oppe" }))];
+    { id: "pdsa-oppe", dir: "oppe", adapter: "oppe" },
+    ...c.oppes.map(e => ({ ...e, id: e.id + "-arena", adapter: "arena" }))];
 }
 function routerErrors(list = ROUTES, router = createRouter()) {
   const errors = [];
@@ -57,10 +58,27 @@ function coding(out, tree, e) {
       return v && lessons[q.pattern] && (key !== "video-window" || v.end > v.start);
     }), q => clips[q.pattern]);
 }
+/** a page of original problems at oppe/<subject>/: everything is in its HTML, and arena.js adds the editor and the checks */
+function arena(out, tree, e) {
+  const { flag, units } = out, page = tree.read(e.dir + "/index.html"), app = tree.read("oppe/arena.js");
+  const cases = JSON.parse(page.match(/<script type="application\/json" id="cases">([\s\S]*?)<\/script>/)[1]);
+  const problems = [...page.matchAll(/<article id="([^"]+)">([\s\S]*?)<\/article>/g)].map(m => ({ id: m[1], html: m[2] }));
+  const ready = page.includes('src="/oppe/arena.js"') && problems.length && problems.every(p => p.html.includes("<textarea"));
+  for (const k of ["entry", "signed-out", "editor"]) flag(k, ready, hash(app));
+  flag("resume", ready && app.includes('"nh:arena:v1:"') && app.includes("localStorage.setItem"), hash(app));
+  flag("theme", page.includes('id="theme"') && page.includes("/shared/theme-boot.js") && app.includes("nhTheme"), hash(app));
+  flag("hub", page.includes('href="/"') && page.includes('href="/oppe/"'));
+  flag("hub-search", tree.exists(fileFor(surfaces["hub-search"])));
+  flag("transfer", tree.read(fileFor(surfaces.transfer)).includes('"nh:arena:v1:"'));
+  units("samples", problems, p => cases[p.id]?.length === 5 && cases[p.id].every(c => typeof c.input === "string" && typeof c.output === "string") &&
+    p.html.includes("<b>Input 2</b>"), p => cases[p.id]);
+  for (const [key, label] of [["worked", "Reference solution"], ["solution-trap", "Common OPPE trap"]]) units(key, problems, p => p.html.includes("<summary>" + label), p => hash(p.html));
+}
 function observe(e, tree, ledger) {
   const target = tree.packs ? "hybrid" : "public", out = measure(e.id, target), { cells, flag } = out;
   let stats = {};
   if (e.adapter === "oppe") coding(out, tree, e);
+  else if (e.adapter === "arena") arena(out, tree, e);
   else {
     const page = tree.read(e.dir + "/index.html"), dashboard = tree.read("dashboard.js");
     const key = e.legacy ? e.dir : e.pilot ? e.subject : e.id;
@@ -83,7 +101,7 @@ function observe(e, tree, ledger) {
   }
   for (const k of Object.keys(names)) {
     if (!cells[k]) flag(k, false);
-    if (!tree.packs && e.adapter !== "oppe" && privateOnly.has(k)) {
+    if (!tree.packs && !["oppe", "arena"].includes(e.adapter) && privateOnly.has(k)) {
       if (cells[k].covered.length && !e.legacy && !surfaces[k]) cells[k].invalid.push("private coverage in public target");
       cells[k] = { ...cells[k], covered: [], visible: false, limited: false, artifacts: [] };
     }

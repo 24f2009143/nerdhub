@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IITM BS Java formula &amp; cheat sheet | Printable PDF</title>
+<meta name="description" content="Quick revision sheet for Programming Concepts using Java. Review Dynamic dispatch, Map updates and other End Term patterns. Print your last night notes or save a PDF.">
+<link rel="canonical" href="https://nerdhub.tech/java/formula-sheet/">
+<meta property="og:title" content="IITM BS Java formula &amp; cheat sheet | Printable PDF">
+<meta property="og:url" content="https://nerdhub.tech/java/formula-sheet/">
+<meta property="og:type" content="website">
+<script src="/shared/theme-boot.js"></script>
+<link rel="stylesheet" href="/assets/css/tokens.css">
+
+<link rel="stylesheet" href="/assets/sheets.css">
+<script defer src="/assets/sheets.js"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "LearningResource", "name": "IITM BS Java formula & cheat sheet | Printable PDF", "url": "https://nerdhub.tech/java/formula-sheet/", "about": "Programming Concepts using Java", "inLanguage": "en", "educationalLevel": "Undergraduate", "learningResourceType": "Cheat sheet", "isAccessibleForFree": true, "description": "Quick revision sheet for Programming Concepts using Java. Review Dynamic dispatch, Map updates and other End Term patterns. Print your last night notes or save a PDF."}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I save the Java sheet as a PDF?", "acceptedAnswer": {"@type": "Answer", "text": "Choose Print / Save as PDF, then select a PDF destination in the print dialog. You can also use your browser’s Print command."}}, {"@type": "Question", "name": "What should I check for Dynamic dispatch?", "acceptedAnswer": {"@type": "Answer", "text": "Compile against Base. An overridden instance method runs on the actual Child object. Fields and static methods follow the declared reference type."}}]}]}</script>
+</head><body>
+<header><a href="/">nerdhub</a><a href="/tools/">Tools</a><a href="/cheatsheets/">Cheat sheets</a><button id="mode" hidden>Light / dark</button></header>
+<main><div class="bar"><small>IITM BS · End Term</small><button hidden id="print">Print / Save as PDF</button></div>
+<h1>Java formula &amp; cheat sheet</h1>
+<p class="lead">Quick revision sheet for Programming Concepts using Java. Review Dynamic dispatch, Map updates and other End Term patterns. Print your last night notes or save a PDF.</p>
+<nav><a href="/java/et/">End Term PYQs</a><a href="/tools/grade/java/">Grade Calculator</a></nav><div class="grid">
+<article><h2><span class="num">01</span>Dynamic dispatch</h2><div class="rule"><code>Base x = new Child(); x.show();</code></div><p>Compile against Base. An overridden instance method runs on the actual Child object.</p><p class="warn"><strong>Watch for this.</strong> Fields and static methods follow the declared reference type.</p><a href="/java/et/#topic/jv-dispatch/pyqs">Practise · Dynamic dispatch →</a></article>
+<article><h2><span class="num">02</span>Map updates</h2><div class="rule"><code>map.put(&quot;a&quot;, 2);</code></div><p>An existing key gets a new value without increasing size.</p><p class="warn"><strong>Watch for this.</strong> HashMap iteration order is unspecified.</p><a href="/java/et/#topic/jv-collections/pyqs">Practise · Map updates →</a></article>
+<article><h2><span class="num">03</span>Upper bounds</h2><div class="rule"><code>List&lt;? extends Number&gt; xs</code></div><p>Read elements as Number. The actual list could contain only Integer objects.</p><p class="warn"><strong>Watch for this.</strong> Adding a Double is unsafe even though it is a Number.</p><a href="/java/et/#topic/jv-generics/pyqs">Practise · Upper bounds →</a></article>
+<article><h2><span class="num">04</span>Filter then count</h2><div class="rule"><code>xs.stream().filter(x -&gt; x &gt; 0).count()</code></div><p>With integers −1, 0, 2 the terminal count returns 1 as a long.</p><p class="warn"><strong>Watch for this.</strong> A consumed stream cannot be reused.</p><a href="/java/et/#topic/jv-streams/pyqs">Practise · Filter then count →</a></article>
+<article><h2><span class="num">05</span>Exception flow</h2><div class="rule"><code>try → matching catch → finally</code></div><p>Trace the thrown type to the first compatible handler. Finally normally runs even on return.</p><p class="warn"><strong>Watch for this.</strong> A broader catch first can make a later handler unreachable.</p><a href="/java/et/#topic/jv-exceptions/pyqs">Practise · Exception flow →</a></article>
+<article><h2><span class="num">06</span>Start and wait</h2><div class="rule"><code>t.start(); t.join();</code></div><p>Start schedules the thread. Successful untimed join waits for it to finish.</p><p class="warn"><strong>Watch for this.</strong> Calling run directly stays on the caller thread.</p><a href="/java/et/#topic/jv-threads/pyqs">Practise · Start and wait →</a></article>
+</div><section class="faq"><h2>Quick questions</h2><h3>How do I save the Java sheet as a PDF?</h3><p>Choose Print / Save as PDF, then select a PDF destination in the print dialog. You can also use your browser’s Print command.</p><h3>What should I check for Dynamic dispatch?</h3><p>Compile against Base. An overridden instance method runs on the actual Child object. Fields and static methods follow the declared reference type.</p></section>
+</main></body></html>

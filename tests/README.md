@@ -21,8 +21,14 @@ node tests/mlf-et_smoke_browser_check.js # the MLF End term on the build the las
 
 `tools/lib/verify-plan.js` says which path needs which suite; `--list` prints the choice without running it.
 
+A suite that passed stands while every file it read is as it was ([verify-passes.js](../tools/lib/verify-passes.js)): a run that was stopped goes on where it was, and after a fix only what the fix
+reaches runs. `--again` runs them all the same, `--full` always does.
+
+Leave `$VERIFY_LANES` unset. slotchrome holds browsers back when memory is short, so one lane only makes a run longer. What makes a suite slow is waiting and loading:
+move inside the app with `c.hash()` where a full load is not what is tested, check both themes on one load, and wait for a condition, never for a time.
+
 Browser suites drive a real Google Chrome (`CHROME=/path` elsewhere) with a profile of their own and no npm packages. The script runs two or three at once, by the
-memory there is (`$VERIFY_LANES`), those that time an animation alone, and holds a lock against a second run. Python suites use `~/dev/.venvs/nerdhub-checks` (`$NERDHUB_PY`, packages in
+memory there is, and those that time an animation alone. Python suites use `~/dev/.venvs/nerdhub-checks` (`$NERDHUB_PY`, packages in
 `tools/requirements-checks.txt`); MAD 1 has its own `.venv` with `mad1/tests/requirements.txt`, on Python 3.12. A checkout without it
 lists those suites as `NOT RUN`, with the command that makes it.
 
@@ -40,7 +46,7 @@ shows a goal until a public snapshot arrives. Both HTTP and WebSocket use
 integer paise. Later versions can correct refunds downward. No private study
 records or identity appear on the wire.
 
-The [feature validator](../tools/features/check.js) checks public intent on every run. With the pinned packs it also compares hybrid coverage. [Review procedure](../tools/features/README.md) describes the baseline and release evidence. Run the browser suites serially with `VERIFY_LANES=1 sh tools/verify-nerdhub.sh --fast`.
+The [feature validator](../tools/features/check.js) checks public intent on every run. With the pinned packs it also compares hybrid coverage. [Review procedure](../tools/features/README.md) describes the baseline and release evidence. Run the browser suites with `sh tools/verify-nerdhub.sh --fast`, one run at a time.
 
 ## The older subjects
 
@@ -80,6 +86,8 @@ python3 -m http.server 8123 --bind 127.0.0.1
 ```sh
 deps=$(mktemp -d) && npm install --prefix "$deps" playwright-core@1.66.0 && NODE_PATH="$deps/node_modules" node oppe/tests/workspace.cjs
 ```
+
+The pages at `oppe/<subject>/` hold six original problems each, in plain HTML, and `oppe/arena.js` adds the editor. Python and PDSA run in the same worker. Java and System Commands download a small judge that the student runs on their own machine. Drafts are kept in this browser as `nh:arena:v1:<subject>:<problem>` and are part of the hub's progress file.
 
 - The worker runs in a sandboxed iframe with its own origin and no network; each run is a fresh worker with new globals for each case. It is for practice: never trust its result for a grade.
 - When another tab has changed the progress, saving stops in the older tab. Copy the code, then reload. Never clear storage to settle it.

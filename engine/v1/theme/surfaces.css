@@ -96,7 +96,7 @@ mark { background: var(--nh-highlight); color: var(--nh-ink); padding: 0 .1em; }
 .nh-top > .nh-search { container-type: inline-size; }
 @container (max-width: 150px) { .nh-search span, .nh-search kbd { display: none; } .nh-search .nh-ic { margin-inline: auto; } }
 @container (max-width: 210px) { .nh-search kbd { display: none; } }
-.nh-search kbd { margin-left: auto; }
+.nh-search kbd { margin-left: auto; font-family: var(--nh-font-label); }
 .nh-search .nh-ic { width: 17px; height: 17px; }
 .nh-tools { display: flex; align-items: center; gap: 2px; }
 .nh-tools .nh-account { display: inline-flex; align-items: center; min-height: 40px; padding: 0 10px; border-radius: var(--r); color: var(--nh-ink); font-weight: 600; white-space: nowrap; }
@@ -453,6 +453,9 @@ html[data-quick="on"] .nh-deep, html[data-quick="on"] .nh-co-analogy, html[data-
 .nh-q-form, .nh-q-result, .nh-transfer { display: block; }
 .nh-transfer { margin-top: 12px; padding-top: 10px; border-top: 1px dashed var(--nh-rule-2); }
 .nh-metrics { margin-bottom: 1em; }
+.nh-metrics li { min-width: 0; max-width: 100%; }
+.nh-metrics :is(b, code) { white-space: normal; overflow-wrap: anywhere; }   /* a long list as a value wraps */
+.nh-metrics b { display: block; max-height: 8em; overflow-y: auto; }
 svg [data-id].nh-on { stroke: var(--nh-ink); stroke-width: 2.5; }
 
 /* anything that floats must clear the phone's bottom bar */

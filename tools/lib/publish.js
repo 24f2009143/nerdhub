@@ -4,7 +4,7 @@
 const { rootDirs } = require("./catalog");
 
 const calculatorFiles = require("./sitemap").calculatorPaths.map(p => p + "index.html");
-const ROOT_FILES = [...calculatorFiles, "index.html", "404.html", "dashboard.css", "dashboard.js", "search.js", "search-index.json", "study.css", "pwa.js", "sw.js", "manifest.webmanifest", "privacy.html", "terms.html", "refunds.html", "contact.html", "favicon.ico", "robots.txt", "humans.txt", "sitemap.xml", "_headers", "_redirects"];
+const ROOT_FILES = [...calculatorFiles, "tools/index.html", "cheatsheets/index.html", "index.html", "404.html", "dashboard.css", "dashboard.js", "search.js", "search-index.json", "study.css", "pwa.js", "sw.js", "manifest.webmanifest", "privacy.html", "terms.html", "refunds.html", "contact.html", "favicon.ico", "robots.txt", "humans.txt", "sitemap.xml", "_headers", "_redirects"];
 /* never published, even inside an allowed folder */
 const DENY = [
   [/(^|\/)tests\//, "tests"],

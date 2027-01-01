@@ -44,7 +44,7 @@ const HOUR = 3600000, DEEP = { lessons: 9, pyqs: 90, minutes: 300 };
       await c.dark(dark);
       await c.goto("/pdsa/et/", "document.querySelector('.nh-act-panic')");
       await wait(400);
-      assert.ok(!c.network().urls.some(url => /\/shared\/(?:nudge|cat|studio)\./.test(url)), "nothing of it is part of the page load");
+      await c.idle(250); assert.ok(!c.network().urls.some(url => /\/shared\/(?:nudge|cat|studio)\./.test(url)), "nothing of it is part of the page load");
 
       /* one finished lesson: community, and not a word about money */
       await at("#home");
@@ -128,7 +128,7 @@ const HOUR = 3600000, DEEP = { lessons: 9, pyqs: 90, minutes: 300 };
     await at("#home", kept);
     await c.until(perched);
     await c.goto("/mlf/et/", "document.querySelector('#nh-main h1')"); await wait(1200);
-    assert.ok(!c.network().urls.some(url => /\/shared\/(?:nudge|cat)\./.test(url)), "a page load costs nothing, with a cat waiting too");
+    await c.idle(250); assert.ok(!c.network().urls.some(url => /\/shared\/(?:nudge|cat)\./.test(url)), "a page load costs nothing, with a cat waiting too");
     await c.run("document.body.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true}))");   /* a thumb that only scrolls */
     await c.until(perched);
     /* beside a question it ducks, and a timed paper or focus mode has no cat */

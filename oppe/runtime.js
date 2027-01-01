@@ -35,7 +35,7 @@ async function load() {
   return Object.fromEntries(
     await Promise.all(
       files.map(async (name) => {
-        const res = await fetch(name === "worker.js" ? name : "vendor/" + name);
+        const res = await fetch(new URL(name === "worker.js" ? name : "vendor/" + name, import.meta.url));
         if (!res.ok) throw Error("Could not load " + name);
         return [name, await res.blob()];
       }),

@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<script src="/shared/theme-boot.js"></script>
+<title>IITM BS Java OPPE Practice | 6 coding problems · nerdhub</title>
+<link rel="canonical" href="https://nerdhub.tech/oppe/java/">
+<meta name="description" content="Practise OOP, streams, collections and comparators with six original IITM BS Java OPPE problems, worked examples, test cases and reference solutions. Free, no login.">
+<meta property="og:title" content="IITM BS Java OPPE Practice">
+<meta property="og:description" content="Practise OOP, streams, collections and comparators with six original IITM BS Java OPPE problems, worked examples, test cases and reference solutions. Free, no login.">
+<meta property="og:url" content="https://nerdhub.tech/oppe/java/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://nerdhub.tech/assets/og/nerdhub-v2.png">
+<link rel="icon" href="/assets/favicon.svg">
+<link rel="stylesheet" href="/oppe/style.css">
+<link rel="stylesheet" href="/oppe/arena.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"IITM BS Java OPPE Practice","description":"Practise OOP, streams, collections and comparators with six original IITM BS Java OPPE problems, worked examples, test cases and reference solutions. Free, no login.","url":"https://nerdhub.tech/oppe/java/","inLanguage":"en","learningResourceType":"Practice problems","isAccessibleForFree":true,"teaches":"OOP, streams, collections and comparators"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Are these official Java OPPE questions?","acceptedAnswer":{"@type":"Answer","text":"These are original, unofficial practice problems. The Java End Term bank linked above contains past questions for separate revision."}},{"@type":"Question","name":"How do I check my solution without signing in?","acceptedAnswer":{"@type":"Answer","text":"Write code here and download a five-case judge containing your draft. Review it first. It executes your code on your computer without a sandbox. Run only code you trust. You need Python 3.9+ and a JDK 17 or later. You can also predict output in the browser without installing anything."}},{"@type":"Question","name":"What counts as a correct output?","acceptedAnswer":{"@type":"Answer","text":"Print only the requested values. The checker accepts one final newline. Extra prompts, blank lines and trailing spaces can change the result. Review your approach separately for any required algorithm or class design."}}]}]}</script>
+<script type="module" src="/oppe/arena.js"></script>
+</head>
+<body data-track="java">
+<header><div class="wrap row"><a class="brand" href="/">nerdhub</a><a href="/oppe/">OPPE</a>
+<button id="theme" aria-label="Change colour theme">◐</button></div></header>
+<main class="wrap">
+<nav class="tracks" aria-label="OPPE subjects"><a href="/oppe/python/">Python</a><a href="/oppe/pdsa/">PDSA</a><a href="/oppe/java/" aria-current="page">Java</a><a href="/oppe/sc/">System Commands</a></nav>
+<p class="kicker">6 original problems · 30 checks</p>
+<h1>IITM BS Java OPPE Practice</h1>
+<p>OOP, streams, collections and comparators. Free practice without signing in. Drafts stay in this browser when storage is available.</p>
+<ol><li><a href="#parcel">Dispatch parcel fees</a></li><li><a href="#streams">Second distinct qualifying score</a></li><li><a href="#queue">Keep the newest requests</a></li><li><a href="#ledger">Group by department</a></li><li><a href="#brackets">Undo a score change</a></li><li><a href="#sort">Order project reviews</a></li></ol>
+<p><a href="/java/et/">Java End Term PYQs</a> · <a href="/java/et/study/">Worked paper guide</a></p>
+<h2>How to practise</h2>
+<p>Separate the input loop from the object responsible for each calculation. When a task involves order, write down which order matters. A sorted map orders keys, a linked set remembers insertion order and a deque can undo a recent change. Test equal values before trusting a comparator.</p>
+<p>Submit a single public class Main without a package. Use Java 17, up to 10,000 records and integer inputs between −10⁹ and 10⁹. Use long for totals. Use standard input and output. Each input ends with a newline. Unless specified, fields are separated by single spaces, IDs are short alphanumeric tokens and integers have no leading zeros.</p>
+<p>Write code here and download a five-case judge containing your draft. Review it first. It executes your code on your computer without a sandbox. Run only code you trust. You need Python 3.9+ and a JDK 17 or later. You can also predict output in the browser without installing anything.</p>
+<noscript>Enable JavaScript for the editor. All problems, examples and solutions are available below.</noscript>
+<article id="parcel">
+<span class="kicker">01 / 06</span>
+<h2>Dispatch parcel fees</h2>
+<p>Read a parcel count followed by pairs of service type and positive integer weight in kilograms. Implement a Fee interface with two classes. Regular R costs three per kilogram. Express E costs five plus four per kilogram. Print the sum using polymorphic dispatch.</p>
+<div class="samples"><div><b>Input 1</b><pre>2
+R 2
+E 3</pre><b>Expected output</b><pre>23</pre></div><div><b>Input 2</b><pre>1
+E 1</pre><b>Expected output</b><pre>9</pre></div></div>
+<p><b>Trace the first sample.</b> Two regular kilograms cost six. Three express kilograms cost seventeen including the fixed charge. Adding both bills gives twenty-three.</p>
+<div class="practice" hidden>
+<label>Your solution<textarea rows="9" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea></label>
+<pre role="status"></pre>
+<button class="primary">Download local judge</button>
+<details><summary>Predict outputs (reveals hidden inputs)</summary>
+<pre class="challenge"></pre><label>Your predicted output<textarea class="prediction" rows="3" spellcheck="false"></textarea></label>
+<button class="check">Check prediction</button> <output></output></details>
+</div>
+<details><summary>Common OPPE trap</summary><p>The express surcharge applies once per parcel. Use long before multiplying large weights.</p></details>
+<details><summary>Reference solution and complexity</summary>
+<pre><code>import java.util.*;
+import java.util.stream.*;
+
+public class Main {
+    interface Fee { long price(long kg); }
+    static class Regular implements Fee {
+        public long price(long kg) { return 3 * kg; }
+    }
+    static class Express implements Fee {
+        public long price(long kg) { return 5 + 4 * kg; }
+    }
+    public static void main(String[] args) {
+        Scanner in = new Scanner(System.in);
+        int n = in.nextInt();
+        long total = 0;
+        while (n-- &gt; 0) {
+            Fee plan = in.next().equals(&quot;R&quot;) ? new Regular() : new Express();
+            total += plan.price(in.nextLong());
+        }
+        System.out.println(total);
+    }
+}</code></pre><p>O(n) time and constant working space.</p></details>
+</article>
+<article id="streams">
+<span class="kicker">02 / 06</span>
+<h2>Second distinct qualifying score</h2>
+<p>Read a count and that many integer scores. Use a stream to discard scores below forty, remove duplicates and find the second largest remaining score. Print NONE if fewer than two distinct scores qualify.</p>
+<div class="samples"><div><b>Input 1</b><pre>5
+90 30 90 80 40</pre><b>Expected output</b><pre>80</pre></div><div><b>Input 2</b><pre>2
+55 55</pre><b>Expected output</b><pre>NONE</pre></div></div>
+<p><b>Trace the first sample.</b> The two nineties collapse into one entry. Thirty fails the cutoff. Among ninety, eighty and forty the second highest score is eighty.</p>
+<div class="practice" hidden>
+<label>Your solution<textarea rows="9" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea></label>
+<pre role="status"></pre>
+<button class="primary">Download local judge</button>
+<details><summary>Predict outputs (reveals hidden inputs)</summary>
+<pre class="challenge"></pre><label>Your predicted output<textarea class="prediction" rows="3" spellcheck="false"></textarea></label>
+<button class="check">Check prediction</button> <output></output></details>
+</div>
+<details><summary>Common OPPE trap</summary><p>Skip one element after deduplication. Otherwise a repeated maximum can occupy both places.</p></details>
+<details><summary>Reference solution and complexity</summary>
+<pre><code>import java.util.*;
+import java.util.stream.*;
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner in = new Scanner(System.in);
+        int n = in.nextInt();
+        String result = IntStream.range(0,n).map(i -&gt; in.nextInt())
+            .filter(x -&gt; x &gt;= 40).boxed().distinct()
+            .sorted(Comparator.reverseOrder()).skip(1)
+            .findFirst().map(String::valueOf).orElse(&quot;NONE&quot;);
+        System.out.println(result);
+    }
+}</code></pre><p>O(n + u log u) expected time and O(u) space for u distinct qualifying scores.</p></details>
+</article>
+<article id="queue">
+<span class="kicker">03 / 06</span>
+<h2>Keep the newest requests</h2>
+<p>Read a positive capacity k and a request count n, then n string IDs. A repeated request moves its ID to the back. After each request evict the front ID if capacity is exceeded. Print remaining IDs from oldest to newest separated by spaces, or EMPTY.</p>
+<div class="samples"><div><b>Input 1</b><pre>2 4
+A B A C</pre><b>Expected output</b><pre>A C</pre></div><div><b>Input 2</b><pre>1 0</pre><b>Expected output</b><pre>EMPTY</pre></div></div>
+<p><b>Trace the first sample.</b> After A B the cache is full. Revisiting A changes the order to B A. Inserting C now removes B, leaving A C.</p>
+<div class="practice" hidden>
+<label>Your solution<textarea rows="9" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea></label>
+<pre role="status"></pre>
+<button class="primary">Download local judge</button>
+<details><summary>Predict outputs (reveals hidden inputs)</summary>
+<pre class="challenge"></pre><label>Your predicted output<textarea class="prediction" rows="3" spellcheck="false"></textarea></label>
+<button class="check">Check prediction</button> <output></output></details>
+</div>
+<details><summary>Common OPPE trap</summary><p>Adding an existing key to a LinkedHashSet does not change insertion order. Remove it first.</p></details>
+<details><summary>Reference solution and complexity</summary>
+<pre><code>import java.util.*;
+import java.util.stream.*;
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner in = new Scanner(System.in);
+        int k = in.nextInt(), n = in.nextInt();
+        Set&lt;String&gt; ids = new LinkedHashSet&lt;&gt;();
+        while (n-- &gt; 0) {
+            String id = in.next();
+            ids.remove(id);
+            ids.add(id);
+            if (ids.size() &gt; k) ids.remove(ids.iterator().next());
+        }
+        System.out.println(ids.isEmpty() ? &quot;EMPTY&quot; : String.join(&quot; &quot;,ids));
+    }
+}</code></pre><p>O(n) expected time and O(k) space.</p></details>
+</article>
+<article id="ledger">
+<span class="kicker">04 / 06</span>
+<h2>Group by department</h2>
+<p>Read a row count followed by department and signed amount pairs. Use a sorted map to sum amounts for each department. Print one department and total per line in ascending department order. Omit zero totals and print EMPTY if all totals vanish.</p>
+<div class="samples"><div><b>Input 1</b><pre>4
+lab 2
+tech 8
+art -3
+lab -2</pre><b>Expected output</b><pre>art -3
+tech 8</pre></div><div><b>Input 2</b><pre>0</pre><b>Expected output</b><pre>EMPTY</pre></div></div>
+<p><b>Trace the first sample.</b> The two lab entries cancel. Art has a debit of three and tech has a credit of eight. Art appears first in dictionary order.</p>
+<div class="practice" hidden>
+<label>Your solution<textarea rows="9" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea></label>
+<pre role="status"></pre>
+<button class="primary">Download local judge</button>
+<details><summary>Predict outputs (reveals hidden inputs)</summary>
+<pre class="challenge"></pre><label>Your predicted output<textarea class="prediction" rows="3" spellcheck="false"></textarea></label>
+<button class="check">Check prediction</button> <output></output></details>
+</div>
+<details><summary>Common OPPE trap</summary><p>A HashMap does not guarantee alphabetic iteration. Compare boxed totals numerically.</p></details>
+<details><summary>Reference solution and complexity</summary>
+<pre><code>import java.util.*;
+import java.util.stream.*;
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner in = new Scanner(System.in);
+        int n = in.nextInt();
+        Map&lt;String,Long&gt; sums = new TreeMap&lt;&gt;();
+        while (n-- &gt; 0) sums.merge(in.next(),in.nextLong(),Long::sum);
+        sums.values().removeIf(x -&gt; x == 0);
+        if (sums.isEmpty()) System.out.println(&quot;EMPTY&quot;);
+        sums.forEach((key,x) -&gt; System.out.println(key+&quot; &quot;+x));
+    }
+}</code></pre><p>O(n log(u+1)) time and O(u) space for u departments.</p></details>
+</article>
+<article id="brackets">
+<span class="kicker">05 / 06</span>
+<h2>Undo a score change</h2>
+<p>Read a command count followed by ADD x or UNDO commands. ADD applies a signed integer adjustment. UNDO cancels the latest adjustment still active and does nothing on an empty history. Print the final score starting from zero and the remaining history size.</p>
+<div class="samples"><div><b>Input 1</b><pre>3
+ADD 5
+ADD -2
+UNDO</pre><b>Expected output</b><pre>5 1</pre></div><div><b>Input 2</b><pre>1
+UNDO</pre><b>Expected output</b><pre>0 0</pre></div></div>
+<p><b>Trace the first sample.</b> The negative adjustment lowers the score to three. Undoing it restores five. One addition remains active in the stack.</p>
+<div class="practice" hidden>
+<label>Your solution<textarea rows="9" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea></label>
+<pre role="status"></pre>
+<button class="primary">Download local judge</button>
+<details><summary>Predict outputs (reveals hidden inputs)</summary>
+<pre class="challenge"></pre><label>Your predicted output<textarea class="prediction" rows="3" spellcheck="false"></textarea></label>
+<button class="check">Check prediction</button> <output></output></details>
+</div>
+<details><summary>Common OPPE trap</summary><p>Undoing a negative adjustment increases the total. Guard the pop when the stack is empty.</p></details>
+<details><summary>Reference solution and complexity</summary>
+<pre><code>import java.util.*;
+import java.util.stream.*;
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner in = new Scanner(System.in);
+        int n = in.nextInt();
+        Deque&lt;Long&gt; stack = new ArrayDeque&lt;&gt;();
+        long total = 0;
+        while (n-- &gt; 0) {
+            if (in.next().equals(&quot;ADD&quot;)) {
+                long x = in.nextLong();
+                stack.push(x);
+                total += x;
+            } else if (!stack.isEmpty()) total -= stack.pop();
+        }
+        System.out.println(total+&quot; &quot;+stack.size());
+    }
+}</code></pre><p>O(n) time and O(n) stack space.</p></details>
+</article>
+<article id="sort">
+<span class="kicker">06 / 06</span>
+<h2>Order project reviews</h2>
+<p>Read a positive submission count and rows of unique ID, integer score and penalty. Represent each row as a record. Sort by decreasing score, then increasing penalty, then ascending ID. Print the ordered IDs on one line separated by spaces.</p>
+<div class="samples"><div><b>Input 1</b><pre>3
+B 8 3
+Z 7 0
+A 8 3</pre><b>Expected output</b><pre>A B Z</pre></div><div><b>Input 2</b><pre>1
+x 0 0</pre><b>Expected output</b><pre>x</pre></div></div>
+<p><b>Trace the first sample.</b> Although Z has no penalty, its score is lower. A and B tie on both numeric keys, so the ID puts A first.</p>
+<div class="practice" hidden>
+<label>Your solution<textarea rows="9" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea></label>
+<pre role="status"></pre>
+<button class="primary">Download local judge</button>
+<details><summary>Predict outputs (reveals hidden inputs)</summary>
+<pre class="challenge"></pre><label>Your predicted output<textarea class="prediction" rows="3" spellcheck="false"></textarea></label>
+<button class="check">Check prediction</button> <output></output></details>
+</div>
+<details><summary>Common OPPE trap</summary><p>Reverse only the score comparator. Reversing the whole chain also reverses the penalty order.</p></details>
+<details><summary>Reference solution and complexity</summary>
+<pre><code>import java.util.*;
+import java.util.stream.*;
+
+public class Main {
+    record Row(String id, int score, int penalty) {}
+    public static void main(String[] args) {
+        Scanner in = new Scanner(System.in);
+        int n = in.nextInt();
+        List&lt;Row&gt; rows = new ArrayList&lt;&gt;();
+        while (n-- &gt; 0) rows.add(new Row(in.next(),in.nextInt(),in.nextInt()));
+        rows.sort(Comparator.comparingInt(Row::score).reversed()
+            .thenComparingInt(Row::penalty).thenComparing(Row::id));
+        System.out.println(rows.stream().map(Row::id).collect(Collectors.joining(&quot; &quot;)));
+    }
+}</code></pre><p>O(n log n) time and O(n) storage.</p></details>
+</article>
+
+<h2>Frequently asked questions</h2>
+<h3>Are these official Java OPPE questions?</h3><p>These are original, unofficial practice problems. The Java End Term bank linked above contains past questions for separate revision.</p><h3>How do I check my solution without signing in?</h3><p>Write code here and download a five-case judge containing your draft. Review it first. It executes your code on your computer without a sandbox. Run only code you trust. You need Python 3.9+ and a JDK 17 or later. You can also predict output in the browser without installing anything.</p><h3>What counts as a correct output?</h3><p>Print only the requested values. The checker accepts one final newline. Extra prompts, blank lines and trailing spaces can change the result. Review your approach separately for any required algorithm or class design.</p>
+</main>
+<script type="application/json" id="cases">{"parcel":[{"input":"2\nR 2\nE 3","output":"23"},{"input":"1\nE 1","output":"9"},{"input":"1\nR 1000000000","output":"3000000000"},{"input":"2\nE 2\nE 2","output":"26"},{"input":"0","output":"0"}],"streams":[{"input":"5\n90 30 90 80 40","output":"80"},{"input":"2\n55 55","output":"NONE"},{"input":"0","output":"NONE"},{"input":"3\n40 41 39","output":"40"},{"input":"4\n1 2 3 4","output":"NONE"}],"queue":[{"input":"2 4\nA B A C","output":"A C"},{"input":"1 0","output":"EMPTY"},{"input":"1 3\nx y x","output":"x"},{"input":"3 3\na a a","output":"a"},{"input":"3 5\nA B C B D","output":"C B D"}],"ledger":[{"input":"4\nlab 2\ntech 8\nart -3\nlab -2","output":"art -3\ntech 8"},{"input":"0","output":"EMPTY"},{"input":"2\nx 2\nx -2","output":"EMPTY"},{"input":"2\nz 1\na 3","output":"a 3\nz 1"},{"input":"3\nx 1000000000\nx 1000000000\nx 1000000000","output":"x 3000000000"}],"brackets":[{"input":"3\nADD 5\nADD -2\nUNDO","output":"5 1"},{"input":"1\nUNDO","output":"0 0"},{"input":"0","output":"0 0"},{"input":"3\nADD 0\nADD 1\nUNDO","output":"0 1"},{"input":"4\nADD 4\nUNDO\nUNDO\nADD -7","output":"-7 1"}],"sort":[{"input":"3\nB 8 3\nZ 7 0\nA 8 3","output":"A B Z"},{"input":"1\nx 0 0","output":"x"},{"input":"2\na 5 2\nb 5 1","output":"b a"},{"input":"2\nZ 3 9\nA 1 0","output":"Z A"},{"input":"3\nz 0 0\na -1 0\nb 0 1","output":"z b a"}]}</script>
+</body>
+</html>

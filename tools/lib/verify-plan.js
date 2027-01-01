@@ -56,7 +56,7 @@ const hubSuite = (n, s) => ({ ...node("hub-" + n + (s ? "-" + s : ""), "", "test
 const onDist = f => ({ ...node(path.basename(f, ".js"), "", f), dist: true });
 const design = () => onDist("tests/design_browser_check.js");
 /* the pictures beside worked steps: every one is played, so own and beside are cut into even shares that end within a suite's time */
-const SHARES = { own: 4, beside: 8, sweep: 1 };
+const SHARES = { own: 2, beside: 3, sweep: 1 };
 const pictures = () => Object.entries(SHARES).flatMap(([p, n]) => Array.from({ length: n }, (_, i) => ({ ...node(`solution-picture-${p}${n > 1 ? "-" + (i + 1) : ""}`, "", "tests/solution_picture_browser_test.js", "--part", p, ...(n > 1 ? ["--share", `${i + 1}/${n}`] : [])), dist: true, paced: true })));
 const smokes = e => (has(`tests/${e.id}_smoke_browser_check.js`) ? [onDist(`tests/${e.id}_smoke_browser_check.js`)] : []);
 const ownSuite = e => { const f = `engine/v1/tests/subjects/${e.dir.replaceAll("/", "_")}_browser_test.js`; return has(f) ? [node("engine-" + path.basename(f, ".js"), "", f)] : []; };
@@ -83,6 +83,7 @@ const ENGINE = /^(engine\/|shared\/(exam-start|exam-sync|topic-art|topic-graphs|
 function suitesFor(file) {
   const test = /^(?:([a-z0-9]+)\/)?tests\/(.+)\.(js|py)$/.exec(file), found = [];
   let known = GATE_ONLY.test(file);
+  if (/\.md$/.test(file)) return [];   /* words: no browser reads them */
   if (/^engine\/v1\/tests\//.test(file)) return engineSuites().filter(s => s.args[0] === file);   /* the rest of that folder is the gate's */
   if (test && !test[1]) {
     const own = [...suitesOf("hub"), ...suitesOf("engine")].filter(s => s.args[0] === file);
@@ -92,6 +93,8 @@ function suitesFor(file) {
   if (exam && !/\/study\//.test(file)) return suitesOf(exam.id);
   for (const [n, h] of Object.entries(HUB)) if (h.on.test(file)) { known = true; const s = file.split("/")[0]; found.push(hubSuite(n, h.only && SUBJECTS.includes(s) ? s : "")); }
   if (/^tools\/(bundle|assemble-build|build-public|lib\/strip)\./.test(file)) found.push(design(), ...EXAMS.flatMap(smokes));
+  /* static pages of their own: the design suite opens one of each kind */
+  if (/^(cheatsheets|[a-z0-9]+\/formula-sheet)\/|^tools\/index\.html$|^assets\/sheets\.|^tools\/lib\/weightage|^oppe\/(arena\.|[a-z]+\/index\.html$)/.test(file)) { known = true; found.push(design()); }
   if (ENGINE.test(file)) { known = true; found.push(...engineSuites()); }
   const s = SUBJECTS.find(x => file.startsWith(x + "/"));
   if (s && !/\/study\//.test(file) && !known) {

@@ -1,0 +1,24 @@
+[hidden] { display: none !important; }
+main.wrap { max-width: 900px; padding-bottom: 5rem; }
+main p { max-width: 76ch; line-height: 1.65; }
+nav.tracks { gap: 0 1rem; margin-block: 0 1.5rem; }
+.tracks a { min-height: 44px; }
+article { margin-top: 1.5rem; scroll-margin-top: 1rem; }
+article:target { border-color: var(--green); }
+.samples { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.samples > div { min-width: 0; }
+.practice { margin-top: 1rem; }
+.practice button { margin: .25rem .25rem .25rem 0; }
+.practice pre:empty { display: none; }
+.practice textarea { tab-size: 4; font-size: 16px; background: var(--paper); color: var(--ink); }
+.kicker { font: 600 .85rem var(--mono); color: var(--green); }
+ol { padding-left: 1.3rem; line-height: 1.9; }
+@media (max-width: 580px) {
+  .samples { grid-template-columns: 1fr; gap: 0; }
+  article, details { padding: .9rem; }
+  nav.tracks { gap: 0 .7rem; }
+  h1, h2 { overflow-wrap: anywhere; }
+}
+main p + p { margin-top: .8rem; }
+article h2 { margin-top: .4rem; }
+.samples { margin-top: 1rem; }

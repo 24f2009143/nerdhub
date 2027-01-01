@@ -38,7 +38,7 @@ function fragments(q, mlt, drawings) {
     [s.warn, s.asked, s.given, s.clue, s.first, s.idea, s.method].map(rich).join("") +
     code(s.code) + fig(s.figure || s.fig) + list((s.steps || []).map(rich)) + table(s.trace) + table(s.trace2) +
     [s.range, s.verify, s.rule].map(rich).join("");
-  const explanations = s.optionNotes || s.opts || s.optWhy || {};
+  const explanations = { ...(s.optionNotes || s.opts || s.optWhy || {}), ...s.choiceAnalysis };
   const choices = Object.entries(explanations).map(([key, x]) =>
     "<b>" + esc(s.optWhy ? letter(+key) : key) + ".</b> " + rich(x?.why ?? x?.md ?? x));
   // Some packs supply only a worked derivation. Identify excluded choices from
@@ -46,7 +46,7 @@ function fragments(q, mlt, drawings) {
   const accepted = note?.answer || q.key;
   if (options.length && Array.isArray(accepted) && accepted.every(Number.isInteger) && !q.alsoKey && !q.altKey) {
     for (let i = 0; i < options.length; i++) {
-      if (!accepted.includes(i) && !explanations[letter(i)]) {
+      if (!accepted.includes(i) && !explanations[s.optWhy ? i : letter(i)]) {
         choices.push("<b>" + letter(i) + ".</b> Excluded by the " + (note?.answer ? "independent result" : "answer key") + " above.");
       }
     }

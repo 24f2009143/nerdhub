@@ -11,7 +11,7 @@ const { generate } = require("./lib/generated");
 const { sitemap, sitemapPaths } = require("./lib/sitemap");
 
 const SKIP_DIRS = new Set(["tools", "tests", "node_modules", "dist", "public", "docs"]);
-const NOT_SUBJECTS = new Set(require("./lib/catalog").SHARED_DIRS);
+const NOT_SUBJECTS = new Set([...require("./lib/catalog").SHARED_DIRS, "cheatsheets"]);
 
 /* The console on the hub: one key for each subject, by level, opening its End term. The function keys above it change what a key opens. */
 function keypad(destinations) {
@@ -59,7 +59,7 @@ function hub(html, destinations, oppes) {
         '</div>' + progress(list) + '<p class="card__line">' + esc(e.title) + "</p></li>");
     }
   }
-  for (const e of oppes) plain.push('<li class="card"><div class="card__head"><h2>' + esc(e.short) + ' OPPE</h2></div><p class="card__line">' + esc(e.title + " · " + e.detail) +
+  for (const e of oppes.filter(item => !html.includes('data-oppe="' + item.id + '"'))) plain.push('<li class="card"><div class="card__head"><h2>' + esc(e.short) + ' OPPE</h2></div><p class="card__line">' + esc(e.title + " · " + e.detail) +
     '</p><div class="card__actions"><a class="nh-btn nh-btn--primary card__go" href="/' + e.dir + '/">Open ' + esc(e.short) + " →</a></div></li>");
   return html.slice(0, html.indexOf(start) + start.length) + plain.map(c => "\n        " + c).join("") + html.slice(html.indexOf(end));
 }

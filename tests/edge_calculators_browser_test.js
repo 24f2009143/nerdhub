@@ -99,7 +99,7 @@ let checks = 0;
           await c.run("(i=>{i.dataset.was=i.value;i.value='999';i.dispatchEvent(new Event('input',{bubbles:true}))})(document.querySelector('#fields input'))");
           ok(!await c.run("document.querySelector('#result .value')") && /\d/.test(await c.run("document.querySelector('#result').textContent")), tag + ": a mark of 999 is refused");
           await c.run("(i=>{i.value=i.dataset.was;i.dispatchEvent(new Event('input',{bubbles:true}))})(document.querySelector('#fields input'))");
-          ok(await c.run("[...document.querySelectorAll('.calc nav a')].length") === 5, tag + ": the five calculators are one tap away");
+          ok(await c.run("['/tools/end-term/','/tools/grade/','/tools/cgpa/','/tools/passing-marks/','/qualifier/'].every(h=>document.querySelector(`.calc nav a[href=\"${h}\"]`)?.getClientRects().length)"), tag + ": the five calculators are one tap away");
         }
         await common(tag);
         ok(W > 700 || await c.run("[...document.querySelectorAll('.calc form input:not([type=hidden]),.calc form select,.calc form button,.calc nav a')].every(e=>e.getBoundingClientRect().height>=40)"), tag + ": too small to tap");

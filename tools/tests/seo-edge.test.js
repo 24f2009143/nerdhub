@@ -10,7 +10,7 @@ test("edge serves only eligible records, one explanation per exercise, and genui
   const q = { id: "1", qno: 1, marks: 2, type: "MCQ", paper: "1 Apr 2025", stem: "Choose <script>alert(1)</script>",
     options: ["one", "two"], key: [1], sol: { steps: ["Count both objects."], optionNotes: { A: { why: "One is missing." } } } };
   const qs = [q, { ...q, id: "2", qno: 2 }, { ...q, id: "3" },
-    { ...q, id: "4", sol: { keyNote: { hold: true } } }, { ...q, id: "5", stem: "Different task." }];
+    { ...q, id: "4", sol: { keyNote: { hold: true } } }, { ...q, id: "5", stem: "Different task.", sol: { ...q.sol, choiceAnalysis: { B: "Two also counts both." } } }];
   const data = { rows: [{ m: { name: "Counting" }, t: {}, qs }], reserved: new Set(["3"]) };
   const ledger = new Map([["demo-et/1", { paper: q.paper, qno: 1, official: "A", correct: "B", proof: "Independent proof" }]]);
   const { pages } = collect(e, data, ledger);
@@ -27,6 +27,8 @@ test("edge serves only eligible records, one explanation per exercise, and genui
   assert.match(html, /Question ID 1/);
   assert.match(html, /One is missing/);
   assert.match(html, /Count both objects/);
+  // a neutral note may stand beside an accepted choice, and is no wrong-answer feedback
+  assert.match(await (await fetch(base + "5/")).text(), /Two also counts both/);
   assert.ok(!html.includes("<script>alert"));
   assert.match(html, /href="\/demo\/et\/#pyq\/et:1"/);
   assert.equal(await (await fetch(base + "1/", "HEAD")).text(), "");

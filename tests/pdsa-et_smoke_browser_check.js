@@ -37,7 +37,7 @@ const maps = require("../tools/lib/catalog").exams.filter(e => !e.legacy && e.ex
       await c.dark(dark);
       await c.goto(revise, sheet);
       await check("sheet-" + tag);
-      assert.ok(!c.network().urls.some(url => url.includes("/surfaces/cheat.js")), "no loose override");
+      await c.idle(250); assert.ok(!c.network().urls.some(url => url.includes("/surfaces/cheat.js")), "no loose override");
       assert.ok(await c.run(`!document.querySelector('.nh-sheet-views, .nh-deck, .nh-drill .nh-q') &&
         !/Exam question:|In plain words:|Ten times\\./.test(document.querySelector('#nh-main').innerText)`));
       await click('[data-a="hide"]');
@@ -65,7 +65,7 @@ const maps = require("../tools/lib/catalog").exams.filter(e => !e.legacy && e.ex
       await c.until("nhApp.route().name === 'pinned' && document.querySelector('#nh-main:not([aria-busy]) h1')");
       await c.run("location.hash='#topic/pd-analysis/revise'");
       await c.until(sheet);
-      assert.ok(!c.network().urls.some(url => url.includes("/surfaces/cheat.js")), "no loose override after pinned");
+      await c.idle(250); assert.ok(!c.network().urls.some(url => url.includes("/surfaces/cheat.js")), "no loose override after pinned");
       for (const course of maps) {
         await c.goto("/" + course + "/", "document.querySelector('.nh-mapbox svg')");
         await c.run("document.querySelector('.nh-mapbox').scrollIntoView({block:'center',behavior:'instant'})");

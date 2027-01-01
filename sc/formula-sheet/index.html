@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IITM BS SC formula &amp; cheat sheet | Printable PDF</title>
+<meta name="description" content="Quick revision sheet for System Commands. Review Skip a header per file, Substitute on each line and other End Term patterns. Print your last night notes or save a PDF.">
+<link rel="canonical" href="https://nerdhub.tech/sc/formula-sheet/">
+<meta property="og:title" content="IITM BS SC formula &amp; cheat sheet | Printable PDF">
+<meta property="og:url" content="https://nerdhub.tech/sc/formula-sheet/">
+<meta property="og:type" content="website">
+<script src="/shared/theme-boot.js"></script>
+<link rel="stylesheet" href="/assets/css/tokens.css">
+
+<link rel="stylesheet" href="/assets/sheets.css">
+<script defer src="/assets/sheets.js"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "LearningResource", "name": "IITM BS SC formula & cheat sheet | Printable PDF", "url": "https://nerdhub.tech/sc/formula-sheet/", "about": "System Commands", "inLanguage": "en", "educationalLevel": "Undergraduate", "learningResourceType": "Cheat sheet", "isAccessibleForFree": true, "description": "Quick revision sheet for System Commands. Review Skip a header per file, Substitute on each line and other End Term patterns. Print your last night notes or save a PDF."}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I save the SC sheet as a PDF?", "acceptedAnswer": {"@type": "Answer", "text": "Choose Print / Save as PDF, then select a PDF destination in the print dialog. You can also use your browser’s Print command."}}, {"@type": "Question", "name": "What should I check for Skip a header per file?", "acceptedAnswer": {"@type": "Answer", "text": "For simple comma-separated rows add column two across both files. END runs once. NR counts globally. FNR restarts per file."}}]}]}</script>
+</head><body>
+<header><a href="/">nerdhub</a><a href="/tools/">Tools</a><a href="/cheatsheets/">Cheat sheets</a><button id="mode" hidden>Light / dark</button></header>
+<main><div class="bar"><small>IITM BS · End Term</small><button hidden id="print">Print / Save as PDF</button></div>
+<h1>SC formula &amp; cheat sheet</h1>
+<p class="lead">Quick revision sheet for System Commands. Review Skip a header per file, Substitute on each line and other End Term patterns. Print your last night notes or save a PDF.</p>
+<nav><a href="/sc/et/">End Term PYQs</a><a href="/tools/grade/sc/">Grade Calculator</a></nav><div class="grid">
+<article><h2><span class="num">01</span>Skip a header per file</h2><div class="rule"><code>awk -F, &#x27;FNR&gt;1 {s+=$2} END {print s}&#x27; a b</code></div><p>For simple comma-separated rows add column two across both files. END runs once.</p><p class="warn"><strong>Watch for this.</strong> NR counts globally. FNR restarts per file.</p><a href="/sc/et/#topic/sc-awk/pyqs">Practise · Skip a header per file →</a></article>
+<article><h2><span class="num">02</span>Substitute on each line</h2><div class="rule"><code>sed &#x27;s/cat/dog/g&#x27; pets.txt</code></div><p>Each command sees the edited pattern space. The g flag replaces every nonoverlapping match on that line.</p><p class="warn"><strong>Watch for this.</strong> Without g only the first match changes per line.</p><a href="/sc/et/#topic/sc-sed/pyqs">Practise · Substitute on each line →</a></article>
+<article><h2><span class="num">03</span>Bash condition</h2><div class="rule"><code>if [ &quot;$n&quot; -gt 2 ]; then echo yes; fi</code></div><p>For integer n, status zero enters the branch. Keep spaces around the test arguments.</p><p class="warn"><strong>Watch for this.</strong> Use numeric operators for integers.</p><a href="/sc/et/#topic/sc-scripting/pyqs">Practise · Bash condition →</a></article>
+<article><h2><span class="num">04</span>Match filenames</h2><div class="rule"><code>find . -type f -name &#x27;*.csv&#x27;</code></div><p>Walk below the current directory and match regular files by basename.</p><p class="warn"><strong>Watch for this.</strong> Quote the glob so the shell leaves it for find.</p><a href="/sc/et/#topic/sc-find/pyqs">Practise · Match filenames →</a></article>
+<article><h2><span class="num">05</span>Whole-line pattern</h2><div class="rule"><code>grep -E &#x27;^[0-9]+$&#x27; ids</code></div><p>Require one or more digits between start and end anchors.</p><p class="warn"><strong>Watch for this.</strong> Without anchors a mixed line can pass.</p><a href="/sc/et/#topic/sc-regex/pyqs">Practise · Whole-line pattern →</a></article>
+<article><h2><span class="num">06</span>Count repeated lines</h2><div class="rule"><code>sort names | uniq -c</code></div><p>Sort to bring equal lines together, then count consecutive runs.</p><p class="warn"><strong>Watch for this.</strong> On unsorted input separated duplicates form different runs.</p><a href="/sc/et/#topic/sc-pipes/pyqs">Practise · Count repeated lines →</a></article>
+<article><h2><span class="num">07</span>Redirect both streams</h2><div class="rule"><code>command &gt;run.log 2&gt;&amp;1</code></div><p>Open the log as standard output, then point standard error at that destination.</p><p class="warn"><strong>Watch for this.</strong> Reversing these redirects copies the old standard output first.</p><a href="/sc/et/#topic/sc-pipes/pyqs">Practise · Redirect both streams →</a></article>
+</div><section class="faq"><h2>Quick questions</h2><h3>How do I save the SC sheet as a PDF?</h3><p>Choose Print / Save as PDF, then select a PDF destination in the print dialog. You can also use your browser’s Print command.</p><h3>What should I check for Skip a header per file?</h3><p>For simple comma-separated rows add column two across both files. END runs once. NR counts globally. FNR restarts per file.</p></section>
+</main></body></html>

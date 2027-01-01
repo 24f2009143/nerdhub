@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IITM BS Python formula &amp; cheat sheet | Printable PDF</title>
+<meta name="description" content="Quick revision sheet for Programming in Python. Review Frequency dictionary, List aliases and other End Term patterns. Print your last night notes or save a PDF.">
+<link rel="canonical" href="https://nerdhub.tech/python/formula-sheet/">
+<meta property="og:title" content="IITM BS Python formula &amp; cheat sheet | Printable PDF">
+<meta property="og:url" content="https://nerdhub.tech/python/formula-sheet/">
+<meta property="og:type" content="website">
+<script src="/shared/theme-boot.js"></script>
+<link rel="stylesheet" href="/assets/css/tokens.css">
+
+<link rel="stylesheet" href="/assets/sheets.css">
+<script defer src="/assets/sheets.js"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "LearningResource", "name": "IITM BS Python formula & cheat sheet | Printable PDF", "url": "https://nerdhub.tech/python/formula-sheet/", "about": "Programming in Python", "inLanguage": "en", "educationalLevel": "Undergraduate", "learningResourceType": "Cheat sheet", "isAccessibleForFree": true, "description": "Quick revision sheet for Programming in Python. Review Frequency dictionary, List aliases and other End Term patterns. Print your last night notes or save a PDF."}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I save the Python sheet as a PDF?", "acceptedAnswer": {"@type": "Answer", "text": "Choose Print / Save as PDF, then select a PDF destination in the print dialog. You can also use your browser’s Print command."}}, {"@type": "Question", "name": "What should I check for Frequency dictionary?", "acceptedAnswer": {"@type": "Answer", "text": "Missing keys start at zero. Two visits to the same key leave 2. Direct indexing of a missing key raises KeyError."}}]}]}</script>
+</head><body>
+<header><a href="/">nerdhub</a><a href="/tools/">Tools</a><a href="/cheatsheets/">Cheat sheets</a><button id="mode" hidden>Light / dark</button></header>
+<main><div class="bar"><small>IITM BS · End Term</small><button hidden id="print">Print / Save as PDF</button></div>
+<h1>Python formula &amp; cheat sheet</h1>
+<p class="lead">Quick revision sheet for Programming in Python. Review Frequency dictionary, List aliases and other End Term patterns. Print your last night notes or save a PDF.</p>
+<nav><a href="/python/et/">End Term PYQs</a><a href="/tools/grade/python/">Grade Calculator</a></nav><div class="grid">
+<article><h2><span class="num">01</span>Frequency dictionary</h2><div class="rule"><code>d[x] = d.get(x, 0) + 1</code></div><p>Missing keys start at zero. Two visits to the same key leave 2.</p><p class="warn"><strong>Watch for this.</strong> Direct indexing of a missing key raises KeyError.</p><a href="/python/et/#topic/py-dicts/pyqs">Practise · Frequency dictionary →</a></article>
+<article><h2><span class="num">02</span>List aliases</h2><div class="rule"><code>b = a[:]</code></div><p>A slice makes a new outer list. Appending to b leaves a unchanged.</p><p class="warn"><strong>Watch for this.</strong> Nested mutable objects remain shared.</p><a href="/python/et/#topic/py-lists/pyqs">Practise · List aliases →</a></article>
+<article><h2><span class="num">03</span>Reverse stride</h2><div class="rule"><code>s[::-2]</code></div><p>Start at the last character and move left twice per step. ABCDE gives ECA.</p><p class="warn"><strong>Watch for this.</strong> The stop index is excluded.</p><a href="/python/et/#topic/py-strings/pyqs">Practise · Reverse stride →</a></article>
+<article><h2><span class="num">04</span>Read records</h2><div class="rule"><code>for line in f: print(line.rstrip(&quot;\\n&quot;))</code></div><p>A file iterator yields lines. Remove the newline before print supplies another.</p><p class="warn"><strong>Watch for this.</strong> Plain strip also removes leading spaces.</p><a href="/python/et/#topic/py-files/pyqs">Practise · Read records →</a></article>
+<article><h2><span class="num">05</span>Return or print</h2><div class="rule"><code>def twice(x): return 2*x</code></div><p>A caller can store twice(3) and reuse 6.</p><p class="warn"><strong>Watch for this.</strong> Printing 6 alone leaves an implicit return of None.</p><a href="/python/et/#topic/py-functions/pyqs">Practise · Return or print →</a></article>
+<article><h2><span class="num">06</span>Extend a method</h2><div class="rule"><code>super().show()</code></div><p>In an override call the next implementation in method resolution order to reuse its behaviour.</p><p class="warn"><strong>Watch for this.</strong> Calling self.show() inside show can recurse.</p><a href="/python/et/#topic/py-oop/pyqs">Practise · Extend a method →</a></article>
+</div><section class="faq"><h2>Quick questions</h2><h3>How do I save the Python sheet as a PDF?</h3><p>Choose Print / Save as PDF, then select a PDF destination in the print dialog. You can also use your browser’s Print command.</p><h3>What should I check for Frequency dictionary?</h3><p>Missing keys start at zero. Two visits to the same key leave 2. Direct indexing of a missing key raises KeyError.</p></section>
+</main></body></html>

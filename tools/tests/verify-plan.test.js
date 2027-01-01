@@ -29,6 +29,7 @@ test("a change runs its own part, a core change the walk through the site", () =
   assert.deepEqual(chrome("mlf/et/index.html"), ["design_browser_check", "mlf-et_smoke_browser_check"]);
   assert.deepEqual(chrome("study.css"), ["hub-edge_calculators_browser_test", "hub-study_share_browser_test"]);
   assert.deepEqual(chrome("qualifier/index.html"), ["hub-edge_calculators_browser_test"]);
+  for (const f of ["cheatsheets/index.html", "stats1/formula-sheet/index.html", "mlf/formula-sheet/index.html", "assets/sheets.css", "tools/lib/weightage.js", "oppe/arena.js"]) assert.ok(chrome(f).includes("design_browser_check") && chrome(f).length < 4, f);
   assert.deepEqual(chrome("tests/hub_pwa_test.js"), ["hub-hub_pwa_test"]);
   assert.ok(chrome("engine/v1/core/render.js").includes("engine-mlt_endterm_browser_test"));
   assert.equal(plan.planFor(["engine/v1/surfaces/_recipes.js"]).suites.find(s => s.name === "engine-exact_browser_test").dist, true);

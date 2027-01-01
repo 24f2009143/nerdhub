@@ -7,8 +7,8 @@ const L = require("./static-lesson");
 const ENTRIES = "key-ledger/entries.json", REL = "key-ledger/";
 const KINDS = { "key-wrong": "The key is wrong", "also-right": "Another answer is right too" };
 const plural = (n, word) => n + " " + word + (n === 1 ? "" : "s");
-/** the day of a paper label: a day with two sittings calls them "30 Apr 2023 FN" and "30 Apr 2023 AN" */
-const day = paper => String(paper).replace(/ [AF]N$/, "");
+/** the day of a paper label: a day with two sittings calls them "30 Apr 2023 FN" and "30 Apr 2023 AN", and a paper set may follow ("FN QDD1", "QPB1") */
+const day = paper => String(paper).replace(/ (?:[AF]N|Q[A-Z]{2}\d)\b.*$/, "");
 
 /** the page's entries, checked: {id, exam, paper, qno, kind, official, correct, proof}[] */
 function readEntries(tree, exams) {
@@ -27,7 +27,7 @@ function readEntries(tree, exams) {
 /** @returns {[string, string][]} the page, as [file, html] */
 function ledgerPages(exams, tree) {
   const entries = readEntries(tree, exams), by = exams.map(e => ({ e, list: entries.filter(x => x.exam === e.id).sort((a, b) => Date.parse(day(b.paper)) - Date.parse(day(a.paper)) || a.qno - b.qno) })).filter(x => x.list.length);
-  const name = e => e.short + " " + e.label, slug = x => x.exam + "-" + new Date(Date.parse(day(x.paper) + " UTC")).toISOString().slice(0, 10) + (/ [AF]N$/.test(x.paper) ? "-" + x.paper.slice(-2).toLowerCase() : "") + "-q" + x.qno;
+  const name = e => e.short + " " + e.label, slug = x => x.exam + "-" + new Date(Date.parse(day(x.paper) + " UTC")).toISOString().slice(0, 10) + (/ [AF]N\b/.test(x.paper) ? "-" + / ([AF]N)\b/.exec(x.paper)[1].toLowerCase() : "") + "-q" + x.qno;
   const item = (e, x) => `<article class="q" id="${slug(x)}"><h3>${esc(x.paper)} · Q${x.qno} · Question ID ${esc(x.id)}</h3><p class="qline">${KINDS[x.kind]}</p>
 <p><b>Official key</b> ${L.inline(x.official)}<br><b>Independent result</b> ${L.inline(x.correct)}</p>
 <p>${L.inline(x.proof)}</p>

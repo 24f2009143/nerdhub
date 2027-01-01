@@ -1,4 +1,5 @@
 "use strict";
+const fs = require("node:fs"), path = require("node:path");
 /* sitemap.xml: the hub, every exam in catalog.json, the guide, the Key Ledger, OPPE, and every generated study page. */
 const calculatorPaths = [
   "tools/end-term/",
@@ -31,7 +32,7 @@ const HOST = "https://nerdhub.tech/";
 
 /** the paths to list, in order. files: names of the generated study pages */
 function sitemapPaths(catalog, files) {
-  const study = [...files].filter(f => /\/study\/.*index\.html$|\/study\/index\.html$/.test(f)).map(f => f.slice(0, -"index.html".length)).sort();
+  const study = [...files].filter(f => /(?:^|\/)important-topics\/index\.html$/.test(f) || /\/study\/.*index\.html$|\/study\/index\.html$/.test(f)).map(f => f.slice(0, -"index.html".length)).sort();
   return ["", ...catalog.ready.map(e => e.dir + "/"), "guide/", "key-ledger/", "oppe/", ...catalog.oppes.map(e => e.dir + "/"), ...study, ...calculatorPaths];
 }
 
@@ -45,4 +46,9 @@ function sitemap(old, paths, changed = new Set(), today = "") {
   }).join("") + "</urlset>\n";
 }
 
-module.exports = { sitemap, sitemapPaths, calculatorPaths };
+/** a subject's formula sheet is a page kept in this repository */
+const hasSheet = subject => fs.existsSync(path.join(__dirname, "../..", subject, "formula-sheet/index.html"));
+/** the cheat sheet hub, the tools list and every formula sheet: they have a sitemap of their own */
+const sheetPaths = catalog => ["cheatsheets/", "tools/", ...catalog.ready.filter(e => e.exam === "et" && hasSheet(e.subject)).map(e => e.subject + "/formula-sheet/")];
+
+module.exports = { sitemap, sitemapPaths, sheetPaths, hasSheet, calculatorPaths };

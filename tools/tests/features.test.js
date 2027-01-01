@@ -247,6 +247,20 @@ test("routerErrors catches lossy routes and exampleErrors rejects ordinal OPPE l
   assert.deepEqual(exampleErrors([{ id: "real-id" }], q => q.id === "real-id" ? "code" : null), []);
 });
 
+test("the OPPE pages and the starter workspace are separate routes, and a page that loses a problem's checks is caught", () => {
+  const { observe } = require("../features/probes"), { records } = require("../features/probes/questions");
+  const { openTree } = require("../lib/tree"), root = require("node:path").resolve(__dirname, "../..");
+  const tree = openTree(root, null), e = routes().find(r => r.id === "java-arena");
+  assert.deepEqual(routes().filter(r => r.adapter === "oppe").map(r => r.id), ["pdsa-oppe"]);
+  assert.equal(routes().filter(r => r.adapter === "arena").length, 4);
+  assert.equal(new Set(routes().map(r => r.id)).size, routes().length);
+  assert.equal(observe(e, tree, records(null)).cells.samples.covered.length, 6);
+  const broken = { ...tree, read: f => tree.read(f).replace(f.startsWith("oppe/java") ? "<b>Input 2</b>" : "\0", "") };
+  const cell = observe(e, broken, records(null)).cells.samples;
+  assert.equal(cell.covered.length, 5);
+  assert.equal(assess(cell, load("manifest").routes["java-arena"].public.samples, ""), "incomplete or hidden");
+});
+
 test("teach-before-ask rejects check/pyq/goal before teaching and flat lessons without core", () => {
   const makeOut = section => {
     const out = measure("demo-et", "hybrid");

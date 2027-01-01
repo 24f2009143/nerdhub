@@ -25,13 +25,13 @@ const topics = [
 const exact = "document.querySelectorAll('.nh-exact')";
 const seen = new Set();
 (async () => {
-  const c = await open(path.resolve(__dirname, "../../../../dist"));
+  const c = await open(path.resolve(process.argv[2] || path.join(__dirname, "../../../../dist")));
   try {
-    for (const width of [360, 1280]) for (const dark of [false, true]) {
+    for (const width of [360, 1280]) {
       await c.size(width, 820);
-      await c.dark(dark);
       for (const [course, topic] of topics) {
-        const context = [topic, width, dark ? "dark" : "light"].join(" ");
+        const context = [topic, width].join(" ");
+        await c.dark(false);
         await c.goto("/" + course + "/#topic/" + topic + "/pyqs", "document.querySelector('.nh-q[data-uid]')");
         // Select cases outside the page so the real reveal has to load the matcher.
         assert.equal(await c.run("!!NHEngine.recipes"), false, context + " eager matcher");
@@ -54,6 +54,9 @@ const seen = new Set();
         if (!count) continue;
         await c.until(exact + ".length === " + count);
         await c.until("window.anime && document.fonts.status === 'loaded'");
+        /* the theme is an attribute of the open page: both are checked on one load */
+        for (const dark of [false, true]) {
+        await c.dark(dark);
         const kinds = await c.run(`(() => {
           const out = {};
           for (const [i, el] of [...${exact}].entries()) {
@@ -83,7 +86,8 @@ const seen = new Set();
         })()`);
         for (const k of Object.keys(kinds)) seen.add(k);
         assert.deepEqual(c.errors, [], context);
-        console.log("PASS", context, count, Object.keys(kinds).join(","));
+        console.log("PASS", context, dark ? "dark" : "light", count, Object.keys(kinds).join(","));
+        }
       }
     }
     console.log("VERIFIED KINDS (" + seen.size + "):", [...seen].sort().join(", "));

@@ -157,7 +157,8 @@ test("long labels stay in the drawing and in their boxes", () => {
   const many = Object.fromEntries("abcdefg".split("").map((k, i) => [k, [0.052, 0.071, 0.083, 0.134, 0.187, 0.212, 0.261][i]]));
   const long = "stock = {'apples': 10, 'pears': 20, 'plums': 30, 'figs': 40}\nprint(len(stock))";
   const loop = ["K1 and K2 1", "K2 and K3 1", "K3 and K4 1", "K4 and K5 1", "K5 and K6 2", "K6 and K7 2", "K5 and K7 2"];
-  const list = [item("code-run", { code: long }, "output"), item("merging", { weights: many, messages: 100 }, "message bits"), item("graph-walk", G("undirected", loop, "Kruskal"), "how many"),
+  const films = "L = ['create ppt', 'attend meeting', 'python assignment', 'homework', 'laundry']\nD = {'movies': ['Sholay', 'Lagaan', 'Kaho Naa Pyaar Hai', 'Kabhi Khushi Kabhie Gham']}\nfor x in L:\n    print(x)\nprint(D)";
+  const list = [item("code-run", { code: long }, "output"), item("code-run", { code: films }, "output"), item("merging", { weights: many, messages: 100 }, "message bits"), item("graph-walk", G("undirected", loop, "Kruskal"), "how many"),
     item("highlighted-table", { anova: { "R Square": 0.273914658, Observations: 27 }, predictors: ["Adverts"] }, "F")];
   for (const x of list) for (const f of V.model(x, pen).frames) assert.deepEqual(misfits(f.canvas.svg), [], x.kind);
   assert.deepEqual(misfits('<text x="10" y="9" fill="a" font-size="13" text-anchor="start">' + "w".repeat(45) + "</text>").length, 1);

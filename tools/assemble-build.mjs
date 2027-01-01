@@ -257,6 +257,7 @@ function writeStudyPages(noPyqs) {
   const { buildStudy } = require("./build-study.js");
   const { sitemap, sitemapPaths } = require("./lib/sitemap.js");
   const { files, questions } = buildStudy(require("./lib/tree.js").openTree(OUT), noPyqs);
+  if (!noPyqs) require("./lib/weightage").addGuides(require("./lib/tree.js").openTree(OUT), files);
   for (const [rel, text] of files) {
     const dst = safeJoin(OUT, rel);
     fs.mkdirSync(path.dirname(dst), { recursive: true });

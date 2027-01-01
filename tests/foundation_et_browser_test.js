@@ -96,7 +96,7 @@ const HELPERS = `window.T = {
   const APP_READY = "window.nhApp && document.querySelector('#nh-main .nh-page')";
   /* a move inside the app: waits for a new page, then for what it should hold */
   const move = async (hash, holds = "true") => {
-    await c.run(`(window.__last=document.querySelector('#nh-main .nh-page'),location.hash=${JSON.stringify(hash)},true)`);
+    await c.run("(window.__last=document.querySelector('#nh-main .nh-page'),true)"); await c.hash(hash);
     await c.until(`(p=>p&&p!==window.__last&&(${holds}))(document.querySelector('#nh-main .nh-page'))`);
   };
   const click = sel => c.run(`(e=>(e&&e.click(),!!e))(document.querySelector(${JSON.stringify(sel)}))`);
@@ -137,7 +137,7 @@ const HELPERS = `window.T = {
     await click(".nh-q [data-act=submit]");
     if (!(await c.run("!!document.querySelector('.nh-q .nh-sol')"))) await click(".nh-q [data-act=submit]");
     await c.until("document.querySelector('.nh-q .nh-sol, .nh-q .nh-calm')");
-    await click(".nh-q [data-act=allsteps]");
+    await click(".nh-q [data-act=allsteps]"); await c.calm();
   }
   const card = id => `p.querySelector('.nh-q [data-act=submit]') && location.hash.endsWith(${JSON.stringify(":" + id)})`;
   async function pencil(sel, name) {
@@ -250,6 +250,7 @@ const HELPERS = `window.T = {
         await fresh();
         await go(k.url + "#proof", APP_READY + " && document.querySelector('[data-a=reveal]')");
         await clean(); await noLeak(k);
+        await c.idle(250);
         ok(!c.network().urls.some(u => u.includes("/pyqs/")), "a question pack is fetched before the reveal");
         ok((await c.run("document.querySelectorAll('#nh-main .nh-q, #nh-main section.nh-card').length")) === 0, "question cards are on the page before the reveal");
         await shot(tag("proof"));
@@ -316,7 +317,6 @@ const HELPERS = `window.T = {
         let figures = 0, last = 0;
         for (const x of list) {
           where = k.url + "#pyq/et:" + x.id + " " + size;
-          await sleep(60);   /* Chrome ignores changes of address past 200 in 10 seconds */
           await move("#pyq/et:" + x.id, card(x.id));
           await answer(x);
           const n = (await clean()).figures;

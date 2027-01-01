@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<script src="/shared/theme-boot.js"></script>
+<title>IITM BS PDSA OPPE Practice | 6 coding problems · nerdhub</title>
+<link rel="canonical" href="https://nerdhub.tech/oppe/pdsa/">
+<meta name="description" content="Practise BFS, DFS, Dijkstra, DP, greedy algorithms and trees with six original IITM BS PDSA OPPE problems, worked examples, test cases and reference solutions. Free, no login.">
+<meta property="og:title" content="IITM BS PDSA OPPE Practice">
+<meta property="og:description" content="Practise BFS, DFS, Dijkstra, DP, greedy algorithms and trees with six original IITM BS PDSA OPPE problems, worked examples, test cases and reference solutions. Free, no login.">
+<meta property="og:url" content="https://nerdhub.tech/oppe/pdsa/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://nerdhub.tech/assets/og/nerdhub-v2.png">
+<link rel="icon" href="/assets/favicon.svg">
+<link rel="stylesheet" href="/oppe/style.css">
+<link rel="stylesheet" href="/oppe/arena.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"IITM BS PDSA OPPE Practice","description":"Practise BFS, DFS, Dijkstra, DP, greedy algorithms and trees with six original IITM BS PDSA OPPE problems, worked examples, test cases and reference solutions. Free, no login.","url":"https://nerdhub.tech/oppe/pdsa/","inLanguage":"en","learningResourceType":"Practice problems","isAccessibleForFree":true,"teaches":"BFS, DFS, Dijkstra, DP, greedy algorithms and trees"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Are these official PDSA OPPE questions?","acceptedAnswer":{"@type":"Answer","text":"These are original, unofficial practice problems. The PDSA End Term bank linked above contains past questions for separate revision."}},{"@type":"Question","name":"How do I check my solution without signing in?","acceptedAnswer":{"@type":"Answer","text":"Run the public examples first, then submit against all five cases. Python runs locally in an isolated worker. The first run downloads about 14 MB. Use Stop to interrupt a loop."}},{"@type":"Question","name":"What counts as a correct output?","acceptedAnswer":{"@type":"Answer","text":"Print only the requested values. The checker accepts one final newline. Extra prompts, blank lines and trailing spaces can change the result. Review your approach separately for any required algorithm or class design."}}]}]}</script>
+<script type="module" src="/oppe/arena.js"></script>
+</head>
+<body data-track="pdsa">
+<header><div class="wrap row"><a class="brand" href="/">nerdhub</a><a href="/oppe/">OPPE</a>
+<button id="theme" aria-label="Change colour theme">◐</button></div></header>
+<main class="wrap">
+<nav class="tracks" aria-label="OPPE subjects"><a href="/oppe/python/">Python</a><a href="/oppe/pdsa/" aria-current="page">PDSA</a><a href="/oppe/java/">Java</a><a href="/oppe/sc/">System Commands</a></nav>
+<p class="kicker">6 original problems · 30 checks</p>
+<h1>IITM BS PDSA OPPE Practice</h1>
+<p>BFS, DFS, Dijkstra, DP, greedy algorithms and trees. Free practice without signing in. Drafts stay in this browser when storage is available.</p>
+<ol><li><a href="#hops">Last shuttle stop</a></li><li><a href="#islands">Size the lab groups</a></li><li><a href="#fares">Cheapest transfer</a></li><li><a href="#slots">Quiet study slots</a></li><li><a href="#rooms">One recording room</a></li><li><a href="#chain">From a linked list to a BST</a></li></ol>
+<p><a href="/pdsa/et/">PDSA End Term PYQs</a> · <a href="/pdsa/et/study/">Worked paper guide</a></p>
+<h2>How to practise</h2>
+<p>Use a queue for unweighted distances and a stack when only connectivity matters. If weights vary, work through a case where the cheapest route reaches a stop indirectly. Then compare two scheduling tasks. One asks for total reward and needs prefix states. The other counts bookings and admits an earliest-finish rule.</p>
+<p>Use Python 3. Graphs have 1 to 10,000 vertices and up to 30,000 edges. Fares are at most one million. Other sequences have 1 to 10,000 entries. Use standard input and output. Each input ends with a newline. Unless specified, fields are separated by single spaces, IDs are short alphanumeric tokens and integers have no leading zeros.</p>
+<p>Run the public examples first, then submit against all five cases. Python runs locally in an isolated worker. The first run downloads about 14 MB. Use Stop to interrupt a loop.</p>
+<noscript>Enable JavaScript for the editor. All problems, examples and solutions are available below.</noscript>
+<article id="hops">
+<span class="kicker">01 / 06</span>
+<h2>Last shuttle stop</h2>
+<p>Read n m followed by m undirected edges u v on separate lines. Vertices run from 0 through n−1. From vertex zero, find the largest finite shortest distance in edges. Print that distance and the smallest vertex at that distance. Ignore stops outside the starting component.</p>
+<div class="samples"><div><b>Input 1</b><pre>5 4
+0 2
+0 1
+2 4
+1 3</pre><b>Expected output</b><pre>2 3</pre></div><div><b>Input 2</b><pre>1 0</pre><b>Expected output</b><pre>0 0</pre></div></div>
+<p><b>Trace the first sample.</b> Stops one and two are one hop away. Three and four both need two hops. The smaller label three wins even though four enters the queue first.</p>
+<div class="practice" hidden>
+<label>Your solution<textarea rows="9" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea></label>
+<pre role="status"></pre>
+<button data-count="2">Run samples</button>
+<button class="primary" data-count="5">Submit all 5</button>
+<button class="stop" hidden>Stop</button>
+</div>
+<details><summary>Common OPPE trap</summary><p>Mark on enqueue so parallel edges cannot enqueue the same stop twice.</p></details>
+<details><summary>Reference solution and complexity</summary>
+<pre><code>from collections import deque
+n,m = map(int,input().split())
+g = [[] for _ in range(n)]
+for _ in range(m):
+    a,b = map(int,input().split())
+    g[a].append(b)
+    g[b].append(a)
+d = [-1]*n
+d[0] = 0
+todo = deque([0])
+while todo:
+    u = todo.popleft()
+    for v in g[u]:
+        if d[v] &lt; 0:
+            d[v] = d[u]+1
+            todo.append(v)
+print(max(d),d.index(max(d)))</code></pre><p>O(n + m) time and storage including adjacency lists.</p></details>
+</article>
+<article id="islands">
+<span class="kicker">02 / 06</span>
+<h2>Size the lab groups</h2>
+<p>Read n m followed by m undirected edges u v on separate lines. Vertices run from 0 through n−1. Use iterative depth-first search to count connected groups of odd size. Print that count followed by the size of the largest group overall. Include isolated machines as singleton groups.</p>
+<div class="samples"><div><b>Input 1</b><pre>6 3
+0 1
+1 2
+3 4</pre><b>Expected output</b><pre>2 3</pre></div><div><b>Input 2</b><pre>3 0</pre><b>Expected output</b><pre>3 1</pre></div></div>
+<p><b>Trace the first sample.</b> The machines split into groups of sizes three, two and one. Two sizes are odd, and three is the largest size.</p>
+<div class="practice" hidden>
+<label>Your solution<textarea rows="9" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea></label>
+<pre role="status"></pre>
+<button data-count="2">Run samples</button>
+<button class="primary" data-count="5">Submit all 5</button>
+<button class="stop" hidden>Stop</button>
+</div>
+<details><summary>Common OPPE trap</summary><p>A traversal from zero alone misses other groups. Scan for unseen roots after each search.</p></details>
+<details><summary>Reference solution and complexity</summary>
+<pre><code>n,m = map(int,input().split())
+g = [[] for _ in range(n)]
+for _ in range(m):
+    a,b = map(int,input().split())
+    g[a].append(b)
+    g[b].append(a)
+seen = set()
+odd = largest = 0
+for root in range(n):
+    if root in seen:
+        continue
+    stack = [root]
+    seen.add(root)
+    size = 0
+    while stack:
+        size += 1
+        for v in g[stack.pop()]:
+            if v not in seen:
+                seen.add(v)
+                stack.append(v)
+    odd += size%2
+    largest = max(largest,size)
+print(odd,largest)</code></pre><p>O(n + m) time and storage.</p></details>
+</article>
+<article id="fares">
+<span class="kicker">03 / 06</span>
+<h2>Cheapest transfer</h2>
+<p>Read n m and then m directed fares u v w, one per line. Each fare w is a nonnegative integer. Use Dijkstra to print the minimum total fare from stop 0 to stop n−1, or -1 if unreachable. Parallel services are allowed.</p>
+<div class="samples"><div><b>Input 1</b><pre>3 3
+0 2 10
+0 1 2
+1 2 3</pre><b>Expected output</b><pre>5</pre></div><div><b>Input 2</b><pre>2 1
+1 0 1</pre><b>Expected output</b><pre>-1</pre></div></div>
+<p><b>Trace the first sample.</b> Going directly costs ten. Changing at one costs two plus three. The heap replaces the old tentative fare with five before settling the destination.</p>
+<div class="practice" hidden>
+<label>Your solution<textarea rows="9" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea></label>
+<pre role="status"></pre>
+<button data-count="2">Run samples</button>
+<button class="primary" data-count="5">Submit all 5</button>
+<button class="stop" hidden>Stop</button>
+</div>
+<details><summary>Common OPPE trap</summary><p>A vertex is final when popped at its current best cost. Discovery alone proves nothing about the final fare.</p></details>
+<details><summary>Reference solution and complexity</summary>
+<pre><code>from heapq import heappop, heappush
+n,m = map(int,input().split())
+g = [[] for _ in range(n)]
+for _ in range(m):
+    u,v,w = map(int,input().split())
+    g[u].append((v,w))
+d = [float(&quot;inf&quot;)]*n
+d[0] = 0
+heap = [(0,0)]
+while heap:
+    cost,u = heappop(heap)
+    if cost != d[u]:
+        continue
+    for v,w in g[u]:
+        if cost+w &lt; d[v]:
+            d[v] = cost+w
+            heappush(heap,(d[v],v))
+print(-1 if d[-1]==float(&quot;inf&quot;) else d[-1])</code></pre><p>O(n + m log(m+2)) time and O(n + m) space.</p></details>
+</article>
+<article id="slots">
+<span class="kicker">04 / 06</span>
+<h2>Quiet study slots</h2>
+<p>One line gives signed integer rewards for consecutive slots. Adjacent slots cannot both be used. Use dynamic programming to print the maximum total reward. Selecting no slots earns zero.</p>
+<div class="samples"><div><b>Input 1</b><pre>6 10 6</pre><b>Expected output</b><pre>12</pre></div><div><b>Input 2</b><pre>-3 -1</pre><b>Expected output</b><pre>0</pre></div></div>
+<p><b>Trace the first sample.</b> Taking the first and last slots earns twelve. Choosing the larger middle slot blocks both neighbours and earns only ten.</p>
+<div class="practice" hidden>
+<label>Your solution<textarea rows="9" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea></label>
+<pre role="status"></pre>
+<button data-count="2">Run samples</button>
+<button class="primary" data-count="5">Submit all 5</button>
+<button class="stop" hidden>Stop</button>
+</div>
+<details><summary>Common OPPE trap</summary><p>Update the two prefix values together. Overwriting the older value early permits adjacent choices.</p></details>
+<details><summary>Reference solution and complexity</summary>
+<pre><code>older = best = 0
+for x in map(int,input().split()):
+    older,best = best,max(best,older+x)
+print(best)</code></pre><p>O(n) time, O(1) DP state plus the input line.</p></details>
+</article>
+<article id="rooms">
+<span class="kicker">05 / 06</span>
+<h2>One recording room</h2>
+<p>Read a positive booking count followed by one start and finish pair per line, with start strictly before finish. Print the maximum number of bookings one room can serve. A new booking may start exactly when the previous one finishes.</p>
+<div class="samples"><div><b>Input 1</b><pre>4
+1 9
+2 3
+3 5
+5 9</pre><b>Expected output</b><pre>3</pre></div><div><b>Input 2</b><pre>1
+-3 0</pre><b>Expected output</b><pre>1</pre></div></div>
+<p><b>Trace the first sample.</b> Choose the booking ending at three. It leaves space for the next two short sessions. Starting with the longest session would use the entire afternoon.</p>
+<div class="practice" hidden>
+<label>Your solution<textarea rows="9" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea></label>
+<pre role="status"></pre>
+<button data-count="2">Run samples</button>
+<button class="primary" data-count="5">Submit all 5</button>
+<button class="stop" hidden>Stop</button>
+</div>
+<details><summary>Common OPPE trap</summary><p>Greedy selection by earliest finish leaves the most room for later bookings. Earliest start can block several sessions.</p></details>
+<details><summary>Reference solution and complexity</summary>
+<pre><code>slots = [tuple(map(int,input().split())) for _ in range(int(input()))]
+end = float(&quot;-inf&quot;)
+count = 0
+for a,b in sorted(slots,key=lambda p:p[1]):
+    if a &gt;= end:
+        count += 1
+        end = b
+print(count)</code></pre><p>O(n log n) time and O(n) space for sorting.</p></details>
+</article>
+<article id="chain">
+<span class="kicker">06 / 06</span>
+<h2>From a linked list to a BST</h2>
+<p>Read a strictly increasing singly linked list as one line of integers. Construct a balanced binary search tree by taking the upper middle element of each even-length range. Print its preorder traversal. Use a forward-only cursor without slicing or indexing the list.</p>
+<div class="samples"><div><b>Input 1</b><pre>10 20 30 40</pre><b>Expected output</b><pre>30 20 10 40</pre></div><div><b>Input 2</b><pre>7</pre><b>Expected output</b><pre>7</pre></div></div>
+<p><b>Trace the first sample.</b> Four nodes place thirty at the root. The two smaller nodes form a subtree rooted at twenty with ten on the left. Forty is the right subtree.</p>
+<div class="practice" hidden>
+<label>Your solution<textarea rows="9" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea></label>
+<pre role="status"></pre>
+<button data-count="2">Run samples</button>
+<button class="primary" data-count="5">Submit all 5</button>
+<button class="stop" hidden>Stop</button>
+</div>
+<details><summary>Common OPPE trap</summary><p>Consume the left subtree first so the cursor lands on the root. Print the root first only during preorder traversal.</p></details>
+<details><summary>Reference solution and complexity</summary>
+<pre><code>class Node:
+    def __init__(self,x):
+        self.x = x
+        self.next = None
+
+tail = head = Node(None)
+n = 0
+for x in input().split():
+    tail.next = Node(x)
+    tail = tail.next
+    n += 1
+cursor = head.next
+def build(size):
+    global cursor
+    if size == 0:
+        return None
+    left = build(size//2)
+    root = cursor
+    cursor = cursor.next
+    root.left = left
+    root.right = build(size-size//2-1)
+    return root
+
+def preorder(root):
+    if root:
+        yield root.x
+        yield from preorder(root.left)
+        yield from preorder(root.right)
+print(*preorder(build(n)))</code></pre><p>O(n) time and O(n) node storage with O(log n) stack depth.</p></details>
+</article>
+
+<h2>Frequently asked questions</h2>
+<h3>Are these official PDSA OPPE questions?</h3><p>These are original, unofficial practice problems. The PDSA End Term bank linked above contains past questions for separate revision.</p><h3>How do I check my solution without signing in?</h3><p>Run the public examples first, then submit against all five cases. Python runs locally in an isolated worker. The first run downloads about 14 MB. Use Stop to interrupt a loop.</p><h3>What counts as a correct output?</h3><p>Print only the requested values. The checker accepts one final newline. Extra prompts, blank lines and trailing spaces can change the result. Review your approach separately for any required algorithm or class design.</p>
+</main>
+<script type="application/json" id="cases">{"hops":[{"input":"5 4\n0 2\n0 1\n2 4\n1 3","output":"2 3"},{"input":"1 0","output":"0 0"},{"input":"4 1\n1 2","output":"0 0"},{"input":"3 3\n0 1\n1 2\n2 0","output":"1 1"},{"input":"3 3\n1 0\n0 1\n2 1","output":"2 2"}],"islands":[{"input":"6 3\n0 1\n1 2\n3 4","output":"2 3"},{"input":"3 0","output":"3 1"},{"input":"2 1\n0 1","output":"0 2"},{"input":"3 3\n0 1\n1 2\n0 2","output":"1 3"},{"input":"1 1\n0 0","output":"1 1"}],"fares":[{"input":"3 3\n0 2 10\n0 1 2\n1 2 3","output":"5"},{"input":"2 1\n1 0 1","output":"-1"},{"input":"1 0","output":"0"},{"input":"3 4\n0 1 3\n0 1 0\n1 0 0\n1 2 1","output":"1"},{"input":"4 2\n0 1 7\n2 3 1","output":"-1"}],"slots":[{"input":"6 10 6","output":"12"},{"input":"-3 -1","output":"0"},{"input":"8","output":"8"},{"input":"4 4 4 4","output":"8"},{"input":"2 -2 3 9 8","output":"13"}],"rooms":[{"input":"4\n1 9\n2 3\n3 5\n5 9","output":"3"},{"input":"1\n-3 0","output":"1"},{"input":"3\n1 2\n1 2\n1 2","output":"1"},{"input":"3\n4 5\n0 2\n2 4","output":"3"},{"input":"3\n0 5\n1 3\n2 4","output":"1"}],"chain":[{"input":"10 20 30 40","output":"30 20 10 40"},{"input":"7","output":"7"},{"input":"-2 0","output":"0 -2"},{"input":"1 2 3 4 5","output":"3 2 1 5 4"},{"input":"1 2 3 4 5 6 7","output":"4 2 1 3 6 5 7"}]}</script>
+</body>
+</html>

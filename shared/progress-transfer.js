@@ -1,5 +1,5 @@
 /* Client-side JSON Import / Export utility for NerdHub local progress.
- * Covers Engine v1 ("nerdhub:<slug>:v<N>"), OPPE ("nerdhub:oppe:pdsa:v1"),
+ * Covers Engine v1 ("nerdhub:<slug>:v<N>"), OPPE ("nerdhub:oppe:pdsa:v1", "nh:arena:v1:*"),
  * legacy PDSA ("pdsa-q2-v1", "pdsa-q2-pendingReports"), legacy MLT Quiz 2
  * ("mltq2.v1", "mltq.*"), visits/preferences ("nerdhub:*"), and safe UI flags
  * ("nh:analytics:off", "nh_subject_guide_seen_v1").
@@ -23,7 +23,7 @@
     if (typeof k !== "string" || !k) return false;
     if (ALLOWED_EXACT[k] === true) return true;
     if (k.indexOf("nerdhub:") === 0) return !EXCLUDED_SUFFIX_RE.test(k);
-    if (k.indexOf("mltq.") === 0) return true;
+    if (k.indexOf("mltq.") === 0 || k.indexOf("nh:arena:v1:") === 0) return true;
     return false;
   }
 

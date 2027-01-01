@@ -9,7 +9,7 @@ import { spawn, spawnSync, execFileSync } from "node:child_process";
 import { createRequire } from "node:module";
 
 const require = createRequire(import.meta.url), ROOT = path.resolve(import.meta.dirname, ".."), HOME = os.homedir(), env = process.env;
-const { packsDir } = require("./lib/packs.js"), plan = require("./lib/verify-plan.js");
+const { packsDir } = require("./lib/packs.js"), plan = require("./lib/verify-plan.js"), { passes, hash } = require("./lib/verify-passes.js");
 const { CHROME } = require("../tests/chrome.js");
 /* with the machine's broker (slotchrome) it says how many browsers may run; without it, one for every 4 GB */
 function slots() {
@@ -23,8 +23,8 @@ const SLOTS = slots(), LANES = Math.max(1, Number(env.VERIFY_LANES) || SLOTS);
 const stop = (code, text) => { console.error(text); process.exit(code); };
 
 /* ---------- options ---------- */
-const args = process.argv.slice(2), opt = { mode: "fast", base: "origin/main", scopes: [], browser: true, list: false };
-const usage = () => stop(2, "usage: verify-nerdhub.sh [--fast] [--base REF] | --scope=a,b | --full   [--no-browser] [--list]\nscopes: " + plan.SCOPES.join(" "));
+const args = process.argv.slice(2), opt = { mode: "fast", base: "origin/main", scopes: [], browser: true, list: false, again: false };
+const usage = () => stop(2, "usage: verify-nerdhub.sh [--fast] [--base REF] | --scope=a,b | --full   [--no-browser] [--again] [--list]\nscopes: " + plan.SCOPES.join(" "));
 for (let i = 0; i < args.length; i++) {
   const [name, value] = args[i].split(/=(.*)/s), next = () => value ?? args[++i] ?? usage();
   if (name === "--fast") opt.mode = "fast";
@@ -33,6 +33,7 @@ for (let i = 0; i < args.length; i++) {
   else if (name === "--scope") { opt.mode = "scope"; opt.scopes = next().split(",").filter(Boolean); }
   else if (name === "--no-browser") opt.browser = false;
   else if (name === "--list") opt.list = true;
+  else if (name === "--again") opt.again = true;
   else usage();
 }
 const wrong = opt.scopes.filter(s => !plan.SCOPES.includes(s));
@@ -99,7 +100,7 @@ const TIMES = path.join(HOME, ".cache/nerdhub-verify-times.json");
 let took = {};
 try { took = JSON.parse(fs.readFileSync(TIMES, "utf8")); } catch { /* the first run */ }
 const longestFirst = list => [...list].sort((a, b) => (took[b.name] ?? 1e9) - (took[a.name] ?? 1e9));
-const failed = [], notRun = [], started = Date.now(), seconds = t => Math.round((Date.now() - t) / 1000) + "s";
+const failed = [], notRun = [], stand = [], unkept = new Map(), started = Date.now(), seconds = t => Math.round((Date.now() - t) / 1000) + "s";
 function run(name, command, argv, cwd, extra = {}, most = 900) {
   const limit = Number(env.STEP_TIMEOUT) || most;
   return new Promise(resolve => {
@@ -118,7 +119,7 @@ function run(name, command, argv, cwd, extra = {}, most = 900) {
     child.on("close", code => {
       clearTimeout(timer); kill(child, "SIGKILL"); running.delete(child); fs.closeSync(out);
       console.log((code === 0 ? "ok    " : "FAIL  ") + name + " (" + seconds(t) + ")");
-      if (code === 0) took[name] = Math.round((Date.now() - t) / 1000);
+      if (code === 0) { took[name] = Math.round((Date.now() - t) / 1000); try { fs.mkdirSync(path.dirname(TIMES), { recursive: true }); fs.writeFileSync(TIMES, JSON.stringify(took)); } catch { /* only the order of the next run */ } }
       if (code !== 0) { failed.push(name); console.log(fs.readFileSync(log, "utf8").trimEnd().split("\n").slice(-15).map(l => "      " + l).join("\n")); }
       resolve(code === 0);
     });
@@ -127,12 +128,28 @@ function run(name, command, argv, cwd, extra = {}, most = 900) {
 const BANKS = env.NERDHUB_BANKS || path.join(HOME, "dev/nerdhub-sources/banks");
 const BANK = { java: env.JAVA_BANK || path.join(BANKS, "java_quiz_2_pyqs_topic_wise.md"), mad1: path.join(BANKS, "appdev1_quiz_2_categorized_question_bank.md"), mlf: path.join(BANKS, "practice_mlf_questions_topicwise_subtopicwise_typewise(1).md") };
 const inWork = { VERIFY_SLOTS: String(SLOTS), NERDHUB_PACKS_DIR: "", PYTHONDONTWRITEBYTECODE: "1", JAVA_BANK: BANK.java, ...(opt.mode === "full" ? {} : { NH_SWEEP: "fast" }) };
+/* a pass stands while all that the suite read is as it was (tools/lib/verify-passes.js) */
+const roots = () => ({ site: ROOT, packs, ...(work && { work }) });
+let memory;
+const METHOD = ["verify-trace.js", "verify-passes.js"].map(f => hash(fs.readFileSync(path.join(ROOT, "tools/lib", f))));
+const conditions = (s, extra) => hash(JSON.stringify([METHOD, s.args, s.cwd, extra.NH_SWEEP || "", extra.JAVA_BANK && fs.existsSync(extra.JAVA_BANK) ? hash(fs.readFileSync(extra.JAVA_BANK)) : "", process.version, CHROME, BROKER ? /^browser\s+(.+)$/m.exec(spawnSync(CHROME, ["status"], { encoding: "utf8" }).stdout || "")?.[1] : "", env.NH_CLOCK || "", env.TZ || ""]));
+async function traced(s, cwd, extra) {
+  const now = conditions(s, extra), differs = opt.again || opt.mode === "full" ? null : memory.changed(s.name, now);
+  if (differs && !differs.length) { stand.push(s.name); return console.log("stands " + s.name); }
+  const folder = fs.mkdtempSync(path.join(os.tmpdir(), "nh-trace-"));
+  try {
+    const good = await run(s.name, process.execPath, s.args, cwd, { ...extra, NH_TRACE: folder, NH_TRACE_ROOTS: JSON.stringify(roots()), NH_TRACE_BROWSER: CHROME || "", NODE_OPTIONS: ((env.NODE_OPTIONS || "") + " --require=" + JSON.stringify(path.join(ROOT, "tools/lib/verify-trace.js"))).trim() });
+    if (!good) return memory.forget(s.name);
+    const why = memory.keep(s.name, now, folder, !s.quick);
+    if (why) unkept.set(s.name, why);
+  } finally { fs.rmSync(folder, { recursive: true, force: true }); }
+}
 async function suite(s) {
-  if (s.dist) return run(s.name, process.execPath, s.args, ROOT, s.paced && opt.mode !== "full" ? { NH_SWEEP: "fast" } : {});
+  if (s.dist) return traced(s, ROOT, s.paced && opt.mode !== "full" ? { NH_SWEEP: "fast" } : {});
   const cwd = path.join(work, s.cwd);
   const skip = why => { notRun.push({ name: s.name, why }); console.log("SKIP  " + s.name + ": " + why); };
   if (s.bank && !fs.existsSync(BANK[s.cwd])) return skip("the question bank is not on this computer: " + BANK[s.cwd]);
-  if (!s.py) return run(s.name, process.execPath, s.args, cwd, inWork);
+  if (!s.py) return traced(s, cwd, inWork);
   const at = plan.interpreter(s, { root: ROOT, home: HOME, env });
   if (at.skip) return skip(at.skip);
   if (at.fail) { failed.push(s.name); return console.log("FAIL  " + s.name + ": " + at.fail); }
@@ -149,12 +166,13 @@ try {
   else if (suites.some(s => s.dist)) await run("build", process.execPath, ["tools/assemble-build.mjs"], ROOT, { NERDHUB_BUILD_OUT: path.join(ROOT, "dist"), NERDHUB_PACKS_DIR: packs });
   /* the suites read a subject's folder as one tree: public files, packs and private tests together */
   if (suites.some(s => !s.dist)) work = require("./lib/workspace.js").makeWorkspace(packs);
+  memory = passes(path.join(HOME, ".cache/nerdhub-verify-passes-" + hash(ROOT).slice(0, 8) + ".json"), roots());
   await lanes(longestFirst(suites.filter(s => !s.alone)), LANES);
   await lanes(suites.filter(s => s.alone), 1);
-  try { fs.mkdirSync(path.dirname(TIMES), { recursive: true }); fs.writeFileSync(TIMES, JSON.stringify(took)); } catch { /* only the order of the next run */ }
 } finally { cleanup(); }
 
-console.log(failed.length ? "\nVERIFY FAILED: " + failed.join(" ") + "  (logs in " + LOGS + ")" : `\nVERIFY PASS: ${suites.length - notRun.length} suites in ${seconds(started)}`);
+console.log(failed.length ? "\nVERIFY FAILED: " + failed.join(" ") + "  (logs in " + LOGS + ")" : `\nVERIFY PASS: ${suites.length - notRun.length - stand.length} suites in ${seconds(started)}` + (stand.length ? `, and ${stand.length} that passed before stand: nothing they read has changed (--again runs them too)` : ""));
+if (unkept.size) console.log("Runs every time: " + [...unkept].map(([n, why]) => n + " (" + why + ")").join(", "));
 for (const why of new Set(notRun.map(s => s.why))) console.log("NOT RUN: " + notRun.filter(s => s.why === why).map(s => s.name).join(" ") + "\n  " + why);
 if (!opt.browser) console.log("The Chrome suites were left out (--no-browser).");
 if (opt.mode !== "full") console.log("The gate is a run of its own: npm run gate");

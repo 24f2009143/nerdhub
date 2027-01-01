@@ -2,6 +2,10 @@
  *
  *   const c = await open(rootFolder);        c.origin, c.errors (console errors and failed requests of this site, cleared by the caller)
  *   await c.size(360, 740); await c.dark(true); await c.goto("/mlf/et/"); await c.run("document.title"); await c.until("expr"); await c.shot(file)
+ *   await c.hash("#home")                    another address inside the app, which costs a tenth of a goto()
+ *   await c.idle(250)                        no request open, and none started for so long. goto() waits for 60 ms of it; a check that
+ *                                            something is NOT fetched, or that weighs a page, asks for 250 itself
+ *   await c.calm()                           after a click: if it made the page fetch something, that has arrived
  *   c.network()                              {requests, decoded} of the page since goto()
  *   await c.close()                          always call it: it ends Chrome, removes the profile and stops the server
  */
@@ -112,7 +116,8 @@ async function open(root, edge) {
   try {
     const ws = new WebSocket(url), wait = new Map();
     await new Promise((ok, no) => { ws.onopen = ok; ws.onerror = no; });
-    let id = 0, S, requests = new Map();
+    let id = 0, S, requests = new Map(), moved = 0, known = 0;
+    const loading = new Set();
     const raw = (method, params, sessionId) => new Promise((ok, no) => { wait.set(++id, { ok, no }); ws.send(JSON.stringify({ id, method, params: params || {}, sessionId })); });
     const c = { origin, errors: [], close: stop };
     ws.onmessage = e => {
@@ -125,7 +130,8 @@ async function open(root, edge) {
       }
       if (m.method === "Runtime.exceptionThrown") c.errors.push(p.exceptionDetails.exception?.description || p.exceptionDetails.text);
       if (m.method === "Runtime.consoleAPICalled" && p.type === "error") c.errors.push(p.args.map(a => a.value ?? a.description).join(" "));
-      if (m.method === "Network.requestWillBeSent" && p.request.url.startsWith(origin)) requests.set(p.requestId, { url: p.request.url.slice(origin.length), bytes: 0 });
+      if (m.method === "Network.requestWillBeSent" && p.request.url.startsWith(origin)) { requests.set(p.requestId, { url: p.request.url.slice(origin.length), bytes: 0 }); loading.add(p.requestId); }
+      if (m.method === "Network.loadingFinished" || m.method === "Network.loadingFailed") loading.delete(p.requestId);
       if (m.method === "Network.dataReceived" && requests.has(p.requestId)) requests.get(p.requestId).bytes += p.dataLength;
       if (m.method === "Network.responseReceived" && p.response.url.startsWith(origin) && p.response.status >= 400) c.errors.push(p.response.status + " " + p.response.url.slice(origin.length));
     };
@@ -151,21 +157,40 @@ async function open(root, edge) {
       return r.result.value;
     };
     c.until = async (expression, ms = 10000) => {
-      for (const end = Date.now() + ms; Date.now() < end; await sleep(50)) if (await c.run("!!(" + expression + ")").catch(() => false)) return true;
+      for (const end = Date.now() + ms; Date.now() < end; await sleep(10)) if (await c.run("!!(" + expression + ")").catch(() => false)) return true;
       throw new Error("never true: " + expression);
     };
     /** a full load, even when only the hash differs */
     c.goto = async (to, ready = "document.readyState === 'complete'") => {
       await send("Page.navigate", { url: "about:blank" });
       await c.until("location.href === 'about:blank'");
-      requests = new Map();
+      requests = new Map(); loading.clear();
       await send("Page.navigate", { url: origin + to });
       await c.until("location.href !== 'about:blank' && document.readyState === 'complete'");
       await c.until(ready);
-      await c.idle();
+      await c.idle(); known = requests.size;
       if (palette) await paint();
     };
-    c.idle = async () => { for (let n = -1, k = 0; k < 40; k++) { const now = [...requests.values()].reduce((a, r) => a + r.bytes + 1, 0); if (now === n) return; n = now; await sleep(250); } };
+    c.idle = async (quiet = 60) => {
+      /* what the page put off until it has nothing to do starts first */
+      await c.run("new Promise(done => requestIdleCallback(() => done(true), { timeout: 400 }))");
+      const sum = () => [...requests.values()].reduce((a, r) => a + r.bytes + 1, 0);
+      for (let n = -1, since = Date.now(), end = since + 10000; Date.now() < end; await sleep(10)) {
+        const now = sum();
+        if (now !== n || loading.size) { n = now; since = Date.now(); } else if (Date.now() - since >= quiet) return;
+      }
+    };
+    /* after a click: where it made the page fetch something, that is in and drawn. Costs nothing where it did not */
+    c.calm = async () => {
+      await c.run("new Promise(done => requestAnimationFrame(() => setTimeout(() => done(true))))");
+      if (loading.size || requests.size !== known) await c.idle();
+      known = requests.size;
+    };
+    /* Chrome ignores changes of address past 200 in 10 seconds */
+    c.hash = async hash => {
+      await sleep(Math.max(0, moved + 52 - Date.now())); moved = Date.now();
+      await c.run(`(location.hash=${JSON.stringify(hash)},true)`);
+    };
     c.network = () => { const all = [...requests.values()]; return { requests: all.length, decoded: all.reduce((a, r) => a + r.bytes, 0), urls: all.map(r => r.url) }; };
     c.key = async key => { for (const type of ["keyDown", "keyUp"]) await send("Input.dispatchKeyEvent", { type, key, text: type === "keyDown" && key.length === 1 ? key : undefined }); };
     c.shot = async file => fs.writeFileSync(file, Buffer.from((await send("Page.captureScreenshot", { format: "png" })).data, "base64"));
