@@ -93,7 +93,7 @@
       "title": "Statistics for Data Science I",
       "level": "foundation",
       "accent": "peridot",
-      "exams": { "et": { "tier": "B", "topicPages": true, "questions": 74, "progress": true } }
+      "exams": { "et": { "tier": "B", "topicPages": true, "questions": 326, "progress": true } }
     },
     {
       "id": "math1",

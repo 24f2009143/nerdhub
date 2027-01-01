@@ -12,7 +12,7 @@ Generated from the manifest. Each row counts explicit decisions across both targ
 | mlf-et | 206 | 4 | 112 |
 | java-et | 186 | 9 | 127 |
 | math2-et | 184 | 9 | 129 |
-| stats1-et | 187 | 9 | 126 |
+| stats1-et | 189 | 7 | 126 |
 | math1-et | 187 | 9 | 126 |
 | stats2-et | 188 | 7 | 127 |
 | ct-et | 185 | 8 | 129 |

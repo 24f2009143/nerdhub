@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "engine": "1.61.0",
+  "engine": "1.61.2",
   "registry": {
     "entry": {"unit":"route","probe":"entry","owner":"platform","spec":"engine/v1/README.md#starting-a-page","depends":[],"policy":"required"},
     "resume": {"unit":"route","probe":"resume","owner":"platform","spec":"engine/v1/README.md#starting-a-page","depends":[],"policy":"required"},
@@ -2860,7 +2860,7 @@
         "teach-before-ask": {"state":"live","reason":"First-visit reordering is supported by this entry.","owner":"teaching","review":"2027-03-31","surface":"enabled"},
         "lesson-resume": {"state":"live","reason":"Resume first and revisit order is supported by this entry.","owner":"teaching","review":"2027-03-31","surface":"enabled"},
         "quick-read": {"state":"exempt","reason":"Flat lesson Quick read is omitted for this course.","owner":"teaching","review":"2027-03-31","surface":"hidden","approval":"optional-content"},
-        "embedded-questions": {"state":"planned","reason":"At least two embedded PYQs covers only the available units.","owner":"teaching","review":"2027-03-31","surface":"limited","ticket":"review-embedded-questions","due":"2027-04-30"},
+        "embedded-questions": {"state":"live","reason":"At least two embedded PYQs is supported by this entry.","owner":"teaching","review":"2027-03-31","surface":"enabled"},
         "goal": {"state":"live","reason":"Explicit goal binding is supported by this entry.","owner":"teaching","review":"2027-03-31","surface":"enabled"},
         "diagnostic": {"state":"live","reason":"Entry diagnostic is supported by this entry.","owner":"teaching","review":"2027-03-31","surface":"enabled"},
         "quiz": {"state":"live","reason":"Lesson quiz is supported by this entry.","owner":"teaching","review":"2027-03-31","surface":"enabled"},
@@ -3023,7 +3023,7 @@
         "teach-before-ask": {"state":"live","reason":"First-visit reordering is supported by this entry.","owner":"teaching","review":"2027-03-31","surface":"enabled"},
         "lesson-resume": {"state":"live","reason":"Resume first and revisit order is supported by this entry.","owner":"teaching","review":"2027-03-31","surface":"enabled"},
         "quick-read": {"state":"exempt","reason":"Flat lesson Quick read is omitted for this course.","owner":"teaching","review":"2027-03-31","surface":"hidden","approval":"optional-content"},
-        "embedded-questions": {"state":"planned","reason":"At least two embedded PYQs covers only the available units.","owner":"teaching","review":"2027-03-31","surface":"limited","ticket":"review-embedded-questions","due":"2027-04-30"},
+        "embedded-questions": {"state":"live","reason":"At least two embedded PYQs is supported by this entry.","owner":"teaching","review":"2027-03-31","surface":"enabled"},
         "goal": {"state":"live","reason":"Explicit goal binding is supported by this entry.","owner":"teaching","review":"2027-03-31","surface":"enabled"},
         "diagnostic": {"state":"live","reason":"Entry diagnostic is supported by this entry.","owner":"teaching","review":"2027-03-31","surface":"enabled"},
         "quiz": {"state":"live","reason":"Lesson quiz is supported by this entry.","owner":"teaching","review":"2027-03-31","surface":"enabled"},

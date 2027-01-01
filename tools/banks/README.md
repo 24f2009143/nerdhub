@@ -213,7 +213,7 @@ shows the official key and says that its solution is not written yet.
 - `whyWrong` letters follow the bank's order (A is the first choice listed), not the shuffled order a student sees. A keyed choice cannot be
   listed.
 - `slips` is for typed answers: `[{ "answer": "0.143", "why": "where that number comes from", "step": 1 }]`. `step` counts from 1 and is optional, there and in a `whyWrong` note.
-  A lesson in steps uses both to say which step was missed. List a wrong number only when one clear mistake leads to it, and recompute it in a test. An answer that is not listed gets the `trap` and the `idea`, and the page does not guess.
+  A lesson in steps uses both to say which step was missed. List a wrong number only when one clear mistake leads to it, and recompute it in a test. The questions added in January 2027 keep their workings in `private-tests/tools/banks/tests/et-depth-recompute/<bank>.json`, one Python expression for each question, and `et-depth.test.js` compares every result with the key. An answer that is not listed gets the `trap` and the `idea`, and the page does not guess.
 - `figure.svg` may only draw (no script, links or event handlers). Colour it with the theme tokens, such as `var(--nh-accent)`.
 - `figure.interactive` (instead of `svg`) is a picture the student can move. It is numbers and labels only; the three kinds and their
   fields are listed at the top of `engine/v1/surfaces/_interactive.js`, which the build uses to check them. For example:
