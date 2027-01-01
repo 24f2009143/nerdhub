@@ -201,8 +201,10 @@ const PAGE = `window.T={
       await go(r);
       if (await ev(`APP.manifest.topics.every(function(m){return !APP.isReady(m)})`)) await expect(r + " placeholder", `return /Available after all topics/.test(T.main().innerText)?"ok":"no honest placeholder"`);
     }
-    await go("#exam/q1");
-    await expect("no Quiz 1", `return APP.examIds().indexOf("q1")<0&&APP.exam()==="q2"&&!/coming soon/i.test(T.main().innerText)?"ok":"an exam with no site is still offered"`);
+    /* Quiz 1 is a site of its own. This server holds java/ alone, without the engine that page needs, so only the way there is read */
+    await go("#exam/q2");
+    await expect("Quiz 1 has its own page", `var o=document.querySelector('[data-ex="q1"]')||document.querySelector('.exsel option[value="q1"]');
+      return APP.examIds().indexOf("q1")>=0&&APP.siblings.q1.url==="q1/"&&o&&!/coming soon/i.test(o.textContent+(o.title||""))?"ok":"Quiz 1 is not offered as a page of its own"`);
   }
 
   /* ---------- every PYQ answered with its stored key ---------- */

@@ -10,6 +10,9 @@ const SHOWN = /<(?:img|picture)\b|!\[[^\]\n]*\]\([^)\n]*\)|data:image\/(?!svg)|[
 /* the card a shared link shows is site meta, not content */
 const META = /<meta (?:property="og:image"|name="twitter:image") content="[^"]*">/g;
 
+/* a tag or a bare file name inside a code span is read as text: "`logo.png` cannot be loaded" puts no picture on the page */
+const CODE = /`(?:<img\b[^`\n]*|[\w-]+\.(?:png|jpe?g|webp|gif))`/gi;
+
 /** every string in a JSON value; the names of its fields are not shown to anyone */
 const strings = v => (typeof v === "string" ? [v] : v && typeof v === "object" ? Object.values(v).flatMap(strings) : []);
 
@@ -18,7 +21,7 @@ function lintFile(name, read) {
   if (FILE.test(name)) return ["is a picture file"];
   if (!TEXT.test(name)) return [];
   const text = read(), parts = name.endsWith(".json") ? strings(JSON.parse(text)) : [text.replace(META, "")];
-  return parts.map(p => SHOWN.exec(p.replace(/`<img\b[^`\n]*`/gi, ""))).filter(Boolean).slice(0, 3).map(m => "shows a picture: " + m[0].slice(0, 80));
+  return parts.map(p => SHOWN.exec(p.replace(CODE, ""))).filter(Boolean).slice(0, 3).map(m => "shows a picture: " + m[0].slice(0, 80));
 }
 
 /**

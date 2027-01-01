@@ -171,6 +171,9 @@ const LIMITS = [
   [/^assets\/app\/.*\.js$/, 400],
   [/^assets\/app\/.*\.css$/, 260],
   [/\/study\/.*\.html$/, 220],
+  /* the solved archive prints every question of a week, topic or paper on one page for reading and printing; it loads no scripts of its
+     own and travels compressed at about a sixth of this. The exam homes are held to 1000 KB by tests/design_browser_check.js */
+  [/^pyq\/.*\.html$/, 1100],
   [/^key-ledger\/.*\.html$/, 180],
   [/\.html$/, 160],
   [/^english2\/et\/js\/data\/pyqs\/et\/e2-writing\.js$/, 850],

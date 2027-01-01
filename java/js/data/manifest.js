@@ -34,7 +34,7 @@ APP.manifest={
  ],
  flags:["Exam date not given","The question bank has no Quiz 2 papers for 01 Dec 2024 and 14 Aug 2026","The bank has no answer keys: every key is worked out and marked [DERIVED]"],
  exams:{
-  q1:{label:"Quiz 1",status:"hidden",weeks:[1,2,3,4],newWeeks:[],examDate:"",papers:[],expected:{pyqs:0,marks:0,papers:0}},
+  q1:{label:"Quiz 1",status:"planned",weeks:[1,2,3,4],newWeeks:[],examDate:"",papers:[],expected:{pyqs:0,marks:0,papers:0}},
   q2:{label:"Quiz 2",status:"ready",weeks:[1,2,3,4,5,6,7,8],newWeeks:[5,6,7,8],examDate:"",
       papers:["2022 July","2023 Aug","2023 Dec","2024 Mar 24","2024 Aug 04","2025 Mar 16","2025 Aug 03","2026 Apr 06"],
       expected:{pyqs:120,marks:650,papers:8}},

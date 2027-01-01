@@ -123,4 +123,4 @@ function collect(e, data, ledger, drawings) {
   }
   return { pages, topics, winners };
 }
-module.exports = { collect };
+module.exports = { collect, fragments };

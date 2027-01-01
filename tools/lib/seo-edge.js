@@ -18,7 +18,8 @@ function render(url, r) {
   const sittings = r.sittings.map(([id, paper, number, jump]) =>
     `<li id="id-${esc(id)}">${a(jump, paper + " · Q" + number + " · Question ID " + id)}</li>`).join("");
   const cross = r.cross ? a(r.cross, dispute ? "Read the original question and solution" : "Compare the disputed key and proof") : "";
-  const body = `<p>${esc(r.title)} · ${esc(r.topic)} · ${esc(r.type)} · ${esc(r.marks)} mark${Number(r.marks) === 1 ? "" : "s"}</p>
+  const archive = r.archive ? "<p>" + a(r.archive, name + " · topic-wise solved PYQs") + "</p>" : "";
+  const body = `${archive}<p>${esc(r.title)} · ${esc(r.topic)} · ${esc(r.type)} · ${esc(r.marks)} mark${Number(r.marks) === 1 ? "" : "s"}</p>
 <p>${a(r.jump, "Try this question in practice →")} · ${a(r.home + "study/", "Study guide")}</p>
 ${dispute ? r.proof : ""}<article class="q"><h2>Question</h2>${r.question}
 <h2>Worked solution</h2>${r.solution}${r.notes ? "<h2>Option analysis and common mistakes</h2>" + r.notes : ""}</article>

@@ -1,11 +1,15 @@
 {
-  "engine": "1.66.0",
-  "contract": "424d92d0e3fdbaa5d065d24ab1bf107aeddcd77dfb60ee1bdb49de10fd2372fa",
-  "baseline": "009f037ba66f163224f418fc46c208fcf7b9e137cbe9947978b76d863e053fe2",
-  "source": "7d33fb653e530ad59c0fc4c772103ec97d2ebb383eeb2f2c34a3e5e9a07b1886",
+  "engine": "1.67.0",
+  "contract": "c99346e92d230b78d748db754bd66ef9b794f4f8dea8e0734c9f9067c15fb10c",
+  "baseline": "c01b8df7c3924029388aaf40d503c7f6d506be204dae3a71c1c99ed6e4ec0c8a",
+  "source": "01156d67d67d8945c25b0e6e5368e5eeeb5ca80516ef5aa857bfbcce1ea812ba",
   "controls": "bf065e702dcc9844b1256489d4558167648e2eb5634a00fed31bfb6bc9cf96c5",
   "registrations": "8b897b194e61598b32e23802e533ef6649faa984861aace0916dcda6123def53",
-  "storage": "d56011cbc5736130d48c76fda2e7a5cfb8f524b1568926a44958fdd7758a35f2",
-  "spec": "5912f35bd086e14c5871b1616f8d59d177bcfa10f3d680725f8844294f9e6525",
-  "fixtures": "215d92b4c6d5b8a5358d3788f5d1ed8a452db56ed9589f2d450087d0a1b23a39"
+  "storage": "95a9f4bbcb84b2210b31c19204dfc9d934b508cd2b0c686c1b58190185c3bc7a",
+  "spec": "ffaf51133e36d60e921ac5fa430639b57d64e49fb1953774729f8613b64d4271",
+  "fixtures": "312849f64746d0a1417aebcb8fcf2f242f0cfac994b5a0c46c644fe503a9bbd7",
+  "migration": {
+    "storage": "95a9f4bbcb84b2210b31c19204dfc9d934b508cd2b0c686c1b58190185c3bc7a",
+    "review": "New exams start with an empty store (pdsa-q1, mad1-q1, java-q1, ba-q1, ba-q2, bdm-q1, bdm-q2, english1-q1, english1-q2, english2-q1, english2-q2). No existing exam changed its stored version, so saved progress is untouched."
+  }
 }

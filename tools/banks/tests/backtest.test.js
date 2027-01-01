@@ -12,14 +12,16 @@ for (const [dir, exam, latest] of [["mlt/endterm", "et", "13 Sep 2026"], ["mlt/q
     for (const f of data.list("pyqs/" + exam)) new Function("APP", data.read(f))(APP);
     new Function("APP", data.read("backtest.js"))(APP);
     const by = new Map(APP.qs.map(q => [q.id, q])), b = APP.backtest;
+    /* both sittings of the newest day count as the latest paper */
+    const day = APP.qs.map(q => q.date).sort().at(-1), isLatest = q => q.date === day;
     assert.equal(b.latest, latest);
-    assert.deepEqual(b.items.map(i => i.latestId).sort(), APP.qs.filter(q => q.paper === latest).map(q => q.id).sort(), "every question of that paper, once");
+    assert.deepEqual(b.items.map(i => i.latestId).sort(), APP.qs.filter(isLatest).map(q => q.id).sort(), "every question of that day, once");
     for (const i of b.items) {
       assert.deepEqual(Object.keys(i).sort(), ["cat", "latestId", "marks", "priorIds", "topicId"]);
       assert.equal(i.marks, by.get(i.latestId).marks);
       assert.equal(i.topicId, by.get(i.latestId).topic);
       assert.equal(i.cat === "new", !i.priorIds.length);
-      for (const p of i.priorIds) assert.ok(by.has(p) && by.get(p).paper !== latest, i.latestId + " -> " + p);
+      for (const p of i.priorIds) assert.ok(by.has(p) && !isLatest(by.get(p)), i.latestId + " -> " + p);
     }
   });
 }

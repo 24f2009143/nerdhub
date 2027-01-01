@@ -267,7 +267,7 @@ test("remote clone succeeds via insteadOf redirect, validates manifest.json, and
     });
     assert.equal(r.status, 1);
     assert.match(r.stdout, /assemble-build \[hybrid\]: overlaid 0 question and data files/);
-    assert.match(r.stderr, /pdsa-et: missing or incomplete live bank/);
+    assert.match(r.stderr, /pdsa-q1: missing or incomplete live bank/);
 
     const rMissing = runBuild({
       GIT_CONFIG_GLOBAL: gitcfg,

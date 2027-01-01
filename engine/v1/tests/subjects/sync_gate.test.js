@@ -57,7 +57,7 @@ function aggregateSites(bucket) {
 test("audit: the places that count topics[t].pyq are exactly the ones this gate runs; none count topics[t].q (a reset only sorts them)", () => {
   /* If this list changes, a counter was added or moved: audit it, add it to counters() below, then update the list. */
   assert.deepEqual(aggregateSites("pyq"), [
-    "mlt/js/engine.js:506", "mlt/js/home.js:46", "mlt/js/study.js:50", "dashboard.js:91"
+    "mlt/js/engine.js:506", "mlt/js/home.js:46", "mlt/js/study.js:50", "dashboard.js:94"
   ], "pyq aggregate sites changed");
   /* not a counter: a Quiz 2 reset picks out the End term answers to keep (tests/mlt_reset.test.js) */
   assert.deepEqual(aggregateSites("q"), ["mlt/js/merge.js:77"], "something now counts the keys of topics[t].q");

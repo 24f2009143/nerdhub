@@ -120,7 +120,7 @@ function statics() {
   execFileSync("node", [path.join(ROOT, "tools/build-public.js")], { cwd: ROOT, env: { ...process.env, BUILD_PUBLIC_OUT: out } });
   for (const d of ["functions", "docs", "tests"]) ok(!fs.existsSync(path.join(out, d)), "the build holds " + d);
   const shipped = fs.readdirSync(path.join(out, "tools"), { recursive: true }).filter(f => fs.statSync(path.join(out, "tools", f)).isFile()).map(f => "tools/" + f.slice(0, -"index.html".length));
-  ok(shipped.length && shipped.every(f => calculatorPaths.includes(f)), "the build holds more of tools/ than the calculators: " + shipped);
+  ok(shipped.length && shipped.every(f => f === "tools/" || calculatorPaths.includes(f)), "the build holds more of tools/ than the calculators: " + shipped);
   SERVED = tmpDir("nerdhub-an-site-");
   execFileSync("node", [path.join(ROOT, "tools/assemble-build.mjs")], { cwd: ROOT, stdio: "pipe", env: { ...process.env, NERDHUB_BUILD_OUT: SERVED, NERDHUB_SKIP_DEPLOY_GATE: "1" } });
   const wrapper = read("shared/analytics.js");

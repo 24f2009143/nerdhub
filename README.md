@@ -55,7 +55,7 @@ npm run build:oss
 python3 -m http.server -d dist 8123 --bind 127.0.0.1
 ```
 
-**Hybrid, packs injected at build time.** This generates every study page, the guide and the sitemap, locks the newest paper out of search and runs the deploy gate (`tools/lib/check-public.js`).
+**Hybrid, packs injected at build time.** This generates every study page, the guide and the sitemap, locks the newest paper out of search and runs the deploy gate (`tools/lib/check-public.js`). The same pass (`tools/lib/seo-build.js`) writes the solved archive under `/pyq/` (`tools/lib/taxonomy.js`) and the study guides under `/study-plan/`, `/<subject>/syllabus/`, `/qualifier/preparation/`, `/projects/` and `/exam-day/` (`tools/lib/intent.js`); the public-only build has neither.
 
 ```sh
 # Local pack folder

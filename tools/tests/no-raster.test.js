@@ -8,7 +8,7 @@ test("a picture file or anything that would show one is refused; words, maths an
     assert.equal(lintFile("t.js", () => "const s = " + JSON.stringify(s) + ";").length, 1, s);
     assert.equal(lintFile("t.json", () => JSON.stringify({ a: [{ b: s }] })).length, 1, s);
   }
-  for (const s of ["$x \\in [0, 1](2)$", "an image of T", '<svg role="img"></svg>', "n![", "a.pngs"]) assert.deepEqual(lintFile("t.js", () => s), [], s);
+  for (const s of ["$x \\in [0, 1](2)$", "an image of T", '<svg role="img"></svg>', "n![", "a.pngs", "`logo.png` cannot be loaded"]) assert.deepEqual(lintFile("t.js", () => s), [], s);
   assert.deepEqual(lintFile("index.html", () => '<meta property="og:image" content="https://example.test/og.png">'), []);
   assert.deepEqual(lintFile("index.html", () => '<meta name="twitter:image" content="https://example.test/og.png">'), []);
   assert.deepEqual(lintFile("typed.json", () => '{"a.png": "$x$"}'), [], "the name a picture had is not shown");

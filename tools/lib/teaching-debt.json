@@ -17,10 +17,13 @@
     "bdm-q2": {"uncovered":51},
     "ba-q1": {"uncovered":27},
     "ba-q2": {"uncovered":18},
-    "english1-q1": {"uncovered":92},
-    "english1-q2": {"uncovered":75},
-    "english2-q1": {"uncovered":111},
-    "english2-q2": {"uncovered":94}
+    "english1-q1": {"uncovered":101},
+    "english1-q2": {"uncovered":103},
+    "english2-q1": {"uncovered":123},
+    "english2-q2": {"uncovered":112},
+    "pdsa-q1": {"uncovered":46},
+    "mad1-q1": {"uncovered":47},
+    "java-q1": {"uncovered":33}
   },
   "archive": ["mlf: 16 Jul 2026"]
 }

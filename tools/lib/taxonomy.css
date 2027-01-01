@@ -1,0 +1,32 @@
+main, header, article { overflow-wrap:anywhere }
+.browse { display:flex; flex-wrap:wrap; align-items:baseline; gap:.35rem .65rem; margin:1rem 0 }
+.browse a, .courses a { display:inline-block; padding:.4rem 0; min-width:0 }
+.print button { font:inherit; font-weight:650; color:var(--nh-canvas); background:var(--nh-ink); padding:.6rem 1rem; border:0; border-radius:.55rem; cursor:pointer }
+.print { font: .95rem/1.6 var(--nh-font-ui) }
+article.q { border-top:3px solid var(--nh-accent); margin:2rem 0; padding:1rem; background:var(--nh-sheet) }
+article.q h2 { font-size:1.2rem; margin-top:0 }
+article.q aside { padding:.8rem; border-left:4px solid var(--nh-bad); background:var(--nh-bad-wash) }
+article.q :is(pre,table,.katex-display) { max-width:100%; overflow:auto }
+article.q table { display:block }
+article.q :is(svg,figure) { max-width:100%; height:auto; margin-inline:0 }
+@media (max-width:480px) {
+  article.q { margin-inline:-.5rem; padding:.65rem }
+  article.q :is(ol,ul) { padding-left:1.3rem }
+}
+@page { size:A4; margin:15mm }
+@media print {
+  html,body,body * { background:white!important; color:black!important; box-shadow:none!important }
+  header nav,.browse,.print,footer p+p,button { display:none!important }
+  header,main,footer,article.q { max-width:none; padding:0; margin:0 }
+  body { font:10.5pt/1.42 Georgia,serif }
+  h1 { font-size:17pt }
+  h2,h3 { break-after:avoid }
+  p,li { orphans:3; widows:3 }
+  article.q { padding-top:4mm; margin-top:5mm; border-top:1pt solid black }
+  article.q :is(aside,figure,svg,tr,li) { break-inside:avoid }
+  article.q :is(pre,code) { white-space:pre-wrap; overflow-wrap:anywhere; font-size:9pt }
+  article.q table { display:table; width:100%; table-layout:fixed; font-size:9pt }
+  article.q :is(pre,table,.katex-display,.tw) { overflow:visible }
+  article.q .katex { font-size:1em; white-space:normal }
+  a { text-decoration:none }
+}

@@ -20,7 +20,7 @@ APP.manifest={
  ],
  flags:["Exam date not given"],
  exams:{
-  q1:{label:"Quiz 1",status:"hidden",weeks:[1,2,3,4],newWeeks:[],examDate:"",papers:[],expected:{pyqs:0,marks:0,papers:0}},
+  q1:{label:"Quiz 1",status:"planned",weeks:[1,2,3,4],newWeeks:[],examDate:"",papers:[],expected:{pyqs:0,marks:0,papers:0}},
   q2:{label:"Quiz 2",status:"ready",weeks:[1,2,3,4,5,6,7,8],newWeeks:[5,6,7,8],examDate:"",
       papers:["July 2022","Aug 2023","Dec 2023","24 Mar 2024","04 Aug 2024","01 Dec 2024","16 Mar 2025","03 Aug 2025","06 Apr 2026","14 Aug 2026"],
       expected:{pyqs:160,marks:500,papers:10}},
