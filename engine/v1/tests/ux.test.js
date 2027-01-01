@@ -184,6 +184,13 @@ test("Panic Mode: the lock hides new content by attribute, is on by default on e
 });
 
 /* ---------- quiet chips, quick read, patterns, videos ---------- */
+test("an exam with no lessons yet sends a student to past questions, and never says that its lessons are read", () => {
+  const app = makeApp();
+  app.data.sectionsOf = () => [];
+  const h = surface("home").render(ctxFor(app, "#home")).html;
+  assert.match(h, /Real questions from past papers\./);
+  assert.doesNotMatch(h, /The lessons are read/);
+});
 test("planned exams and 'coming soon' chips are gone from the exam switcher and the home page", async () => {
   const app = makeApp(), h = surface("home").render(ctxFor(app, "#home")).html;
   assert.ok(!/coming soon/i.test(h), "no coming-soon chip");
