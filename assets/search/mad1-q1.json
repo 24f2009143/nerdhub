@@ -1,0 +1,8 @@
+[
+["Topic","The web, networks and encoding","Read a URL, work out delays and bandwidth, and count the bits of a character set.","#topic/q1-md-web"],
+["Topic","HTML","Say how the browser shows lists, images, block elements and inline elements.","#topic/q1-md-frontend"],
+["Topic","CSS","Decide which rule wins and work out where a box goes.","#topic/q1-md-css"],
+["Topic","Python scripts on the command line","Follow sys.argv from the command to the output.","#topic/q1-md-python"],
+["Topic","Templates with Jinja2 and string.Template","Fill a template and follow its loops, conditions, filters and macros.","#topic/q1-md-template"],
+["Topic","Flask apps","Match a URL to its view and follow forms, query strings and redirects.","#topic/q1-md-flask"]
+]

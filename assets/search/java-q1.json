@@ -1,0 +1,7 @@
+[
+["Topic","The call stack, loops and arrays","Follow calls on the stack, switch statements, loops and arrays.","#topic/q1-jv-stack"],
+["Topic","Classes, constructors and objects","Follow constructors, copies, static fields, toString and equals.","#topic/q1-jv-classes"],
+["Topic","Inheritance and method calls","Decide which method runs, and which line does not compile.","#topic/q1-jv-dispatch"],
+["Topic","Interfaces and abstract classes","Know what a class owes, and which default method wins.","#topic/q1-jv-abstract"],
+["Topic","Private classes, iterators and callbacks","Use an object whose class is hidden, through an interface.","#topic/q1-jv-nested"]
+]

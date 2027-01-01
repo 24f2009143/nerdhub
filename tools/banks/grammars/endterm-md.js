@@ -54,8 +54,10 @@ function parse(text) {
   let headerLines = 0;
   let sawTitle = false;
   let sawTopic = false;
+  let code = false; // inside a ``` block of a question, where "# ..." is a comment and not a heading
 
   const close = () => {
+    code = false;
     if (!cur) return;
     finishBlock(cur, issues);
     blocks.push(cur);
@@ -73,6 +75,12 @@ function parse(text) {
         issues.push(issue('NO_SECTION', `line ${n}: block ${m[3]} sits outside a Topic/Subtopic/Pattern/Type section`, { id: m[3] }));
       }
       cur = { kind: KINDS[m[1]], ordinal: Number(m[2]), id: m[3], marks: parseFloat(m[4]), type: m[5], line: n, ctx: { ...ctx }, body: [] };
+      return;
+    }
+
+    if (cur && /^\s*```/.test(text1)) code = !code;
+    else if (cur && code && /^#{1,6} /.test(text1) && !/^(?:# Topic|## Subtopic|### Pattern|#### Type): /.test(text1)) {
+      cur.body.push({ n, text: text1 });
       return;
     }
 

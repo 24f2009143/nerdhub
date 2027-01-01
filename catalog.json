@@ -11,6 +11,7 @@
       "accent": "sapphire",
       "guide": { "topic1": "#topic-divide-conquer", "mit": true },
       "exams": {
+        "q1": { "tier": "A", "questions": 83, "progress": true },
         "q2": { "route": "pdsa", "engine": "legacy", "tier": "C", "questions": 159, "progress": true },
         "et": { "tier": "A", "topicPages": true, "questions": 654, "progress": true }
       }
@@ -50,6 +51,7 @@
       "accent": "jade",
       "guide": { "topic1": "#topic/web-arch", "mit": true },
       "exams": {
+        "q1": { "tier": "A", "questions": 80, "progress": true },
         "q2": { "route": "mad1", "engine": "legacy", "tier": "C", "questions": 160, "progress": true },
         "et": { "tier": "A", "topicPages": true, "questions": 654, "progress": true }
       }
@@ -64,7 +66,15 @@
       "exams": {
         "q1": { "route": "mlf/q1", "engine": "v1", "tier": "C", "topicPages": true, "questions": 153, "progress": true },
         "q2": { "route": "mlf", "engine": "legacy", "tier": "C", "questions": 140, "progress": true },
-        "et": { "route": "mlf/et", "engine": "v1", "tier": "C", "topicPages": true, "questions": 307, "progress": true }
+        "et": {
+          "route": "mlf/et",
+          "engine": "v1",
+          "tier": "C",
+          "topicPages": true,
+          "questions": 321,
+          "progress": true,
+          "reservedPaper": "13 Sep 2026"
+        }
       }
     },
     {
@@ -75,6 +85,7 @@
       "accent": "aquamarine",
       "guide": { "topic1": "#topic/oop-dispatch" },
       "exams": {
+        "q1": { "tier": "A", "questions": 75, "progress": true },
         "q2": { "route": "java", "engine": "legacy", "tier": "C", "questions": 120, "progress": true },
         "et": { "tier": "A", "topicPages": true, "questions": 595, "progress": true }
       }
@@ -141,7 +152,7 @@
       "title": "Tools in Data Science",
       "level": "data-science",
       "accent": "jade",
-      "exams": { "et": { "tier": "A", "topicPages": true, "questions": 478, "progress": true } }
+      "exams": { "et": { "tier": "A", "topicPages": true, "questions": 569, "progress": true } }
     },
     {
       "id": "sc",
@@ -149,7 +160,7 @@
       "title": "System Commands",
       "level": "programming",
       "accent": "jade",
-      "exams": { "et": { "tier": "A", "topicPages": true, "questions": 398, "progress": true, "reservedPaper": "13 Sep 2026 AN" } }
+      "exams": { "et": { "tier": "A", "topicPages": true, "questions": 421, "progress": true, "reservedPaper": "13 Sep 2026 AN" } }
     },
     {
       "id": "ba",

@@ -38,7 +38,8 @@ APP.manifest = {
     "21 Dec 2025 FN",
     "10 May 2026 AN",
     "10 May 2026 FN",
-    "13 Sep 2026 AN"
+    "13 Sep 2026 AN",
+    "13 Sep 2026 FN"
    ]
   }
  },

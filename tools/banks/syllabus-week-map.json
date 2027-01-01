@@ -506,6 +506,53 @@
         "bq2-stock": "the course page does not name it in these weeks"
       }
     },
+    "mad1-q1": {
+      "weekMap": {
+        "source": "https://study.iitm.ac.in/ds/course_pages/BSCS2003.html",
+        "checked": "2026-12-31",
+        "confidence": "partly-confirmed"
+      },
+      "topicWeeks": {
+        "q1-md-web": [1],
+        "q1-md-frontend": [2],
+        "q1-md-css": [2],
+        "q1-md-python": [3],
+        "q1-md-template": [3],
+        "q1-md-flask": [4]
+      },
+      "unconfirmed": {
+        "q1-md-python": "no week of the course is named for Python"
+      }
+    },
+    "pdsa-q1": {
+      "weekMap": {
+        "source": "https://study.iitm.ac.in/ds/course_pages/BSCS2002.html",
+        "checked": "2026-12-31",
+        "confidence": "confirmed"
+      },
+      "topicWeeks": {
+        "q1-pd-analysis": [1,2],
+        "q1-pd-search": [2],
+        "q1-pd-sorting": [2,3],
+        "q1-pd-linear": [3],
+        "q1-pd-dag": [4],
+        "q1-pd-graphs": [4]
+      }
+    },
+    "java-q1": {
+      "weekMap": {
+        "source": "https://study.iitm.ac.in/ds/course_pages/BSCS2005.html",
+        "checked": "2026-12-31",
+        "confidence": "confirmed"
+      },
+      "topicWeeks": {
+        "q1-jv-stack": [1],
+        "q1-jv-classes": [1,2],
+        "q1-jv-dispatch": [2,3],
+        "q1-jv-abstract": [4],
+        "q1-jv-nested": [4]
+      }
+    },
     "ba-q1": {
       "weekMap": {
         "source": "https://study.iitm.ac.in/ds/course_pages/BSMS2002.html",

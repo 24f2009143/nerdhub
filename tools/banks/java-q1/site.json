@@ -1,0 +1,90 @@
+{
+  "out": "java/q1/js/data",
+  "manifest": {
+    "slug": "java",
+    "subject": "Programming Concepts using Java",
+    "short": "Java",
+    "dataVersion": 1,
+    "defaultExam": "q1",
+    "hubUrl": "../../",
+    "fullCourse": false,
+    "officialKeys": true,
+    "coming": [
+      "proof",
+      "cheat"
+    ]
+  },
+  "exams": {
+    "q1": {
+      "label": "Quiz 1",
+      "status": "ready",
+      "weeks": []
+    }
+  },
+  "topics": [
+    {
+      "bankTitle": "The call stack, loops and arrays",
+      "id": "q1-jv-stack",
+      "name": "The call stack, loops and arrays",
+      "short": "Call stack and loops",
+      "why": "Follow calls on the stack, switch statements, loops and arrays.",
+      "sections": []
+    },
+    {
+      "bankTitle": "Classes, constructors and objects",
+      "id": "q1-jv-classes",
+      "name": "Classes, constructors and objects",
+      "short": "Classes and objects",
+      "why": "Follow constructors, copies, static fields, toString and equals.",
+      "sections": []
+    },
+    {
+      "bankTitle": "Inheritance and method calls",
+      "id": "q1-jv-dispatch",
+      "name": "Inheritance and method calls",
+      "short": "Inheritance",
+      "why": "Decide which method runs, and which line does not compile.",
+      "sections": []
+    },
+    {
+      "bankTitle": "Interfaces and abstract classes",
+      "id": "q1-jv-abstract",
+      "name": "Interfaces and abstract classes",
+      "short": "Interfaces",
+      "why": "Know what a class owes, and which default method wins.",
+      "sections": []
+    },
+    {
+      "bankTitle": "Private classes, iterators and callbacks",
+      "id": "q1-jv-nested",
+      "name": "Private classes, iterators and callbacks",
+      "short": "Private classes, iterators",
+      "why": "Use an object whose class is hidden, through an interface.",
+      "sections": []
+    }
+  ],
+  "syllabus": {
+    "source": "https://study.iitm.ac.in/ds/course_pages/BSCS2005.html",
+    "checked": "2026-12-25",
+    "weeks": [
+      "Basic Object Oriented Programming: Class Hierarchy",
+      "Basic Object Oriented Programming: Inheritance, Overriding",
+      "Basic Object Oriented Programming: Polymorphism",
+      "Basic Object Oriented Programming: Abstract Classes",
+      "Collections. Iterators.",
+      "Generics. Callbacks.",
+      "Cloning. I/O serializations. Packages",
+      "Cloning. I/O serializations. Packages (Continued)",
+      "Exception handling",
+      "Concurrent programming",
+      "Concurrent programming (Continued)",
+      "Concurrent programming (Continued)"
+    ]
+  },
+  "notation": {
+    "LINE 1": "a mark in the code that the question points to",
+    "compile error": "the compiler rejects the program, so nothing runs",
+    "declared type": "the type written before the variable; the object it holds may belong to a subclass"
+  },
+  "outOfScope": []
+}

@@ -1,0 +1,99 @@
+{
+  "out": "pdsa/q1/js/data",
+  "manifest": {
+    "slug": "pdsa",
+    "subject": "Programming, Data Structures and Algorithms using Python",
+    "short": "PDSA",
+    "dataVersion": 1,
+    "defaultExam": "q1",
+    "hubUrl": "../../",
+    "fullCourse": false,
+    "officialKeys": true,
+    "coming": [
+      "proof",
+      "cheat"
+    ]
+  },
+  "exams": {
+    "q1": {
+      "label": "Quiz 1",
+      "status": "ready",
+      "weeks": []
+    }
+  },
+  "topics": [
+    {
+      "bankTitle": "Running time and counting steps",
+      "id": "q1-pd-analysis",
+      "name": "Running time and counting steps",
+      "short": "Running time",
+      "why": "Count the steps of a loop or a recursive call, and compare how fast functions grow.",
+      "sections": []
+    },
+    {
+      "bankTitle": "Binary search",
+      "id": "q1-pd-search",
+      "name": "Binary search",
+      "short": "Binary search",
+      "why": "Follow the middle index and use halving on other problems.",
+      "sections": []
+    },
+    {
+      "bankTitle": "Sorting",
+      "id": "q1-pd-sorting",
+      "name": "Sorting",
+      "short": "Sorting",
+      "why": "Follow insertion, selection, merge and quick sort, and know when each is slow.",
+      "sections": []
+    },
+    {
+      "bankTitle": "Linked lists, stacks, queues and hashing",
+      "id": "q1-pd-linear",
+      "name": "Linked lists, stacks, queues and hashing",
+      "short": "Lists and hashing",
+      "why": "Follow pointers, pushes, pops and probes one at a time.",
+      "sections": []
+    },
+    {
+      "bankTitle": "Graphs, trees and topological order",
+      "id": "q1-pd-dag",
+      "name": "Graphs, trees and topological order",
+      "short": "Graphs and orders",
+      "why": "Count edges, test degrees and put the vertices of a DAG in order.",
+      "sections": []
+    },
+    {
+      "bankTitle": "Breadth-first and depth-first search",
+      "id": "q1-pd-graphs",
+      "name": "Breadth-first and depth-first search",
+      "short": "BFS and DFS",
+      "why": "Follow a traversal and name each edge that it leaves out.",
+      "sections": []
+    }
+  ],
+  "syllabus": {
+    "source": "https://study.iitm.ac.in/ds/course_pages/BSCS2002.html",
+    "checked": "2026-12-25",
+    "weeks": [
+      "Python refresher",
+      "Complexity, notations, sorting and searching",
+      "Arrays, lists, stacks, queues and hashing",
+      "Graph algorithms",
+      "Graph algorithms, continued",
+      "Union-find, priority queues, heaps and binary search trees",
+      "Balanced search trees and greedy algorithms",
+      "Divide and conquer",
+      "Dynamic programming",
+      "String and pattern matching",
+      "Network flows, linear programming and classes of problems",
+      "Summary"
+    ]
+  },
+  "notation": {
+    "n and m": "the number of vertices and the number of edges",
+    "O(f)": "an upper bound on growth, up to a constant factor",
+    "pre and post": "when a depth-first search enters and leaves a vertex",
+    "DAG": "a directed graph without a cycle"
+  },
+  "outOfScope": []
+}

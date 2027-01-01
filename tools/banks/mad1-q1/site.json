@@ -1,0 +1,98 @@
+{
+  "out": "mad1/q1/js/data",
+  "manifest": {
+    "slug": "mad1",
+    "subject": "Modern Application Development I",
+    "short": "MAD 1",
+    "dataVersion": 1,
+    "defaultExam": "q1",
+    "hubUrl": "../../",
+    "fullCourse": false,
+    "officialKeys": true,
+    "coming": [
+      "proof",
+      "cheat"
+    ]
+  },
+  "exams": {
+    "q1": {
+      "label": "Quiz 1",
+      "status": "ready",
+      "weeks": []
+    }
+  },
+  "topics": [
+    {
+      "bankTitle": "The web, networks and encoding",
+      "id": "q1-md-web",
+      "name": "The web, networks and encoding",
+      "short": "Web, networks and encoding",
+      "why": "Read a URL, work out delays and bandwidth, and count the bits of a character set.",
+      "sections": []
+    },
+    {
+      "bankTitle": "HTML",
+      "id": "q1-md-frontend",
+      "name": "HTML",
+      "short": "HTML",
+      "why": "Say how the browser shows lists, images, block elements and inline elements.",
+      "sections": []
+    },
+    {
+      "bankTitle": "CSS",
+      "id": "q1-md-css",
+      "name": "CSS",
+      "short": "CSS",
+      "why": "Decide which rule wins and work out where a box goes.",
+      "sections": []
+    },
+    {
+      "bankTitle": "Python scripts on the command line",
+      "id": "q1-md-python",
+      "name": "Python scripts on the command line",
+      "short": "Command line",
+      "why": "Follow sys.argv from the command to the output.",
+      "sections": []
+    },
+    {
+      "bankTitle": "Templates with Jinja2 and string.Template",
+      "id": "q1-md-template",
+      "name": "Templates with Jinja2 and string.Template",
+      "short": "Templates",
+      "why": "Fill a template and follow its loops, conditions, filters and macros.",
+      "sections": []
+    },
+    {
+      "bankTitle": "Flask apps",
+      "id": "q1-md-flask",
+      "name": "Flask apps",
+      "short": "Flask apps",
+      "why": "Match a URL to its view and follow forms, query strings and redirects.",
+      "sections": []
+    }
+  ],
+  "syllabus": {
+    "source": "https://study.iitm.ac.in/ds/course_pages/BSCS2003.html",
+    "checked": "2026-12-26",
+    "weeks": [
+      "Basic terminologies of Web",
+      "Webpages written in HTML and CSS",
+      "Presentation layer - View",
+      "Models - Introduction to databases",
+      "Controllers - Business logic",
+      "APIs and REST APIs",
+      "Backend Systems",
+      "Application Frontend",
+      "Application Security",
+      "Testing of Web Applications",
+      "HTML Evolution and Beyond HTML",
+      "Application Deployment"
+    ]
+  },
+  "notation": {
+    "sys.argv": "the list of words on the command line; sys.argv[0] is the name of the script",
+    "{{ }} and {% %}": "in Jinja2 the first prints a value and the second runs a statement",
+    "<int:x>": "the part of a route that accepts a whole number only"
+  },
+  "outOfScope": []
+}

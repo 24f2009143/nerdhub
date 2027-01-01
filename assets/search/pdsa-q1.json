@@ -1,0 +1,8 @@
+[
+["Topic","Running time and counting steps","Count the steps of a loop or a recursive call, and compare how fast functions grow.","#topic/q1-pd-analysis"],
+["Topic","Binary search","Follow the middle index and use halving on other problems.","#topic/q1-pd-search"],
+["Topic","Sorting","Follow insertion, selection, merge and quick sort, and know when each is slow.","#topic/q1-pd-sorting"],
+["Topic","Linked lists, stacks, queues and hashing","Follow pointers, pushes, pops and probes one at a time.","#topic/q1-pd-linear"],
+["Topic","Graphs, trees and topological order","Count edges, test degrees and put the vertices of a DAG in order.","#topic/q1-pd-dag"],
+["Topic","Breadth-first and depth-first search","Follow a traversal and name each edge that it leaves out.","#topic/q1-pd-graphs"]
+]
