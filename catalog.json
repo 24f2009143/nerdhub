@@ -101,7 +101,7 @@
       "title": "Mathematics for Data Science I",
       "level": "foundation",
       "accent": "amethyst",
-      "exams": { "et": { "tier": "B", "topicPages": true, "questions": 176, "progress": true } }
+      "exams": { "et": { "tier": "B", "topicPages": true, "questions": 327, "progress": true } }
     },
     {
       "id": "stats2",
