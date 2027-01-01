@@ -10,9 +10,9 @@ function runData(text, file) {
   return APP;
 }
 
-/** manifest.js: the one format the emitter, the check and the build share */
-function manifestText(head, manifest, refreshers) {
-  return head + "APP.manifest = " + JSON.stringify(manifest, null, 1) + ";\n" +
+/** manifest.js: the one format the emitter, the check and the build share. served: the copy a page downloads, with no layout in it */
+function manifestText(head, manifest, refreshers, served) {
+  return head + "APP.manifest = " + JSON.stringify(manifest, null, served ? 0 : 1) + ";\n" +
     (refreshers ? "APP.refreshers = " + JSON.stringify(refreshers) + ";\n" : "");
 }
 const headOf = text => text.slice(0, text.indexOf("APP.manifest = "));

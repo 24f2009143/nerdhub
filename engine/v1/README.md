@@ -145,6 +145,8 @@ To add a family for any subject, write two files and change nothing else:
 1. `viz/kernels/<kind>.js` registers `{version, run(input, ask)}`. `run` returns `{title, height, states, draw(state, pen), answer}`, and each state has `say` (the state in words) and `tel` (the values read under it). Compute from the inputs, throw on anything it cannot read, and raise `version` when a state changes. The bundle finds the file by itself.
 2. `tools/banks/viz/<kind>.js` reads the question and the worked steps for the build's [four checks](../../tools/banks/README.md#solutions-sidecar).
 
+A reader with `lines(run)` lists the sentences each state makes true, and `claimLines` (`tools/banks/lib/lines.js`) ties a step to its states by them: write the steps in those words. The families so far: `sequence` (stacks and queues), `probing` (hash tables), `code-run` (a short Python program), `scan` (pairs, pivots and binary search in a list), `merging` (sorted lists and Huffman codes) and `heap`.
+
 ### The question beside its working
 
 A solution with no picture of its own shows the question again beside the steps, with the words of the step in hand lit (`stepUses`), and the lesson's example behind *See a smaller example*, named as another example. On a phone the lit words sit under the step instead. With no words to light the steps take the full width. `rollout.beside` in [_qcard.js](surfaces/_qcard.js) is the one switch: `true` for every subject, as it ships, or a list of topics. With it off the lesson's example stands beside the steps.

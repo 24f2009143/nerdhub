@@ -2,11 +2,15 @@
 /* The picture in step with the working, and the question beside it, on a finished build with packs: node tests/solution_picture_browser_test.js
  *   --dist <folder>   the build (default dist/)          --shots <folder>   keep screenshots
  *   --part own|beside|sweep   one part only (each opens its own browser; run them one after another)
+ *   --share 2/6   the second of six even shares of the questions in own or beside. What is asked once of a topic or the build is in the first
  * Ids and expected positions come from the build itself, so this file names no question. */
 const assert = require("node:assert/strict"), fs = require("node:fs"), path = require("node:path"), vm = require("node:vm");
-const { open, sleep } = require("./chrome.js");
+const { open, sleep } = require("./chrome.js"), { FAST } = require("./pace.js");
 const arg = (n, d) => { const i = process.argv.indexOf("--" + n); return i < 0 ? d : process.argv[i + 1]; };
-const DIST = path.resolve(arg("dist", path.join(__dirname, "../dist"))), SHOTS = arg("shots"), PART = arg("part");
+const DIST = path.resolve(arg("dist", path.join(__dirname, "../dist"))), SHOTS = arg("shots"), PART = arg("part"), [SHARE, SHARES] = arg("share", "1/1").split("/").map(Number);
+assert.ok(SHARE >= 1 && SHARE <= SHARES, "--share is one of so many: 2/6");
+let turn = 0;
+const mine = () => turn++ % SHARES === SHARE - 1;   /* whose question this is */
 
 /* every topic of the build with pictures of its own, and every question with worked steps */
 const topics = [], beside = [];
@@ -43,13 +47,13 @@ const card = async (c, dir, uid) => {
   if (await c.run(`location.pathname===${JSON.stringify(page)}`)) await c.run(`location.hash=${JSON.stringify(hash)}`); else await c.goto(page + hash);
   await c.until(`document.querySelector('.nh-q')?.dataset.uid===${JSON.stringify(uid)}&&!document.querySelector('#nh-main[aria-busy]')`);
 };
-const LOOKS = [[1280, false], [360, true], [360, false], [1280, true]];
+const LOOKS = [[1280, false], [360, true], [360, false], [1280, true]], TWO = n => [LOOKS[n % 2], LOOKS[2 + n % 2]];   /* TWO: both sizes, both themes, over two questions in every combination */
 
 async function own(c) {
   for (const { dir, items, qs } of topics) {
     const list = qs.filter(q => items[q.id]);
     ok(list.length === Object.keys(items).length, dir + ": every picture has its question");
-    for (const [n, q] of list.entries()) for (const [w, dark] of [LOOKS[n % 2], LOOKS[2 + n % 2]]) {
+    for (const [n, q] of list.entries()) if (mine()) for (const [w, dark] of TWO(n)) {
       const { at, n: states } = items[q.id], tag = `${dir} question ${n + 1} (${items[q.id].kind}) at ${w}${dark ? " dark" : ""}`;
       await c.goto("/" + dir + "/#pyq/" + q.uid, "document.querySelector('.nh-q')");
       await view(c, w, dark);
@@ -76,6 +80,7 @@ async function own(c) {
       same(c.errors.splice(0), [], tag + ": console");
     }
   }
+  if (SHARE > 1) return;
   /* the same card where most students meet it: in the topic's list, which fetches no video code */
   for (const t of topics) {
     await c.goto(`/${t.dir}/#topic/${t.topic}/pyqs`, "document.querySelector('.nh-q .nh-opt, .nh-q input')");
@@ -136,16 +141,25 @@ async function side(c, x, w, tag) {
   }
   same(c.errors.splice(0), [], tag + ": console");
 }
+/* whether a step's words stand in the plain text of the question. The page marks none in code, maths or bold */
+const inProse = q => {
+  const text = [q.stem, q.parent && (q.parent.text || q.parent)].filter(t => typeof t === "string").join("\n").replace(/```[\s\S]*?```|`[^`\n]*`|\$\$[\s\S]*?\$\$|\$[^$\n]*\$|\*\*[^*\n]*\*\*/g, "\u0000");
+  return (q.sol.stepUses || []).flat().some(w => w && text.includes(w));
+};
 /* every solution without a picture, in the topics where others have one */
 async function besideAll(c) {
-  const list = topics.flatMap(t => t.qs.filter(q => q.sol && !q.viz && q.uid && (q.sol.steps || []).length).map(q => ({ dir: t.dir, uid: q.uid, lit: (q.sol.stepUses || []).some(u => u && u.length) && !q.sol.visual && !q.sol.figure })));
-  for (const [n, x] of list.entries()) for (const [w, dark] of LOOKS) {
+  const list = topics.flatMap(t => t.qs.filter(q => q.sol && !q.viz && q.uid && (q.sol.steps || []).length).map(q => ({ dir: t.dir, uid: q.uid, lit: (q.sol.stepUses || []).some(u => u && u.length) && !q.sol.visual && !q.sol.figure, prose: inProse(q) })));
+  for (const [n, x] of list.entries()) if (mine()) for (const [w, dark] of FAST ? TWO(n) : LOOKS) {
     const tag = `beside ${n + 1} at ${w}${dark ? " dark" : ""}`;
     await c.goto(`/${x.dir}/#pyq/${x.uid}`, "document.querySelector('.nh-q')"); await view(c, w, dark);
     await c.run(OPEN);
     await c.run(click(".nh-q [data-act=step]"));
     if (await c.run("!!document.querySelector('.nh-solx')")) await c.run("document.querySelector('.nh-solx').scrollIntoView({block:'start',behavior:'instant'})");
-    if (x.lit) { const s = await c.run(SIDE); ok(s.ask && s.step === 1 && s.wide <= 0, tag + ": " + JSON.stringify(s)); }
+    if (x.lit) {
+      const s = await c.run(SIDE), one = s.exact || !s.marks;   /* a picture computed from the question has that side, and so has nothing when no word can be lit */
+      ok((one ? !s.ask : s.ask && s.step === 1) && s.wide <= 0, tag + ": " + JSON.stringify(s));
+      ok(s.marks > 0 || !x.prose, tag + ": words in plain text are not marked");
+    }
     await sleep(150); await keep(c, `beside-${n + 1}-${w}${dark ? "-dark" : "-light"}`);
     if (await c.run(click("[data-act=smaller]"))) {
       await c.until("document.querySelector('.nh-smaller [data-visual=lent] > *')");

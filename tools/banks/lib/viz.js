@@ -9,10 +9,11 @@
 // A reader exports:
 //   source(input, hay, run, inOrder) -> [what is not in the question]        hay: the question as plain text (see plain())
 //   claims(run, step) -> void                                                step.claim(regex, match => is it true?, optional name)
-//   judge(option text, run, ask) -> boolean                                  optional: is this choice right? (default: it equals the answer)
+//   judge(option text, run, ask, q) -> boolean                                optional: is this choice right? (default: it equals the answer)
 const fs = require('node:fs');
 const path = require('node:path');
 const { sha256 } = require('./hash');
+const { plain } = require('./viz-text');
 const { grade } = require('../../../engine/v1/core/quiz.js');
 
 const KERNELS = path.resolve(__dirname, '../../../engine/v1/viz/kernels'), READERS = path.resolve(__dirname, '../viz');
@@ -25,8 +26,6 @@ function family(kind) {
   return { kernel: require(path.join(KERNELS, kind + '.js')), reader: require(path.join(READERS, kind + '.js')) };
 }
 
-/** a text as a reader reads it: the marks of Markdown and TeX gone, the words and numbers left as they are */
-const plain = (t) => String(t == null ? '' : t).replace(/\\bmod\b/g, 'mod').replace(/\\to\b|\\rightarrow\b/g, '→').replace(/\\approx\b/g, '≈').replace(/\\times\b/g, '×').replace(/[$`]/g, '').replace(/\\[,;! ]/g, ' ').replace(/−/g, '-').replace(/[ \t]+/g, ' ');
 const figures = (q) => [].concat(q.figure || [], (q.parent || {}).figure || []).map((f) => (/aria-label="([^"]*)"/.exec(f.svg || '') || [])[1]);
 const questionText = (q) => [q.parent && q.parent.text, q.parent && q.parent.figureNote, q.stem, q.figureNote, ...figures(q)].filter(Boolean).map(plain).join('\n');
 
@@ -63,10 +62,10 @@ function same(option, answer) {
   return bare(option) === bare(answer) || bare(option) === bare(answer).replace(/^\[|\]$/g, '');
 }
 function keyIssues(q, run, ask, reader) {
-  const judge = reader.judge || ((o) => same(o, run.answer));
+  const judge = reader.judge || ((o) => same(o, run.answer));   /* the question itself last, for one that asks which are not */
   let response = String(run.answer);
   if (q.type === 'MCQ' || q.type === 'MSQ') {
-    response = q.options.flatMap((o, i) => (judge(typeof o === 'string' ? o : o.text, run, ask) ? [i] : []));
+    response = q.options.flatMap((o, i) => (judge(typeof o === 'string' ? o : o.text, run, ask, q) ? [i] : []));
     if (JSON.stringify(response) !== JSON.stringify([].concat(q.key).sort((a, b) => a - b))) return [`the simulator finds choice(s) ${JSON.stringify(response)} right, the key says ${JSON.stringify(q.key)}`];
   }
   return grade(q, response).verdict === 'correct' ? [] : [`the simulator answers ${JSON.stringify(response)}, which the key does not accept`];
@@ -103,7 +102,8 @@ function stepIssues(steps, run, at, reader) {
     r.bad.forEach(fail);
     if (!r.bad.length && to > Math.max(from, 0)) {
       if (!r.count && k < steps.length - 1) fail('states nothing the picture can check, so it cannot say where it ends');
-      const sooner = r.count && readStep(text, run, from, to - 1, reader);
+      /* the last step has no later one to leave states to: it plays the run out, and has to hold where the run ends */
+      const sooner = r.count && k < steps.length - 1 && readStep(text, run, from, to - 1, reader);
       if (sooner && !sooner.bad.length) fail(`is already complete at state ${to - 1}, so state ${to} belongs to a later step`);
     }
     from = to;
@@ -151,6 +151,8 @@ function suggestAt(entry, q) {
   let from = -1;
   for (const text of q.sol.steps) {
     let to = Math.max(from, 0);
+    const last = run.states.length - 1;
+    if (at.length === q.sol.steps.length - 1 && !readStep(text, run, from, last, f.reader).bad.length) { at.push(last); break; }
     while (to < run.states.length && readStep(text, run, from, to, f.reader).bad.length) to++;
     if (to === run.states.length) return { at, stuck: at.length + 1, why: run.states.map((_, i) => i).filter((i) => i >= Math.max(from, 0)).map((i) => i + ': ' + readStep(text, run, from, i, f.reader).bad.join('; ')) };
     at.push(to); from = to;

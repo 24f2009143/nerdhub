@@ -128,7 +128,7 @@ const BANKS = env.NERDHUB_BANKS || path.join(HOME, "dev/nerdhub-sources/banks");
 const BANK = { java: env.JAVA_BANK || path.join(BANKS, "java_quiz_2_pyqs_topic_wise.md"), mad1: path.join(BANKS, "appdev1_quiz_2_categorized_question_bank.md"), mlf: path.join(BANKS, "practice_mlf_questions_topicwise_subtopicwise_typewise(1).md") };
 const inWork = { VERIFY_SLOTS: String(SLOTS), NERDHUB_PACKS_DIR: "", PYTHONDONTWRITEBYTECODE: "1", JAVA_BANK: BANK.java, ...(opt.mode === "full" ? {} : { NH_SWEEP: "fast" }) };
 async function suite(s) {
-  if (s.dist) return run(s.name, process.execPath, s.args, ROOT);
+  if (s.dist) return run(s.name, process.execPath, s.args, ROOT, s.paced && opt.mode !== "full" ? { NH_SWEEP: "fast" } : {});
   const cwd = path.join(work, s.cwd);
   const skip = why => { notRun.push({ name: s.name, why }); console.log("SKIP  " + s.name + ": " + why); };
   if (s.bank && !fs.existsSync(BANK[s.cwd])) return skip("the question bank is not on this computer: " + BANK[s.cwd]);

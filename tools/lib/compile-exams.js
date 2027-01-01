@@ -71,7 +71,7 @@ function compileExam(entry, tree, live) {
     meta.recap = true;
   }
   checkView(entry, data, live);
-  files.set('manifest.js', manifestText('', m, APP.refreshers));
+  files.set('manifest.js', manifestText('', m, APP.refreshers, true));
   for (const { id: topic } of selected) {
     files.set('topic-' + topic + '.js', 'APP.registerTopic(' + JSON.stringify(topic) + ', ' + JSON.stringify(topics[topic]) + ');\n');
   }

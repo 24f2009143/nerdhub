@@ -1,7 +1,7 @@
 "use strict";
 /* Which slow suites a change needs. tools/verify.mjs runs what this names; tools/tests/verify-plan.test.js holds it to every tracked file.
  *
- *   suite  {name, cwd, args}   cwd is inside the merged workspace. Also: dist (runs on the finished build instead), alone (times an animation, or starts several browsers of its own),
+ *   suite  {name, cwd, args}   cwd is inside the merged workspace. Also: dist (runs on the finished build instead), paced (with dist: tries each size and theme once, but for --full), alone (times an animation, or starts several browsers of its own),
  *          quick (no Chrome), py (a Python file, and whose interpreter), bank (needs the subject's question bank)
  *   scope  a subject (mlf: its Quiz 2 site and its exams), an exam (mlf-et), hub, engine or study */
 const fs = require("node:fs"), path = require("node:path");
@@ -54,8 +54,9 @@ const HUB = {
 const hubSuite = (n, s) => ({ ...node("hub-" + n + (s ? "-" + s : ""), "", "tests/" + n + ".js", ...(s ? HUB[n].only(s) : [])), ...(HUB[n].dist && { dist: true }) });
 const onDist = f => ({ ...node(path.basename(f, ".js"), "", f), dist: true });
 const design = () => onDist("tests/design_browser_check.js");
-/* the pictures beside worked steps, in parts of under a minute or so each */
-const pictures = () => ["own", "beside", "sweep"].map(p => ({ ...node("solution-picture-" + p, "", "tests/solution_picture_browser_test.js", "--part", p), dist: true }));
+/* the pictures beside worked steps: every one is played, so own and beside are cut into even shares that end within a suite's time */
+const SHARES = { own: 4, beside: 8, sweep: 1 };
+const pictures = () => Object.entries(SHARES).flatMap(([p, n]) => Array.from({ length: n }, (_, i) => ({ ...node(`solution-picture-${p}${n > 1 ? "-" + (i + 1) : ""}`, "", "tests/solution_picture_browser_test.js", "--part", p, ...(n > 1 ? ["--share", `${i + 1}/${n}`] : [])), dist: true, paced: true })));
 const smokes = e => (has(`tests/${e.id}_smoke_browser_check.js`) ? [onDist(`tests/${e.id}_smoke_browser_check.js`)] : []);
 const ownSuite = e => { const f = `engine/v1/tests/subjects/${e.dir.replaceAll("/", "_")}_browser_test.js`; return has(f) ? [node("engine-" + path.basename(f, ".js"), "", f)] : []; };
 const engineSuites = () => [...files("engine/v1/tests/subjects").filter(f => f.endsWith("_browser_test.js")).map(f => ({ ...node("engine-" + f.slice(0, -3), "", "engine/v1/tests/subjects/" + f), ...((f.startsWith("spine_") || f === "exact_browser_test.js") && { dist: true }) })), ...EXAMS.flatMap(smokes), design(), ...pictures()];   /* the longest first */

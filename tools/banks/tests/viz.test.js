@@ -52,3 +52,35 @@ test('a family for another subject needs no change to the checks', () => {
   assert.equal(run(), 0);
   for (const [x, y] of [[{}, { key: 0 }], [{ input: { u: [2, 4], v: [4, 5] } }], [{ at: [0, 2] }], [{ at: [2, 2] }], [{}, { sol: { steps: [q.sol.steps[0], q.sol.steps[1].replace('15', '16')] } }]]) assert.ok(run(x, y) > 0);
 });
+
+/* one invented question for each family: it passes, and any number changed in a step, an input or the key is refused */
+const FAMILIES = {
+  'code-run': [{ type: 'SA', key: ['6'], stem: 'What does this print?\n```python\nt = 0\nfor x in [1, 2, 3]:\n    t += x\nprint(t)\n```', sol: { steps: ['`x = 1`: now `t = 1`.', '`x = 2`: now `t = 3`.', '`x = 3`: `t = 3 + 3 = 6`. The output is 6.'] } },
+    { kind: 'code-run', input: { code: 't = 0\nfor x in [1, 2, 3]:\n    t += x\nprint(t)' }, ask: 'output' }],
+  scan: [{ type: 'SA', key: ['4'], stem: 'How many inversions does the list `[4, 1, 3, 2, 5]` have, where a pair of places $i<j$ is an inversion if $L[i] > L[j]$?', sol: { steps: ['For 4, the later values 1, 3 and 2 are smaller: 3 pairs. For 1, no later value counts.', 'For 3, the later value 2 is smaller: 1 pair.', 'Total: $3+0+1+0+0 = 4$.'] } },
+    { kind: 'scan', input: { list: [4, 1, 3, 2, 5], rule: 'inversion' }, ask: 'how many' }],
+  merging: [{ type: 'SA', key: ['43'], stem: 'Three sorted lists of sizes 5, 10 and 15 are merged two at a time. How many comparisons does the best order need in the worst case?', sol: { steps: ['Merge 5 and 10 into 15: 14 comparisons. The sizes are now 15, 15.', 'Merge 15 and 15 into 30: 29 comparisons.', 'Total: $14+29 = 43$.'] } },
+    { kind: 'merging', input: { sizes: [5, 10, 15] }, ask: 'comparisons' }],
+  heap: [{ type: 'MCQ', key: 1, options: ['[2, 1, 5, 9, 4]', '[1, 2, 5, 9, 4]'], stem: 'What is the min-heap `[2, 4, 5, 9]` after `insert(1)`?', sol: { steps: ['1 goes to index 4.', '1 swaps with 4 and 2. 1 is the root.', 'The list is now [1, 2, 5, 9, 4].'] } },
+    { kind: 'heap', input: { order: 'min-heap', heap: [2, 4, 5, 9], insert: [1] }, ask: 'list' }],
+};
+const { suggestAt } = require('../lib/viz');
+for (const [kind, [q0, e0]] of Object.entries(FAMILIES)) test(`${kind}: an invented question passes, and every changed number is refused`, () => {
+  const copy = (x) => JSON.parse(JSON.stringify(x)), q = () => ({ uid: 'x:' + kind, id: 'q', ...copy(q0) }), at = suggestAt(copy(e0), q()).at, e = () => ({ ...copy(e0), at: at.slice() });
+  assert.deepEqual(verifyViz(e(), q()).issues, []);
+  let tried = 0;
+  q0.sol.steps.forEach((text, k) => { for (const m of text.matchAll(/(?<![\w.])\d+/g)) { const x = q(); x.sol.steps[k] = text.slice(0, m.index) + (+m[0] + 1) + text.slice(m.index + m[0].length); tried++; assert.notDeepEqual(verifyViz(e(), x).issues, [], x.sol.steps[k]); } });
+  const wrong = q(); wrong.key = Array.isArray(q0.key) ? ['999'] : 0;
+  assert.match(verifyViz(e(), wrong).issues.join(), /viz key/);
+  const walk = (o, f) => Object.keys(o).forEach((i) => (typeof o[i] === 'object' ? walk(o[i], f) : f(o, i)));
+  walk(e0.input, (_, i) => { const x = e(); let n = 0; walk(x.input, (o, j) => { if (j === i && !n++) o[j] = typeof o[j] === 'number' ? o[j] + 100 : o[j] + 'x'; }); assert.notDeepEqual(verifyViz(x, q()).issues, [], i); });
+  assert.ok(tried > 5);
+});
+test('the last step plays the run out, and has to hold where the run ends', () => {
+  const [q0, e0] = FAMILIES['code-run'], q = JSON.parse(JSON.stringify(q0)), e = JSON.parse(JSON.stringify(e0));
+  q.sol.steps = ['`x = 1`: now `t = 1`.', 'The rest goes the same way. The output is 6.'];
+  Object.assign(e, { at: suggestAt(e, q).at });
+  assert.deepEqual(verifyViz(e, q).issues, []);
+  q.sol.steps[1] = 'The rest goes the same way. The output is 3.';
+  assert.match(verifyViz(e, q).issues.join(), /viz steps/);
+});
