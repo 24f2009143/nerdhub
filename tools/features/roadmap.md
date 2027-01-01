@@ -20,8 +20,8 @@ Generated from the manifest. Each row counts explicit decisions across both targ
 | python-et | 184 | 7 | 131 |
 | tds-et | 186 | 7 | 129 |
 | sc-et | 178 | 8 | 136 |
-| ba-et | 186 | 10 | 126 |
-| bdm-et | 185 | 10 | 127 |
+| ba-et | 188 | 10 | 124 |
+| bdm-et | 187 | 10 | 125 |
 | english1-et | 177 | 7 | 138 |
 | english2-et | 177 | 7 | 138 |
 | mlp-et | 185 | 7 | 130 |
@@ -32,3 +32,7 @@ Generated from the manifest. Each row counts explicit decisions across both targ
 | mlf-q2 | 153 | 0 | 169 |
 | java-q2 | 155 | 0 | 167 |
 | pdsa-oppe | 28 | 8 | 286 |
+| ba-q1 | 99 | 1 | 222 |
+| ba-q2 | 100 | 0 | 222 |
+| bdm-q1 | 99 | 1 | 222 |
+| bdm-q2 | 100 | 0 | 222 |

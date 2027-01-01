@@ -49,7 +49,7 @@ function inventory(m, receipt) {
   if (prior && prior.source !== now.source) {
     if (!newer(m.engine, prior.engine)) errors.push("bump the engine version");
     if (prior.contract === receipt.contract || prior.spec === now.spec || prior.fixtures === now.fixtures) errors.push("update the contract, spec and consumer fixtures");
-    if (prior.storage !== now.storage && !receipt.migration) errors.push("storage migration review missing");
+    if (prior.storage !== now.storage && receipt.migration?.storage !== now.storage) errors.push("storage migration review missing");
   }
   return errors;
 }

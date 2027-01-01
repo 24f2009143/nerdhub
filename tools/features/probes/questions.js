@@ -26,10 +26,12 @@ function reconcile(bank, rows, entries, reserved) {
   const unresolved = disputed.filter(q => !active.some(r => r.id === q.id));
   return { invalid, unresolved, disputed };
 }
-function proofErrors(bank, reserved, items) {
+/** open: a tier A exam whose PYQ Proof is still to come. Nothing joined yet is fine there; a partial join never is. */
+function proofErrors(bank, reserved, items, open = false) {
   const latest = bank.map(q => q.date).sort().at(-1);
   const held = bank.filter(q => reserved.has(q.paper)), older = new Set(bank.filter(q => !reserved.has(q.paper)).map(q => q.id));
   if (duplicate(bank.map(q => q.id)) || bank.some(q => reserved.has(q.paper) !== (q.date === latest))) return ["invalid newest sitting"];
+  if (open && !items.length) return [];
   if (hash(held.map(q => q.id).sort()) !== hash(items.map(i => i.latestId).sort()) ||
       items.some(i => i.priorIds?.some(id => !older.has(id)))) return ["invalid proof join"];
   return [];
@@ -43,7 +45,7 @@ function questions(out, e, inventory, APP, ledger) {
   const rows = ledger.rows.filter(r => r.exam === e.id), entries = ledger.entries.filter(r => r.exam === e.id);
   const { invalid, unresolved, disputed } = reconcile(bank, rows, entries, reserved);
   const items = APP.backtest.items;
-  const proof = proofErrors(bank, reserved, items);
+  const proof = proofErrors(bank, reserved, items, e.tier === "A" && (APP.manifest.coming || []).includes("proof"));
   units("bank", bank, q => q.key != null && q.marks != null, q => [q.uid, q.topic, q.paper, q.concept, q.key, q.marks, q.stem, q.options]);
   units("protected", bank.filter(q => reserved.has(q.paper)), () => true, q => q.paper, proof);
   units("proof", bank.filter(q => reserved.has(q.paper)), q => items.some(i => i.latestId === q.id), q => items.find(i => i.latestId === q.id));

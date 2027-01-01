@@ -1,11 +1,15 @@
 {
-  "engine": "1.61.1",
-  "contract": "cc87e451fd69699c5bdbadb4d8387c6f1e61119b7f15fb9deb3e03f775b77a0e",
-  "baseline": "81218fdc2a45db2ced909dcaed6dfcf934c5b0f6f91722f113797d23ce362728",
-  "source": "3799a20a7b080265d2592252a126707e574a21cf0fc656fa3419a623dde0d814",
+  "engine": "1.62.0",
+  "contract": "02b4d6fc347410c377e0f2e4f4183800a64940f4d24f99323e4608c7a286aa6c",
+  "baseline": "3adf4cf45e6bf20b110d377aa5f21f951aa1be9a9cb0c33c4453286af20dc23d",
+  "source": "7c8a370ee07e12412ea55a2dc30d298540aeb718b4e493583d56175131ee50ce",
   "controls": "ee6789557f5173c2fc7af105fddab77a37fd30b8a978fd4aa79239a89aa6e0dd",
   "registrations": "8b897b194e61598b32e23802e533ef6649faa984861aace0916dcda6123def53",
-  "storage": "d56011cbc5736130d48c76fda2e7a5cfb8f524b1568926a44958fdd7758a35f2",
-  "spec": "d643fb3d74493f7efd64fa5b7e5270cad984777c61fab18ba58392141ac8b966",
-  "fixtures": "3b96ed799c2c5e6542dff6fcdf88ca6d5e40210026348ec9386d698be8b3fe15"
+  "storage": "0dd831ca667323f7036b38a15202db633c01766d6c8ccafcbb39060b74e87c61",
+  "spec": "847e56dba71d88bfca72cb4cbc5ed64775016428ed061a52bcda2cf5b1a53929",
+  "fixtures": "ec61c866ab68ca3718a9e646265934425b1b27500337201bb9f8da6d1008ff6f",
+  "migration": {
+    "storage": "0dd831ca667323f7036b38a15202db633c01766d6c8ccafcbb39060b74e87c61",
+    "review": "New exams start with an empty store (ba-q1, ba-q2, bdm-q1, bdm-q2). No existing exam changed its stored version, so saved progress is untouched."
+  }
 }

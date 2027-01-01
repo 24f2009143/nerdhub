@@ -161,3 +161,12 @@ test('compiled ET calendar and archive keep the index, papers and old links in a
     assert.equal(Object.values(counts.topics).reduce((a, t) => a + (t.papers[label] || 0), 0), n);
   }
 });
+
+test('a questions-only tier A exam compiles without lessons, and an exam that has lessons may not lose one topic', () => {
+  const light = entry('bdm-q1'), { topics } = compileExam(light, openTree(REPO, null), false);
+  assert.ok(Object.values(topics).every(t => !t.sections?.length && !t.recap));
+  assert.throws(() => compileExam({ ...light, tier: 'B' }, openTree(REPO, null), false), /empty lessons/);
+  const full = entry('mlt-q1'), t = openTree(REPO, null), id = 'q1-t2', file = full.dir + '/js/data/topic-' + id + '.js', data = readExam(full, t).topics[id];
+  t.overlay.set(file, () => 'APP.registerTopic("' + id + '", ' + JSON.stringify({ ...data, sections: [] }) + ');');
+  assert.throws(() => compileExam(full, t, false), /empty lessons/);
+});

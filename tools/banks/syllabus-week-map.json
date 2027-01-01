@@ -468,6 +468,80 @@
         "td-geo": "not in this term's published weeks on the course site, and earlier terms had no fixed week per module",
         "td-visual": "not in this term's published weeks on the course site, and earlier terms had no fixed week per module"
       }
+    },
+    "bdm-q1": {
+      "weekMap": {
+        "source": "https://study.iitm.ac.in/ds/course_pages/BSMS2001.html",
+        "checked": "2026-12-31",
+        "confidence": "partly-confirmed"
+      },
+      "topicWeeks": {
+        "bq1-econ": [1],
+        "bq1-market": [2],
+        "bq1-cost": [2],
+        "bq1-b2b": [3],
+        "bq1-data": [4],
+        "bq1-ratio": [4]
+      },
+      "unconfirmed": {
+        "bq1-cost": "the course page does not name it in these weeks",
+        "bq1-ratio": "the course page does not name it in these weeks"
+      }
+    },
+    "bdm-q2": {
+      "weekMap": {
+        "source": "https://study.iitm.ac.in/ds/course_pages/BSMS2001.html",
+        "checked": "2026-12-31",
+        "confidence": "partly-confirmed"
+      },
+      "topicWeeks": {
+        "bq2-acct": [5,6],
+        "bq2-ratio": [7],
+        "bq2-stock": [6],
+        "bq2-market": [3],
+        "bq2-econ": [1,2],
+        "bq2-data": [4]
+      },
+      "unconfirmed": {
+        "bq2-stock": "the course page does not name it in these weeks"
+      }
+    },
+    "ba-q1": {
+      "weekMap": {
+        "source": "https://study.iitm.ac.in/ds/course_pages/BSMS2002.html",
+        "checked": "2026-12-31",
+        "confidence": "partly-confirmed"
+      },
+      "topicWeeks": {
+        "aq1-chart": [1],
+        "aq1-dist": [2],
+        "aq1-prob": [2],
+        "aq1-chi": [3],
+        "aq1-demand": [4]
+      },
+      "unconfirmed": {
+        "aq1-demand": "the course page does not name it in these weeks"
+      }
+    },
+    "ba-q2": {
+      "weekMap": {
+        "source": "https://study.iitm.ac.in/ds/course_pages/BSMS2002.html",
+        "checked": "2026-12-31",
+        "confidence": "partly-confirmed"
+      },
+      "topicWeeks": {
+        "aq2-curve": [4],
+        "aq2-price": [4],
+        "aq2-reg": [4,5],
+        "aq2-logit": [6],
+        "aq2-lp": [8],
+        "aq2-prob": [2,3]
+      },
+      "unconfirmed": {
+        "aq2-curve": "the course page does not name it in these weeks",
+        "aq2-price": "the course page does not name it in these weeks",
+        "aq2-lp": "the course page does not name it in these weeks"
+      }
     }
   }
 }

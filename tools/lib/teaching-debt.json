@@ -14,7 +14,11 @@
     "ba-et": {"short":2},
     "bdm-et": {"short":1},
     "english1-et": {"short":1},
-    "english2-et": {"short":1}
+    "english2-et": {"short":1},
+    "bdm-q1": {"uncovered":34},
+    "bdm-q2": {"uncovered":51},
+    "ba-q1": {"uncovered":27},
+    "ba-q2": {"uncovered":18}
   },
-  "archive": []
+  "archive": ["mlf: 16 Jul 2023", "mlf: 16 Jul 2026"]
 }
