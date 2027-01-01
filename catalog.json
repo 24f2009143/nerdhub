@@ -101,7 +101,7 @@
       "title": "Mathematics for Data Science I",
       "level": "foundation",
       "accent": "amethyst",
-      "exams": { "et": { "tier": "B", "topicPages": true, "questions": 327, "progress": true } }
+      "exams": { "et": { "tier": "B", "topicPages": true, "questions": 324, "progress": true } }
     },
     {
       "id": "stats2",
@@ -109,7 +109,7 @@
       "title": "Statistics for Data Science II",
       "level": "foundation",
       "accent": "ruby",
-      "exams": { "et": { "tier": "B", "topicPages": true, "questions": 218, "progress": true } }
+      "exams": { "et": { "tier": "B", "topicPages": true, "questions": 341, "progress": true } }
     },
     {
       "id": "ct",

@@ -13,7 +13,7 @@
 const fs = require("node:fs"), path = require("node:path"), vm = require("node:vm"), { open, sleep } = require("./chrome.js");
 const args = process.argv.slice(2), at = args.indexOf("--shots"), SHOTS = at < 0 ? null : args.splice(at, 2)[1];
 const ROOT = path.resolve(args[0] || path.join(__dirname, "../dist"));
-const COURSES = ["math2", "stats1", "math1", "stats2", "ct"], DISPUTED = ["math2", "math1", "ct"], SITE = "https://nerdhub.tech";
+const COURSES = ["math2", "stats1", "math1", "stats2", "ct"], DISPUTED = ["math2", "stats1", "math1", "stats2", "ct"], SITE = "https://nerdhub.tech";
 const SIZES = [[360, 740, true], [1280, 800, false]];
 const OWN = /\/(favicon\.ico|icons\/icon-[a-z0-9-]+\.png)$/;   /* the browser's own fetches: the manifest's icons, and favicon.ico for a page that names none */
 const RASTER = /\.(png|jpe?g|gif|webp|avif|bmp|ico)(\?|#|$)/i;
@@ -255,7 +255,7 @@ const HELPERS = `window.T = {
         await shot(tag("proof"));
 
         where = k.url + "#mock before the reveal " + size;
-        const scored = k.shown.filter(x => !(x.sol && x.sol.keyNote && x.sol.keyNote.answer));
+        const scored = k.shown.filter(x => !(x.sol && x.sol.keyNote && (x.sol.keyNote.answer || x.sol.keyNote.hold)));
         const chip = () => c.run("(e=>e&&+/\\((\\d+)\\)/.exec(e.textContent)[1])(document.querySelector('[data-which=all]'))");
         const paper = async (topic, label) => {
           await move("#home", "true");
