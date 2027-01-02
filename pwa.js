@@ -25,35 +25,32 @@
     if (done) file.onload = done;
     return document.head.appendChild(file);
   }
-  if (document.querySelector("[data-studio]")) load("studio"); else if (subject) {
+  /* the studio reads its addresses from support.js, so that comes first */
+  const studio = (done, failed) => {
+    const start = () => { const file = load("studio", done); file.onerror = failed; return file; };
+    if (window.nhSupport) return start();
+    load("support", start).onerror = failed;
+  };
+  if (document.querySelector("[data-studio]")) studio(); else if (subject) {
     let loading = false;
     function activate(event) {
       const el = event.target.closest("[data-receipt],[data-studio]");
-      if (!el || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      if (!el || window.nhStudio || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
       if (loading) return;
       loading = true;
-      const script = load("studio", () => document.removeEventListener("click", activate));
-      script.studioTrigger = el;
-      script.onerror = () => {
+      studio(() => { document.removeEventListener("click", activate); if (el.isConnected) window.nhStudio.show(el); }, () => {
         loading = false;
         if (el.isConnected && el.dataset.receipt) el.textContent = "Offline · try again";
-      };
+      });
     }
     document.addEventListener("click", activate);
   }
 
-  /* The studio cat (sign-in) and the study nudge load on first use, never with the page. */
+  /* The studio cat's word at sign-in loads on first use. Its place on the edge of the page is started by theme-boot.js. */
   const cat = about => window.nhCat ? window.nhCat.desk(about) : load("cat", () => window.nhCat.desk(about));
   window.addEventListener("nh-cat", e => cat(e.detail));
   document.addEventListener("click", e => { if (/sign in/i.test(e.target.closest("#btn-sync")?.textContent)) cat("signin"); });
-  const touches = ["click", "keydown", "pointerdown", "wheel"];   /* the last two: someone who only scrolls is studying too */
-  function wake() {
-    if (!navigator.onLine) return;
-    for (const on of touches) removeEventListener(on, wake, true);
-    load("nudge");
-  }
-  for (const on of touches) addEventListener(on, wake, true);
 
   load("life");
 

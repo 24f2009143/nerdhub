@@ -201,7 +201,7 @@ class CDP {
   await expect("copy blocked", `var t=document.querySelector("dialog.rpt .rpt-text");return t&&/itemId/.test(t.value)?"ok":"no text to select"`);
   await send("Input.dispatchKeyEvent", { type: "keyDown", key: "Escape", code: "Escape", windowsVirtualKeyCode: 27 }); await send("Input.dispatchKeyEvent", { type: "keyUp", key: "Escape", code: "Escape", windowsVirtualKeyCode: 27 }); await sleep(120);
   await expect("escape closes", `return document.querySelector("dialog.rpt")?"still open":"ok"`);
-  const beyond = requests.filter(u => u !== "/shared/nudge.js");   /* fetched once, by the first tap anywhere */
+  const beyond = requests.filter(u => !/^\/shared\/(?:nudge|cat|support)\.(?:js|css)$/.test(u));   /* the studio cat, fetched once after the page has loaded */
   ok(!beyond.length, "reporting while sync is unavailable made requests: " + beyond.join(" "));
   await load("#pyq/" + uid); await expect("queue survives reload", `return APP.reportQueue().length===1?"ok":"lost"`);
   const file = reason => `(function(){document.querySelector("#main .rptbtn").click();var d=document.querySelector("dialog.rpt");d.querySelector('input[value="${reason}"]').click();d.querySelector("[type=submit]").click();return true})()`;

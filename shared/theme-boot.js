@@ -73,6 +73,16 @@
   }
   sync();
   new MutationObserver(sync).observe(root, { attributes: true, attributeFilter: ["data-theme"] });
+  /* This is the one script every page has, so the studio cat starts here: once the page has loaded and settled, never as part of its first load.
+   * shared/nudge.js says where it keeps quiet. The legal pages and the Backer Club's own page have no cat at all. */
+  function perch() {
+    if (!navigator.onLine) { window.addEventListener("online", perch, { once: true }); return; }
+    var file = document.createElement("script");
+    file.src = "/shared/nudge.js";
+    document.head.appendChild(file);
+  }
+  if (/^https?:$/.test(location.protocol) && window.top === window && !/^\/(?:backer|privacy|terms|refunds|contact)(?:[\/.]|$)/.test(location.pathname))
+    window.addEventListener("load", function () { setTimeout(perch, 1200); });
   /* the older readers' own toggles: remember what they switched to (the engine calls choose itself) */
   document.addEventListener("click", function (e) {
     if (e.target.closest && e.target.closest("#b-theme,#btn-theme")) setTimeout(function () { api.choose(root.getAttribute("data-theme")); }, 0);

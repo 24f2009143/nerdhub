@@ -155,10 +155,14 @@ formula, table or number strip inside its own box.
 - A hex colour, a font or a shadow written outside `tokens.css`.
 
 ## The studio cat
-One character in one file, `shared/cat.js`, copied from the portfolio by its `tools/build-home.py --studio`. Change it there. Every line it says lives in that file, is drawn at random and is not repeated until its pool is spent.
-- It stands where a person would: the Backer Club, sign-in, following, the community. Never on an unanswered question or while a clock runs, and on exam day it tells no jokes.
-- It is fetched on first use. No page load may include it.
-- The study nudge comes after one lesson, two past questions or a minute of study. Closed, it becomes the cat on the right edge, and a tap there brings the same card back. The cat leans out over empty page and ducks to two ears and a crown beside text, buttons and questions, above the phone's bar. It is gone while a clock runs (a timed paper, a sprint, a mistakes drill, a timer on the 24h Panic checklist) and in focus mode. `/backer/` has no nudge.
-- Three cards take turns: the community (Reddit, X, GitHub, LinkedIn), watch and follow (YouTube, Instagram, Twitch) and the Backer Club. One card, one ask: never two within four minutes, never money first. A card then rests for half a day (community) or a day, twice as long each time, and falls silent for good after five tries. A backer skips the Backer Club card only. `shared/nudge.js` holds the rules and the watch card's lines, `tools/tests/nudge.test.js` pins them.
+One character in one file, `shared/cat.js`. krishnbhagat.dev keeps the same file, so a change here belongs there too. Every line it says lives in that file, is drawn at random and is not repeated until its pool is spent. Every address it points at lives in `shared/support.js`.
+- It sits on the right edge of every page, from a moment after the page has loaded. `shared/theme-boot.js` starts it after the page's own load, so no first load may include it. It leans out over empty page and ducks to two ears and a crown beside text, buttons and questions, above the phone's bar. A tap always opens the same doors: YouTube, X and the Backer Club.
+- It is gone while a clock runs (a timed paper, a sprint, a mistakes drill, an OPPE mock, a timer on the 24h Panic checklist) and in focus mode. `/backer/` and the legal pages have no cat. On exam day it tells no jokes and no milestone comes.
+- A right answer, a run of 3, 5, 10 and so on, a lesson, a sprint or a paper gets one line from the edge. It takes no taps and asks for nothing. A wrong answer gets silence.
+- Three cards take turns: the community (Reddit, X, GitHub, LinkedIn), watch and follow (YouTube, Instagram, Twitch) and the Backer Club. One card, one ask: never two within four minutes, each once a sitting, never money first. A run or a result is a good moment for the next one. A door that was taken closes its card for good.
+- A sitting ends after half an hour away, or at four in the morning in India. The next one counts from nothing. Nobody is worn out for good, and nobody is asked twice in one evening.
+- The milestone is the one dialog that comes unasked: after a paper, or after twelve to fifteen past questions. It shows the student's own numbers, suggests ₹100 and says the floor is ₹50, offers a follow in place of money, and locks nothing: the way back, the ×, Escape and a tap outside all close it. Each kind comes once a sitting, half an hour apart.
+- Backing ends every mention of money and nothing else. What it buys is called what it is, a digital supporter membership that unlocks nothing. No invented numbers, deadlines or other backers.
+- `shared/nudge.js` holds the rules, `tools/tests/nudge.test.js` and `tools/tests/support.test.js` pin them.
 - Dry, a little dramatic, never needy. A no is taken as a no. Payment pages carry no jokes.
 - Reduced motion stills it. Screen readers get the line, not the drawing.

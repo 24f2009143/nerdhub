@@ -20,13 +20,13 @@ const shots = process.argv.includes("--shots") && process.argv[process.argv.inde
     }
   };
   try {
-    const source = fs.readFileSync(path.join(__dirname, "../shared/studio.js"), "utf8");
-    const checkoutUrl = source.match(/"checkoutUrl": "([^"]*)"/)[1];
+    const addresses = fs.readFileSync(path.join(__dirname, "../shared/support.js"), "utf8"), source = fs.readFileSync(path.join(__dirname, "../shared/studio.js"), "utf8");
+    const checkoutUrl = addresses.match(/"checkoutUrl": "([^"]*)"/)[1];
     assert.equal(new URL(checkoutUrl).protocol + new URL(checkoutUrl).search,"https:");
-    const fixture = source
+    const fixture = addresses
       .replace(/"liveBarEndpoint": "[^"]*"/, '"liveBarEndpoint": "https://example.invalid/bar"')
       .replace(/"checkoutUrl": "[^"]*"/, '"checkoutUrl": "https://example.invalid/club"')
-      .replace(/"internationalUrl": "[^"]*"/, '"internationalUrl": "https://example.invalid/abroad?currency=USD"');
+      .replace(/"internationalUrl": "[^"]*"/, '"internationalUrl": "https://example.invalid/abroad?currency=USD"') + source;
     await c.send("Network.setBypassServiceWorker",{bypass:true});
     for (const width of [360,1280]) for (const dark of [false,true]) {
       const label = width + "-" + (dark ? "dark" : "light");
@@ -73,7 +73,8 @@ const shots = process.argv.includes("--shots") && process.argv[process.argv.inde
       await snap("date-" + label);
       await step("till");
       // The payment link is the page's own address: no split, bucket or joke leaves with it.
-      assert.deepEqual(await c.run("[...document.querySelectorAll('[data-back]')].map(a=>a.href)"),[checkoutUrl]);
+      assert.deepEqual(await c.run("[...document.querySelectorAll('[data-back]')].map(a=>a.href)"),[checkoutUrl,"https://github.com/sponsors/krishnbhagat"]);
+      assert.match(await c.run("document.querySelector('.studio-sheet').innerText"),/₹100 is what I’d suggest, ₹50 is the least/);
       assert.equal(await c.run("document.querySelector('.studio-total [data-total]').textContent"),"Goal ₹3,500");
       await snap("till-" + label);
       await click(".studio-sheet summary");
@@ -142,15 +143,15 @@ const shots = process.argv.includes("--shots") && process.argv[process.argv.inde
       await click(".studio-sheet input");
       assert.equal(await c.run("document.querySelector('.studio-paper').toDataURL()===window.expected"),true);
       await step("close");
-      // A closed Backer Club card waits as the cat on the right edge: tap it, get the card, get the sliders, and it returns.
+      // The cat on the right edge: tap it, get its doors, get the sliders, and it returns.
       await c.goto("/", "document.querySelector('.studio-strip')");
-      await c.run("localStorage.removeItem('nh:studio:backer');localStorage.setItem('nh:nudge:backer',JSON.stringify({n:1,at:Date.now()}));document.querySelector('h1').click()");
+      await c.run("localStorage.removeItem('nh:studio:backer')");
       const perched = "(p=>p&&getComputedStyle(p).visibility==='visible')(document.querySelector('.nudge-perch'))";
       await c.until(perched);
       await click(".nudge-perch button");
-      await c.until("document.querySelector('.nudge[data-nudge=backer] .kbcat-says')?.textContent");
+      await c.until("document.querySelector('.nudge[data-nudge=doors] .kbcat-says')?.textContent");
       await snap("reopened-" + label);
-      await click(".nudge [data-studio]");
+      await click(".nudge [data-club]");
       await c.until("document.querySelector('.studio-sheet[open] .studio-buckets')");
       assert.ok(!await c.run(perched));
       await step("close");
@@ -217,7 +218,7 @@ const shots = process.argv.includes("--shots") && process.argv[process.argv.inde
     await c.until("document.querySelector('.studio-buckets')");
     await c.run("window.beacons=[];navigator.sendBeacon=(url,body)=>beacons.push([String(url),body]);true");
     await step("till");
-    assert.deepEqual(await c.run("[...document.querySelectorAll('[data-back]')].map(a=>a.href)"),["https://example.invalid/club","https://example.invalid/abroad?currency=USD"]);
+    assert.deepEqual(await c.run("[...document.querySelectorAll('[data-back]')].map(a=>a.href)"),["https://example.invalid/club","https://example.invalid/abroad?currency=USD","https://github.com/sponsors/krishnbhagat"]);
     await c.run("(()=>{const a=document.querySelector('[data-back]');a.addEventListener('click',e=>e.preventDefault());a.click()})()");
     assert.deepEqual(await c.run("beacons"),[["https://example.invalid/wish","0-0-0-0-100"]]);
     // Back in this tab with nothing paid, then with the payment page having sent the other tab home.

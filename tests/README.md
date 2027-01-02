@@ -38,7 +38,7 @@ The [End Term revision and map suite](pdsa-et_smoke_browser_check.js) opens PDSA
 
 `node tests/solution_picture_browser_test.js` plays every picture that runs in step with worked steps, in both directions, by button, slider, tap and key, offline and with less motion, then checks the question beside its working in the same topics and in every subject. `--part own|beside|sweep` runs one part, `--share 2/6` the second of six even shares of its questions (the runner starts every share, so each ends within a suite's time), `--shots <folder>` keeps screenshots.
 
-After a hybrid build, `node tests/nudge_browser_test.js --shots /tmp/nudge` checks when the study nudge may speak and the cat it leaves on the right edge, and `node tests/studio_browser_test.js --shots /tmp/studio` `node tests/edge_calculators_browser_test.js --shots /tmp/edge` runs the two Pages Functions over the built data for the widest question and dispute of every exam, then all 25 calculators, at 360 and 1280 px in both themes. It is not Cloudflare's own runtime.
+After a hybrid build, `node tests/nudge_browser_test.js --shots /tmp/nudge` checks the cat on the right edge, its cards and lines, the milestone dialog and where all of it is silent, and `node tests/studio_browser_test.js --shots /tmp/studio` `node tests/edge_calculators_browser_test.js --shots /tmp/edge` runs the two Pages Functions over the built data for the widest question and dispute of every exam, then all 25 calculators, at 360 and 1280 px in both themes. It is not Cloudflare's own runtime.
 checks the graph, maker panel, separate backing slip, optional follow flow,
 zero-answer suppression, local seals and share-safe receipt export. The meter
 shows a goal until a public snapshot arrives. Both HTTP and WebSocket use
