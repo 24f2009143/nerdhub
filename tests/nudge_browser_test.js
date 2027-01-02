@@ -1,10 +1,10 @@
 "use strict";
-/* The study nudge (shared/nudge.js) on a built course: it costs a page load nothing, asks for one thing at a time, keeps out of timed
- * papers and unanswered questions, and remembers. Closed, it becomes the cat on the right edge, which brings the same card back. Usage: node tests/nudge_browser_test.js [--shots dir] */
+/* The study nudge (shared/nudge.js) on a built course: it costs a page load nothing, asks for one thing at a time, is silent while a
+ * clock runs and beside unanswered questions, and remembers. Closed, it becomes the cat on the right edge, which brings the same card back. Usage: node tests/nudge_browser_test.js [--shots dir] */
 const assert = require("node:assert/strict"), path = require("node:path"), fs = require("node:fs");
 const { open } = require("./chrome");
 const shots = process.argv.includes("--shots") && process.argv[process.argv.indexOf("--shots") + 1];
-const HOUR = 3600000, DEEP = { lessons: 9, pyqs: 90, minutes: 300 };
+const MINUTE = 60000, HOUR = 60*MINUTE, DEEP = { lessons: 9, pyqs: 90, minutes: 300 };
 
 (async () => {
   const c = await open(path.join(__dirname, "../dist"));
@@ -81,36 +81,36 @@ const HOUR = 3600000, DEEP = { lessons: 9, pyqs: 90, minutes: 300 };
       await c.run("location.hash='#cheat'"); await quiet("dismissed means dismissed");
       if (width === 1280 && !dark) {
         /* a tap is remembered for good */
-        await at("#home", { "nh:nudge:work": { pyqs: 5 } });
+        await at("#home", { "nh:nudge:work": { pyqs: 2 } });
         await c.until(card);
         await c.run("(()=>{const a=document.querySelector('.nudge nav a');a.addEventListener('click',e=>e.preventDefault());a.click()})()");
         assert.equal((await stored("community")).done, 1);
         await c.until("!document.querySelector('.nudge')");
         await wait(500); assert.equal(await c.run("!!document.querySelector('.nudge-perch')"), false, "nothing left to hold");
         /* by keyboard: closing leaves the focus on the cat, and opening moves it into the card */
-        await at("#home", { "nh:nudge:work": { pyqs: 5 } });
+        await at("#home", { "nh:nudge:work": { pyqs: 2 } });
         await c.until(card);
         await c.run("document.querySelector('.nudge-close').click()");
         await c.until("document.activeElement.matches('.nudge-perch button')&&!document.querySelector('.nudge')");
         await c.run("document.activeElement.click()");
         await c.until("document.activeElement.matches('.nudge nav a')");
-        /* the clock itself: at two minutes of study, and not before */
-        await at("#home", { "nh:nudge:work": { minutes: 1.88 } });
-        await wait(3000); assert.equal(await c.run("!!document.querySelector('.nudge')"), false, "not at 1:53");
+        /* the clock itself: at one minute of study, and not before */
+        await at("#home", { "nh:nudge:work": { minutes: 0.88 } });
+        await wait(3000); assert.equal(await c.run("!!document.querySelector('.nudge')"), false, "not at 0:53");
         await c.until(card, 30000);
         const { minutes } = await stored("work");
-        assert.ok(minutes >= 2 && minutes < 2.4, "it came at " + minutes);
+        assert.ok(minutes >= 1 && minutes < 1.4, "it came at " + minutes);
       }
 
-      /* another day: watch and follow, still not a word about money. A backer gets it too */
-      await at("#home", { "nh:nudge:work": DEEP, "nh:nudge:community": { n: 1, at: Date.now() - 50*HOUR }, ...(dark && { "nh:studio:backer": "1" }) });
+      /* four minutes on: watch and follow, still not a word about money. A backer gets it too */
+      await at("#home", { "nh:nudge:work": DEEP, "nh:nudge:community": { n: 1, at: Date.now() - 4*MINUTE }, ...(dark && { "nh:studio:backer": "1" }) });
       await c.until(card);
       assert.deepEqual(await c.run("[...document.querySelectorAll('.nudge nav a')].map(a=>new URL(a.href).hostname)"), ["www.youtube.com", "www.instagram.com", "www.twitch.tv"]);
       assert.equal(await c.run("document.querySelector('.nudge').dataset.nudge+'/'+!!document.querySelector('.nudge [data-studio]')+'/'+document.querySelectorAll('.nudge-mark svg').length+'/'+nhNudge.WATCH.lessons.includes(" + card + ")"), "watch/false/3/true");
       await look("watch");
 
-      /* much later: the Backer Club, alone, with one button that opens the sliders */
-      await at("#home", { "nh:nudge:work": DEEP, "nh:nudge:community": { n: 1, at: Date.now() - 100*HOUR }, "nh:nudge:watch": { n: 1, at: Date.now() - 50*HOUR } });
+      /* four more: the Backer Club, alone, with one button that opens the sliders */
+      await at("#home", { "nh:nudge:work": DEEP, "nh:nudge:community": { n: 1, at: Date.now() - 8*MINUTE }, "nh:nudge:watch": { n: 1, at: Date.now() - 4*MINUTE } });
       await c.until(card);
       assert.equal(await c.run("document.querySelectorAll('.nudge nav > *').length+'/'+document.querySelectorAll('.nudge a').length+'/'+!!document.querySelector('.nudge nav [data-studio]')"), "1/0/true");
       await look("backer");
@@ -138,14 +138,14 @@ const HOUR = 3600000, DEEP = { lessons: 9, pyqs: 90, minutes: 300 };
     await c.idle(250); assert.ok(!c.network().urls.some(url => /\/shared\/(?:nudge|cat)\./.test(url)), "a page load costs nothing, with a cat waiting too");
     await c.run("document.body.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true}))");   /* a thumb that only scrolls */
     await c.until(perched);
-    /* beside a question it ducks, and a timed paper or focus mode has no cat */
+    /* beside a question it ducks, and focus mode or a running paper has no cat. The setup page is no paper yet, and leaving one is enough */
     await c.run("location.hash='#practice'"); await wait(1200);
     assert.equal((await perch()).tucked, true);
-    await c.run("location.hash='#mock'"); await c.until("!document.querySelector('.nudge-perch')");
+    await c.run("location.hash='#mock'"); await c.until("document.querySelector('[data-a=start]')"); await wait(900);
+    assert.equal(await c.run(perched), true, "no clock runs yet");
+    await c.run("document.querySelector('[data-a=start]').click()");
+    await c.until("document.querySelector('[data-chrome=mock]')&&!document.querySelector('.nudge-perch')");
     await c.run("location.hash='#home'"); await c.until(perched);
-    await c.run("nhTrack('mock_started',{})"); await c.until("!document.querySelector('.nudge-perch')");
-    await c.run("location.hash='#cheat'"); await wait(900); assert.equal(await c.run("!!document.querySelector('.nudge-perch')"), false, "a paper is running");
-    await c.run("nhTrack('mock_completed',{})"); await c.until(perched);
     await c.run("document.documentElement.dataset.focus='on'"); assert.equal(await c.run(perched), false);
     /* the older course apps have it too */
     await c.goto("/mad1/", "document.querySelector('h1,h2')");
@@ -153,18 +153,83 @@ const HOUR = 3600000, DEEP = { lessons: 9, pyqs: 90, minutes: 300 };
 
     /* ---------- where it never speaks ---------- */
     const due = { "nh:nudge:work": DEEP };
-    for (const hash of ["#mock", "#sprint", "#panic", "#practice"]) { await at(hash, due); await quiet(hash); }
-    /* a running paper reports its own questions: they neither count nor open a pause */
-    await at("#home", { "nh:nudge:work": { pyqs: 4 } });
-    await c.run("nhTrack('mock_started',{});nhTrack('pyq_answered',{});nhTrack('pyq_answered',{})");
-    await c.run("location.hash='#cheat'"); await quiet("a paper is running");
-    assert.equal((await stored("work")).pyqs, 4);
-    await c.run("nhTrack('mock_completed',{});nhTrack('pyq_answered',{});location.hash='#home'");
+    const silent = async why => { await wait(11500); assert.equal(await c.run("!!document.querySelector('.nudge,.nudge-perch')"), false, why); };   /* past the ten seconds of stillness */
+    const click = selector => c.run("document.querySelector(" + JSON.stringify(selector) + ").click()");
+    await at("#practice", due); await quiet("a question not answered yet");
+
+    /* a real v1 paper. Its setup page may speak; starting takes an open card away. Its questions neither count nor open a pause */
+    await at("#mock", { "nh:nudge:work": { pyqs: 2 } });
     await c.until(card);
-    await c.run("location.hash='#practice'"); await c.until("!document.querySelector('.nudge')");
+    await click("[data-a=start]");
+    await c.until("document.querySelector('[data-chrome=mock]')&&!document.querySelector('.nudge,.nudge-perch')");
+    await c.run("nhTrack('pyq_answered',{});nhTrack('pyq_answered',{})");
+    await silent("a paper is running");
+    assert.equal((await stored("work")).pyqs, 2);
+    /* handed in: the results are a page like any other, and the card waits on the edge */
+    await click("[data-r=finish2]"); await c.until("document.querySelector('.nh-modal-actions .nh-btn-primary')");
+    await click(".nh-modal-actions .nh-btn-primary");
+    await c.until("document.querySelector('[data-phase=review]')&&" + perched);
+
+    /* a sprint and a mistakes drill are silent until their score is shown, and their questions count */
+    await at("#sprint", due);
+    await c.run("nhTrack('pyq_answered',{})"); await silent("the sprint's clock runs");
+    assert.equal((await stored("work")).pyqs, DEEP.pyqs + 1);
+    await click("[data-a=end]"); await c.run("nhTrack('pyq_answered',{})");
+    await c.until(card, 20000);
+    await at("#practice", due); await c.until("document.querySelector('.nh-q[data-uid]')");
+    await c.run("(()=>{const q=nhApp.findQuestion(document.querySelector('.nh-q[data-uid]').dataset.uid);nhApp.store.answer(q.uid,{ok:false,conf:'sure',resp:[0],topic:q.topic,concept:q.concept,marks:q.marks,exam:q.exam,pyq:true});location.hash='#mistakes'})()");
+    await c.until("document.querySelector('[data-drill]')"); await click("[data-drill]");
+    await c.until("document.querySelector('.nh-drill-bar')");
+    await c.run("nhTrack('pyq_answered',{})"); await silent("the drill's clock runs");
+    await click("[data-a=end]"); await c.run("nhTrack('pyq_answered',{})");
+    await c.until(card, 20000);
+
+    /* 24h Panic is a page to read. Only a timer on its checklist silences it, and for as long as it runs */
+    await at("#panic", due);
+    await c.until(card);
+    await click("[data-a=timer]"); await c.until("!document.querySelector('.nudge,.nudge-perch')");
+    await silent("a checklist timer runs");
+    await click("[data-a=timer]"); await c.until(perched);
+
+    /* the older courses: the tap on Start is the first on the page, so nudge.js arrives after mock_started. A paper left by a link reports
+     * nothing, and the silence ends with it; one handed in ends the same way */
+    for (const [page, start, clock] of [["/mad1/", "#mgo", ".timer"], ["/pdsa/", "#mgo", ".timer"], ["/mlt/", "#mk-go", ".mockbar"]]) {
+      const begin = async () => {
+        await c.goto("/privacy.html", "document.body");
+        await c.run("(()=>{localStorage.clear();localStorage.setItem('nh:nudge:work','" + JSON.stringify(DEEP) + "')})()");
+        await c.goto(page + "#mock", "document.querySelector('" + start + "')");
+        assert.equal(await c.run("!!window.nhNudge"), false, "not fetched before the first tap");
+        await click(start);
+        await c.until("window.nhNudge&&document.querySelector('" + clock + "')");
+      };
+      await begin(); await silent(page + " a paper is running");
+      await c.run("location.hash=''"); await c.until(card);
+      await begin();
+      await c.run("window.confirm=()=>true;[...document.querySelectorAll('button')].find(b=>/^Submit the (?:paper|test)$|^Submit test$/.test(b.textContent)).click()");
+      await c.until("!document.querySelector('" + clock + "')");
+      await c.until(card, 20000);
+    }
+
+    /* the eve and the day of the exam are days like any other. On the day the cat has no joke */
+    for (const [day, left] of [["2027-01-09", 1], ["2027-01-10", 0]]) {
+      const { identifier } = await c.send("Page.addScriptToEvaluateOnNewDocument", { source: `{const Real=Date,shift=Real.parse("${day}T12:00:00+05:30")-Real.now();window.Date=class extends Real{constructor(...a){if(a.length)super(...a);else super(Real.now()+shift)}static now(){return Real.now()+shift}}}` });
+      await at("#home", due);
+      await c.until(card);
+      assert.equal(await c.run("nhLife.daysLeft(Date.now())"), left);
+      assert.equal(await c.run("nhCat.calm()"), left === 0);
+      await c.send("Page.removeScriptToEvaluateOnNewDocument", { identifier });
+    }
+
+    /* /backer/ is never interrupted: no card, no cat on the edge, nothing counted. The address is borrowed, so the page need not exist */
+    await c.goto("/privacy.html", "document.body");
+    await c.run("localStorage.clear();localStorage.setItem('nh:nudge:work','" + JSON.stringify(DEEP) + "');localStorage.setItem('nh:nudge:community','{\"n\":1,\"at\":1}')");
+    await c.goto("/pdsa/et/", "document.querySelector('#nh-main h1')");
+    await c.run("history.replaceState(null,'','/backer/');document.querySelector('h1').click()");
+    await c.until("window.nhNudge"); await silent("the Backer Club's own page");
+    assert.deepEqual(await stored("work"), DEEP);
 
     /* a backer between cards: the Backer Club is the last one shown, yet the cat holds the watch card */
-    await at("#home", { ...due, "nh:studio:backer": "1", "nh:nudge:community": { n: 1, at: Date.now() - 90*HOUR }, "nh:nudge:watch": { n: 1, at: Date.now() - 50*HOUR }, "nh:nudge:backer": { n: 1, at: Date.now() - 48*HOUR } });
+    await at("#home", { ...due, "nh:studio:backer": "1", "nh:nudge:community": { n: 1, at: Date.now() - 9*HOUR }, "nh:nudge:watch": { n: 1, at: Date.now() - 8*HOUR }, "nh:nudge:backer": { n: 1, at: Date.now() - 7*HOUR } });
     await quiet("never the Backer Club again");
     await c.until(perched);
     await tap(".nudge-perch button");

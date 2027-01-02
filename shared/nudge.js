@@ -2,18 +2,19 @@
  * pwa.js fetches this file after the first tap or key on a page, so it is never part of a page's first load. The cat is fetched only when
  * a card is about to show.
  *
- *   community   r/NerdHubTech, X, GitHub and LinkedIn. The first milestone: one lesson, five past questions or two minutes of study.
- *   watch       YouTube, Instagram and Twitch. Two lessons, 12 questions or ten minutes.
- *   backer      the Backer Club, alone. Much deeper: three lessons, 25 questions or 30 minutes, and only after the other two have spoken.
+ *   community   r/NerdHubTech, X, GitHub and LinkedIn. The first milestone: one lesson, two past questions or a minute of study.
+ *   watch       YouTube, Instagram and Twitch. Two lessons, five questions or five minutes.
+ *   backer      the Backer Club, alone. Three lessons, ten questions or ten minutes, and only after the other two have spoken.
  *
- * They take turns: the card not seen for longest goes next, never two within two days. Someone who backed the studio is never shown the
+ * They take turns: the card not seen for longest goes next, never two within four minutes. Someone who backed the studio is never shown the
  * Backer Club again and keeps the other two. A door that was taken closes its own card only.
  *
- * It waits for a pause (a lesson just finished, a change of screen, or an answered question left alone) and never speaks during a timed
- * paper, a sprint, 24h Panic or on the day before and of the exam. The counts stay in this browser.
+ * It waits for a pause (a lesson just finished, a change of screen, or an answered question left alone) and never speaks while a
+ * clock runs: a timed paper, a sprint, a mistakes drill or a timer on the 24h Panic checklist. Before the clock starts and once it is over or
+ * left, those screens are like any other. /backer/ has no nudge at all. The counts stay in this browser.
  *
  * A card that was closed or walked away from is not lost: the cat moves to the right edge of the page, and a tap there brings the same card
- * back. It leans out where the page is empty and ducks to two ears and a crown beside text, buttons and questions. A timed paper has no cat.
+ * back. It leans out where the page is empty and ducks to two ears and a crown beside text, buttons and questions. It is gone while a clock runs.
  * The rules come first; tools/tests/nudge.test.js runs them without a browser. */
 (function () {
   "use strict";
@@ -60,10 +61,10 @@
     no: ["Later, then. It’s not going anywhere. Neither am I.", "Fair. The book was here first.", "Strong. I’d have clicked.", "Back to it. The internet will keep."]
   };
 
-  const DAY = 86400000, APART = 44*3600000;   /* between any two cards: every other day at the very most */
+  const DAY = 86400000, APART = 4*60000;   /* between any two cards */
   const CARDS = ["community", "watch", "backer"];
-  const EARNED = { community: { lessons: 1, pyqs: 5, minutes: 2 }, watch: { lessons: 2, pyqs: 12, minutes: 10 }, backer: { lessons: 3, pyqs: 25, minutes: 30 } };
-  const REST = { community: 10, watch: 14, backer: 30 }, TRIES = 3;   /* days of silence after a card, doubled each time, and then for good */
+  const EARNED = { community: { lessons: 1, pyqs: 2, minutes: 1 }, watch: { lessons: 2, pyqs: 5, minutes: 5 }, backer: { lessons: 3, pyqs: 10, minutes: 10 } };
+  const REST = { community: 0.5, watch: 1, backer: 1 }, TRIES = 5;   /* days of silence after a card, doubled each time, and then for good */
 
   /* which milestone was passed, most telling first */
   const reached = (work, need) => ["lessons", "pyqs", "minutes"].find(k => (work[k] || 0) >= need[k]) || "";
@@ -85,15 +86,16 @@
   });
   /** the card the cat on the edge is holding: the last one shown whose door was not taken */
   const held = state => CARDS.filter(name => state[name]?.at && !state[name].done).sort((a, b) => state[b].at - state[a].at)[0] || "";
-  /** what may appear on a course address: "timed" never, "question" only once it is answered, "open" at any pause */
+  /** when a card may appear on a course address: "question" only once it is answered, "open" at any pause. A running clock is not an address: see ticking() */
   function place(hash) {
     const [first, , view] = String(hash).replace(/^#/, "").split("?")[0].split("/");
-    if (/^(?:mock|sprint|panic|paper|test|exam)/.test(first) || view === "test") return "timed";
-    if (/^(?:practice|mistakes|tonight|pyqs?|today|cards|upsolve|refresh)(?:$|-)/.test(first) || (first === "topic" && view)) return "question";
+    if (/^(?:sprint|paper|practice|mistakes|tonight|pyqs?|today|cards|upsolve|refresh)(?:$|-)/.test(first) || (first === "topic" && view)) return "question";
     return "open";
   }
-  window.nhNudge = { due, held, settled, place, reached, CARDS, EARNED, REST, TRIES, LINKS, WATCH };
-  if (typeof document === "undefined" || !document.body) return;
+  /** the Backer Club's own page is never interrupted: no card, no cat on the edge, nothing counted */
+  const off = path => /^\/backer(?:\/|$)/.test(path);
+  window.nhNudge = { due, held, settled, place, off, reached, CARDS, EARNED, REST, TRIES, LINKS, WATCH };
+  if (typeof document === "undefined" || !document.body || off(location.pathname)) return;
 
   /* ---------- the page ---------- */
   const KEY = "nh:nudge:";
@@ -104,16 +106,20 @@
   /* added to what is stored now, because another tab counts too */
   const add = (what, n) => { const work = load("work"); work[what] = Math.round(((work[what] || 0) + n)*100)/100; save("work", work); };
 
-  let running = false, answered = false, finished = false, last = Date.now(), here = 0, card, waiting, perch, settling;
+  let answered = false, finished = false, last = Date.now(), here = 0, card, waiting, perch, settling;
+  /* Is a clock running? The screen itself is asked, not the mock_* events: the tap that starts a paper is often the one that fetches this file,
+   * too late to hear mock_started, and a paper left by a link or the back button reports nothing in the older courses.
+   * paper: the v1 paper, the older courses' and MLT's. Then the v1 sprint and mistakes drill until their score is shown, and a 24h Panic timer */
+  const paper = () => !!document.querySelector("[data-chrome=mock],.timer,.mockbar");
+  const ticking = () => paper() || !!document.querySelector(".nh-drill-bar ~ [data-r=sum]:empty") ||
+    [...document.querySelectorAll("[data-a=timer]")].some(button => button.textContent === "Stop");
   /* every course app already reports a finished lesson, an answered question and a timed paper to window.nhTrack. This listens on the
    * way past and hands the call on unchanged to whatever analytics.js puts there, including nothing. */
   let real = window.nhTrack;
   function heard(name, props, options) {
-    if (name === "mock_started" || name === "mock_resumed") running = true;
-    if (name === "mock_completed" || name === "mock_left") running = false;
-    if (/^mock_/.test(name)) settle();
+    if (/^mock_/.test(name)) setTimeout(settle);   /* reported while the clock is still being drawn or taken away */
     if (name === "lesson_completed" && !props?.already_read) { add("lessons", 1); finished = true; soon(); }
-    if (name === "pyq_answered" && !running && props?.mode !== "mock") { add("pyqs", 1); answered = true; }
+    if (name === "pyq_answered" && !paper() && props?.mode !== "mock") { add("pyqs", 1); answered = true; }
     return real?.(name, props, options);
   }
   Object.defineProperty(window, "nhTrack", { configurable: true, get: () => heard, set: value => { real = value; } });
@@ -121,9 +127,7 @@
   const notes = /\/study\//.test(location.pathname), where = () => notes ? "open" : place(location.hash);
   function pause() {
     const root = document.documentElement, typing = document.activeElement?.matches("input:not([type=radio]):not([type=checkbox]),textarea,select,[contenteditable]");
-    if (card || running || typing || !navigator.onLine || document.hidden || document.fullscreenElement || root.dataset.focus === "on" || document.querySelector("dialog[open],.nh-modal,#nh-update,.life-toast,.kbcat-visit,[data-chrome=mock]")) return false;
-    const day = window.nhLife ? window.nhLife.daysLeft(Date.now()) : 9;
-    if (day === 0 || day === 1) return false;
+    if (card || ticking() || typing || !navigator.onLine || document.hidden || document.fullscreenElement || root.dataset.focus === "on" || document.querySelector("dialog[open],.nh-modal,#nh-update,.life-toast,.kbcat-visit")) return false;
     const at = where();
     return at === "open" || (at === "question" && (finished || answered));
   }
@@ -138,6 +142,7 @@
     if (document.hidden || Date.now() - last > 90000) return;
     if (location.pathname !== "/") { add("minutes", visible/60000); here += visible; }
     if (Date.now() - last >= 10000) check();   /* nobody has touched the page for ten seconds */
+    if (!perch || ticking()) settle();   /* a clock can start or run out without a tap */
   }, visible);
   const touched = event => {
     last = Date.now();
@@ -184,7 +189,7 @@
     asking = true;
     const nhCat = await ready(), again = why === "back";
     asking = false;
-    if (!nhCat || card || !(again || pause())) return;
+    if (!nhCat || card || ticking() || !(again || pause())) return;
     const before = load(name);
     if (!again) save(name, { ...before, at: Date.now(), n: (before.n || 0) + 1 });
     const mark = (site, title, small) => '<span class="nudge-mark nudge-' + site + '">' + (ICONS[site] || nhCat.MARKS[site]) + '</span><span><b>' + title + '</b>' + (small ? '<small>' + small + '</small>' : '') + '</span>';
@@ -237,7 +242,8 @@
   }
   /* puts the cat where it belongs right now. closed: it was just sent there, so it says where it went; 2 is from the keyboard, which follows it */
   async function settle(closed) {
-    const allowed = () => !running && where() !== "timed" && held(state());
+    if (ticking()) { card?.remove(); card = null; }   /* it was open when the clock started */
+    const allowed = () => !ticking() && held(state());
     if (!allowed()) { perch?.remove(); perch = null; return; }
     if (!perch) {
       const nhCat = await ready();

@@ -156,9 +156,9 @@ formula, table or number strip inside its own box.
 
 ## The studio cat
 One character in one file, `shared/cat.js`, copied from the portfolio by its `tools/build-home.py --studio`. Change it there. Every line it says lives in that file, is drawn at random and is not repeated until its pool is spent.
-- It stands where a person would: the Backer Club, sign-in, following, the community. Never on a question, a timed paper or 24h Panic, and it says nothing on exam day.
+- It stands where a person would: the Backer Club, sign-in, following, the community. Never on an unanswered question or while a clock runs, and on exam day it tells no jokes.
 - It is fetched on first use. No page load may include it.
-- The study nudge comes after one lesson, five past questions or two minutes of study. Closed, it becomes the cat on the right edge, and a tap there brings the same card back. The cat leans out over empty page and ducks to two ears and a crown beside text, buttons and questions, above the phone's bar. It is gone during a timed paper and in focus mode.
-- Three cards take turns: the community (Reddit, X, GitHub, LinkedIn), watch and follow (YouTube, Instagram, Twitch) and the Backer Club. One card, one ask: never two within two days, never money first, and each falls silent for good after three tries. A backer skips the Backer Club card only. `shared/nudge.js` holds the rules and the watch card's lines, `tools/tests/nudge.test.js` pins them.
+- The study nudge comes after one lesson, two past questions or a minute of study. Closed, it becomes the cat on the right edge, and a tap there brings the same card back. The cat leans out over empty page and ducks to two ears and a crown beside text, buttons and questions, above the phone's bar. It is gone while a clock runs (a timed paper, a sprint, a mistakes drill, a timer on the 24h Panic checklist) and in focus mode. `/backer/` has no nudge.
+- Three cards take turns: the community (Reddit, X, GitHub, LinkedIn), watch and follow (YouTube, Instagram, Twitch) and the Backer Club. One card, one ask: never two within four minutes, never money first. A card then rests for half a day (community) or a day, twice as long each time, and falls silent for good after five tries. A backer skips the Backer Club card only. `shared/nudge.js` holds the rules and the watch card's lines, `tools/tests/nudge.test.js` pins them.
 - Dry, a little dramatic, never needy. A no is taken as a no. Payment pages carry no jokes.
 - Reduced motion stills it. Screen readers get the line, not the drawing.
