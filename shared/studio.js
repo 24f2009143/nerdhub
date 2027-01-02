@@ -1,8 +1,9 @@
 /* Optional UI. The study engine supplies counts (answered, right, right on a second go), never questions or account data.
  * No follow verification. Timing stays in this dialog and only changes the joke. The words that react to a session are in life.js,
- * and the cat with all its lines is cat.js. */
+ * the cat with all its lines is cat.js, and every address is in support.js, which has to be on the page first. */
 (function () {
   "use strict";
+  if (window.nhStudio) return;
   if (!document.querySelector('link[href="/shared/studio.css"]')) {
     const css = document.createElement("link");
     css.rel = "stylesheet";
@@ -10,22 +11,7 @@
     document.head.appendChild(css);
   }
   const firstRun = "https://krishnbhagat.dev/first-run/";
-  // Generated from portfolio tools/studio.json
-  const config = {
-    "social": {
-      "Instagram": "https://www.instagram.com/krishnbhagat/",
-      "X": "https://x.com/KrishnBhagat01",
-      "YouTube": "https://www.youtube.com/@krishnbhagat01",
-      "GitHub": "https://github.com/krishnbhagat",
-      "LinkedIn": "https://www.linkedin.com/in/krishnbhagat01/",
-      "Twitch": "https://www.twitch.tv/krishnbhagat",
-      "Reddit": "https://www.reddit.com/r/NerdHubTech"
-    },
-    "checkoutUrl": "https://rzp.io/rzp/nerdhub-backer",
-    "internationalUrl": "",
-    "liveBarEndpoint": "https://backing.nerdhub.tech/bar"
-  };
-  // End studio config
+  const { config, ASK, doors, publicUrl } = window.nhSupport;
   let dialog, parting;   /* parting: which line the cat leaves with if this dialog is closed unanswered */
   window.addEventListener("hashchange", () => { parting = null; if (dialog?.open) dialog.close(); });
 
@@ -66,12 +52,17 @@
     }
     parting = null;
     dialog.onchange = dialog.oninput = null;
+    dialog.classList.remove("studio-gate");
     dialog.innerHTML = '<header>KB—001 · NerdHub' + button("close", "Close") + '</header><h2 tabindex="-1" id="studio-title"></h2>' + body;
     const heading = dialog.querySelector("h2");
     heading.textContent = title;
     dialog.onclick = event => {
       const action = event.target.closest("button, a");
-      if (!action) return;
+      if (!action) {   /* the milestone came unasked, so a tap outside it is enough to send it away */
+        const box = dialog.getBoundingClientRect();
+        if (event.target === dialog && dialog.classList.contains("studio-gate") && (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom)) dialog.close();
+        return;
+      }
       if (action.dataset.step === "close") dialog.close();
       else handle?.(action.dataset.step || "link", action);
     };
@@ -233,35 +224,75 @@
     show(true);
   }
 
-  function till(split) {
-    const nhCat = window.nhCat, india = publicUrl(config.checkoutUrl), abroad = publicUrl(config.internationalUrl);
-    const pay = (url, label) => (url ? '<a data-back href="' + url.href.replace(/"/g, "%22") + '" rel="noopener noreferrer" target="_blank">' + label + ' ↗</a>' : "");
-    let cat;
-    sheet("Make it official.", (split ? GAP + slip(split) : "") + '<p>' + (india ? 'You type the amount on the next page. <b>₹50 or more</b>: ₹99 refills the ink, ₹249 buys a sketchbook, ₹499 a desk lamp.' : 'Backing opens soon. Keep your change.') + '</p>' +
-      '<footer>' + pay(india, "Back with UPI or card") + pay(abroad, "Outside India") + (split ? button("split","← Split") : button("close","Maybe later")) + '</footer><p role="status"></p>' +
-      '<small>One time, no autopay. It buys a digital supporter membership: a backer stamp on your study receipts and a certificate to download. It unlocks nothing, because nothing is locked. The payment keeps NerdHub hosted and maintained. The split is a wish, not a contract. <a href="/terms.html#backing" target="_blank">Terms</a> · <a href="/refunds.html" target="_blank">Refunds</a></small>' +
-      '<section class="studio-total" aria-label="Backer Club"><strong data-goal></strong><span data-total></span><div class="studio-track"><i></i></div><small data-stage aria-live="polite"></small></section>' +
-      '<details><summary>Where the money goes</summary><small data-legend></small><ol class="studio-ledger">' +
-      goals.map(([title,target],i) => '<li><span>' + title + '</span><span>' + rupees(target) + '</span><b data-percent="' + i + '"></b></li>').join("") +
-      '</ol><small>The bar fills in this order and extra goes to upkeep. ' + (endpoint ? 'When you press Back, your split is added to an anonymous total that I read as advice.' : 'Your split stays in this browser.') + '</small></details>', (action, el) => {
-      if (action === "split") return club();
-      if (!el.hasAttribute("data-back")) return;
+  /* One link for each way to pay that is open (support.js). The first is the solid one. */
+  const ways = () => doors().map(door => '<a data-back="' + door.id + '" href="' + door.url + '" rel="noopener noreferrer" target="_blank"><span><b>' + door.title + '</b><small>' + door.note.replace(ASK.abroad, '<span>$&</span>') + '</small></span>↗</a>').join("");
+  const PAID = '<button type="button" data-step="paid">I’ve already backed</button>';
+  const TERMS = '<a href="/terms.html#backing" target="_blank">Terms</a> · <a href="/refunds.html" target="_blank">Refunds</a>';
+  /* What follows a tap on one of them, in whichever dialog it stands. cat() is the cat in that dialog, once it has arrived.
+   * Only Razorpay sends the student back, in another tab that leaves a time here (?backed=1). For the others there is a button to say so. */
+  function checkout(cat, split) {
+    let went = 0;
+    const trip = errand(() => setTimeout(() => {
+      if (!dialog.open || !went) return;
+      if (Number(read("backed-at")) >= went) thanks();
+      else cat()?.mood("side").say(line("unpaid")).react("shake");
+    }, 600));
+    return way => {
       parting = null;
       went = Date.now();
       trip.go();
-      dialog.querySelector(":scope > [role=status]").textContent = "Paid already? The stamp arrives when Razorpay sends you back. If it didn’t, write to support@nerdhub.tech.";
-      cat?.mood("happy").say(line("checkout")).react("nod");
+      dialog.querySelector(":scope > [role=status]").textContent = way === "india" ? "Paid already? The stamp arrives when Razorpay sends you back. If it didn’t, write to support@nerdhub.tech." :
+        "That page doesn’t send you back here. Once it’s done, press “I’ve already backed” and I’ll stop asking.";
+      cat()?.mood("happy").say(line("checkout")).react("nod");
       if (split && endpoint) try { navigator.sendBeacon(new URL("/wish", endpoint), split.join("-")); } catch { /* The wish is optional. */ }
+    };
+  }
+  /* on their word, like a follow */
+  function alreadyBacked() { remember("backer"); thanks(); }
+
+  function till(split) {
+    const open = doors().length > 0;
+    let cat;
+    sheet("Make it official.", (split ? GAP + slip(split) : "") + '<p>' + (open ? '<b>' + ASK.rupees + '</b> is what I’d suggest, <b>' + ASK.floor + '</b> is the least the page takes. You type the amount there.' : 'Backing opens soon. Keep your change.') + '</p>' +
+      '<nav class="studio-ways">' + ways() + '</nav><p role="status"></p><footer>' + (split ? button("split","← Split") : button("close","Maybe later")) + PAID + '</footer>' +
+      '<small>UPI and card are one payment, no autopay. GitHub Sponsors can be monthly, and you stop it on GitHub. It buys a digital supporter membership: a backer stamp on your study receipts and a certificate to download. It unlocks nothing, because nothing is locked. The payment keeps NerdHub hosted and maintained. The split is a wish, not a contract. ' + TERMS + '</small>' +
+      '<section class="studio-total" aria-label="Backer Club"><strong data-goal></strong><span data-total></span><div class="studio-track"><i></i></div><small data-stage aria-live="polite"></small></section>' +
+      '<details><summary>Where the money goes</summary><small data-legend></small><ol class="studio-ledger">' +
+      goals.map(([title,target],i) => '<li><span>' + title + '</span><span>' + rupees(target) + '</span><b data-percent="' + i + '"></b></li>').join("") +
+      '</ol><small>The bar fills in this order and extra goes to upkeep. ' + (endpoint ? 'When you open a payment page, your split is added to an anonymous total that I read as advice.' : 'Your split stays in this browser.') + '</small></details>', (action, el) => {
+      if (action === "split") return club();
+      if (action === "paid") return alreadyBacked();
+      if (el.dataset.back) pay(el.dataset.back);
     });
-    /* Back in this tab: the other one leaves a time here if the payment page sent it home with ?backed=1. */
-    let went = 0;
-    const trip = errand(() => setTimeout(() => {
-      if (!dialog.open) return;
-      if (Number(read("backed-at")) >= went) thanks();
-      else cat?.mood("side").say(line("unpaid")).react("shake");
-    }, 600));
-    if (india) parting = "lefttill";
-    if (split) seat({ crop:"bust", mood: india ? "side" : "flat" }).then(c => { cat = c; cat?.say(line(india ? "till" : "closed")).react("nod"); });
+    const pay = checkout(() => cat, split);
+    if (open) parting = "lefttill";
+    if (split) seat({ crop:"bust", mood: open ? "side" : "flat" }).then(c => { cat = c; cat?.say(line(open ? "till" : "closed")).react("nod"); });
+  }
+
+  /* ---------- the milestone ----------
+   * shared/nudge.js opens this after a paper, or after twelve to fifteen past questions. The student's own numbers, the ways to back, a follow
+   * in place of money, and the way back to studying, which is also the × , Escape and a tap outside. A backer sees no money in it at all. */
+  function gate({ stop, facts, count, follow = [], followed }) {
+    const backed = !!read("backer"), paying = !backed && doors().length > 0;
+    let cat;
+    sheet(stop === "paper" ? "That’s a paper." : count + " past questions.", GAP +
+      '<dl class="studio-facts">' + facts.map(([name,value]) => '<div><dt>' + name + '</dt><dd>' + value + '</dd></div>').join("") + '</dl>' +
+      (paying ? '<p>It stays free whatever you press. <b>' + ASK.rupees + '</b> is the suggestion, <b>' + ASK.floor + '</b> the least. You type it on the next page.</p><nav class="studio-ways">' + ways() + '</nav><p role="status"></p>' : "") +
+      (follow.length ? '<section class="studio-instead"><p>' + (paying ? "Not today? A follow is free and helps too." : "One more thing that costs nothing.") + '</p><nav>' +
+        follow.map(site => '<a data-follow="' + site + '" href="' + config.social[site] + '" rel="noopener noreferrer" target="_blank"><i data-mark="' + site.toLowerCase() + '"></i>' + (site === "X" ? "Follow on X" : site) + '</a>').join("") + '</nav></section>' : "") +
+      '<footer>' + button("close","Back to studying") + '</footer>' +
+      (paying ? '<small>Backing buys a digital supporter membership: a stamp on your receipts and a certificate. It unlocks nothing, because nothing is locked. ' + TERMS + ' · ' + PAID + '</small>' : ""), (action, el) => {
+      if (action === "paid") return alreadyBacked();
+      if (el.dataset.back) return pay(el.dataset.back);
+      if (!el.dataset.follow) return;
+      parting = null;
+      followed?.(el.dataset.follow);
+      cat?.mood("smitten").say(line("gatefollow")).react("hop");
+    });
+    dialog.classList.add("studio-gate");
+    const pay = checkout(() => cat);
+    parting = paying ? "gateno" : null;
+    seat({ crop:"bust", mood: backed ? "happy" : "curious" }).then(c => { cat = c; cat?.say(line(backed ? "gatebacked" : stop === "paper" ? "gatepaper" : "gatepyqs", count)).react("nod"); });
   }
 
   /* ---------- the Backer Edition ----------
@@ -308,14 +339,6 @@
     const image = new Image(), source = URL.createObjectURL(new Blob([nhCat.markup("frenzy","full",true)], {type:"image/svg+xml"}));
     image.onload = () => { ctx.drawImage(image, 230, 140, 620, 608); URL.revokeObjectURL(source); canvas.dataset.ready = "1"; };
     image.src = source;
-  }
-
-  function publicUrl(raw) {
-    try {
-      const url = new URL(raw);
-      if (url.protocol === "https:" && !url.username && !url.password) return url;
-    } catch { /* Unconfigured. */ }
-    return null;
   }
 
   // Public snapshots only. Newer revisions can correct totals downward.
@@ -535,8 +558,7 @@
     else if (el.hasAttribute("data-community")) community();
     else receipt(el);
   }
-  const trigger = document.currentScript?.studioTrigger;
-  if (trigger?.isConnected) show(trigger);
+  window.nhStudio = { show, club, gate };
   if (backed) thanks();
 
   /* On the home page the cat looks over the edge of the Backer Club strip: asleep after midnight, awake when you come near. */

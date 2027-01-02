@@ -12,7 +12,7 @@
  *
  * Bump VERSION when a vendor file, font or icon changes, or when PRECACHE changes. */
 "use strict";
-var VERSION = "nerdhub-v48";
+var VERSION = "nerdhub-v49";
 var PREFIX = "nerdhub-";
 var NAV_WAIT = 3500;   /* a page that has not started arriving by then is answered from the saved copy, if there is one (slow data, a bad signal) */
 /* the hub and what every page shares, and nothing that grows with the number of subjects: a subject is saved as it is visited, or whole
@@ -26,6 +26,7 @@ var PRECACHE = [
   "/shared/theme-boot.js",
   "/shared/life.js",
   "/shared/life.css",
+  "/shared/support.js",
   "/shared/studio.js",
   "/shared/studio.css",
   "/shared/analytics.js",

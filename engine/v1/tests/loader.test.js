@@ -16,28 +16,41 @@ function page(online = true) {
   vm.runInNewContext(source, box);
   return { box, fetched, touch: type => [...(heard[type] || [])].forEach(fn => fn({ target: { closest: () => null } })) };
 }
-const STUDIO = /\/(?:nudge|cat|studio)\.js$/;
+const STUDIO = /\/(?:nudge|cat|studio|support)\.js$/;
 
 test("a page load fetches no part of the studio", () => {
   assert.deepEqual(page().fetched.filter(src => STUDIO.test(src)), []);
 });
 
-test("the first touch of any kind fetches the study nudge, once", () => {
-  for (const type of ["click", "keydown", "pointerdown", "wheel"]) {
-    const p = page();
-    p.touch(type);
-    for (const again of ["click", "keydown", "pointerdown", "wheel"]) p.touch(again);
-    assert.deepEqual(p.fetched.filter(src => STUDIO.test(src)), ["/shared/nudge.js"], type);
+/* shared/theme-boot.js is the one script every page has */
+function boot(pathname, { online = true, framed = false, protocol = "https:" } = {}) {
+  const heard = {}, later = [], fetched = [], noop = () => {};
+  const element = { getAttribute: () => null, setAttribute: noop, appendChild: file => { if (file.src) fetched.push(file.src); } };
+  const box = { location: { pathname, protocol }, navigator: { onLine: online }, localStorage: { length: 0, getItem: () => null }, MutationObserver: class { observe() {} }, setTimeout: (fn, ms) => later.push([fn, ms]),
+    document: { documentElement: element, head: element, querySelector: () => null, createElement: () => ({}), addEventListener: noop }, addEventListener: (type, fn) => { heard[type] = fn; } };
+  box.window = box; box.top = framed ? {} : box;
+  vm.runInNewContext(fs.readFileSync(path.join(__dirname, "../../../shared/theme-boot.js"), "utf8"), box);
+  return { box, fetched, later, load: () => { heard.load?.(); later.splice(0).forEach(([fn]) => fn()); }, online: () => heard.online?.() };
+}
+
+test("the studio cat takes its place on every page, a moment after the page's own load", () => {
+  for (const page of ["/", "/" + SUBJECT + "/et/", "/oppe/python/", "/cheatsheets/", "/iitm-bs/fees/", "/backers/"]) {
+    const p = boot(page);
+    assert.deepEqual(p.fetched, [], "nothing with the page: " + page);
+    p.load();
+    assert.deepEqual(p.fetched, ["/shared/nudge.js"], page);
   }
+  for (const page of ["/backer/", "/privacy", "/terms.html", "/refunds", "/contact.html"]) { const p = boot(page); p.load(); assert.deepEqual(p.fetched, [], page); }
+  for (const how of [{ framed: true }, { protocol: "file:" }]) { const p = boot("/", how); p.load(); assert.deepEqual(p.fetched, []); }
 });
 
-test("without a connection it waits for a later touch", () => {
-  const p = page(false);
-  p.touch("click");
-  assert.equal(p.fetched.some(src => STUDIO.test(src)), false);
+test("without a connection the cat waits for one", () => {
+  const p = boot("/", { online: false });
+  p.load();
+  assert.deepEqual(p.fetched, []);
   p.box.navigator.onLine = true;
-  p.touch("wheel");
-  assert.equal(p.fetched.filter(src => STUDIO.test(src)).length, 1);
+  p.online();
+  assert.deepEqual(p.fetched, ["/shared/nudge.js"]);
 });
 
 test("calls made before analytics arrives wait in one short queue", () => {

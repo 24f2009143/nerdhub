@@ -97,6 +97,34 @@
 .studio-buckets input::-webkit-slider-thumb { appearance:none; width:16px; height:26px; margin-top:-9px; border:1px solid var(--nh-ink); border-radius:2px; background:var(--nh-canvas); box-shadow:inset 0 0 0 4px var(--nh-canvas),inset 0 0 0 8px var(--nh-ink); }
 .studio-buckets input::-moz-range-thumb { width:14px; height:24px; border:1px solid var(--nh-ink); border-radius:2px; background:var(--nh-ink); }
 .studio-buckets input:focus-visible { outline:2px solid var(--nh-example); outline-offset:-4px; }
+/* the ways to pay: one solid, the others quiet. Each says who it is for */
+.studio-sheet .studio-ways { margin-top:10px; }
+.studio-sheet .studio-ways a { min-height:52px; }
+.studio-ways a > span { flex:1; }
+.studio-ways b { display:block; font-weight:650; font-size:.98rem; }
+.studio-sheet .studio-ways small { margin:0; font:400 .79rem/1.35 var(--nh-font-sans,system-ui); letter-spacing:0; text-transform:none; }
+.studio-ways small span { white-space:nowrap; }
+.studio-sheet .studio-ways a:first-child { color:var(--nh-canvas); background:var(--nh-ink); border-color:var(--nh-ink); }
+.studio-sheet .studio-ways a:first-child small { color:inherit; }
+.studio-sheet .studio-ways ~ footer > :first-child { color:inherit; background:none; border-color:var(--nh-line-2); }
+.studio-sheet footer [data-step=paid] { border-color:transparent; color:var(--nh-muted); font-weight:450; text-decoration:underline; text-underline-offset:4px; }
+/* the milestone: the numbers stand in a ruled row, like the foot of a bill */
+.studio-facts { display:flex; margin:10px 0; border-block:1px dashed var(--nh-line-2); }
+.studio-facts > div { flex:1 1 auto; padding:7px 0; }
+.studio-facts > div + div { padding-left:10px; }
+.studio-facts dt { font:500 .7rem/1.3 var(--type); color:var(--nh-muted); }
+.studio-facts dd { margin:0; font:650 1.2rem/1.3 var(--nh-font-sans,system-ui); font-variant-numeric:tabular-nums; }
+.studio-facts > div:last-child { text-align:right; }
+.studio-facts > div:last-child dd { color:var(--nh-example); }
+.studio-instead { margin-top:12px; }
+.studio-sheet .studio-instead p { margin:0 0 6px; }
+.studio-sheet .studio-instead nav { grid-auto-flow:column; grid-auto-columns:1fr; margin:0; }
+.studio-sheet .studio-instead nav a { justify-content:center; }
+/* the way back stays in sight however long the dialog is */
+.studio-sheet.studio-gate footer { position:sticky; bottom:-24px; padding:8px 0; margin-top:6px; background:var(--nh-canvas); }
+.studio-sheet.studio-gate small button { display:inline; min-height:0; padding:0; font:inherit; text-decoration:underline; text-underline-offset:3px; }
+.studio-sheet.studio-gate > small { display:block; margin-top:4px; line-height:1.45; }
+.studio-gate .studio-cat:has([data-crop=bust]) { --cat-size:88px; min-height:88px; }
 .studio-slip { display:flex; gap:2px; height:14px; margin:8px 0 4px; }
 .studio-slip i { flex:0 1 0; background:var(--nh-hue-3); }
 .studio-slip i[data-bucket="1"] { background:var(--nh-hue-1); }
@@ -105,7 +133,7 @@
 .studio-slip i[data-bucket="4"] { background:var(--nh-hue-6); }
 .studio-sheet .studio-slip-words { display:flex; flex-wrap:wrap; gap:0 14px; margin:0 0 10px; font:500 .77rem/1.6 var(--type); color:var(--nh-muted); }
 .studio-sheet small a { display:inline; min-height:0; padding:0; font:inherit; text-decoration:underline; text-underline-offset:3px; }
-.studio-sheet footer + [role=status] + small { display:block; margin:8px 0 14px; line-height:1.5; }
+.studio-sheet .studio-ways ~ footer + small { display:block; margin:8px 0 14px; line-height:1.5; }
 @media(max-width:480px) {
   .studio-cat { --cat-size:112px; min-height:138px; margin:6px 0; }
   .studio-cat .kbcat-stage { min-height:138px; }
@@ -114,6 +142,8 @@
   .studio-buckets { margin:8px 0 4px; padding:2px 0; }
   .studio-sheet { padding:4px 15px 16px; }
   .studio-sheet h2 { margin:12px 0 8px; font-size:2rem; }
+  .studio-gate .studio-cat:has([data-crop=bust]), .studio-gate .studio-cat:has([data-crop=bust]) .kbcat-stage { --cat-size:76px; min-height:76px; margin:4px 0; }
+  .studio-sheet.studio-gate footer { bottom:-16px; }
   .studio-sheet p { margin:8px 0; }
   .studio-sheet footer { margin-top:8px; }
   .studio-sheet footer > * { padding:0 10px; }
